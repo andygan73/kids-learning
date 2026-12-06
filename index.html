@@ -6,7 +6,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>國小全科學習大冒險 v3.5 完整升級版</title>
+<title>國小全科學習大冒險 v3.6 國小段考題型擴充版</title>
 <style>
   :root {
     --primary: #FF6B6B;
@@ -765,19 +765,19 @@
       <div class="subject-card zh" onclick="startSubject('zh')">
         <span class="subject-emoji">🏮</span>
         <div class="subject-title"><ruby>國文<rt>ㄍㄨㄛˊ ㄨㄣˊ</rt></ruby><ruby>魔法館<rt>ㄇㄛˊ ㄈㄚˇ ㄍㄨㄢˇ</rt></ruby></div>
-        <div class="subject-desc">注音聲調、量詞、相反詞、看圖找國字、部首與成語（防重複）</div>
+        <div class="subject-desc">注音、量詞、相反詞、標點符號、疊字詞、筆畫部首與改錯字</div>
       </div>
 
       <div class="subject-card math" onclick="startSubject('math')">
         <span class="subject-emoji">🚀</span>
         <div class="subject-title"><ruby>數學<rt>ㄕㄨˋ ㄒㄩㄝˊ</rt></ruby><ruby>冒險島<rt>ㄇㄠˋ ㄒㄧㄢˇ ㄉㄠˇ</rt></ruby></div>
-        <div class="subject-desc">排隊、形狀、時鐘、比大小、湊硬幣、加減乘除與應用題</div>
+        <div class="subject-desc">排隊、時鐘、硬幣、合與分、找規律、位值、連加減與應用題</div>
       </div>
 
       <div class="subject-card en" onclick="startSubject('en')">
         <span class="subject-emoji">🦄</span>
         <div class="subject-title">ABC <ruby>雙語<rt>ㄕㄨㄤ ㄩˇ</rt></ruby><ruby>探險家<rt>ㄊㄢˋ ㄒㄧㄢˇ ㄐㄧㄚ</rt></ruby></div>
-        <div class="subject-desc">大小寫字母配對、42 個生活單字聽選與缺字填空、句子重組</div>
+        <div class="subject-desc">自然發音首音、生活對話問答、a/an文法、42個單字拼讀與句子</div>
       </div>
 
       <div class="subject-card focus" onclick="openFocusModal()">
@@ -1074,7 +1074,42 @@ const ZY_DICT = {
   "能":"ㄋㄥˊ","而":"ㄦˊ","廢":"ㄈㄟˋ","你":"ㄋㄧˇ","答":"ㄉㄚˊ","案":"ㄢˋ","缺":"ㄑㄩㄝ","入":"ㄖㄨˋ","加":"ㄐㄧㄚ",
   "減":"ㄐㄧㄢˇ","乘":"ㄔㄥˊ","除":"ㄔㄨˊ","等":"ㄉㄥˇ","於":"ㄩˊ","分":"ㄈㄣ","之":"ㄓ","周":"ㄓㄡ","面":"ㄇㄧㄢˋ",
   "積":"ㄐㄧ","平":"ㄆㄧㄥˊ","均":"ㄐㄩㄣ","九":"ㄐㄧㄡˇ","挑":"ㄊㄧㄠ","戰":"ㄓㄢˋ","先":"ㄒㄧㄢ","最":"ㄗㄨㄟˋ",
-  "句":"ㄐㄩˋ","排":"ㄆㄞˊ","成":"ㄔㄥˊ","搭":"ㄉㄚ","去":"ㄑㄩˋ","我":"ㄨㄛˇ","許":"ㄒㄩˇ","他":"ㄊㄚ","她":"ㄊㄚ"
+  "句":"ㄐㄩˋ","排":"ㄆㄞˊ","成":"ㄔㄥˊ","搭":"ㄉㄚ","去":"ㄑㄩˋ","我":"ㄨㄛˇ","許":"ㄒㄩˇ","他":"ㄊㄚ","她":"ㄊㄚ",
+  "串":"ㄔㄨㄢˋ","二":"ㄦˋ","五":"ㄨˇ","人":"ㄖㄣˊ","今":"ㄐㄧㄣ","仔":"ㄗˇ","付":"ㄈㄨˋ","代":"ㄉㄞˋ","以":"ㄧˇ","位":"ㄨㄟˋ",
+  "低":"ㄉㄧ","使":"ㄕˇ","保":"ㄅㄠˇ","倍":"ㄅㄟˋ","們":"˙ㄇㄣ","傳":"ㄔㄨㄢˊ","像":"ㄒㄧㄤˋ","儲":"ㄔㄨˇ","兌":"ㄉㄨㄟˋ","兒":"ㄦˊ",
+  "全":"ㄑㄩㄢˊ","再":"ㄗㄞˋ","利":"ㄌㄧˋ","券":"ㄑㄩㄢˋ","力":"ㄌㄧˋ","功":"ㄍㄨㄥ","勇":"ㄩㄥˇ","勢":"ㄕˋ","勵":"ㄌㄧˋ","勾":"ㄍㄡ",
+  "化":"ㄏㄨㄚˋ","午":"ㄨˇ","卡":"ㄎㄚˇ","即":"ㄐㄧˊ","厲":"ㄌㄧˋ","及":"ㄐㄧˊ","取":"ㄑㄩˇ","只":"ㄓˇ","叫":"ㄐㄧㄠˋ","台":"ㄊㄞˊ",
+  "向":"ㄒㄧㄤˋ","吞":"ㄊㄨㄣ","吧":"˙ㄅㄚ","和":"ㄏㄢˋ","唱":"ㄔㄤˋ","問":"ㄨㄣˋ","喔":"ㄛ","喜":"ㄒㄧˇ","喵":"ㄇㄧㄠ","嗎":"˙ㄇㄚ",
+  "囉":"˙ㄌㄨㄛ","四":"ㄙˋ","回":"ㄏㄨㄟˊ","國":"ㄍㄨㄛˊ","址":"ㄓˇ","型":"ㄒㄧㄥˊ","塗":"ㄊㄨˊ","增":"ㄗㄥ","墨":"ㄇㄛˋ","壓":"ㄧㄚ",
+  "夠":"ㄍㄡˋ","如":"ㄖㄨˊ","存":"ㄘㄨㄣˊ","完":"ㄨㄢˊ","定":"ㄉㄧㄥˋ","害":"ㄏㄞˋ","密":"ㄇㄧˋ","實":"ㄕˊ","專":"ㄓㄨㄢ","尚":"ㄕㄤˋ",
+  "就":"ㄐㄧㄡˋ","島":"ㄉㄠˇ","差":"ㄔㄚ","已":"ㄧˇ","巴":"ㄅㄚ","布":"ㄅㄨˋ","帳":"ㄓㄤˋ","常":"ㄔㄤˊ","年":"ㄋㄧㄢˊ","序":"ㄒㄩˋ",
+  "底":"ㄉㄧˇ","店":"ㄉㄧㄢˋ","度":"ㄉㄨˋ","座":"ㄗㄨㄛˋ","庫":"ㄎㄨˋ","建":"ㄐㄧㄢˋ","式":"ㄕˋ","引":"ㄧㄣˇ","待":"ㄉㄞˋ","很":"ㄏㄣˇ",
+  "徒":"ㄊㄨˊ","忘":"ㄨㄤˋ","恆":"ㄏㄥˊ","恭":"ㄍㄨㄥ","悔":"ㄏㄨㄟˇ","您":"ㄋㄧㄣˊ","想":"ㄒㄧㄤˇ","愛":"ㄞˋ","態":"ㄊㄞˋ","慧":"ㄏㄨㄟˋ",
+  "所":"ㄙㄨㄛˇ","才":"ㄘㄞˊ","打":"ㄉㄚˇ","扭":"ㄋㄧㄡˇ","找":"ㄓㄠˇ","抽":"ㄔㄡ","括":"ㄎㄨㄛˋ","拿":"ㄋㄚˊ","按":"ㄢˋ","提":"ㄊㄧˊ",
+  "換":"ㄏㄨㄢˋ","摘":"ㄓㄞ","擎":"ㄑㄧㄥˊ","政":"ㄓㄥˋ","散":"ㄙㄢˋ","整":"ㄓㄥˇ","敵":"ㄉㄧˊ","料":"ㄌㄧㄠˋ","斯":"ㄙ","旁":"ㄆㄤˊ",
+  "日":"ㄖˋ","旺":"ㄨㄤˋ","普":"ㄆㄨˇ","景":"ㄐㄧㄥˇ","晶":"ㄐㄧㄥ","智":"ㄓˋ","曆":"ㄌㄧˋ","更":"ㄍㄥˋ","會":"ㄏㄨㄟˋ","未":"ㄨㄟˋ",
+  "末":"ㄇㄛˋ","枚":"ㄇㄟˊ","栩":"ㄒㄩˇ","棉":"ㄇㄧㄢˊ","棒":"ㄅㄤˋ","棗":"ㄗㄠˇ","極":"ㄐㄧˊ","榮":"ㄖㄨㄥˊ","模":"ㄇㄛˊ","次":"ㄘˋ",
+  "款":"ㄎㄨㄢˇ","歌":"ㄍㄜ","歡":"ㄏㄨㄢ","步":"ㄅㄨˋ","歷":"ㄌㄧˋ","氣":"ㄑㄧˋ","永":"ㄩㄥˇ","汪":"ㄨㄤ","沒":"ㄇㄟˊ","油":"ㄧㄡˊ",
+  "波":"ㄅㄛ","泳":"ㄩㄥˇ","洗":"ㄒㄧˇ","流":"ㄌㄧㄡˊ","游":"ㄧㄡˊ","湖":"ㄏㄨˊ","滴":"ㄉㄧ","滿":"ㄇㄢˇ","漂":"ㄆㄧㄠˋ","為":"ㄨㄟˊ",
+  "烤":"ㄎㄠˇ","無":"ㄨˊ","營":"ㄧㄥˊ","爬":"ㄆㄚˊ","牌":"ㄆㄞˊ","獎":"ㄐㄧㄤˇ","獨":"ㄉㄨˊ","獲":"ㄏㄨㄛˋ","獸":"ㄕㄡˋ","率":"ㄌㄩˋ",
+  "王":"ㄨㄤˊ","玩":"ㄨㄢˊ","班":"ㄅㄢ","瓶":"ㄆㄧㄥˊ","生":"ㄕㄥ","用":"ㄩㄥˋ","症":"ㄓㄥˋ","登":"ㄉㄥ","百":"ㄅㄞˇ","盃":"ㄅㄟ",
+  "盤":"ㄆㄢˊ","知":"ㄓ","短":"ㄉㄨㄢˇ","碼":"ㄇㄚˇ","神":"ㄕㄣˊ","秒":"ㄇㄧㄠˇ","稀":"ㄒㄧ","種":"ㄓㄨㄥˇ","穿":"ㄔㄨㄢ","立":"ㄌㄧˋ",
+  "端":"ㄉㄨㄢ","竹":"ㄓㄨˊ","簿":"ㄅㄨˋ","糊":"ㄏㄨˊ","紀":"ㄐㄧˋ","純":"ㄔㄨㄣˊ","級":"ㄐㄧˊ","累":"ㄌㄟˇ","細":"ㄒㄧˋ","組":"ㄗㄨˇ",
+  "結":"ㄐㄧㄝˊ","絲":"ㄙ","綁":"ㄅㄤˇ","網":"ㄨㄤˇ","線":"ㄒㄧㄢˋ","練":"ㄌㄧㄢˋ","總":"ㄗㄨㄥˇ","績":"ㄐㄧ","繼":"ㄐㄧˋ","續":"ㄒㄩˋ",
+  "置":"ㄓˋ","羽":"ㄩˇ","習":"ㄒㄧˊ","耗":"ㄏㄠˋ","聰":"ㄘㄨㄥ","自":"ㄗˋ","至":"ㄓˋ","與":"ㄩˇ","苟":"ㄍㄡˇ","華":"ㄏㄨㄚˊ",
+  "著":"ㄓㄜ˙","藥":"ㄧㄠˋ","裝":"ㄓㄨㄤ","複":"ㄈㄨˋ","解":"ㄐㄧㄝˇ","言":"ㄧㄢˊ","訂":"ㄉㄧㄥˋ","計":"ㄐㄧˋ","設":"ㄕㄜˋ","評":"ㄆㄧㄥˊ",
+  "詡":"ㄒㄩˇ","認":"ㄖㄣˋ","說":"ㄕㄨㄛ","證":"ㄓㄥˋ","譽":"ㄩˋ","變":"ㄅㄧㄢˋ","讓":"ㄖㄤˋ","豎":"ㄕㄨˋ","販":"ㄈㄢˋ","費":"ㄈㄟˋ",
+  "資":"ㄗ","賺":"ㄓㄨㄢˋ","赤":"ㄔˋ","超":"ㄔㄠ","趨":"ㄑㄩ","路":"ㄌㄨˋ","跳":"ㄊㄧㄠˋ","身":"ㄕㄣ","載":"ㄗㄞˋ","輪":"ㄌㄨㄣˊ",
+  "輸":"ㄕㄨ","轉":"ㄓㄨㄢˇ","辛":"ㄒㄧㄣ","迎":"ㄧㄥˊ","返":"ㄈㄢˇ","迫":"ㄆㄛˋ","退":"ㄊㄨㄟˋ","途":"ㄊㄨˊ","通":"ㄊㄨㄥ","連":"ㄌㄧㄢˊ",
+  "週":"ㄓㄡ","遊":"ㄧㄡˊ","過":"ㄍㄨㄛˋ","道":"ㄉㄠˋ","都":"ㄉㄡ","里":"ㄌㄧˇ","量":"ㄌㄧㄤˋ","錄":"ㄌㄨˋ","錢":"ㄑㄧㄢˊ","鎖":"ㄙㄨㄛˇ",
+  "鑑":"ㄐㄧㄢˋ","闖":"ㄔㄨㄤˇ","防":"ㄈㄤˊ","限":"ㄒㄧㄢˋ","露":"ㄌㄨˋ","非":"ㄈㄟ","順":"ㄕㄨㄣˋ","領":"ㄌㄧㄥˇ","題":"ㄊㄧˊ","餘":"ㄩˊ",
+  "驗":"ㄧㄢˋ","髮":"ㄈㄚˇ",
+  "借":"ㄐㄧㄝˋ","片":"ㄆㄧㄢˋ","紙":"ㄓˇ","貼":"ㄊㄧㄝ","走":"ㄗㄡˇ","送":"ㄙㄨㄥˋ",
+  "值":"ㄓˊ","十":"ㄕˊ","哈":"ㄏㄚ","必":"ㄅㄧˋ","戲":"ㄒㄧˋ","擇":"ㄗㄜˊ","改":"ㄍㄞˇ","段":"ㄉㄨㄢˋ","活":"ㄏㄨㄛˊ","然":"ㄖㄢˊ","疊":"ㄉㄧㄝˊ","考":"ㄎㄠˇ",
+  "估":"ㄍㄨ","冠":"ㄍㄨㄢˋ","冬":"ㄉㄨㄥ","古":"ㄍㄨˇ","吵":"ㄔㄠˇ","呀":"˙ㄧㄚ","呢":"˙ㄋㄜ","呼":"ㄏㄨ","哇":"ㄨㄚ","喝":"ㄏㄜ",
+  "嘟":"ㄉㄨ","固":"ㄍㄨˋ","姑":"ㄍㄨ","官":"ㄍㄨㄢ","律":"ㄌㄩˋ","念":"ㄋㄧㄢˋ","悄":"ㄑㄧㄠˇ","昌":"ㄔㄤ","暖":"ㄋㄨㄢˇ","朗":"ㄌㄤˇ",
+  "概":"ㄍㄞˋ","標":"ㄅㄧㄠ","樣":"ㄧㄤˋ","添":"ㄊㄧㄢ","照":"ㄓㄠˋ","管":"ㄍㄨㄢˇ","艸":"ㄘㄠˇ","被":"ㄅㄟˋ","規":"ㄍㄨㄟ","觀":"ㄍㄨㄢ",
+  "話":"ㄏㄨㄚˋ","靜":"ㄐㄧㄥˋ","頭":"ㄊㄡˊ","館":"ㄍㄨㄢˇ","鬧":"ㄋㄠˋ"
 };
 
 function renderVerticalZhuyin(text, hideChars = []) {
@@ -1215,6 +1250,57 @@ const ZH_ANTONYM_PAIRS = [
   ["深","淺"],["寬","窄"],["厚","薄"],["軟","硬"],["強","弱"],["真","假"]
 ];
 
+// 國小段考必考：標點符號（。？！）
+const ZH_PUNCT_LOW = [
+  { q:"今天的天氣真好（　）", ans:"。", opts:["。","？","！"], v:"☀️" },
+  { q:"你喜歡吃蘋果嗎（　）", ans:"？", opts:["？","。","！"], v:"🍎" },
+  { q:"哇（　）這隻大象好大呀！", ans:"！", opts:["！","？","。"], v:"🐘" },
+  { q:"請問現在幾點鐘（　）", ans:"？", opts:["？","。","！"], v:"🕒" },
+  { q:"我每天早上都會刷牙（　）", ans:"。", opts:["。","？","！"], v:"🦷" },
+  { q:"小狗在草地上快樂地跑（　）", ans:"。", opts:["。","？","！"], v:"🐶" },
+  { q:"這是誰的鉛筆盒呢（　）", ans:"？", opts:["？","。","！"], v:"✏️" },
+  { q:"太棒了（　）我答對了！", ans:"！", opts:["！","？","。"], v:"🎉" },
+  { q:"請問你要喝牛奶還是果汁（　）", ans:"？", opts:["？","。","！"], v:"🥛" },
+  { q:"春天到了，花園裡開滿花朵（　）", ans:"。", opts:["。","？","！"], v:"🌸" }
+];
+
+// 國小段考必考：疊字詞（ABB）
+const ZH_ABB_LOW = [
+  { q:"天上的星星「亮（　　）」的", ans:"晶晶", opts:["晶晶","油油","嘟嘟","哈哈"], v:"⭐" },
+  { q:"大蘋果「紅（　　）」的，真好吃", ans:"通通", opts:["通通","油油","悄悄","呼呼"], v:"🍎" },
+  { q:"草地「綠（　　）」的，好漂亮", ans:"油油", opts:["油油","通通","晶晶","花花"], v:"🌿" },
+  { q:"這隻小熊「胖（　　）」的，真可愛", ans:"嘟嘟", opts:["嘟嘟","晶晶","悄悄","油油"], v:"🐻" },
+  { q:"圖書館裡「靜（　　）」的，不能吵鬧", ans:"悄悄", opts:["悄悄","哈哈","通通","嘟嘟"], v:"📚" },
+  { q:"大家一起玩遊戲，「笑（　　）」的", ans:"哈哈", opts:["哈哈","悄悄","油油","通通"], v:"😄" },
+  { q:"冬天的棉被「暖（　　）」的", ans:"呼呼", opts:["呼呼","晶晶","油油","悄悄"], v:"🛏️" },
+  { q:"天上的白雲「白（　　）」的", ans:"花花", opts:["花花","通通","油油","嘟嘟"], v:"☁️" }
+];
+
+// 國小段考必考：筆畫數與部首
+const ZH_STROKE_RADICAL_LOW = [
+  { q:"「大」字一共有幾畫？", ans:"3 畫", opts:["3 畫","2 畫","4 畫","5 畫"], v:"✍️" },
+  { q:"「天」字一共有幾畫？", ans:"4 畫", opts:["4 畫","3 畫","5 畫","6 畫"], v:"✍️" },
+  { q:"「水」字一共有幾畫？", ans:"4 畫", opts:["4 畫","3 畫","5 畫","6 畫"], v:"💧" },
+  { q:"「火」字一共有幾畫？", ans:"4 畫", opts:["4 畫","3 畫","5 畫","2 畫"], v:"🔥" },
+  { q:"「木」字一共有幾畫？", ans:"4 畫", opts:["4 畫","3 畫","5 畫","6 畫"], v:"🌳" },
+  { q:"「山」字一共有幾畫？", ans:"3 畫", opts:["3 畫","2 畫","4 畫","5 畫"], v:"⛰️" },
+  { q:"「花」和「草」都是什麼部首？", ans:"艸部（草字頭）", opts:["艸部（草字頭）","木部","水部","口部"], v:"🌸" },
+  { q:"「河」和「海」都是什麼部首？", ans:"水部（三點水）", opts:["水部（三點水）","火部","木部","手部"], v:"🌊" },
+  { q:"「樹」和「林」都是什麼部首？", ans:"木部", opts:["木部","艸部","水部","石部"], v:"🌲" },
+  { q:"「吃」和「唱」都是什麼部首？", ans:"口部", opts:["口部","手部","足部","心部"], v:"🎤" }
+];
+
+// 國小段考必考：生活改錯字
+const ZH_FIX_TYPO_LOW = [
+  { q:"改錯字：「今天的天氣很『青』朗」，哪個字才對？", ans:"晴", opts:["晴","清","請","情"], v:"☀️" },
+  { q:"改錯字：「我喜歡看『固』事書」，哪個字才對？", ans:"故", opts:["故","古","姑","估"], v:"📘" },
+  { q:"改錯字：「小鳥在樹上『昌』歌」，哪個字才對？", ans:"唱", opts:["唱","場","長","常"], v:"🐦" },
+  { q:"改錯字：「請把門『官』起來」，哪個字才對？", ans:"關", opts:["關","觀","館","管"], v:"🚪" },
+  { q:"改錯字：「我和同『雪』一起玩」，哪個字才對？", ans:"學", opts:["學","字","寫","校"], v:"🏫" },
+  { q:"改錯字：「這顆蘋果好『田』喔」，哪個字才對？", ans:"甜", opts:["甜","天","填","添"], v:"🍎" }
+];
+
+
 const ZH_BANK_MID = [
   { prompt:"部首合體：「氵」＋「青」＝ 哪一個字？", speak:"三點水加上青，會變成哪一個字？", options:["清","晴","請","情"], ans:"清" },
   { prompt:"部首合體：「日」＋「青」＝ 哪一個字？", speak:"日字旁加上青，會變成哪一個字？", options:["晴","清","睛","精"], ans:"晴" },
@@ -1290,6 +1376,32 @@ const EN_VOCAB_BANK = [
   { word:"star", zh:"星星", emoji:"⭐", blanks:[1,2] }
 ];
 
+
+// 國小英語段考必考：生活對話問答
+const EN_DIALOGUE_BANK = [
+  { q:"How are you?", ans:"I'm fine, thank you.", opts:["I'm fine, thank you.","My name is Amy.","It's a dog.","I'm seven."], v:"👋" },
+  { q:"What's your name?", ans:"My name is Leo.", opts:["My name is Leo.","I'm fine.","Good morning!","Yes, it is."], v:"📛" },
+  { q:"How old are you?", ans:"I'm seven years old.", opts:["I'm seven years old.","It's red.","Thank you!","I like apples."], v:"🎂" },
+  { q:"What color is the sun?", ans:"It's yellow.", opts:["It's yellow.","It's a cat.","I'm happy.","Good night!"], v:"☀️" },
+  { q:"Thank you very much!", ans:"You're welcome.", opts:["You're welcome.","Goodbye!","How are you?","It's blue."], v:"🙏" },
+  { q:"Good morning!", ans:"Good morning!", opts:["Good morning!","Good night!","I'm seven.","It's a book."], v:"🌅" },
+  { q:"Is it an apple?", ans:"Yes, it is.", opts:["Yes, it is.","My name is Ben.","Good afternoon!","Thank you!"], v:"🍎" }
+];
+
+// 國小英語段考必考：a / an 冠詞選擇
+const EN_ARTICLE_BANK = [
+  { word:"apple", ans:"an", v:"🍎" },
+  { word:"elephant", ans:"an", v:"🐘" },
+  { word:"umbrella", ans:"an", v:"☂️" },
+  { word:"orange", ans:"an", v:"🍊" },
+  { word:"eraser", ans:"an", v:"🧽" },
+  { word:"dog", ans:"a", v:"🐶" },
+  { word:"book", ans:"a", v:"📘" },
+  { word:"pencil", ans:"a", v:"✏️" },
+  { word:"banana", ans:"a", v:"🍌" },
+  { word:"tiger", ans:"a", v:"🐯" }
+];
+
 const EN_HIGH_SENTENCES = [
   { zh:"我每天搭公車去上學。", words:["I","go","to","school","by","bus","every","day."] },
   { zh:"我的背包在書桌下面。", words:["My","backpack","is","under","the","desk."] },
@@ -1308,7 +1420,53 @@ function shuffle(arr) {
 
 function generateChineseQuestion(grade) {
   if (grade === 'low') {
-    const mode = randInt(1, 4);
+    const mode = randInt(1, 8);
+    if (mode === 5) {
+      const pool = ZH_PUNCT_LOW.filter(x => !currentSession.usedPrompts.has("pt_" + x.q));
+      const item = (pool.length ? pool : ZH_PUNCT_LOW)[randInt(0, (pool.length ? pool : ZH_PUNCT_LOW).length - 1)];
+      currentSession.usedPrompts.add("pt_" + item.q);
+      return {
+        type: 'mcq', subjectTag: 'zh',
+        prompt: `標點符號：${item.q}`,
+        speak: `${item.q.replace("（　）","")}，應該填什麼標點符號？`,
+        visualHTML: `<div style="font-size:3.5rem;">${item.v}</div>`,
+        options: shuffle(item.opts), ans: item.ans
+      };
+    }
+    if (mode === 6) {
+      const pool = ZH_ABB_LOW.filter(x => !currentSession.usedPrompts.has("abb_" + x.q));
+      const item = (pool.length ? pool : ZH_ABB_LOW)[randInt(0, (pool.length ? pool : ZH_ABB_LOW).length - 1)];
+      currentSession.usedPrompts.add("abb_" + item.q);
+      return {
+        type: 'mcq', subjectTag: 'zh',
+        prompt: `照樣填詞：${item.q}`,
+        speak: `${item.q.replace("（　　）","什麼")}？`,
+        visualHTML: `<div style="font-size:3.5rem;">${item.v}</div>`,
+        options: shuffle(item.opts), ans: item.ans
+      };
+    }
+    if (mode === 7) {
+      const pool = ZH_STROKE_RADICAL_LOW.filter(x => !currentSession.usedPrompts.has("sr_" + x.q));
+      const item = (pool.length ? pool : ZH_STROKE_RADICAL_LOW)[randInt(0, (pool.length ? pool : ZH_STROKE_RADICAL_LOW).length - 1)];
+      currentSession.usedPrompts.add("sr_" + item.q);
+      return {
+        type: 'mcq', subjectTag: 'zh',
+        prompt: item.q, speak: item.q,
+        visualHTML: `<div style="font-size:3.5rem;">${item.v}</div>`,
+        options: shuffle(item.opts), ans: item.ans
+      };
+    }
+    if (mode === 8) {
+      const pool = ZH_FIX_TYPO_LOW.filter(x => !currentSession.usedPrompts.has("tp_" + x.q));
+      const item = (pool.length ? pool : ZH_FIX_TYPO_LOW)[randInt(0, (pool.length ? pool : ZH_FIX_TYPO_LOW).length - 1)];
+      currentSession.usedPrompts.add("tp_" + item.q);
+      return {
+        type: 'mcq', subjectTag: 'zh',
+        prompt: item.q, speak: item.q,
+        visualHTML: `<div style="font-size:3.5rem;">${item.v}</div>`,
+        options: shuffle(item.opts), ans: item.ans
+      };
+    }
     if (mode === 1) {
       const pool = ZH_PHONETIC_LOW.filter(x => !currentSession.usedPrompts.has("zy_" + x.word));
       const item = (pool.length ? pool : ZH_PHONETIC_LOW)[randInt(0, (pool.length ? pool : ZH_PHONETIC_LOW).length - 1)];
@@ -1387,8 +1545,91 @@ function makeClockSvg(hour, isHalf) {
 
 function generateMathQuestion(grade, forcedMode = null) {
   if (grade === 'low' || forcedMode) {
-    const modes = forcedMode ? [forcedMode] : ['math_lineup','math_shape','math_coins','math_add','math_compare','math_clock','math_missing','math_story'];
+    const modes = forcedMode ? [forcedMode] : ['math_lineup','math_shape','math_coins','math_add','math_compare','math_clock','math_missing','math_story','math_split10','math_pattern','math_placevalue','math_chain'];
     const mode = modes[randInt(0, modes.length - 1)];
+
+
+    if (mode === 'math_split10') {
+      const total = [8, 9, 10][randInt(0, 2)];
+      const part1 = randInt(1, total - 1);
+      const ans = total - part1;
+      const opts = new Set([ans, ans + 1, Math.max(0, ans - 1), ans + 2]);
+      while (opts.size < 4) opts.add(ans + opts.size + 1);
+      return {
+        type: 'mcq', subjectTag: 'math',
+        prompt: `數的合與分： ${total} 可以分成 ${part1} 和（　）？`,
+        speak: `${total}可以分成${part1}和多少？`,
+        options: shuffle(Array.from(opts).map(String)), ans: String(ans)
+      };
+    }
+
+    if (mode === 'math_pattern') {
+      if (Math.random() > 0.5) {
+        const step = [2, 5, 10][randInt(0, 2)];
+        const start = step === 2 ? randInt(1, 4) * 2 : step;
+        const seq = [start, start + step, start + step * 2, start + step * 3];
+        const ans = start + step * 4;
+        const opts = new Set([ans, ans + step, Math.max(1, ans - step), ans + 1]);
+        while (opts.size < 4) opts.add(ans + opts.size + 2);
+        return {
+          type: 'mcq', subjectTag: 'math',
+          prompt: `找規律： ${seq.join('、')}、（　），下一個數是多少？`,
+          speak: `找規律，${seq.join('，')}，下一個數是多少？`,
+          options: shuffle(Array.from(opts).map(String)), ans: String(ans)
+        };
+      } else {
+        const pairs = [["🍎","🍌"],["⭐","🌙"],["🐶","🐱"],["🔴","🔵"]];
+        const p = pairs[randInt(0, pairs.length - 1)];
+        const ans = p[1];
+        return {
+          type: 'mcq', subjectTag: 'math',
+          prompt: `找規律：下一個圖案應該是什麼？`,
+          speak: `找規律，下一個圖案應該是什麼？`,
+          visualHTML: `<div style="font-size:2.4rem;letter-spacing:6px;">${p[0]} ${p[1]} ${p[0]} ${p[1]} ${p[0]} ❓</div>`,
+          options: shuffle([p[0], p[1], "🍇", "☀️"]), ans
+        };
+      }
+    }
+
+    if (mode === 'math_placevalue') {
+      const tens = randInt(1, 9), ones = randInt(0, 9);
+      const ans = tens * 10 + ones;
+      const opts = new Set([ans, ones * 10 + tens, ans + 10, Math.max(1, ans - 10)]);
+      while (opts.size < 4) opts.add(ans + opts.size + 1);
+      return {
+        type: 'mcq', subjectTag: 'math',
+        prompt: `位值概念： ${tens} 個十和 ${ones} 個一，合起來是多少？`,
+        speak: `${tens}個十和${ones}個一，合起來是多少？`,
+        options: shuffle(Array.from(opts).map(String)), ans: String(ans)
+      };
+    }
+
+    if (mode === 'math_chain') {
+      const isAdd = Math.random() > 0.5;
+      if (isAdd) {
+        const a = randInt(2, 6), b = randInt(2, 6), c = randInt(2, 6);
+        const ans = a + b + c;
+        const opts = new Set([ans, ans + 1, ans - 1, ans + 2]);
+        while (opts.size < 4) opts.add(ans + opts.size + 1);
+        return {
+          type: 'mcq', subjectTag: 'math',
+          prompt: `連加挑戰： ${a} ＋ ${b} ＋ ${c} ＝ ？`,
+          speak: `${a}加${b}加${c}等於多少？`,
+          options: shuffle(Array.from(opts).map(String)), ans: String(ans)
+        };
+      } else {
+        const b = randInt(2, 5), c = randInt(2, 5), ans = randInt(2, 8);
+        const a = ans + b + c;
+        const opts = new Set([ans, ans + 1, Math.max(0, ans - 1), ans + 2]);
+        while (opts.size < 4) opts.add(ans + opts.size + 1);
+        return {
+          type: 'mcq', subjectTag: 'math',
+          prompt: `連減挑戰： ${a} － ${b} － ${c} ＝ ？`,
+          speak: `${a}減${b}減${c}等於多少？`,
+          options: shuffle(Array.from(opts).map(String)), ans: String(ans)
+        };
+      }
+    }
 
     if (mode === 'math_clock') {
       const hr = randInt(1, 12);
@@ -1430,14 +1671,23 @@ function generateMathQuestion(grade, forcedMode = null) {
     }
 
     if (mode === 'math_story') {
-      const items = [{n:"蘋果",e:"🍎"},{n:"糖果",e:"🍬"},{n:"鉛筆",e:"✏️"},{n:"蛋糕",e:"🍰"}];
+      const items = [
+        {n:"蘋果",e:"🍎",u:"顆",addV:"朋友又給了",subV:"吃掉了"},
+        {n:"糖果",e:"🍬",u:"顆",addV:"媽媽又給了",subV:"吃掉了"},
+        {n:"蛋糕",e:"🍰",u:"塊",addV:"爸爸又買了",subV:"吃掉了"},
+        {n:"餅乾",e:"🍪",u:"片",addV:"姊姊又給了",subV:"吃掉了"},
+        {n:"鉛筆",e:"✏️",u:"枝",addV:"又買了",subV:"送給同學"},
+        {n:"貼紙",e:"⭐",u:"張",addV:"老師又給了",subV:"貼掉了"},
+        {n:"故事書",e:"📘",u:"本",addV:"又借了",subV:"還回去"},
+        {n:"氣球",e:"🎈",u:"顆",addV:"又拿了",subV:"飛走了"}
+      ];
       const it = items[randInt(0, items.length - 1)];
       const a = randInt(5, 14), b = randInt(2, a - 1);
       const isAdd = Math.random() > 0.5;
       const ans = isAdd ? a + b : a - b;
       const prompt = isAdd
-        ? `原來有 ${a} 個${it.n}，朋友又給了 ${b} 個，現在一共有幾個？`
-        : `原來有 ${a} 個${it.n}，吃掉了 ${b} 個，還剩下幾個？`;
+        ? `原來有 ${a} ${it.u}${it.n}，${it.addV} ${b} ${it.u}，現在一共有幾${it.u}？`
+        : `原來有 ${a} ${it.u}${it.n}，${it.subV} ${b} ${it.u}，還剩下幾${it.u}？`;
       const opts = new Set([ans, ans + 1, Math.max(0, ans - 1), ans + 2]);
       while (opts.size < 4) opts.add(ans + opts.size + 1);
       return {
@@ -1892,7 +2142,36 @@ function buildQuestionForSession() {
   if (subj === 'en') {
     if (p.grade === 'low') {
       const r = Math.random();
-      if (r < 0.33) {
+      if (r < 0.2) {
+        const item = EN_DIALOGUE_BANK[randInt(0, EN_DIALOGUE_BANK.length - 1)];
+        return {
+          type: 'mcq', subjectTag: 'en',
+          prompt: `英語對話：聽到「${item.q}」，應該怎麼回答？`,
+          visualHTML: `<div style="font-size:3.5rem;">${item.v}</div>`,
+          speakEn: item.q,
+          options: shuffle(item.opts), ans: item.ans
+        };
+      } else if (r < 0.38) {
+        const item = EN_ARTICLE_BANK[randInt(0, EN_ARTICLE_BANK.length - 1)];
+        return {
+          type: 'mcq', subjectTag: 'en',
+          prompt: `文法挑戰：（　） ${item.word}，前面要填 a 還是 an？`,
+          visualHTML: `<div style="font-size:3.5rem;">${item.v}</div>`,
+          speakEn: `${item.ans} ${item.word}`,
+          options: ["a", "an"], ans: item.ans
+        };
+      } else if (r < 0.56) {
+        const item = EN_VOCAB_BANK[randInt(0, EN_VOCAB_BANK.length - 1)];
+        const first = item.word[0];
+        const distractors = shuffle("abcdefghijklmnopqrstuvwxyz".split('').filter(c => c !== first)).slice(0, 3);
+        return {
+          type: 'mcq', subjectTag: 'en',
+          prompt: `自然發音：聽單字「${item.zh}」，開頭第一個字母是什麼？`,
+          visualHTML: `<div style="font-size:3.5rem;">${item.emoji}</div>`,
+          speakEn: item.word,
+          options: shuffle([first, ...distractors]), ans: first
+        };
+      } else if (r < 0.72) {
         const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
         const ch = letters[randInt(0, 25)];
         const askLower = Math.random() > 0.5;
@@ -1904,7 +2183,7 @@ function buildQuestionForSession() {
           speakEn: ch,
           options: shuffle([ans, ...distractors]), ans
         };
-      } else if (r < 0.66) {
+      } else if (r < 0.85) {
         const unused = EN_VOCAB_BANK.filter(x => !currentSession.usedPrompts.has("enmcq_" + x.word));
         const pool = unused.length ? unused : EN_VOCAB_BANK;
         const item = pool[randInt(0, pool.length - 1)];
