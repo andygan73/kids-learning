@@ -2,13 +2,13 @@
 <html lang="zh-TW">
 <head>
 <meta charset="UTF-8">
-<!-- 學習小幫手主程式版本：v3.9.2 iPhone 手機版面優化版 -->
-<meta name="app-version" content="v3.9.2">
+<!-- 學習小幫手主程式版本：v3.9.3 iPhone 答題畫面單欄防溢出全優化版 -->
+<meta name="app-version" content="v3.9.3">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>國小全科學習大冒險 v3.9.2 iPhone 手機版面優化版</title>
+<title>國小全科學習大冒險 v3.9.3 iPhone 答題畫面單欄防溢出全優化版</title>
 <style>
   :root {
     --primary: #FF6B6B;
@@ -833,6 +833,86 @@
     }
   }
 
+
+  html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+  .question-box, .options-grid, .option-btn, .q-prompt {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  @media (max-width: 640px) {
+    .game-header {
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .btn-back-fun {
+      padding: 6px 12px;
+      font-size: 0.92rem;
+      min-height: 40px;
+      gap: 4px;
+      white-space: nowrap;
+    }
+    .btn-back-fun .back-icon {
+      font-size: 1.1rem;
+    }
+    .round-timer-pill {
+      min-width: 0;
+      padding: 6px 8px;
+      font-size: 0.82rem;
+      white-space: nowrap;
+    }
+    .game-header > div:last-child {
+      padding: 6px 10px !important;
+      font-size: 0.85rem !important;
+      white-space: nowrap;
+    }
+    .question-box {
+      padding: 16px 12px;
+      border-radius: 20px;
+      margin-bottom: 12px;
+    }
+    .speak-btn {
+      padding: 8px 14px;
+      font-size: 0.98rem;
+      margin-bottom: 8px;
+    }
+    .q-prompt {
+      font-size: 1.22rem;
+      line-height: 2.15;
+      margin: 6px 0 10px;
+      word-break: break-word;
+    }
+    .options-grid {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .option-btn {
+      width: 100%;
+      padding: 12px 12px;
+      font-size: 1.15rem;
+      line-height: 1.85;
+      min-height: 60px;
+      border-radius: 14px;
+      word-break: break-word;
+    }
+    .zy-rt {
+      font-size: 0.62em;
+    }
+    .letter-slot {
+      width: 34px;
+      height: 44px;
+      font-size: 1.45rem;
+    }
+    .key-btn {
+      min-width: 44px;
+      height: 46px;
+      font-size: 1.25rem;
+      padding: 0 10px;
+    }
+  }
+
 </style>
 </head>
 <body>
@@ -854,7 +934,7 @@
   </div>
 
   <div style="display:flex;gap:6px;align-items:center;">
-    <span class="version-tag" id="app-version-badge">v3.9.2</span>
+    <span class="version-tag" id="app-version-badge">v3.9.3</span>
     <button class="icon-btn active" id="btn-sound" onclick="toggleSound()">🔊 聲音開</button>
     <button class="icon-btn active" id="btn-bopomofo" onclick="toggleBopomofo()">ㄅㄆㄇ</button>
     <button class="icon-btn" id="btn-timer-mode" onclick="toggleTimerMode()">🌿 無壓力計時</button>
@@ -1159,7 +1239,7 @@
 </div>
 
 <script>
-const APP_VERSION = "v3.9.2";
+const APP_VERSION = "v3.9.3";
 const DEFAULT_CLOUD_SYNC_URL = "https://script.google.com/macros/s/AKfycbwl8YbNAndlO-nYaosGZ-kvWZNAKYkr7XcQHwqj2LkpJkkSbWUuxtaahi9j9p4ycIS7sA/exec";
 
 // ==================== 0. 國字直式注音引擎 ====================
