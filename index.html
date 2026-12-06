@@ -2,13 +2,13 @@
 <html lang="zh-TW">
 <head>
 <meta charset="UTF-8">
-<!-- 學習小幫手主程式版本：v3.9.3 iPhone 答題畫面單欄防溢出全優化版 -->
-<meta name="app-version" content="v3.9.3">
+<!-- 學習小幫手主程式版本：v3.9.4 iPhone 選項換行與注音防切邊完美修復版 -->
+<meta name="app-version" content="v3.9.4">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>國小全科學習大冒險 v3.9.3 iPhone 答題畫面單欄防溢出全優化版</title>
+<title>國小全科學習大冒險 v3.9.4 iPhone 選項換行與注音防切邊完美修復版</title>
 <style>
   :root {
     --primary: #FF6B6B;
@@ -913,6 +913,49 @@
     }
   }
 
+
+  /* v3.9.4 徹底修復 flex 容器內直式注音無法自動換行導致選項向右切邊的根本原因 */
+  .option-btn {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-wrap: break-word;
+    word-break: break-word;
+  }
+  .q-prompt, .review-card, .feedback-bar {
+    max-width: 100%;
+    overflow-wrap: break-word;
+    word-break: break-word;
+  }
+  .zy-wrap {
+    display: inline-flex;
+    align-items: center;
+    vertical-align: middle;
+    margin: 2px 1px;
+    max-width: 100%;
+  }
+  @media (max-width: 640px) {
+    .options-grid {
+      grid-template-columns: minmax(0, 1fr);
+      width: 100%;
+    }
+    .option-btn {
+      padding: 12px 10px;
+      font-size: 1.08rem;
+      line-height: 1.8;
+      min-height: 56px;
+    }
+    .q-prompt {
+      font-size: 1.16rem;
+      line-height: 2.05;
+    }
+  }
+
 </style>
 </head>
 <body>
@@ -934,7 +977,7 @@
   </div>
 
   <div style="display:flex;gap:6px;align-items:center;">
-    <span class="version-tag" id="app-version-badge">v3.9.3</span>
+    <span class="version-tag" id="app-version-badge">v3.9.4</span>
     <button class="icon-btn active" id="btn-sound" onclick="toggleSound()">🔊 聲音開</button>
     <button class="icon-btn active" id="btn-bopomofo" onclick="toggleBopomofo()">ㄅㄆㄇ</button>
     <button class="icon-btn" id="btn-timer-mode" onclick="toggleTimerMode()">🌿 無壓力計時</button>
@@ -1239,7 +1282,7 @@
 </div>
 
 <script>
-const APP_VERSION = "v3.9.3";
+const APP_VERSION = "v3.9.4";
 const DEFAULT_CLOUD_SYNC_URL = "https://script.google.com/macros/s/AKfycbwl8YbNAndlO-nYaosGZ-kvWZNAKYkr7XcQHwqj2LkpJkkSbWUuxtaahi9j9p4ycIS7sA/exec";
 
 // ==================== 0. 國字直式注音引擎 ====================
