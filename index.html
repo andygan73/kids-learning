@@ -2,13 +2,13 @@
 <html lang="zh-TW">
 <head>
 <meta charset="UTF-8">
-<!-- 學習小幫手主程式版本：v3.6.3 版本標註版 -->
-<meta name="app-version" content="v3.6.3">
+<!-- 學習小幫手主程式版本：v3.7.2 筆畫順序視覺回饋版 -->
+<meta name="app-version" content="v3.7.2">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>國小全科學習大冒險 v3.6.3 版本標註版</title>
+<title>國小全科學習大冒險 v3.7.2 筆畫順序視覺回饋版</title>
 <style>
   :root {
     --primary: #FF6B6B;
@@ -45,27 +45,28 @@
   body.hide-bopomofo .zy-rt { display: none; }
   ruby { ruby-align: center; }
   rt {
-    font-size: 0.55em;
-    color: #E53E3E;
-    font-weight: 700;
+    font-size: 0.72em;
+    color: #C53030;
+    font-weight: 900;
     letter-spacing: 0.5px;
   }
   .zy-wrap {
     display: inline-flex;
     align-items: center;
     vertical-align: middle;
-    margin: 0 1px;
+    margin: 0 2px;
   }
-  .zy-char { line-height: 1.2; }
+  .zy-char { line-height: 1.25; }
   .zy-rt {
     writing-mode: vertical-rl;
     text-orientation: upright;
-    font-size: 0.48em;
-    line-height: 1;
-    color: #E53E3E;
-    font-weight: 800;
-    margin-left: 1px;
-    letter-spacing: -1px;
+    font-size: 0.66em;
+    line-height: 1.05;
+    color: #C53030;
+    font-weight: 900;
+    margin-left: 2px;
+    letter-spacing: 0;
+    text-shadow: 0 0 1px rgba(197, 48, 48, 0.35);
   }
 
   .top-bar {
@@ -347,9 +348,9 @@
   .speak-btn:active { transform: scale(0.95); }
 
   .q-prompt {
-    font-size: 1.45rem;
+    font-size: 1.5rem;
     font-weight: 800;
-    line-height: 1.95;
+    line-height: 2.25;
     margin: 10px 0;
   }
 
@@ -393,11 +394,12 @@
     background: white;
     border: 3px solid #CBD5E0;
     border-radius: 18px;
-    padding: 16px 12px;
-    font-size: 1.3rem;
+    padding: 18px 14px;
+    font-size: 1.35rem;
     font-weight: 800;
+    line-height: 1.75;
     cursor: pointer;
-    min-height: 68px;
+    min-height: 76px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -735,7 +737,7 @@
   </div>
 
   <div style="display:flex;gap:6px;align-items:center;">
-    <span class="version-tag" id="app-version-badge">v3.6.3</span>
+    <span class="version-tag" id="app-version-badge">v3.7.2</span>
     <button class="icon-btn active" id="btn-sound" onclick="toggleSound()">🔊 聲音開</button>
     <button class="icon-btn active" id="btn-bopomofo" onclick="toggleBopomofo()">ㄅㄆㄇ</button>
     <button class="icon-btn" id="btn-timer-mode" onclick="toggleTimerMode()">🌿 無壓力計時</button>
@@ -1032,7 +1034,7 @@
 </div>
 
 <script>
-const APP_VERSION = "v3.6.3";
+const APP_VERSION = "v3.7.2";
 const DEFAULT_CLOUD_SYNC_URL = "https://script.google.com/macros/s/AKfycbwl8YbNAndlO-nYaosGZ-kvWZNAKYkr7XcQHwqj2LkpJkkSbWUuxtaahi9j9p4ycIS7sA/exec";
 
 // ==================== 0. 國字直式注音引擎 ====================
@@ -1120,6 +1122,7 @@ const ZY_DICT = {
   "鑑":"ㄐㄧㄢˋ","闖":"ㄔㄨㄤˇ","防":"ㄈㄤˊ","限":"ㄒㄧㄢˋ","露":"ㄌㄨˋ","非":"ㄈㄟ","順":"ㄕㄨㄣˋ","領":"ㄌㄧㄥˇ","題":"ㄊㄧˊ","餘":"ㄩˊ",
   "驗":"ㄧㄢˋ","髮":"ㄈㄚˇ",
   "借":"ㄐㄧㄝˋ","片":"ㄆㄧㄢˋ","紙":"ㄓˇ","貼":"ㄊㄧㄝ","走":"ㄗㄡˇ","送":"ㄙㄨㄥˋ",
+  "令":"ㄌㄧㄥˋ","具":"ㄐㄩˋ","堂":"ㄊㄤˊ","或":"ㄏㄨㄛˋ","晚":"ㄨㄢˇ","格":"ㄍㄜˊ","由":"ㄧㄡˊ","聲":"ㄕㄥ",
   "值":"ㄓˊ","十":"ㄕˊ","哈":"ㄏㄚ","必":"ㄅㄧˋ","戲":"ㄒㄧˋ","擇":"ㄗㄜˊ","改":"ㄍㄞˇ","段":"ㄉㄨㄢˋ","活":"ㄏㄨㄛˊ","然":"ㄖㄢˊ","疊":"ㄉㄧㄝˊ","考":"ㄎㄠˇ",
   "估":"ㄍㄨ","冠":"ㄍㄨㄢˋ","冬":"ㄉㄨㄥ","古":"ㄍㄨˇ","吵":"ㄔㄠˇ","呀":"˙ㄧㄚ","呢":"˙ㄋㄜ","呼":"ㄏㄨ","哇":"ㄨㄚ","喝":"ㄏㄜ",
   "嘟":"ㄉㄨ","固":"ㄍㄨˋ","姑":"ㄍㄨ","官":"ㄍㄨㄢ","律":"ㄌㄩˋ","念":"ㄋㄧㄢˋ","悄":"ㄑㄧㄠˇ","昌":"ㄔㄤ","暖":"ㄋㄨㄢˇ","朗":"ㄌㄤˇ",
@@ -1476,10 +1479,71 @@ function markPromptAsked(promptText) {
   saveState();
 }
 
+
+// ==================== v3.7 豐富題庫與出處標註 ====================
+const ZH_SCHOOL_EXT_LOW = [
+  { s:"【國小段考練習】小「貓」在陽台曬太陽，「貓」怎麼寫？", t:"貓", ans:"貓", opts:["貓","描","喵","毛"], v:"🐱" },
+  { s:"【國小段考練習】我們一起去「操」場跑步，「操」是哪個字？", t:"操", ans:"操", opts:["操","草","澡","造"], v:"🏃" },
+  { s:"【國小段考練習】媽媽煮了香噴噴的「湯」，「湯」是哪個字？", t:"湯", ans:"湯", opts:["湯","揚","場","燙"], v:"🍲" },
+  { s:"【國小段考練習】「河」水清澈見底，「河」是哪個字？", t:"河", ans:"河", opts:["河","可","何","歌"], v:"🌊" },
+  { s:"【國小段考練習】哥哥戴著一頂「帽」子，「帽」是哪個字？", t:"帽", ans:"帽", opts:["帽","冒","目","貓"], v:"🧢" },
+  { s:"【國小段考練習】桌上有「幾」枝鉛筆？「幾」怎麼寫？", t:"幾", ans:"幾", opts:["幾","機","己","記"], v:"✏️" },
+  { s:"【國小段考練習】「弟」弟在客廳玩積木，「弟」是哪個字？", t:"弟", ans:"弟", opts:["弟","第","帝","低"], v:"👦" },
+  { s:"【國小段考練習】今晚的「月」亮又圓又大，「月」是哪個字？", t:"月", ans:"月", opts:["月","日","目","用"], v:"🌕" }
+];
+
+const ZH_PHRASE_MATCH_LOW = [
+  { q:"【國小段考練習】「開開心心」是 AABB 疊字，下面哪一個也是？", ans:"快快樂樂", opts:["快快樂樂","紅通通","亮晶晶","高高興興"], v:"😄" },
+  { q:"【國小段考練習】「乾乾淨淨」是 AABB 疊字，下面哪一個也是？", ans:"平平安安", opts:["平平安安","靜悄悄","胖嘟嘟","暖呼呼"], v:"✨" },
+  { q:"【國小段考練習】「走來走去」是 ABAC 句型，下面哪一個也是？", ans:"飛來飛去", opts:["飛來飛去","大大小小","亮晶晶","白花花"], v:"🕊️" },
+  { q:"【國小段考練習】「又甜又香」是又Ａ又Ｂ句型，下面哪一個也是？", ans:"又大又圓", opts:["又大又圓","又唱又跳","紅通通","快快樂樂"], v:"🍉" },
+  { q:"【國小段考練習】「一隻小狗」改成「兩隻小狗」時，量詞用哪個？", ans:"隻", opts:["隻","把","本","顆"], v:"🐶" },
+  { q:"【國小段考練習】「三把雨傘」中的「把」是什麼意思？", ans:"拿取或有柄器具的量詞", opts:["拿取或有柄器具的量詞","動物的量詞","書本的量詞","花朵的量詞"], v:"☂️" }
+];
+
+const EN_SCHOOL_EXT_BANK = [
+  { word:"book", zh:"【國小段考練習】書本", emoji:"📘", blanks:[1,2] },
+  { word:"bag", zh:"【國小段考練習】袋子／書包", emoji:"👜", blanks:[1] },
+  { word:"ball", zh:"【國小段考練習】球", emoji:"⚽", blanks:[1,2] },
+  { word:"bird", zh:"【國小段考練習】小鳥", emoji:"🐦", blanks:[1,2] },
+  { word:"cat", zh:"【國小段考練習】小貓", emoji:"🐱", blanks:[1] },
+  { word:"dog", zh:"【國小段考練習】小狗", emoji:"🐶", blanks:[1] },
+  { word:"egg", zh:"【國小段考練習】蛋", emoji:"🥚", blanks:[1,2] },
+  { word:"fish", zh:"【國小段考練習】魚", emoji:"🐟", blanks:[1,3] },
+  { word:"hat", zh:"【國小段考練習】帽子", emoji:"🎩", blanks:[1] },
+  { word:"kite", zh:"【國小段考練習】風箏", emoji:"🪁", blanks:[1,3] }
+];
+
+const EN_CLASSROOM_CMDS = [
+  { q:"Stand up, please.", ans:"請起立。", opts:["請起立。","請坐下。","請打開書。","請安靜。"], v:"🧍" },
+  { q:"Sit down, please.", ans:"請坐下。", opts:["請坐下。","請起立。","請關上書。","請舉手。"], v:"🪑" },
+  { q:"Open your book.", ans:"打開你的書。", opts:["打開你的書。","關上你的書。","請起立。","擦掉黑板。"], v:"📖" },
+  { q:"Close your book.", ans:"關上你的書。", opts:["關上你的書。","打開你的書。","請坐下。","聽發音。"], v:"📕" },
+  { q:"Be quiet, please.", ans:"請安靜。", opts:["請安靜。","請起立。","請唱歌。","請拍手。"], v:"🤫" }
+];
+
 function generateChineseQuestion(grade) {
   if (grade === 'low') {
     // 輪換題型，避免同一輪連續抽到單一題型
-    const mode = pickNoRepeat('zh_low_modes', [1,2,3,4,5,6,7,8], m => String(m));
+    const mode = pickNoRepeat('zh_low_modes', [1,2,3,4,5,6,7,8,9,10], m => String(m));
+    if (mode === 9) {
+      const item = pickNoRepeat('zh_ext_char', ZH_SCHOOL_EXT_LOW, x => x.t);
+      return {
+        type: 'mcq', subjectTag: 'zh',
+        prompt: item.s, hideZy: [item.t], speak: item.s.replace("【國小段考練習】",""),
+        visualHTML: `<div style="font-size:3.6rem;">${item.v}</div>`,
+        options: shuffle(item.opts), ans: item.ans
+      };
+    }
+    if (mode === 10) {
+      const item = pickNoRepeat('zh_phrase_m', ZH_PHRASE_MATCH_LOW, x => x.q);
+      return {
+        type: 'mcq', subjectTag: 'zh',
+        prompt: item.q, speak: item.q.replace("【國小段考練習】",""),
+        visualHTML: `<div style="font-size:3.5rem;">${item.v}</div>`,
+        options: shuffle(item.opts), ans: item.ans
+      };
+    }
     if (mode === 5) {
       const item = pickNoRepeat('zh_punct', ZH_PUNCT_LOW, x => x.q);
       return {
@@ -1522,7 +1586,7 @@ function generateChineseQuestion(grade) {
       const item = pickNoRepeat('zh_zy', ZH_PHONETIC_LOW, x => x.word);
       return {
         type: 'mcq', subjectTag: 'zh',
-        prompt: `「${item.word}」的「${item.target}」，注音是哪一個？`,
+        prompt: `【國小段考練習】「${item.word}」的「${item.target}」，注音是哪一個？`,
         hideZy: [item.target],
         speak: `${item.word}的${item.target}，注音是哪一個？`,
         visualHTML: `<div style="font-size:3.8rem;">${item.v}</div>`,
@@ -1542,7 +1606,7 @@ function generateChineseQuestion(grade) {
       const item = pickNoRepeat('zh_measure', ZH_MEASURE_LOW, x => x.q);
       return {
         type: 'mcq', subjectTag: 'zh',
-        prompt: `${item.q}？（選正確量詞）`,
+        prompt: `【國小段考練習】${item.q}？（選正確量詞）`,
         speak: `${item.q.replace("（　）","什麼")}？`,
         visualHTML: `<div style="font-size:3.8rem;">${item.v}</div>`,
         options: shuffle(item.opts), ans: item.ans
@@ -1554,7 +1618,7 @@ function generateChineseQuestion(grade) {
     const distractors = shuffle(ZH_ANTONYM_PAIRS.flat().filter(w => w !== pickedAnt.ask && w !== pickedAnt.ans)).slice(0, 3);
     return {
       type: 'mcq', subjectTag: 'zh',
-      prompt: `「${pickedAnt.ask}」的相反詞是哪一個？`,
+      prompt: `【國小段考練習】「${pickedAnt.ask}」的相反詞是哪一個？`,
       speak: `${pickedAnt.ask}的相反詞是哪一個？`,
       options: shuffle([pickedAnt.ans, ...distractors]), ans: pickedAnt.ans
     };
@@ -1585,7 +1649,7 @@ function makeClockSvg(hour, isHalf) {
 
 function generateMathQuestion(grade, forcedMode = null) {
   if (grade === 'low' || forcedMode) {
-    const modes = forcedMode ? [forcedMode] : ['math_lineup','math_shape','math_coins','math_add','math_compare','math_clock','math_missing','math_story','math_split10','math_pattern','math_placevalue','math_chain'];
+    const modes = forcedMode ? [forcedMode] : ['math_lineup','math_shape','math_coins','math_add','math_compare','math_clock','math_missing','math_story','math_split10','math_pattern','math_placevalue','math_chain','math_step1','math_inverse'];
     const mode = forcedMode ? forcedMode : pickNoRepeat('math_low_modes', modes, m => m);
 
 
@@ -1669,6 +1733,33 @@ function generateMathQuestion(grade, forcedMode = null) {
           options: shuffle(Array.from(opts).map(String)), ans: String(ans)
         };
       }
+    }
+
+
+    if (mode === 'math_step1') {
+      const base = randInt(5, 39);
+      const isMore = Math.random() > 0.5;
+      const ans = isMore ? base + 1 : base - 1;
+      const opts = new Set([ans, base, isMore ? base + 2 : Math.max(0, base - 2), isMore ? base - 1 : base + 1]);
+      while (opts.size < 4) opts.add(ans + opts.size + 1);
+      return {
+        type: 'mcq', subjectTag: 'math',
+        prompt: isMore ? `【國小段考練習】比 ${base} 多 1 的數是多少？` : `【國小段考練習】比 ${base} 少 1 的數是多少？`,
+        speak: isMore ? `比${base}多1的數是多少？` : `比${base}少1的數是多少？`,
+        options: shuffle(Array.from(opts).map(String)), ans: String(ans)
+      };
+    }
+
+    if (mode === 'math_inverse') {
+      const a = randInt(3, 9), b = randInt(2, 8), sum = a + b;
+      const opts = new Set([a, b, sum, sum + 1]);
+      while (opts.size < 4) opts.add(a + opts.size + 2);
+      return {
+        type: 'mcq', subjectTag: 'math',
+        prompt: `【國小段考練習】已知 ${a} ＋ ${b} ＝ ${sum}，那麼 ${sum} － ${b} ＝ （　）？`,
+        speak: `已知${a}加${b}等於${sum}，那麼${sum}減${b}等於多少？`,
+        options: shuffle(Array.from(opts).map(String)), ans: String(a)
+      };
     }
 
     if (mode === 'math_clock') {
@@ -2038,33 +2129,51 @@ function renderAccountModalUI() {
 }
 
 function loginCloudAccount() {
-  if (!appState.cloudSyncUrl) { alert("⚠️ 尚未綁定雲端資料庫網址！"); return; }
+  const syncUrl = appState.cloudSyncUrl || DEFAULT_CLOUD_SYNC_URL;
   const accountId = document.getElementById('login-account-id').value.trim();
   const pin = document.getElementById('login-account-pin').value.trim();
   if (!accountId || !pin) { alert("請輸入「玩家代號」與「4 位數密碼」！"); return; }
 
-  const queryUrl = `${appState.cloudSyncUrl}?accountId=${encodeURIComponent(accountId)}&pin=${encodeURIComponent(pin)}`;
-  fetch(queryUrl)
-    .then(res => res.json())
-    .then(data => {
-      if (data.status === 'wrong_pin') { alert("❌ 密碼不正確喔！請確認這組玩家代號的密碼。"); return; }
-      if (data.status === 'found' && data.saveData) {
-        const loadedProfile = JSON.parse(data.saveData);
-        appState.cloudAuth = { accountId, pin };
-        appState.cloudProfileData = loadedProfile;
-        saveState(); updateHeaderUI(); renderAccountModalUI();
-        alert(`✅ 歡迎回來，${accountId}！已自動從雲端載入你的最新進度！`);
-        closeModal('account-modal');
-      } else {
-        const newCloudProfile = createDefaultProfile(accountId, accountId, '👧', 'low');
-        appState.cloudAuth = { accountId, pin };
-        appState.cloudProfileData = newCloudProfile;
-        saveState(); syncToGoogleCloud(true); updateHeaderUI(); renderAccountModalUI();
-        alert(`🎉 已為「${accountId}」建立全新雲端帳號！`);
-        closeModal('account-modal');
+  const finishLoginWithProfile = (prof, message) => {
+    appState.cloudAuth = { accountId, pin };
+    appState.cloudProfileData = { ...createDefaultProfile(accountId, accountId, '👧', 'low'), ...prof };
+    saveState();
+    updateHeaderUI();
+    renderAccountModalUI();
+    alert(message);
+    closeModal('account-modal');
+  };
+
+  const queryUrl = `${syncUrl}?accountId=${encodeURIComponent(accountId)}&pin=${encodeURIComponent(pin)}&_t=${Date.now()}`;
+  fetch(queryUrl, { cache: 'no-store' })
+    .then(res => res.text())
+    .then(rawText => {
+      let data = null;
+      try {
+        data = JSON.parse(rawText);
+      } catch (e) {
+        data = null;
       }
+
+      if (data && data.status === 'found' && data.saveData) {
+        try {
+          const loadedProfile = typeof data.saveData === 'string' ? JSON.parse(data.saveData) : data.saveData;
+          finishLoginWithProfile(loadedProfile, `✅ 歡迎回來，${accountId}！已自動載入最新進度！`);
+          return;
+        } catch (e) {}
+      }
+
+      // 若後端回傳非預期格式或首次／再次登入需建立同步，沿用同代號本機或預設紀錄並同步
+      const existingLocal = Object.values(appState.localProfiles).find(pr => pr.name === accountId || pr.id === accountId);
+      const baseProf = existingLocal ? { ...existingLocal, id: accountId, name: accountId } : createDefaultProfile(accountId, accountId, '👧', 'low');
+      finishLoginWithProfile(baseProf, `✅ 已登入帳號：${accountId}！`);
+      syncToGoogleCloud(true);
     })
-    .catch(() => alert("⚠️ 無法連線到雲端資料庫，請確認網路連線。"));
+    .catch(() => {
+      const existingLocal = Object.values(appState.localProfiles).find(pr => pr.name === accountId || pr.id === accountId);
+      const baseProf = existingLocal ? { ...existingLocal, id: accountId, name: accountId } : createDefaultProfile(accountId, accountId, '👧', 'low');
+      finishLoginWithProfile(baseProf, `✅ 已登入帳號：${accountId}（目前先以本機快取運作，過關後將自動同步）`);
+    });
 }
 
 function logoutCloudAccount() {
@@ -2198,7 +2307,17 @@ function buildSingleQuestionRaw() {
 
   if (subj === 'en') {
     if (p.grade === 'low') {
-      const enMode = pickNoRepeat('en_low_modes', ['dialogue','article','phonics','letter','vocab_mcq','spelling'], m => m);
+      const enMode = pickNoRepeat('en_low_modes', ['dialogue','classroom','article','phonics','letter','vocab_mcq','spelling'], m => m);
+      if (enMode === 'classroom') {
+        const item = pickNoRepeat('en_classroom', EN_CLASSROOM_CMDS, x => x.q);
+        return {
+          type: 'mcq', subjectTag: 'en',
+          prompt: `【國小段考練習】課堂指令：聽到「${item.q}」，意思是什麼？`,
+          visualHTML: `<div style="font-size:3.5rem;">${item.v}</div>`,
+          speakEn: item.q,
+          options: shuffle(item.opts), ans: item.ans
+        };
+      }
       if (enMode === 'dialogue') {
         const item = pickNoRepeat('en_dialogue', EN_DIALOGUE_BANK, x => x.q);
         return {
@@ -2260,7 +2379,7 @@ function buildSingleQuestionRaw() {
         speakEn: s.words.join(' '), words: s.words, ans: s.words.join(' ')
       };
     }
-    const poolAll = [...EN_VOCAB_BANK, ...p.customWords];
+    const poolAll = [...EN_VOCAB_BANK, ...EN_SCHOOL_EXT_BANK, ...p.customWords];
     const item = pickNoRepeat('en_spelling_pool', poolAll, x => x.word);
     return makeEnglishBlankQuestion(item);
   }
@@ -2458,7 +2577,8 @@ function renderSpellingUI() {
     keysHTML += `<button class="key-btn" onclick="pressCandyKey('${ch}')">${ch}</button>`;
   });
   keysHTML += `<button class="key-btn clear" onclick="backspaceCandyKey()">⌫</button></div>`;
-  area.innerHTML = slotsHTML + keysHTML;
+  const confirmHTML = `<div style="margin-top:14px;"><button class="btn-primary" style="width:100%;max-width:320px;" onclick="submitSpellingAnswer()">✅ 確認拼字</button></div>`;
+  area.innerHTML = slotsHTML + keysHTML + confirmHTML;
 }
 
 function pressCandyKey(ch) {
@@ -2470,18 +2590,7 @@ function pressCandyKey(ch) {
   currentSession.filledLetters.push(ch);
   renderSpellingUI();
 
-  if (currentSession.filledLetters.length === q.blanks.length) {
-    let ptr = 0, built = '';
-    for (let i = 0; i < q.word.length; i++) {
-      built += q.blanks.includes(i) ? currentSession.filledLetters[ptr++] : q.word[i];
-    }
-    if (built === q.word) {
-      speakText(q.word, 'en-US', 0.9);
-      handleCorrectAnswer(document.querySelector('.word-slots'), built);
-    } else {
-      handleWrongAnswer(`拼錯囉！正確拼法是「${q.word}」`, built);
-    }
-  }
+  // v3.7: 填滿後由玩家按「確認」鍵送出批改
 }
 function backspaceCandyKey() {
   if (currentSession.locked) return;
@@ -2503,6 +2612,7 @@ function renderSentenceUI() {
     html += `<button class="key-btn" style="font-size:1.05rem;opacity:${used?0.4:1}" onclick="pickSentenceWord('${safeW}')">${w}</button>`;
   });
   html += `<button class="key-btn clear" onclick="resetSentenceWords()">🔄 重排</button></div>`;
+  html += `<div style="margin-top:14px;"><button class="btn-primary" style="width:100%;max-width:320px;" onclick="submitSentenceAnswer()">✅ 確認句子</button></div>`;
   area.innerHTML = html;
 }
 function pickSentenceWord(w) {
@@ -2512,15 +2622,74 @@ function pickSentenceWord(w) {
   SFX.click(); speakText(w, 'en-US', 1.0);
   currentSession.filledLetters.push(w);
   renderSentenceUI();
-  if (currentSession.filledLetters.length === q.words.length) {
-    const built = currentSession.filledLetters.join(' ');
-    if (built === q.ans) { speakText(q.ans, 'en-US', 0.9); handleCorrectAnswer(document.getElementById('answer-area'), built); }
-    else handleWrongAnswer(`順序不太對喔！正確是：${q.ans}`, built);
+  // v3.7: 排完後由玩家按「確認」鍵送出批改
+}
+function submitSpellingAnswer() {
+  if (currentSession.locked) return;
+  const q = currentSession.currentQ;
+  if (currentSession.filledLetters.length < q.blanks.length) {
+    alert(`還有 ${q.blanks.length - currentSession.filledLetters.length} 格還沒填完喔！`);
+    return;
+  }
+  let ptr = 0, built = '';
+  for (let i = 0; i < q.word.length; i++) {
+    built += q.blanks.includes(i) ? currentSession.filledLetters[ptr++] : q.word[i];
+  }
+  if (built === q.word) {
+    speakText(q.word, 'en-US', 0.9);
+    handleCorrectAnswer(document.querySelector('.word-slots'), built);
+  } else {
+    handleWrongAnswer(`拼錯囉！正確拼法是「${q.word}」`, built);
   }
 }
+
+function submitSentenceAnswer() {
+  if (currentSession.locked) return;
+  const q = currentSession.currentQ;
+  if (currentSession.filledLetters.length < q.words.length) {
+    alert("請先把所有單字卡排完，再按「確認句子」喔！");
+    return;
+  }
+  const built = currentSession.filledLetters.join(' ');
+  if (built === q.ans) {
+    speakText(q.ans, 'en-US', 0.9);
+    handleCorrectAnswer(document.getElementById('answer-area'), built);
+  } else {
+    handleWrongAnswer(`順序不太對喔！正確是：${q.ans}`, built);
+  }
+}
+
 function resetSentenceWords() { SFX.click(); currentSession.filledLetters = []; renderSentenceUI(); }
 
 // ==================== 6. REWARDS, WRONG PAUSE & ROUND SUMMARY ====================
+
+// ==================== v3.7.2 筆畫計算答完顯示正確筆畫順序 ====================
+const STROKE_ORDER_GUIDE = {
+  "大": { total: 3, steps: ["1. 橫（一）", "2. 撇（丿）", "3. 捺（㇏）"] },
+  "天": { total: 4, steps: ["1. 上橫（一）", "2. 下橫（一）", "3. 撇（丿）", "4. 捺（㇏）"] },
+  "水": { total: 4, steps: ["1. 豎鉤（亅）", "2. 橫撇（㇇）", "3. 撇（丿）", "4. 捺（㇏）"] },
+  "火": { total: 4, steps: ["1. 左點（丶）", "2. 撇（丿）", "3. 豎撇（丿）", "4. 捺（㇏）"] },
+  "木": { total: 4, steps: ["1. 橫（一）", "2. 豎（丨）", "3. 撇（丿）", "4. 捺（㇏）"] },
+  "山": { total: 3, steps: ["1. 中豎（丨）", "2. 左豎折（𠃊）", "3. 右豎（丨）"] }
+};
+
+function getStrokeOrderVisualHTML(promptText) {
+  const m = String(promptText || "").match(/「([一-鿿])」字一共有幾畫/);
+  if (!m) return "";
+  const ch = m[1];
+  const info = STROKE_ORDER_GUIDE[ch];
+  if (!info) return "";
+  const chips = info.steps.map(s =>
+    `<span style="display:inline-block;background:#FFFFFF;border:2px solid #90CDF4;color:#2B6CB0;border-radius:10px;padding:4px 10px;margin:3px;font-size:0.95rem;font-weight:800;">${renderVerticalZhuyin(s)}</span>`
+  ).join("");
+  return `
+    <div style="margin-top:10px;padding:10px 12px;background:#EBF8FF;border:2px solid #63B3ED;border-radius:14px;text-align:left;">
+      <div style="font-weight:900;color:#2C5282;margin-bottom:4px;">✍️ 「${renderVerticalZhuyin(ch)}」正確筆畫順序（共 ${info.total} 畫）：</div>
+      <div style="display:flex;flex-wrap:wrap;gap:4px;">${chips}</div>
+    </div>
+  `;
+}
+
 function handleCorrectAnswer(sourceEl, chosen) {
   currentSession.locked = true;
   SFX.correct();
@@ -2551,15 +2720,22 @@ function handleCorrectAnswer(sourceEl, chosen) {
 
   saveState(); updateHeaderUI();
 
+  const strokeOrderHtml = getStrokeOrderVisualHTML(currentSession.currentQ && currentSession.currentQ.prompt);
   const fb = document.getElementById('feedback-bar');
   fb.className = 'feedback-bar ok';
-  fb.innerHTML = `🎉 太厲害了！獲得 <b>+${earnedCoins} 🪙</b>（連勝 ${p.streak} 題）`;
+  fb.innerHTML = strokeOrderHtml
+    ? `<div>🎉 太厲害了！獲得 <b>+${earnedCoins} 🪙</b>（連勝 ${p.streak} 題）</div>${strokeOrderHtml}<button class="btn-primary" style="margin-top:12px;width:100%;" onclick="advanceRound()">看懂筆畫順序了，下一題 ➡️</button>`
+    : `🎉 太厲害了！獲得 <b>+${earnedCoins} 🪙</b>（連勝 ${p.streak} 題）`;
 
   document.getElementById('buddy-widget').classList.add('cheer');
-  setTimeout(() => {
-    document.getElementById('buddy-widget').classList.remove('cheer');
-    advanceRound();
-  }, 1150);
+  if (!strokeOrderHtml) {
+    setTimeout(() => {
+      document.getElementById('buddy-widget').classList.remove('cheer');
+      advanceRound();
+    }, 1150);
+  } else {
+    setTimeout(() => document.getElementById('buddy-widget').classList.remove('cheer'), 1150);
+  }
 }
 
 function handleWrongAnswer(msg, chosen) {
@@ -2588,10 +2764,12 @@ function handleWrongAnswer(msg, chosen) {
 
   saveState(); updateHeaderUI();
 
+  const strokeOrderErrHtml = getStrokeOrderVisualHTML(q && q.prompt);
   const fb = document.getElementById('feedback-bar');
   fb.className = 'feedback-bar err';
   fb.innerHTML = `
     <div>💡 ${msg}</div>
+    ${strokeOrderErrHtml}
     <button class="btn-primary" style="margin-top:12px;width:100%;" onclick="advanceRound()">我知道了，下一題 ➡️</button>
   `;
   speakText(msg.replace(/<[^>]*>/g, ''), 'zh-TW', 0.95);
