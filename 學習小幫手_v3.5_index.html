@@ -1,0 +1,2581 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>國小全科學習大冒險 v3.5 完整升級版</title>
+<style>
+  :root {
+    --primary: #FF6B6B;
+    --secondary: #4ECDC4;
+    --accent: #FFE66D;
+    --purple: #A06CD5;
+    --blue: #45B7D1;
+    --green: #2EC4B6;
+    --bg-grad: linear-gradient(135deg, #FFF5F7 0%, #EBF8FF 50%, #F0FFF4 100%);
+    --card-bg: #FFFFFF;
+    --text-main: #2D3748;
+    --text-muted: #718096;
+    --shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    user-select: none;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+    background: var(--bg-grad);
+    color: var(--text-main);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  body.hide-bopomofo rt,
+  body.hide-bopomofo .zy-rt { display: none; }
+  ruby { ruby-align: center; }
+  rt {
+    font-size: 0.55em;
+    color: #E53E3E;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+  .zy-wrap {
+    display: inline-flex;
+    align-items: center;
+    vertical-align: middle;
+    margin: 0 1px;
+  }
+  .zy-char { line-height: 1.2; }
+  .zy-rt {
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+    font-size: 0.48em;
+    line-height: 1;
+    color: #E53E3E;
+    font-weight: 800;
+    margin-left: 1px;
+    letter-spacing: -1px;
+  }
+
+  .top-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    gap: 8px;
+  }
+
+  .profile-selector {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #EDF2F7;
+    padding: 5px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-weight: bold;
+    border: 2px solid #CBD5E0;
+    transition: 0.2s;
+  }
+  .profile-selector.cloud-logged-in {
+    background: #F0FFF4;
+    border-color: #48BB78;
+    color: #22543D;
+  }
+  .profile-selector:active { transform: scale(0.96); }
+
+  .sync-badge {
+    font-size: 0.75rem;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-weight: 800;
+  }
+  .sync-badge.local { background: #FEFCBF; color: #975A16; }
+  .sync-badge.cloud { background: #C6F6D5; color: #22543D; }
+
+  .stats-pills {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .pill {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 0.95rem;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+  }
+  .pill-coins { background: #FEFCBF; color: #B7791F; border: 2px solid #F6E05E; }
+  .pill-stars { background: #FEEBC8; color: #C05621; border: 2px solid #FBD38D; }
+  .pill-streak { background: #FED7D7; color: #C53030; border: 2px solid #FEB2B2; }
+
+  .icon-btn {
+    background: #FFFFFF;
+    border: 2px solid #CBD5E0;
+    border-radius: 12px;
+    padding: 6px 10px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    transition: all 0.15s;
+  }
+  .icon-btn:active { transform: scale(0.93); }
+  .icon-btn.active { background: #4ECDC4; color: white; border-color: #38B2AC; }
+
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 16px;
+    padding-bottom: 100px;
+  }
+
+  .screen { display: none; animation: fadeIn 0.3s ease; }
+  .screen.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  .daily-banner {
+    background: linear-gradient(120deg, #667EEA 0%, #764BA2 100%);
+    color: white;
+    border-radius: 20px;
+    padding: 16px 20px;
+    margin-bottom: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.25);
+  }
+  .progress-track {
+    width: 100%;
+    max-width: 280px;
+    height: 14px;
+    background: rgba(255,255,255,0.25);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 6px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: #FFE66D;
+    width: 0%;
+    transition: width 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .grade-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .grade-tab {
+    background: white;
+    border: 3px solid #E2E8F0;
+    border-radius: 16px;
+    padding: 12px 8px;
+    text-align: center;
+    font-weight: 800;
+    font-size: 1.05rem;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  .grade-tab.active {
+    border-color: #FF6B6B;
+    background: #FFF5F5;
+    color: #C53030;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(255, 107, 107, 0.18);
+  }
+
+  .subjects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  .subject-card {
+    background: white;
+    border-radius: 24px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    border: 4px solid transparent;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .subject-card:active { transform: scale(0.97); }
+  .subject-card.zh { border-color: #FEB2B2; }
+  .subject-card.math { border-color: #90CDF4; }
+  .subject-card.en { border-color: #9AE6B4; }
+  .subject-card.focus { border-color: #D6BCFA; background: linear-gradient(180deg, #FAF5FF 0%, #FFFFFF 100%); }
+
+  .subject-emoji { font-size: 3.4rem; margin-bottom: 8px; display: block; }
+  .subject-title { font-size: 1.4rem; font-weight: 900; margin-bottom: 6px; }
+  .subject-desc { font-size: 0.95rem; color: var(--text-muted); line-height: 1.5; }
+
+  .nav-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  .nav-card-btn {
+    background: white;
+    border: 3px solid #E2E8F0;
+    border-radius: 18px;
+    padding: 14px 8px;
+    text-align: center;
+    font-weight: 800;
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+  }
+  .nav-card-btn:active { transform: scale(0.96); }
+
+  .game-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    gap: 10px;
+  }
+  .round-timer-pill {
+    flex: 1;
+    min-width: 150px;
+    background: #FFFFFF;
+    border: 3px solid #90CDF4;
+    border-radius: 999px;
+    padding: 8px 14px;
+    font-weight: 900;
+    font-size: 1rem;
+    text-align: center;
+    color: #2B6CB0;
+    box-shadow: 0 3px 8px rgba(66, 153, 225, 0.15);
+  }
+  .review-list {
+    text-align: left;
+    max-height: 280px;
+    overflow-y: auto;
+    margin: 12px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .review-card {
+    padding: 10px 12px;
+    border-radius: 14px;
+    font-size: 0.96rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    line-height: 1.65;
+  }
+  .review-card.ok {
+    background: #C6F6D5;
+    border-left: 6px solid #38A169;
+    color: #22543D;
+  }
+  .review-card.err {
+    background: #FED7D7;
+    border-left: 6px solid #E53E3E;
+    color: #742A2A;
+  }
+
+  .question-box {
+    background: white;
+    border-radius: 26px;
+    padding: 22px;
+    box-shadow: var(--shadow);
+    text-align: center;
+    margin-bottom: 16px;
+    border: 4px solid #E2E8F0;
+    position: relative;
+  }
+
+  .speak-btn {
+    background: #EBF8FF;
+    color: #2B6CB0;
+    border: 3px solid #90CDF4;
+    border-radius: 999px;
+    padding: 10px 20px;
+    font-size: 1.15rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .speak-btn:active { transform: scale(0.95); }
+
+  .q-prompt {
+    font-size: 1.45rem;
+    font-weight: 800;
+    line-height: 1.95;
+    margin: 10px 0;
+  }
+
+  .visual-stage {
+    margin: 14px auto;
+    padding: 14px;
+    background: #F7FAFC;
+    border-radius: 18px;
+    border: 2px dashed #CBD5E0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 90px;
+  }
+
+  .lineup-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: white;
+    border: 3px solid #CBD5E0;
+    border-radius: 16px;
+    padding: 10px 12px;
+    cursor: pointer;
+    transition: 0.15s;
+    min-width: 66px;
+  }
+  .lineup-item:active { transform: scale(0.92); }
+  .lineup-item.correct { border-color: #38A169; background: #C6F6D5; }
+  .lineup-item.wrong { border-color: #E53E3E; background: #FED7D7; animation: shake 0.35s; }
+  .lineup-emoji { font-size: 2.5rem; }
+
+  .options-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  .option-btn {
+    background: white;
+    border: 3px solid #CBD5E0;
+    border-radius: 18px;
+    padding: 16px 12px;
+    font-size: 1.3rem;
+    font-weight: 800;
+    cursor: pointer;
+    min-height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 0 #CBD5E0;
+    transition: 0.12s;
+  }
+  .option-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #CBD5E0; }
+  .option-btn.correct { background: #C6F6D5; border-color: #38A169; color: #22543D; box-shadow: 0 4px 0 #38A169; }
+  .option-btn.wrong { background: #FED7D7; border-color: #E53E3E; color: #742A2A; animation: shake 0.35s; }
+
+  .word-slots {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin: 14px 0;
+  }
+  .letter-slot {
+    width: 44px;
+    height: 52px;
+    border-bottom: 4px solid #4A5568;
+    font-size: 1.8rem;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #2B6CB0;
+    background: #EBF8FF;
+    border-radius: 10px 10px 4px 4px;
+  }
+  .letter-slot.blank {
+    background: #FFF5F5;
+    border-bottom-color: #FF6B6B;
+    color: #E53E3E;
+  }
+  .candy-keyboard {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .key-btn {
+    min-width: 52px;
+    height: 54px;
+    border-radius: 14px;
+    border: none;
+    background: linear-gradient(180deg, #4FD1C5 0%, #319795 100%);
+    color: white;
+    font-size: 1.45rem;
+    font-weight: 900;
+    box-shadow: 0 4px 0 #234E52;
+    cursor: pointer;
+    padding: 0 12px;
+  }
+  .key-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #234E52; }
+  .key-btn.clear { background: linear-gradient(180deg, #FC8181 0%, #E53E3E 100%); box-shadow: 0 4px 0 #742A2A; }
+
+  .coin-tray {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 12px;
+  }
+  .coin-btn {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    border: 4px solid #D69E2E;
+    background: radial-gradient(circle at 30% 30%, #FEFCBF, #ECC94B);
+    color: #744210;
+    font-weight: 900;
+    font-size: 1.15rem;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+  }
+  .coin-btn.silver {
+    border-color: #A0AEC0;
+    background: radial-gradient(circle at 30% 30%, #FFFFFF, #CBD5E0);
+    color: #2D3748;
+  }
+  .coin-btn.bronze {
+    border-color: #C05621;
+    background: radial-gradient(circle at 30% 30%, #FBD38D, #DD6B20);
+    color: #FFFFFF;
+  }
+
+  .feedback-bar {
+    margin-top: 14px;
+    padding: 12px 16px;
+    border-radius: 16px;
+    font-weight: 800;
+    font-size: 1.1rem;
+    display: none;
+  }
+  .feedback-bar.ok { display: block; background: #C6F6D5; color: #22543D; }
+  .feedback-bar.err { display: block; background: #FED7D7; color: #742A2A; }
+
+  .buddy-widget {
+    position: fixed;
+    bottom: 14px;
+    left: 14px;
+    background: white;
+    border: 3px solid #F6E05E;
+    border-radius: 999px;
+    padding: 6px 14px 6px 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+    cursor: pointer;
+    z-index: 90;
+  }
+  .buddy-avatar { font-size: 2rem; transition: transform 0.3s; }
+  .buddy-widget.cheer .buddy-avatar { animation: bounce 0.6s infinite; }
+  @keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+  @keyframes shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    backdrop-filter: blur(4px);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal-backdrop.active { display: flex; }
+  .modal-card {
+    background: white;
+    border-radius: 26px;
+    max-width: 620px;
+    width: 100%;
+    max-height: 88vh;
+    overflow-y: auto;
+    padding: 24px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    position: relative;
+  }
+  .close-modal {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    background: linear-gradient(180deg, #FF758F 0%, #FF4D6D 100%);
+    color: #FFFFFF;
+    border: 3px solid #FFFFFF;
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    font-size: 1.3rem;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #C9184A, 0 6px 12px rgba(255, 77, 109, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.12s, box-shadow 0.12s;
+  }
+  .close-modal:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #C9184A;
+  }
+  .btn-back-fun {
+    background: linear-gradient(180deg, #FFBE0B 0%, #FB8500 100%);
+    color: #FFFFFF;
+    border: 3px solid #FFFFFF;
+    border-radius: 999px;
+    padding: 10px 18px;
+    font-size: 1.12rem;
+    font-weight: 900;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 5px 0 #CC5803, 0 8px 16px rgba(251, 133, 0, 0.32);
+    text-shadow: 0 1px 2px rgba(140, 50, 0, 0.45);
+    transition: transform 0.12s, box-shadow 0.12s;
+    min-height: 50px;
+  }
+  .btn-back-fun rt {
+    color: #FFFBEB;
+    font-size: 0.52em;
+    text-shadow: none;
+  }
+  .btn-back-fun .back-icon {
+    font-size: 1.35rem;
+    display: inline-block;
+    animation: backWiggle 2.2s ease-in-out infinite;
+  }
+  .btn-back-fun:active {
+    transform: translateY(4px);
+    box-shadow: 0 1px 0 #CC5803, 0 3px 6px rgba(251, 133, 0, 0.25);
+  }
+  .btn-back-modal {
+    margin-top: 18px;
+    width: 100%;
+    padding: 12px 20px;
+    font-size: 1.15rem;
+  }
+  @keyframes backWiggle {
+    0%, 75%, 100% { transform: translateX(0) rotate(0deg); }
+    82% { transform: translateX(-4px) rotate(-8deg); }
+    90% { transform: translateX(2px) rotate(4deg); }
+  }
+
+  .pet-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .pet-card {
+    border: 2px solid #E2E8F0;
+    border-radius: 14px;
+    padding: 10px 6px;
+    text-align: center;
+    background: #F7FAFC;
+    cursor: pointer;
+  }
+  .pet-card.owned { background: #FFFBEB; border-color: #F6E05E; }
+  .pet-card.selected { border-color: #FF6B6B; border-width: 3px; }
+
+  .week-bars {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    height: 140px;
+    background: #F7FAFC;
+    border-radius: 16px;
+    padding: 14px 10px 8px;
+    margin: 12px 0;
+  }
+  .bar-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    width: 12%;
+  }
+  .bar-fill {
+    width: 100%;
+    max-width: 28px;
+    background: linear-gradient(180deg, #4ECDC4, #319795);
+    border-radius: 8px 8px 0 0;
+    min-height: 6px;
+    transition: height 0.4s;
+  }
+
+  .calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .cal-day {
+    aspect-ratio: 1;
+    border-radius: 10px;
+    background: #EDF2F7;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+  .cal-day.stamped { background: #FEFCBF; border: 2px solid #ECC94B; color: #975A16; }
+
+  .flying-star {
+    position: fixed;
+    font-size: 2rem;
+    pointer-events: none;
+    z-index: 999;
+    transition: all 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  textarea, input[type="text"], input[type="password"], select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 2px solid #CBD5E0;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-family: inherit;
+    margin-top: 6px;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #FF6B6B, #EE5253);
+    color: white;
+    border: none;
+    border-radius: 14px;
+    padding: 12px 20px;
+    font-size: 1.05rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(238, 82, 83, 0.3);
+  }
+  .btn-secondary {
+    background: #4ECDC4;
+    color: white;
+    border: none;
+    border-radius: 14px;
+    padding: 10px 16px;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  #confetti-canvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 300;
+  }
+</style>
+</head>
+<body>
+
+<canvas id="confetti-canvas"></canvas>
+
+<!-- Top Bar -->
+<header class="top-bar">
+  <div class="profile-selector" id="profile-pill" onclick="openAccountModal()" title="登入雲端帳號或切換本機玩家">
+    <span id="active-avatar" style="font-size:1.35rem;">👧</span>
+    <span id="active-name">妹妹 (小一)</span>
+    <span class="sync-badge local" id="sync-status-badge">📱 本機</span>
+  </div>
+
+  <div class="stats-pills">
+    <div class="pill pill-coins">🪙 <span id="stat-coins">60</span></div>
+    <div class="pill pill-stars" id="star-badge">⭐ <span id="stat-stars">0</span></div>
+    <div class="pill pill-streak">🔥 <span id="stat-streak">0</span></div>
+  </div>
+
+  <div style="display:flex;gap:6px;">
+    <button class="icon-btn active" id="btn-bopomofo" onclick="toggleBopomofo()">ㄅㄆㄇ</button>
+    <button class="icon-btn" id="btn-timer-mode" onclick="toggleTimerMode()">🌿 無壓力計時</button>
+    <button class="icon-btn" onclick="openParentGate()">⚙️</button>
+  </div>
+</header>
+
+<div class="container">
+  <!-- HOME SCREEN -->
+  <div id="screen-home" class="screen active">
+    <div class="daily-banner">
+      <div>
+        <div style="font-size:1.2rem;font-weight:900;">
+          🏆 <ruby>每日<rt>ㄇㄟˇ ㄖˋ</rt></ruby><ruby>獎盃<rt>ㄐㄧㄤˇ ㄅㄟ</rt></ruby><ruby>任務<rt>ㄖㄣˋ ㄨˋ</rt></ruby>（<span id="daily-count">0</span> / 15 <ruby>題<rt>ㄊㄧˊ</rt></ruby>）
+        </div>
+        <div style="font-size:0.9rem;opacity:0.92;margin-top:2px;" id="daily-subtext">
+          <ruby>完成<rt>ㄨㄢˊ ㄔㄥˊ</rt></ruby> 15 <ruby>題<rt>ㄊㄧˊ</rt></ruby><ruby>領取<rt>ㄌㄧㄥˇ ㄑㄩˇ</rt></ruby><ruby>今日<rt>ㄐㄧㄣ ㄖˋ</rt></ruby><ruby>大獎盃<rt>ㄉㄚˋ ㄐㄧㄤˇ ㄅㄟ</rt></ruby>＋ 50 <ruby>金幣<rt>ㄐㄧㄣ ㄅㄧˋ</rt></ruby>！
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="daily-progress-fill"></div>
+        </div>
+      </div>
+      <button class="btn-primary" style="background:#FFE66D;color:#744210;box-shadow:none;" onclick="openStatsModal()">
+        📊 <ruby>學習<rt>ㄒㄩㄝˊ ㄒㄧˊ</rt></ruby><ruby>戰情室<rt>ㄓㄢˋ ㄑㄧㄥˊ ㄕˋ</rt></ruby>
+      </button>
+    </div>
+
+    <div class="grade-tabs">
+      <div class="grade-tab active" data-grade="low" onclick="setGrade('low')">
+        🌱 <ruby>低年級<rt>ㄉㄧ ㄋㄧㄢˊ ㄐㄧˊ</rt></ruby><br><small>1～2 年級</small>
+      </div>
+      <div class="grade-tab" data-grade="mid" onclick="setGrade('mid')">
+        🌿 <ruby>中年級<rt>ㄓㄨㄥ ㄋㄧㄢˊ ㄐㄧˊ</rt></ruby><br><small>3～4 年級</small>
+      </div>
+      <div class="grade-tab" data-grade="high" onclick="setGrade('high')">
+        🌳 <ruby>高年級<rt>ㄍㄠ ㄋㄧㄢˊ ㄐㄧˊ</rt></ruby><br><small>5～6 年級</small>
+      </div>
+    </div>
+
+    <div class="subjects-grid">
+      <div class="subject-card zh" onclick="startSubject('zh')">
+        <span class="subject-emoji">🏮</span>
+        <div class="subject-title"><ruby>國文<rt>ㄍㄨㄛˊ ㄨㄣˊ</rt></ruby><ruby>魔法館<rt>ㄇㄛˊ ㄈㄚˇ ㄍㄨㄢˇ</rt></ruby></div>
+        <div class="subject-desc">注音聲調、量詞、相反詞、看圖找國字、部首與成語（防重複）</div>
+      </div>
+
+      <div class="subject-card math" onclick="startSubject('math')">
+        <span class="subject-emoji">🚀</span>
+        <div class="subject-title"><ruby>數學<rt>ㄕㄨˋ ㄒㄩㄝˊ</rt></ruby><ruby>冒險島<rt>ㄇㄠˋ ㄒㄧㄢˇ ㄉㄠˇ</rt></ruby></div>
+        <div class="subject-desc">排隊、形狀、時鐘、比大小、湊硬幣、加減乘除與應用題</div>
+      </div>
+
+      <div class="subject-card en" onclick="startSubject('en')">
+        <span class="subject-emoji">🦄</span>
+        <div class="subject-title">ABC <ruby>雙語<rt>ㄕㄨㄤ ㄩˇ</rt></ruby><ruby>探險家<rt>ㄊㄢˋ ㄒㄧㄢˇ ㄐㄧㄚ</rt></ruby></div>
+        <div class="subject-desc">大小寫字母配對、42 個生活單字聽選與缺字填空、句子重組</div>
+      </div>
+
+      <div class="subject-card focus" onclick="openFocusModal()">
+        <span class="subject-emoji">🎯</span>
+        <div class="subject-title"><ruby>考前<rt>ㄎㄠˇ ㄑㄧㄢˊ</rt></ruby><ruby>特訓營<rt>ㄊㄜˋ ㄒㄩㄣˋ ㄧㄥˊ</rt></ruby></div>
+        <div class="subject-desc"><ruby>專攻<rt>ㄓㄨㄢ ㄍㄨㄥ</rt></ruby><ruby>本週<rt>ㄅㄣˇ ㄓㄡ</rt></ruby><ruby>新單字<rt>ㄒㄧㄣ ㄉㄢ ㄗˋ</rt></ruby>、<ruby>單一<rt>ㄉㄢ ㄧ</rt></ruby><ruby>題型<rt>ㄊㄧˊ ㄒㄧㄥˊ</rt></ruby><ruby>與<rt>ㄩˇ</rt></ruby><ruby>魔王<rt>ㄇㄛˊ ㄨㄤˊ</rt></ruby><ruby>錯題本<rt>ㄘㄨㄛˋ ㄊㄧˊ ㄅㄣˇ</rt></ruby></div>
+      </div>
+    </div>
+
+    <div class="nav-cards">
+      <div class="nav-card-btn" onclick="openGachaModal()">
+        🎰 <ruby>萌寵<rt>ㄇㄥˊ ㄔㄨㄥˇ</rt></ruby><ruby>扭蛋機<rt>ㄋㄧㄡˇ ㄉㄢˋ ㄐㄧ</rt></ruby>
+      </div>
+      <div class="nav-card-btn" onclick="openRewardShop()">
+        🎁 <ruby>星星<rt>ㄒㄧㄥ ㄒㄧㄥ</rt></ruby><ruby>兌換券<rt>ㄉㄨㄟˋ ㄏㄨㄢˋ ㄑㄩㄢˋ</rt></ruby>
+      </div>
+      <div class="nav-card-btn" onclick="openStatsModal()">
+        📅 <ruby>日週月<rt>ㄖˋ ㄓㄡ ㄩㄝˋ</rt></ruby><ruby>統計<rt>ㄊㄨㄥˇ ㄐㄧˋ</rt></ruby>
+      </div>
+    </div>
+  </div>
+
+  <!-- GAME PLAY SCREEN -->
+  <div id="screen-play" class="screen">
+    <div class="game-header">
+      <button class="btn-back-fun" onclick="exitGame()"><span class="back-icon">🏠</span><span><ruby>返回<rt>ㄈㄢˇ ㄏㄨㄟˊ</rt></ruby><ruby>首頁<rt>ㄕㄡˇ ㄧㄝˋ</rt></ruby></span></button>
+      <div class="round-timer-pill" id="round-timer-display">⏱️ 整輪已用 0 秒</div>
+      <div style="font-weight:900;font-size:1rem;background:white;padding:8px 14px;border-radius:14px;border:2px solid #CBD5E0;">
+        <ruby>第<rt>ㄉㄧˋ</rt></ruby> <span id="round-num">1</span>/5 <ruby>題<rt>ㄊㄧˊ</rt></ruby>
+      </div>
+    </div>
+
+    <div class="question-box">
+      <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
+        <button class="speak-btn" onclick="speakCurrentQuestion()">
+          🔊 <ruby>聽<rt>ㄊㄧㄥ</rt></ruby><ruby>題目<rt>ㄊㄧˊ ㄇㄨˋ</rt></ruby><ruby>發音<rt>ㄈㄚ ㄧㄣ</rt></ruby>
+        </button>
+        <button class="speak-btn" id="btn-speak-slow" style="background:#FFF5F5;border-color:#FEB2B2;color:#C53030;display:none;" onclick="speakSlowWord()">
+          🐢 <ruby>慢速<rt>ㄇㄢˋ ㄙㄨˋ</rt></ruby><ruby>拼讀<rt>ㄆㄧㄣ ㄉㄨˊ</rt></ruby>
+        </button>
+      </div>
+
+      <div class="q-prompt" id="q-prompt">題目載入中...</div>
+      <div class="visual-stage" id="visual-stage" style="display:none;"></div>
+      <div id="answer-area"></div>
+      <div class="feedback-bar" id="feedback-bar"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Companion Buddy -->
+<div class="buddy-widget" id="buddy-widget" onclick="buddyCheer()">
+  <span class="buddy-avatar" id="buddy-avatar">🐶</span>
+  <div>
+    <div style="font-size:0.8rem;font-weight:900;color:#4A5568;" id="buddy-name">旺旺小狗</div>
+    <div style="font-size:0.75rem;color:#718096;" id="buddy-msg">點我加油！</div>
+  </div>
+</div>
+
+<!-- MODAL: Account & Cloud Login -->
+<div class="modal-backdrop" id="account-modal">
+  <div class="modal-card">
+    <button class="close-modal" onclick="closeModal('account-modal')">✕</button>
+    <h2 style="text-align:center;margin-top:0;">☁️ 雲端帳號登入 ／ 本機模式</h2>
+    
+    <div id="cloud-account-status" style="background:#F7FAFC;border:2px solid #CBD5E0;border-radius:16px;padding:12px 14px;margin-bottom:14px;font-size:0.92rem;"></div>
+
+    <div style="background:#F0FFF4;border:2px solid #9AE6B4;border-radius:16px;padding:14px;margin-bottom:14px;">
+      <h3 style="margin:0 0 6px;color:#22543D;">🔑 登入我的雲端帳號（免複製備份碼）</h3>
+      <p style="font-size:0.85rem;color:#276749;margin:0 0 8px;">
+        輸入<b>玩家代號</b>與<b>4 位數密碼</b>，系統會直接從雲端載入你的進度，之後每輪過關自動存回雲端！
+      </p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <input type="text" id="login-account-id" placeholder="玩家代號（如：meimei）" style="flex:1;min-width:140px;">
+        <input type="password" id="login-account-pin" placeholder="4位數密碼（如：1234）" maxlength="8" style="width:150px;">
+      </div>
+      <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
+        <button class="btn-secondary" style="background:#38A169;flex:1;" onclick="loginCloudAccount()">☁️ 登入並同步雲端紀錄</button>
+        <button class="icon-btn" id="btn-cloud-logout" style="display:none;" onclick="logoutCloudAccount()">🚪 登出改用本機</button>
+      </div>
+    </div>
+
+    <div style="background:#FFFBEB;border:2px solid #F6E05E;border-radius:16px;padding:14px;">
+      <h3 style="margin:0 0 6px;color:#975A16;">📱 未登入時：自動儲存在這台裝置（本機模式）</h3>
+      <div id="profile-list" style="display:flex;flex-direction:column;gap:8px;margin:10px 0;"></div>
+      <div style="display:flex;gap:8px;margin-top:8px;">
+        <input type="text" id="new-profile-name" placeholder="新增本機玩家（如：哥哥）">
+        <select id="new-profile-avatar" style="width:85px;">
+          <option value="👧">👧</option>
+          <option value="👦">👦</option>
+          <option value="🐱">🐱</option>
+          <option value="🦊">🦊</option>
+        </select>
+        <button class="btn-secondary" onclick="addLocalProfile()">新增</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Round Summary & Trophy -->
+<div class="modal-backdrop" id="summary-modal">
+  <div class="modal-card" style="text-align:center;">
+    <div style="font-size:3.8rem;" id="summary-trophy">🏆</div>
+    <h2 style="margin:6px 0;"><ruby>闖關<rt>ㄔㄨㄤˇ ㄍㄨㄢ</rt></ruby><ruby>表現<rt>ㄅㄧㄠˇ ㄒㄧㄢˋ</rt></ruby><ruby>結算<rt>ㄐㄧㄝˊ ㄙㄨㄢˋ</rt></ruby>！</h2>
+    <div id="summary-stars-banner" style="font-size:1.5rem;font-weight:900;color:#D69E2E;margin:6px 0;"></div>
+    <p id="summary-stats" style="font-size:1.05rem;font-weight:700;color:#4A5568;margin:6px 0;"></p>
+    <div id="sync-save-hint" style="font-size:0.85rem;font-weight:800;margin:6px 0;"></div>
+    <div id="daily-trophy-unlocked" style="display:none;background:#FEFCBF;border:3px solid #ECC94B;border-radius:16px;padding:10px;margin:10px 0;font-weight:900;color:#975A16;">
+      🎉 <ruby>恭喜<rt>ㄍㄨㄥ ㄒㄧˇ</rt></ruby><ruby>達成<rt>ㄉㄚˊ ㄔㄥˊ</rt></ruby><ruby>今日<rt>ㄐㄧㄣ ㄖˋ</rt></ruby> 15 <ruby>題<rt>ㄊㄧˊ</rt></ruby><ruby>目標<rt>ㄇㄨˋ ㄅㄧㄠ</rt></ruby>！<ruby>獲得<rt>ㄏㄨㄛˋ ㄉㄜˊ</rt></ruby><ruby>每日<rt>ㄇㄟˇ ㄖˋ</rt></ruby><ruby>榮譽<rt>ㄖㄨㄥˊ ㄩˋ</rt></ruby><ruby>大獎盃<rt>ㄉㄚˋ ㄐㄧㄤˇ ㄅㄟ</rt></ruby>＋ 50 <ruby>金幣<rt>ㄐㄧㄣ ㄅㄧˋ</rt></ruby>！
+    </div>
+    <div style="text-align:left;font-weight:900;margin-top:12px;color:#2D3748;">📝 本輪全部題目與答案回顧（綠＝答對／紅＝答錯）：</div>
+    <div id="summary-review-list" class="review-list"></div>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:16px;">
+      <button class="btn-back-fun" onclick="closeModal('summary-modal');goHome();"><span class="back-icon">🏠</span><span><ruby>返回<rt>ㄈㄢˇ ㄏㄨㄟˊ</rt></ruby><ruby>首頁<rt>ㄕㄡˇ ㄧㄝˋ</rt></ruby></span></button>
+      <button class="btn-primary" onclick="closeModal('summary-modal');playAgain();">🔥 <ruby>再玩<rt>ㄗㄞˋ ㄨㄢˊ</rt></ruby><ruby>一輪<rt>ㄧ ㄌㄨㄣˊ</rt></ruby></button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Gacha & Pets -->
+<div class="modal-backdrop" id="gacha-modal">
+  <div class="modal-card" style="text-align:center;">
+    <button class="close-modal" onclick="closeModal('gacha-modal')">✕</button>
+    <h2>🎰 <ruby>萌寵<rt>ㄇㄥˊ ㄔㄨㄥˇ</rt></ruby><ruby>扭蛋機<rt>ㄋㄧㄡˇ ㄉㄢˋ ㄐㄧ</rt></ruby></h2>
+    <p><ruby>花費<rt>ㄏㄨㄚ ㄈㄟˋ</rt></ruby> <b>50 🪙</b> <ruby>抽一隻<rt>ㄔㄡ ㄧ ㄓ</rt></ruby><ruby>新夥伴<rt>ㄒㄧㄣ ㄏㄨㄛˇ ㄅㄢˋ</rt></ruby>！（<ruby>點擊<rt>ㄉㄧㄢˇ ㄐㄧˊ</rt></ruby><ruby>已擁有<rt>ㄧˇ ㄩㄥ ㄧㄡˇ</rt></ruby><ruby>寵物<rt>ㄔㄨㄥˇ ㄨˋ</rt></ruby><ruby>可設為<rt>ㄎㄜˇ ㄕㄜˋ ㄨㄟˊ</rt></ruby><ruby>陪伴<rt>ㄆㄟˊ ㄅㄢˋ</rt></ruby><ruby>夥伴<rt>ㄏㄨㄛˇ ㄅㄢˋ</rt></ruby>）</p>
+    <div id="gacha-machine" style="font-size:4.5rem;margin:10px 0;">🔮</div>
+    <button class="btn-primary" onclick="pullGacha()">✨ <ruby>轉動<rt>ㄓㄨㄢˇ ㄉㄨㄥˋ</rt></ruby><ruby>扭蛋<rt>ㄋㄧㄡˇ ㄉㄢˋ</rt></ruby> (50 🪙)</button>
+    <div class="pet-grid" id="pet-grid"></div>
+    <button class="btn-back-fun btn-back-modal" onclick="closeModal('gacha-modal')"><span class="back-icon">⬅️</span><span><ruby>返回<rt>ㄈㄢˇ ㄏㄨㄟˊ</rt></ruby><ruby>首頁<rt>ㄕㄡˇ ㄧㄝˋ</rt></ruby></span></button>
+  </div>
+</div>
+
+<!-- MODAL: Reward Shop -->
+<div class="modal-backdrop" id="reward-modal">
+  <div class="modal-card">
+    <button class="close-modal" onclick="closeModal('reward-modal')">✕</button>
+    <h2 style="text-align:center;">🎁 <ruby>星星<rt>ㄒㄧㄥ ㄒㄧㄥ</rt></ruby><ruby>真實<rt>ㄓㄣ ㄕˊ</rt></ruby><ruby>獎勵<rt>ㄐㄧㄤˇ ㄌㄧˋ</rt></ruby><ruby>兌換券<rt>ㄉㄨㄟˋ ㄏㄨㄢˋ ㄑㄩㄢˋ</rt></ruby></h2>
+    <p style="text-align:center;color:#718096;"><ruby>累積<rt>ㄌㄟˇ ㄐㄧ</rt></ruby><ruby>星星<rt>ㄒㄧㄥ ㄒㄧㄥ</rt></ruby><ruby>向<rt>ㄒㄧㄤˋ</rt></ruby><ruby>爸爸<rt>ㄅㄚˋ ㄅㄚ˙</rt></ruby><ruby>媽媽<rt>ㄇㄚ ㄇㄚ˙</rt></ruby><ruby>兌換<rt>ㄉㄨㄟˋ ㄏㄨㄢˋ</rt></ruby><ruby>真實<rt>ㄓㄣ ㄕˊ</rt></ruby><ruby>獎勵<rt>ㄐㄧㄤˇ ㄌㄧˋ</rt></ruby>！</p>
+    <div id="reward-list" style="display:flex;flex-direction:column;gap:10px;margin-top:14px;"></div>
+    <button class="btn-back-fun btn-back-modal" onclick="closeModal('reward-modal')"><span class="back-icon">⬅️</span><span><ruby>返回<rt>ㄈㄢˇ ㄏㄨㄟˊ</rt></ruby><ruby>首頁<rt>ㄕㄡˇ ㄧㄝˋ</rt></ruby></span></button>
+  </div>
+</div>
+
+<!-- MODAL: Statistics -->
+<div class="modal-backdrop" id="stats-modal">
+  <div class="modal-card">
+    <button class="close-modal" onclick="closeModal('stats-modal')">✕</button>
+    <h2 style="text-align:center;">📊 <ruby>學習<rt>ㄒㄩㄝˊ ㄒㄧˊ</rt></ruby><ruby>成長<rt>ㄔㄥˊ ㄓㄤˇ</rt></ruby><ruby>戰情室<rt>ㄓㄢˋ ㄑㄧㄥˊ ㄕˋ</rt></ruby></h2>
+    <div style="display:flex;gap:8px;justify-content:center;margin-bottom:14px;">
+      <button class="icon-btn active" id="tab-day" onclick="switchStatsTab('day')">📅 今日成果</button>
+      <button class="icon-btn" id="tab-week" onclick="switchStatsTab('week')">📈 本週趨勢</button>
+      <button class="icon-btn" id="tab-month" onclick="switchStatsTab('month')">🗓️ 月曆與弱點</button>
+    </div>
+    <div id="stats-content"></div>
+    <button class="btn-back-fun btn-back-modal" onclick="closeModal('stats-modal')"><span class="back-icon">⬅️</span><span><ruby>返回<rt>ㄈㄢˇ ㄏㄨㄟˊ</rt></ruby><ruby>首頁<rt>ㄕㄡˇ ㄧㄝˋ</rt></ruby></span></button>
+  </div>
+</div>
+
+<!-- MODAL: Focus Mode -->
+<div class="modal-backdrop" id="focus-modal">
+  <div class="modal-card">
+    <button class="close-modal" onclick="closeModal('focus-modal')">✕</button>
+    <h2 style="text-align:center;">🎯 <ruby>考前<rt>ㄎㄠˇ ㄑㄧㄢˊ</rt></ruby><ruby>特訓營<rt>ㄊㄜˋ ㄒㄩㄣˋ ㄧㄥˊ</rt></ruby></h2>
+    <div style="display:flex;flex-direction:column;gap:10px;margin-top:12px;">
+      <button class="option-btn" style="font-size:1.1rem;" onclick="closeModal('focus-modal');startSubject('custom')">⭐ 家長匯入的本週新題庫 (<span id="custom-count">0</span> 題)</button>
+      <button class="option-btn" style="font-size:1.1rem;" onclick="closeModal('focus-modal');startSubject('mistakes')">👾 魔王錯題本特訓 (<span id="mistake-count">0</span> 題)</button>
+      <button class="option-btn" style="font-size:1.1rem;" onclick="closeModal('focus-modal');startSubject('en_blank')">🔤 英文長單字缺字填空 (backpack / cupboard...)</button>
+      <button class="option-btn" style="font-size:1.1rem;" onclick="closeModal('focus-modal');startSubject('math_lineup')">🐾 數學排隊前後左右第幾個</button>
+      <button class="option-btn" style="font-size:1.1rem;" onclick="closeModal('focus-modal');startSubject('math_clock')">🕒 數學認識時鐘（整點／半點）</button>
+      <button class="option-btn" style="font-size:1.1rem;" onclick="closeModal('focus-modal');startSubject('math_shape')">🔺 數學形狀魔法師 (三角形/圓形/正方形)</button>
+    </div>
+    <button class="btn-back-fun btn-back-modal" onclick="closeModal('focus-modal')"><span class="back-icon">⬅️</span><span><ruby>返回<rt>ㄈㄢˇ ㄏㄨㄟˊ</rt></ruby><ruby>首頁<rt>ㄕㄡˇ ㄧㄝˋ</rt></ruby></span></button>
+  </div>
+</div>
+
+<!-- MODAL: First-Time Welcome & Setup Reminder -->
+<div class="modal-backdrop" id="welcome-modal">
+  <div class="modal-card" style="text-align:left;">
+    <button class="close-modal" onclick="dismissWelcomeModal()">✕</button>
+    <div style="text-align:center;margin-bottom:10px;">
+      <div style="font-size:3rem;">🎒✨</div>
+      <h2 style="margin:4px 0;color:#2D3748;">歡迎來到《學習小幫手》！</h2>
+      <p style="color:#4A5568;font-size:0.92rem;margin:0;">雲端帳號自動同步 ＋ 未登入自動存本機</p>
+    </div>
+
+    <div style="background:#F0FFF4;border:2px solid #9AE6B4;border-radius:16px;padding:12px 14px;margin-bottom:10px;font-size:0.88rem;line-height:1.55;">
+      <div style="font-weight:900;color:#22543D;font-size:0.98rem;margin-bottom:4px;">☁️ 有登入雲端帳號 ➔ 全部自動記在雲端（免複製備份碼）</div>
+      <div>點擊左上角頭像輸入<b>玩家代號＋密碼</b>即可登入！換手機或 iPad 只要輸入同一組代號與密碼，金幣、星星、扭蛋圖鑑會直接從雲端自動載入與儲存。</div>
+    </div>
+
+    <div style="background:#FFFBEB;border:2px solid #F6E05E;border-radius:16px;padding:12px 14px;margin-bottom:12px;font-size:0.88rem;line-height:1.55;">
+      <div style="font-weight:900;color:#975A16;font-size:0.98rem;margin-bottom:4px;">📱 沒有登入 ➔ 自動存在這台裝置（本機模式）</div>
+      <div>別人打開網址不登入也能直接玩，所有進度都會獨立儲存在他自己的手機或 iPad 本機中，互不干擾！（記得開啟側邊聲音開關並「加入主畫面」體驗最佳）</div>
+    </div>
+
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+      <button class="btn-secondary" style="background:#38A169;" onclick="dismissWelcomeModal();openAccountModal();">☁️ 登入雲端帳號</button>
+      <button class="btn-primary" onclick="dismissWelcomeModal();SFX.click();">🚀 不登入，直接本機開玩！</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Parent Dashboard -->
+<div class="modal-backdrop" id="parent-modal">
+  <div class="modal-card">
+    <button class="close-modal" onclick="closeModal('parent-modal')">✕</button>
+    <h2>⚙️ 家長專屬設定與雲端資料庫</h2>
+
+    <div style="background:#F0FFF4;border:2px solid #9AE6B4;padding:14px;border-radius:16px;margin-bottom:14px;">
+      <h3 style="margin-top:0;color:#22543D;">☁️ 綁定 Google 雲端試算表資料庫（一次設定）</h3>
+      <p style="font-size:0.85rem;color:#276749;margin:4px 0;">
+        貼上您的 Google Apps Script 網路應用程式網址，綁定後所有「雲端帳號」都會直接讀寫這份試算表：
+      </p>
+      <input type="text" id="google-sync-url" placeholder="貼上 https://script.google.com/macros/s/.../exec">
+      <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;">
+        <button class="btn-secondary" style="background:#38A169;" onclick="saveCloudSyncUrl()">💾 儲存雲端資料庫網址</button>
+      </div>
+    </div>
+    
+    <div style="background:#EBF8FF;padding:14px;border-radius:16px;margin-bottom:14px;">
+      <h3 style="margin-top:0;">📥 一鍵匯入本週新單字 / 生字（自動轉填空題）</h3>
+      <textarea id="bulk-import-input" rows="3" placeholder="範例：backpack, cupboard, ruler, window 或 umbrella=雨傘"></textarea>
+      <div style="display:flex;gap:8px;margin-top:8px;">
+        <button class="btn-primary" onclick="importCustomWords()">✨ 一鍵匯入並生成關卡</button>
+        <button class="icon-btn" onclick="clearCustomWords()">🗑️ 清空自訂題</button>
+      </div>
+    </div>
+
+    <div style="background:#FFFBEB;padding:14px;border-radius:16px;">
+      <h3 style="margin-top:0;">🎁 自訂真實獎勵兌換項目</h3>
+      <div style="display:flex;gap:8px;">
+        <input type="text" id="new-reward-title" placeholder="例如：週末露營烤棉花糖">
+        <input type="text" id="new-reward-cost" placeholder="星星數" style="width:110px;">
+        <button class="btn-secondary" onclick="addRewardItem()">新增</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const DEFAULT_CLOUD_SYNC_URL = "https://script.google.com/macros/s/AKfycbwl8YbNAndlO-nYaosGZ-kvWZNAKYkr7XcQHwqj2LkpJkkSbWUuxtaahi9j9p4ycIS7sA/exec";
+
+// ==================== 0. 國字直式注音引擎 ====================
+const ZY_DICT = {
+  "書":"ㄕㄨ","包":"ㄅㄠ","的":"˙ㄉㄜ","注":"ㄓㄨˋ","音":"ㄧㄣ","是":"ㄕˋ","哪":"ㄋㄚˇ","一":"ㄧ","個":"˙ㄍㄜ",
+  "老":"ㄌㄠˇ","師":"ㄕ","蘋":"ㄆㄧㄥˊ","果":"ㄍㄨㄛˇ","蝴":"ㄏㄨˊ","蝶":"ㄉㄧㄝˊ","在":"ㄗㄞˋ","花":"ㄏㄨㄚ",
+  "叢":"ㄘㄨㄥˊ","飛":"ㄈㄟ","怎":"ㄗㄣˇ","麼":"˙ㄇㄜ","寫":"ㄒㄧㄝˇ","早":"ㄗㄠˇ","上":"ㄕㄤˋ","起":"ㄑㄧˇ",
+  "床":"ㄔㄨㄤˊ","要":"ㄧㄠˋ","刷":"ㄕㄨㄚ","牙":"ㄧㄚˊ","天":"ㄊㄧㄢ","空":"ㄎㄨㄥ","下":"ㄒㄧㄚˋ","大":"ㄉㄚˋ",
+  "雨":"ㄩˇ","記":"ㄐㄧˋ","得":"ㄉㄜˊ","帶":"ㄉㄞˋ","傘":"ㄙㄢˇ","春":"ㄔㄨㄣ","朵":"ㄉㄨㄛˇ","開":"ㄎㄞ",
+  "了":"˙ㄌㄜ","星":"ㄒㄧㄥ","夜":"ㄧㄝˋ","閃":"ㄕㄢˇ","亮":"ㄌㄧㄤˋ","鉛":"ㄑㄧㄢ","筆":"ㄅㄧˇ","盒":"ㄏㄜˊ",
+  "裡":"ㄌㄧˇ","有":"ㄧㄡˇ","橡":"ㄒㄧㄤˋ","皮":"ㄆㄧˊ","擦":"ㄘㄚ","象":"ㄒㄧㄤˋ","鼻":"ㄅㄧˊ","子":"˙ㄗ",
+  "長":"ㄔㄤˊ","小":"ㄒㄧㄠˇ","狗":"ㄍㄡˇ","草":"ㄘㄠˇ","地":"ㄉㄧˋ","跑":"ㄆㄠˇ","隻":"ㄓ","把":"ㄅㄚˇ",
+  "張":"ㄓㄤ","顆":"ㄎㄜ","本":"ㄅㄣˇ","棵":"ㄎㄜ","相":"ㄒㄧㄤ","反":"ㄈㄢˇ","詞":"ㄘˊ","高":"ㄍㄠ","矮":"ㄞˇ",
+  "快":"ㄎㄨㄞˋ","慢":"ㄇㄢˋ","冷":"ㄌㄥˇ","熱":"ㄖㄜˋ","多":"ㄉㄨㄛ","少":"ㄕㄠˇ","進":"ㄐㄧㄣˋ","出":"ㄔㄨ",
+  "從":"ㄘㄨㄥˊ","左":"ㄗㄨㄛˇ","邊":"ㄅㄧㄢ","右":"ㄧㄡˋ","數":"ㄕㄨˇ","第":"ㄉㄧˋ","動":"ㄉㄨㄥˋ","物":"ㄨˋ",
+  "請":"ㄑㄧㄥˇ","直":"ㄓˊ","接":"ㄐㄧㄝ","點":"ㄉㄧㄢˇ","選":"ㄒㄩㄢˇ","排":"ㄆㄞˊ","前":"ㄑㄧㄢˊ","面":"ㄇㄧㄢˋ",
+  "後":"ㄏㄡˋ","緊":"ㄐㄧㄣˇ","鄰":"ㄌㄧㄣˊ","誰":"ㄕㄟˊ","共":"ㄍㄨㄥˋ","幾":"ㄐㄧˇ","看":"ㄎㄢˋ","方":"ㄈㄤ",
+  "圖":"ㄊㄨˊ","形":"ㄒㄧㄥˊ","它":"ㄊㄚ","什":"ㄕㄣˊ","狀":"ㄓㄨㄤˋ","三":"ㄙㄢ","角":"ㄐㄧㄠˇ","圓":"ㄩㄢˊ",
+  "正":"ㄓㄥˋ","買":"ㄇㄞˇ","魔":"ㄇㄛˊ","法":"ㄈㄚˇ","糖":"ㄊㄤˊ","需":"ㄒㄩ","元":"ㄩㄢˊ","擊":"ㄐㄧˊ",
+  "硬":"ㄧㄥˋ","幣":"ㄅㄧˋ","湊":"ㄘㄡˋ","剛":"ㄍㄤ","好":"ㄏㄠˇ","金":"ㄐㄧㄣ","額":"ㄜˊ","算":"ㄙㄨㄢˋ",
+  "比":"ㄅㄧˇ","較":"ㄐㄧㄠˋ","關":"ㄍㄨㄢ","係":"ㄒㄧˋ","確":"ㄑㄩㄝˋ","時":"ㄕˊ","鐘":"ㄓㄨㄥ","現":"ㄒㄧㄢˋ",
+  "半":"ㄅㄢˋ","聽":"ㄊㄧㄥ","發":"ㄈㄚ","並":"ㄅㄧㄥˋ","拼":"ㄆㄧㄣ","單":"ㄉㄢ","字":"ㄗˋ","中":"ㄓㄨㄥ",
+  "間":"ㄐㄧㄢ","應":"ㄧㄥ","該":"ㄍㄞ","填":"ㄊㄧㄢˊ","符":"ㄈㄨˊ","號":"ㄏㄠˋ","母":"ㄇㄨˇ","門":"ㄇㄣˊ",
+  "部":"ㄅㄨˋ","首":"ㄕㄡˇ","合":"ㄏㄜˊ","體":"ㄊㄧˇ","成":"ㄔㄥˊ","語":"ㄩˇ","挑":"ㄊㄧㄠ","錯":"ㄘㄨㄛˋ",
+  "貓":"ㄇㄠ","兔":"ㄊㄨˋ","熊":"ㄒㄩㄥˊ","狐":"ㄏㄨˊ","狸":"ㄌㄧˊ","青":"ㄑㄧㄥ","蛙":"ㄨㄚ","獅":"ㄕ",
+  "桌":"ㄓㄨㄛ","椅":"ㄧˇ","故":"ㄍㄨˋ","事":"ㄕˋ","園":"ㄩㄢˊ","太":"ㄊㄞˋ","陽":"ㄧㄤˊ","月":"ㄩㄝˋ",
+  "雲":"ㄩㄣˊ","風":"ㄈㄥ","水":"ㄕㄨㄟˇ","火":"ㄏㄨㄛˇ","山":"ㄕㄢ","石":"ㄕˊ","田":"ㄊㄧㄢˊ","手":"ㄕㄡˇ",
+  "足":"ㄗㄨˊ","口":"ㄎㄡˇ","耳":"ㄦˇ","目":"ㄇㄨˋ","心":"ㄒㄧㄣ","爸":"ㄅㄚˋ","媽":"ㄇㄚ","哥":"ㄍㄜ",
+  "姊":"ㄗˇ","妹":"ㄇㄟˋ","弟":"ㄉㄧˋ","同":"ㄊㄨㄥˊ","學":"ㄒㄩㄝˊ","校":"ㄒㄧㄠˋ","操":"ㄘㄠ","場":"ㄔㄤˇ",
+  "教":"ㄐㄧㄠˋ","室":"ㄕˋ","黑":"ㄏㄟ","板":"ㄅㄢˇ","紅":"ㄏㄨㄥˊ","黃":"ㄏㄨㄤˊ","藍":"ㄌㄢˊ","綠":"ㄌㄩˋ",
+  "白":"ㄅㄞˊ","鳥":"ㄋㄧㄠˇ","魚":"ㄩˊ","鴨":"ㄧㄚ","雞":"ㄐㄧ","牛":"ㄋㄧㄡˊ","羊":"ㄧㄤˊ","馬":"ㄇㄚˇ",
+  "豬":"ㄓㄨ","猴":"ㄏㄡˊ","樹":"ㄕㄨˋ","木":"ㄇㄨˋ","林":"ㄌㄧㄣˊ","森":"ㄙㄣ","葉":"ㄧㄝˋ","瓜":"ㄍㄨㄚ",
+  "西":"ㄒㄧ","香":"ㄒㄧㄤ","蕉":"ㄐㄧㄠ","葡":"ㄆㄨˊ","萄":"ㄊㄠˊ","草":"ㄘㄠˇ","莓":"ㄇㄟˊ","蛋":"ㄉㄢˋ",
+  "糕":"ㄍㄠ","麵":"ㄇㄧㄢˋ","飯":"ㄈㄢˋ","菜":"ㄘㄞˋ","湯":"ㄊㄤ","牛":"ㄋㄧㄡˊ","奶":"ㄋㄞˇ","茶":"ㄔㄚˊ",
+  "杯":"ㄅㄟ","碗":"ㄨㄢˇ","雙":"ㄕㄨㄤ","鞋":"ㄒㄧㄝˊ","衣":"ㄧ","服":"ㄈㄨˊ","件":"ㄐㄧㄢˋ","條":"ㄊㄧㄠˊ",
+  "輛":"ㄌㄧㄤˋ","車":"ㄔㄜ","公":"ㄍㄨㄥ","架":"ㄐㄧㄚˋ","機":"ㄐㄧ","船":"ㄔㄨㄢˊ","枝":"ㄓ","塊":"ㄎㄨㄞˋ",
+  "胖":"ㄆㄤˋ","瘦":"ㄕㄡˋ","輕":"ㄑㄧㄥ","重":"ㄓㄨㄥˋ","新":"ㄒㄧㄣ","舊":"ㄐㄧㄡˋ","黑":"ㄏㄟ","白":"ㄅㄞˊ",
+  "明":"ㄇㄧㄥˊ","暗":"ㄢˋ","乾":"ㄍㄢ","濕":"ㄕ","甜":"ㄊㄧㄢˊ","苦":"ㄎㄨˇ","笑":"ㄒㄧㄠˋ","哭":"ㄎㄨ",
+  "來":"ㄌㄞˊ","去":"ㄑㄩˋ","開":"ㄎㄞ","關":"ㄍㄨㄢ","遠":"ㄩㄢˇ","近":"ㄐㄧㄣˋ","深":"ㄕㄣ","淺":"ㄑㄧㄢˇ",
+  "寬":"ㄎㄨㄢ","窄":"ㄓㄞˇ","厚":"ㄏㄡˋ","薄":"ㄅㄠˊ","軟":"ㄖㄨㄢˇ","硬":"ㄧㄥˋ","強":"ㄑㄧㄤˊ","弱":"ㄖㄨㄛˋ",
+  "美":"ㄇㄟˇ","醜":"ㄔㄡˇ","真":"ㄓㄣ","假":"ㄐㄧㄚˇ","對":"ㄉㄨㄟˋ","勝":"ㄕㄥˋ","敗":"ㄅㄞˋ","給":"ㄍㄟˇ",
+  "又":"ㄧㄡˋ","吃":"ㄔ","掉":"ㄉㄧㄠˋ","剩":"ㄕㄥˋ","還":"ㄏㄞˊ","朋":"ㄆㄥˊ","友":"ㄧㄡˇ","原":"ㄩㄢˊ",
+  "每":"ㄇㄟˇ","英":"ㄧㄥ","文":"ㄨㄣˊ","中":"ㄓㄨㄥ","意":"ㄧˋ","思":"ㄙ","背":"ㄅㄟ","櫥":"ㄔㄨˊ","櫃":"ㄍㄨㄟˋ",
+  "窗":"ㄔㄨㄤ","戶":"ㄏㄨˋ","毛":"ㄇㄠˊ","毯":"ㄊㄢˇ","電":"ㄉㄧㄢˋ","腦":"ㄋㄠˇ","冰":"ㄅㄧㄥ","箱":"ㄒㄧㄤ",
+  "治":"ㄓˋ","尺":"ㄔˇ","剪":"ㄐㄧㄢˇ","刀":"ㄉㄠ","球":"ㄑㄧㄡˊ","帽":"ㄇㄠˋ","襪":"ㄨㄚˋ","眼":"ㄧㄢˇ",
+  "鏡":"ㄐㄧㄥˋ","鐘":"ㄓㄨㄥ","燈":"ㄉㄥ","床":"ㄔㄨㄤˊ","門":"ㄇㄣˊ","家":"ㄐㄧㄚ","房":"ㄈㄤˊ","廚":"ㄔㄨˊ",
+  "浴":"ㄩˋ","河":"ㄏㄜˊ","海":"ㄏㄞˇ","雪":"ㄒㄩㄝˇ","彩":"ㄘㄞˇ","虹":"ㄏㄨㄥˊ","蜜":"ㄇㄧˋ","蜂":"ㄈㄥ",
+  "螞":"ㄇㄚˇ","蟻":"ㄧˇ","烏":"ㄨ","龜":"ㄍㄨㄟ","老":"ㄌㄠˇ","虎":"ㄏㄨˇ","長":"ㄔㄤˊ","頸":"ㄐㄧㄥˇ","鹿":"ㄌㄨˋ",
+  "企":"ㄑㄧˋ","鵝":"ㄜˊ","海":"ㄏㄞˇ","豚":"ㄊㄨㄣˊ","恐":"ㄎㄨㄥˇ","龍":"ㄌㄨㄥˊ","橘":"ㄐㄩˊ","檸":"ㄋㄧㄥˊ",
+  "檬":"ㄇㄥˊ","漢":"ㄏㄢˋ","堡":"ㄅㄠˇ","披":"ㄆㄧ","薩":"ㄙㄚˋ","餅":"ㄅㄧㄥˇ","果":"ㄍㄨㄛˇ","汁":"ㄓ",
+  "休":"ㄒㄧㄡ","息":"ㄒㄧˊ","晴":"ㄑㄧㄥˊ","情":"ㄑㄧㄥˊ","清":"ㄑㄧㄥ","睛":"ㄐㄧㄥ","精":"ㄐㄧㄥ","梅":"ㄇㄟˊ",
+  "樂":"ㄩㄝˋ","曲":"ㄑㄩˇ","讀":"ㄉㄨˊ","作":"ㄗㄨㄛˋ","這":"ㄓㄜˋ","首":"ㄕㄡˇ","做":"ㄗㄨㄛˋ","不":"ㄅㄨˋ",
+  "可":"ㄎㄜˇ","急":"ㄐㄧˊ","躁":"ㄗㄠˋ","畫":"ㄏㄨㄚˋ","遇":"ㄩˋ","到":"ㄉㄠˋ","困":"ㄎㄨㄣˋ","難":"ㄋㄢˊ",
+  "能":"ㄋㄥˊ","而":"ㄦˊ","廢":"ㄈㄟˋ","你":"ㄋㄧˇ","答":"ㄉㄚˊ","案":"ㄢˋ","缺":"ㄑㄩㄝ","入":"ㄖㄨˋ","加":"ㄐㄧㄚ",
+  "減":"ㄐㄧㄢˇ","乘":"ㄔㄥˊ","除":"ㄔㄨˊ","等":"ㄉㄥˇ","於":"ㄩˊ","分":"ㄈㄣ","之":"ㄓ","周":"ㄓㄡ","面":"ㄇㄧㄢˋ",
+  "積":"ㄐㄧ","平":"ㄆㄧㄥˊ","均":"ㄐㄩㄣ","九":"ㄐㄧㄡˇ","挑":"ㄊㄧㄠ","戰":"ㄓㄢˋ","先":"ㄒㄧㄢ","最":"ㄗㄨㄟˋ",
+  "句":"ㄐㄩˋ","排":"ㄆㄞˊ","成":"ㄔㄥˊ","搭":"ㄉㄚ","去":"ㄑㄩˋ","我":"ㄨㄛˇ","許":"ㄒㄩˇ","他":"ㄊㄚ","她":"ㄊㄚ"
+};
+
+function renderVerticalZhuyin(text, hideChars = []) {
+  if (!text) return '';
+  return [...String(text)].map(ch => {
+    const zy = ZY_DICT[ch];
+    if (!zy || hideChars.includes(ch)) return ch;
+    return `<span class="zy-wrap"><span class="zy-char">${ch}</span><span class="zy-rt">${zy}</span></span>`;
+  }).join('');
+}
+
+// ==================== 1. SOUND ENGINE ====================
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+let audioCtx = null;
+
+function initAudio() {
+  if (!audioCtx) audioCtx = new AudioCtx();
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+}
+
+function playTone(freq, type, duration, delay = 0, vol = 0.25) {
+  try {
+    initAudio();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+    gain.gain.setValueAtTime(vol, audioCtx.currentTime + delay);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(audioCtx.currentTime + delay);
+    osc.stop(audioCtx.currentTime + delay + duration);
+  } catch (e) {}
+}
+
+const SFX = {
+  click: () => playTone(520, 'sine', 0.08, 0, 0.15),
+  correct: () => {
+    playTone(523.25, 'triangle', 0.14, 0);
+    playTone(659.25, 'triangle', 0.14, 0.09);
+    playTone(783.99, 'triangle', 0.14, 0.18);
+    playTone(1046.5, 'triangle', 0.32, 0.27);
+  },
+  wrong: () => {
+    playTone(220, 'sawtooth', 0.18, 0, 0.2);
+    playTone(175, 'sawtooth', 0.28, 0.15, 0.2);
+  },
+  star: () => playTone(1200, 'sine', 0.2, 0, 0.2),
+  tick: () => playTone(880, 'sine', 0.05, 0, 0.1),
+  fanfare: () => {
+    [523, 659, 784, 1046, 784, 1046].forEach((f, i) => playTone(f, 'triangle', 0.2, i * 0.12));
+  }
+};
+
+function speakText(text, lang = 'zh-TW', rate = 0.92) {
+  if (!('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = lang;
+  u.rate = rate;
+  window.speechSynthesis.speak(u);
+}
+
+// ==================== 2. 100倍變化題型引擎（國小1～6年級） ====================
+const ZH_PHONETIC_LOW = [
+  { word:"書包", target:"包", ans:"ㄅㄠ", opts:["ㄅㄠ","ㄆㄠ","ㄅㄠˋ","ㄉㄠ"], v:"🎒" },
+  { word:"老師", target:"師", ans:"ㄕ", opts:["ㄕ","ㄙ","ㄕˊ","ㄔ"], v:"👩‍🏫" },
+  { word:"蘋果", target:"果", ans:"ㄍㄨㄛˇ", opts:["ㄍㄨㄛˇ","ㄍㄨㄛˊ","ㄎㄨㄛˇ","ㄍㄜˇ"], v:"🍎" },
+  { word:"刷牙", target:"牙", ans:"ㄧㄚˊ", opts:["ㄧㄚˊ","ㄧㄚˇ","ㄧㄚˋ","ㄧㄚ"], v:"🦷" },
+  { word:"春天", target:"春", ans:"ㄔㄨㄣ", opts:["ㄔㄨㄣ","ㄘㄨㄣ","ㄔㄨㄣˊ","ㄕㄨㄣ"], v:"🌸" },
+  { word:"星星", target:"星", ans:"ㄒㄧㄥ", opts:["ㄒㄧㄥ","ㄒㄧㄣ","ㄒㄧㄥˊ","ㄑㄧㄥ"], v:"⭐" },
+  { word:"鉛筆", target:"鉛", ans:"ㄑㄧㄢ", opts:["ㄑㄧㄢ","ㄑㄧㄢˊ","ㄐㄧㄢ","ㄒㄧㄢ"], v:"✏️" },
+  { word:"太陽", target:"陽", ans:"ㄧㄤˊ", opts:["ㄧㄤˊ","ㄧㄤˇ","ㄧㄤˋ","ㄧㄤ"], v:"☀️" },
+  { word:"月亮", target:"亮", ans:"ㄌㄧㄤˋ", opts:["ㄌㄧㄤˋ","ㄋㄧㄤˋ","ㄌㄧㄤˊ","ㄌㄤˋ"], v:"🌙" },
+  { word:"彩虹", target:"虹", ans:"ㄏㄨㄥˊ", opts:["ㄏㄨㄥˊ","ㄍㄨㄥˊ","ㄏㄨㄥˇ","ㄏㄥˊ"], v:"🌈" },
+  { word:"蝴蝶", target:"蝶", ans:"ㄉㄧㄝˊ", opts:["ㄉㄧㄝˊ","ㄊㄧㄝˊ","ㄉㄧㄝˇ","ㄉㄧㄝˋ"], v:"🦋" },
+  { word:"大象", target:"象", ans:"ㄒㄧㄤˋ", opts:["ㄒㄧㄤˋ","ㄒㄧㄤˊ","ㄑㄧㄤˋ","ㄒㄧㄢˋ"], v:"🐘" },
+  { word:"兔子", target:"兔", ans:"ㄊㄨˋ", opts:["ㄊㄨˋ","ㄉㄨˋ","ㄊㄨˇ","ㄊㄨˊ"], v:"🐰" },
+  { word:"熊貓", target:"熊", ans:"ㄒㄩㄥˊ", opts:["ㄒㄩㄥˊ","ㄒㄧㄥˊ","ㄒㄩㄥˇ","ㄑㄩㄥˊ"], v:"🐼" },
+  { word:"青蛙", target:"青", ans:"ㄑㄧㄥ", opts:["ㄑㄧㄥ","ㄑㄧㄣ","ㄑㄧㄥˊ","ㄐㄧㄥ"], v:"🐸" },
+  { word:"獅子", target:"獅", ans:"ㄕ", opts:["ㄕ","ㄙ","ㄔ","ㄕˊ"], v:"🦁" },
+  { word:"西瓜", target:"瓜", ans:"ㄍㄨㄚ", opts:["ㄍㄨㄚ","ㄎㄨㄚ","ㄍㄨㄚˋ","ㄍㄚ"], v:"🍉" },
+  { word:"香蕉", target:"蕉", ans:"ㄐㄧㄠ", opts:["ㄐㄧㄠ","ㄑㄧㄠ","ㄐㄧㄠˊ","ㄒㄧㄠ"], v:"🍌" },
+  { word:"草莓", target:"莓", ans:"ㄇㄟˊ", opts:["ㄇㄟˊ","ㄇㄟˇ","ㄇㄟˋ","ㄋㄟˊ"], v:"🍓" },
+  { word:"蛋糕", target:"糕", ans:"ㄍㄠ", opts:["ㄍㄠ","ㄎㄠ","ㄍㄠˋ","ㄍㄠˊ"], v:"🎂" },
+  { word:"牛奶", target:"奶", ans:"ㄋㄞˇ", opts:["ㄋㄞˇ","ㄌㄞˇ","ㄋㄞˊ","ㄋㄞˋ"], v:"🥛" },
+  { word:"雨傘", target:"傘", ans:"ㄙㄢˇ", opts:["ㄙㄢˇ","ㄕㄢˇ","ㄙㄢˋ","ㄙㄢ"], v:"☂️" },
+  { word:"花朵", target:"朵", ans:"ㄉㄨㄛˇ", opts:["ㄉㄨㄛˇ","ㄊㄨㄛˇ","ㄉㄨㄛˊ","ㄉㄜˇ"], v:"🌼" },
+  { word:"白雲", target:"雲", ans:"ㄩㄣˊ", opts:["ㄩㄣˊ","ㄩㄣˇ","ㄩㄥˊ","ㄧㄣˊ"], v:"☁️" },
+  { word:"學校", target:"校", ans:"ㄒㄧㄠˋ", opts:["ㄒㄧㄠˋ","ㄐㄧㄠˋ","ㄒㄧㄠˇ","ㄑㄧㄠˋ"], v:"🏫" },
+  { word:"教室", target:"室", ans:"ㄕˋ", opts:["ㄕˋ","ㄙˋ","ㄔˋ","ㄕˊ"], v:"📚" },
+  { word:"操場", target:"場", ans:"ㄔㄤˇ", opts:["ㄔㄤˇ","ㄘㄤˇ","ㄔㄤˊ","ㄕㄤˇ"], v:"🏃" },
+  { word:"朋友", target:"朋", ans:"ㄆㄥˊ", opts:["ㄆㄥˊ","ㄅㄥˊ","ㄆㄥˇ","ㄆㄣˊ"], v:"🤝" },
+  { word:"蜜蜂", target:"蜂", ans:"ㄈㄥ", opts:["ㄈㄥ","ㄏㄥ","ㄈㄥˊ","ㄈㄣ"], v:"🐝" },
+  { word:"烏龜", target:"龜", ans:"ㄍㄨㄟ", opts:["ㄍㄨㄟ","ㄎㄨㄟ","ㄍㄨㄟˊ","ㄍㄨㄟˇ"], v:"🐢" }
+];
+
+const ZH_CHAR_LOW = [
+  { s:"「蝴」蝶在花叢飛，「蝴」怎麼寫？", t:"蝴", ans:"蝴", opts:["蝴","湖","糊","狐"], v:"🦋" },
+  { s:"下雨天要帶雨「傘」，「傘」是哪個字？", t:"傘", ans:"傘", opts:["傘","閃","散","三"], v:"☂️" },
+  { s:"大「象」的鼻子長長的，「象」是哪個字？", t:"象", ans:"象", opts:["象","像","向","相"], v:"🐘" },
+  { s:"我最愛吃香甜的「蘋」果，「蘋」是哪個字？", t:"蘋", ans:"蘋", opts:["蘋","平","評","瓶"], v:"🍎" },
+  { s:"天上的「星」星亮晶晶，「星」是哪個字？", t:"星", ans:"星", opts:["星","心","新","辛"], v:"⭐" },
+  { s:"早上「早」起身體好，「早」是哪個字？", t:"早", ans:"早", opts:["早","草","找","棗"], v:"🌅" },
+  { s:"小「鳥」在樹上唱歌，「鳥」是哪個字？", t:"鳥", ans:"鳥", opts:["鳥","烏","島","馬"], v:"🐦" },
+  { s:"魚兒在「水」裡游泳，「水」是哪個字？", t:"水", ans:"水", opts:["水","冰","永","木"], v:"💧" },
+  { s:"花園裡開滿「花」朵，「花」是哪個字？", t:"花", ans:"花", opts:["花","化","草","華"], v:"🌸" },
+  { s:"教室裡有大「黑」板，「黑」是哪個字？", t:"黑", ans:"黑", opts:["黑","里","墨","點"], v:"🏫" },
+  { s:"「春」天到了百花開，「春」是哪個字？", t:"春", ans:"春", opts:["春","看","吞","青"], v:"🌷" },
+  { s:"小「狗」汪汪叫，「狗」是哪個字？", t:"狗", ans:"狗", opts:["狗","貓","豬","狐"], v:"🐶" }
+];
+
+const ZH_MEASURE_LOW = [
+  { q:"一（　）小狗在草地上跑", ans:"隻", opts:["隻","把","張","顆"], v:"🐶" },
+  { q:"下雨天要帶一（　）雨傘", ans:"把", opts:["把","隻","本","朵"], v:"☂️" },
+  { q:"桌子上有一（　）故事書", ans:"本", opts:["本","隻","把","顆"], v:"📘" },
+  { q:"花園裡開了一（　）小花", ans:"朵", opts:["朵","張","把","本"], v:"🌼" },
+  { q:"盤子裡有一（　）大蘋果", ans:"顆", opts:["顆","條","把","件"], v:"🍎" },
+  { q:"我畫了一（　）漂亮的畫", ans:"張", opts:["張","隻","顆","輛"], v:"🖼️" },
+  { q:"河裡游著一（　）小金魚", ans:"條", opts:["條","把","本","朵"], v:"🐟" },
+  { q:"馬路上有一（　）公車", ans:"輛", opts:["輛","架","條","隻"], v:"🚌" },
+  { q:"天空飛過一（　）飛機", ans:"架", opts:["架","輛","把","張"], v:"✈️" },
+  { q:"我穿了一（　）新鞋子", ans:"雙", opts:["雙","件","枝","杯"], v:"👟" },
+  { q:"我買了一（　）新衣服", ans:"件", opts:["件","雙","條","顆"], v:"👕" },
+  { q:"鉛筆盒有一（　）鉛筆", ans:"枝", opts:["枝","張","輛","碗"], v:"✏️" },
+  { q:"桌上有一（　）熱牛奶", ans:"杯", opts:["杯","雙","架","棵"], v:"🥛" },
+  { q:"中午吃了一（　）白飯", ans:"碗", opts:["碗","把","枝","條"], v:"🍚" },
+  { q:"公園裡有一（　）大樹", ans:"棵", opts:["棵","顆","朵","張"], v:"🌳" },
+  { q:"我想吃一（　）甜蛋糕", ans:"塊", opts:["塊","雙","輛","條"], v:"🍰" }
+];
+
+// 正反雙向相反詞（24組＝48種變化）
+const ZH_ANTONYM_PAIRS = [
+  ["大","小"],["高","矮"],["快","慢"],["冷","熱"],["多","少"],["進","出"],
+  ["長","短"],["胖","瘦"],["輕","重"],["新","舊"],["黑","白"],["明","暗"],
+  ["乾","濕"],["甜","苦"],["笑","哭"],["來","去"],["開","關"],["遠","近"],
+  ["深","淺"],["寬","窄"],["厚","薄"],["軟","硬"],["強","弱"],["真","假"]
+];
+
+const ZH_BANK_MID = [
+  { prompt:"部首合體：「氵」＋「青」＝ 哪一個字？", speak:"三點水加上青，會變成哪一個字？", options:["清","晴","請","情"], ans:"清" },
+  { prompt:"部首合體：「日」＋「青」＝ 哪一個字？", speak:"日字旁加上青，會變成哪一個字？", options:["晴","清","睛","精"], ans:"晴" },
+  { prompt:"部首合體：「訁」＋「青」＝ 哪一個字？", speak:"言字旁加上青，會變成哪一個字？", options:["請","清","晴","情"], ans:"請" },
+  { prompt:"部首合體：「忄」＋「青」＝ 哪一個字？", speak:"豎心旁加上青，會變成哪一個字？", options:["情","清","晴","請"], ans:"情" },
+  { prompt:"部首合體：「目」＋「青」＝ 哪一個字？", speak:"目字旁加上青，會變成哪一個字？", options:["睛","清","晴","精"], ans:"睛" },
+  { prompt:"部首合體：「扌」＋「巴」＝ 哪一個字？", speak:"提手旁加上巴，會變成哪一個字？", options:["把","吧","爸","爬"], ans:"把" },
+  { prompt:"部首合體：「木」＋「每」＝ 哪一個字？", speak:"木字旁加上每，會變成哪一個字？", options:["梅","海","每","悔"], ans:"梅" },
+  { prompt:"部首合體：「氵」＋「每」＝ 哪一個字？", speak:"三點水加上每，會變成哪一個字？", options:["海","梅","每","悔"], ans:"海" },
+  { prompt:"部首合體：「日」＋「月」＝ 哪一個字？", speak:"日加上月，合起來是哪一個字？", options:["明","星","陽","早"], ans:"明" },
+  { prompt:"部首合體：「亻」＋「木」＝ 哪一個字？", speak:"人字旁加上木，合起來是哪一個字？", options:["休","體","林","本"], ans:"休" },
+  { prompt:"多音字：「這首『樂』曲真好聽」，「樂」讀作？", speak:"這首樂曲真好聽，樂讀作什麼？", options:["ㄩㄝˋ","ㄌㄜˋ","ㄧㄠˋ","ㄌㄨㄛˋ"], ans:"ㄩㄝˋ" },
+  { prompt:"多音字：「大家快『樂』唱歌」，「樂」讀作？", speak:"大家快樂唱歌，樂讀作什麼？", options:["ㄌㄜˋ","ㄩㄝˋ","ㄧㄠˋ","ㄌㄨㄛˋ"], ans:"ㄌㄜˋ" },
+  { prompt:"多音字：「我的『長』髮很長」，第一個「長」讀作？", speak:"我的長髮很長，長讀作什麼？", options:["ㄔㄤˊ","ㄓㄤˇ","ㄓㄤˋ","ㄔㄤˇ"], ans:"ㄔㄤˊ" },
+  { prompt:"多音字：「小樹慢慢『長』大」，「長」讀作？", speak:"小樹慢慢長大，長讀作什麼？", options:["ㄓㄤˇ","ㄔㄤˊ","ㄓㄤˋ","ㄔㄤˇ"], ans:"ㄓㄤˇ" }
+];
+
+const ZH_BANK_HIGH = [
+  { prompt:"成語挑錯字：做事應該「按（　）就班」，不可急躁。", speak:"做事應該按部就班，哪一個字才是正確的？", options:["部","步","布","簿"], ans:"部" },
+  { prompt:"成語挑錯字：他畫的龍真是「（　）栩如生」。", speak:"他畫的龍真是栩栩如生，哪個字正確？", options:["栩栩","羽羽","許許","詡詡"], ans:"栩栩" },
+  { prompt:"成語挑錯字：遇到困難不能「半（　）而廢」。", speak:"遇到困難不能半途而廢，哪個字正確？", options:["途","塗","圖","徒"], ans:"途" },
+  { prompt:"成語挑錯字：大家要「再接再（　）」，繼續加油！", speak:"大家要再接再厲，哪個字正確？", options:["厲","勵","歷","利"], ans:"厲" },
+  { prompt:"成語挑錯字：這件事情真是「迫不（　）待」。", speak:"這件事情真是迫不及待，哪個字正確？", options:["及","急","極","即"], ans:"及" },
+  { prompt:"成語挑錯字：這座公園的風景美得讓人「流連忘（　）」。", speak:"風景美得讓人流連忘返，哪個字正確？", options:["返","反","飯","販"], ans:"返" },
+  { prompt:"成語挑錯字：讀書要專心，不能「（　）心二意」。", speak:"讀書不能三心二意，哪個字正確？", options:["三","四","五","一"], ans:"三" },
+  { prompt:"成語挑錯字：他寫字非常「一絲不（　）」。", speak:"他寫字非常一絲不苟，哪個字正確？", options:["苟","狗","夠","勾"], ans:"苟" },
+  { prompt:"成語挑錯字：只要有恆心，「水（　）石穿」。", speak:"只要有恆心，水滴石穿，哪個字正確？", options:["滴","低","底","敵"], ans:"滴" },
+  { prompt:"成語挑錯字：面對問題要「對（　）下藥」。", speak:"面對問題要對症下藥，哪個字正確？", options:["症","正","證","政"], ans:"症" }
+];
+
+const EN_VOCAB_BANK = [
+  { word:"backpack", zh:"背包", emoji:"🎒", blanks:[1,5] },
+  { word:"cupboard", zh:"櫥櫃", emoji:"🗄️", blanks:[3,4] },
+  { word:"eraser", zh:"橡皮擦", emoji:"🧽", blanks:[2,4] },
+  { word:"blackboard", zh:"黑板", emoji:"🏫", blanks:[2,5,7] },
+  { word:"umbrella", zh:"雨傘", emoji:"☂️", blanks:[3,5] },
+  { word:"sandwich", zh:"三明治", emoji:"🥪", blanks:[1,5] },
+  { word:"elephant", zh:"大象", emoji:"🐘", blanks:[2,4] },
+  { word:"refrigerator", zh:"電冰箱", emoji:"🧊", blanks:[2,5,8] },
+  { word:"pencil", zh:"鉛筆", emoji:"✏️", blanks:[1,4] },
+  { word:"window", zh:"窗戶", emoji:"🪟", blanks:[1,4] },
+  { word:"blanket", zh:"毛毯", emoji:"🛏️", blanks:[2,5] },
+  { word:"computer", zh:"電腦", emoji:"💻", blanks:[1,4,6] },
+  { word:"apple", zh:"蘋果", emoji:"🍎", blanks:[1,3] },
+  { word:"banana", zh:"香蕉", emoji:"🍌", blanks:[1,4] },
+  { word:"rabbit", zh:"兔子", emoji:"🐰", blanks:[1,4] },
+  { word:"orange", zh:"橘子", emoji:"🍊", blanks:[1,4] },
+  { word:"strawberry", zh:"草莓", emoji:"🍓", blanks:[2,5,8] },
+  { word:"watermelon", zh:"西瓜", emoji:"🍉", blanks:[1,5,8] },
+  { word:"hamburger", zh:"漢堡", emoji:"🍔", blanks:[1,4,7] },
+  { word:"pizza", zh:"披薩", emoji:"🍕", blanks:[1,3] },
+  { word:"cookie", zh:"餅乾", emoji:"🍪", blanks:[1,4] },
+  { word:"juice", zh:"果汁", emoji:"🧃", blanks:[1,3] },
+  { word:"milk", zh:"牛奶", emoji:"🥛", blanks:[1,2] },
+  { word:"cake", zh:"蛋糕", emoji:"🎂", blanks:[1,2] },
+  { word:"monkey", zh:"猴子", emoji:"🐵", blanks:[1,4] },
+  { word:"tiger", zh:"老虎", emoji:"🐯", blanks:[1,3] },
+  { word:"lion", zh:"獅子", emoji:"🦁", blanks:[1,2] },
+  { word:"panda", zh:"熊貓", emoji:"🐼", blanks:[1,3] },
+  { word:"giraffe", zh:"長頸鹿", emoji:"🦒", blanks:[1,4] },
+  { word:"penguin", zh:"企鵝", emoji:"🐧", blanks:[1,4] },
+  { word:"dolphin", zh:"海豚", emoji:"🐬", blanks:[1,4] },
+  { word:"turtle", zh:"烏龜", emoji:"🐢", blanks:[1,4] },
+  { word:"butterfly", zh:"蝴蝶", emoji:"🦋", blanks:[1,4,7] },
+  { word:"rainbow", zh:"彩虹", emoji:"🌈", blanks:[1,4] },
+  { word:"school", zh:"學校", emoji:"🏫", blanks:[2,4] },
+  { word:"teacher", zh:"老師", emoji:"👩‍🏫", blanks:[1,4] },
+  { word:"ruler", zh:"尺", emoji:"📏", blanks:[1,3] },
+  { word:"scissors", zh:"剪刀", emoji:"✂️", blanks:[1,4] },
+  { word:"flower", zh:"花朵", emoji:"🌸", blanks:[2,4] },
+  { word:"sun", zh:"太陽", emoji:"☀️", blanks:[1] },
+  { word:"moon", zh:"月亮", emoji:"🌙", blanks:[1,2] },
+  { word:"star", zh:"星星", emoji:"⭐", blanks:[1,2] }
+];
+
+const EN_HIGH_SENTENCES = [
+  { zh:"我每天搭公車去上學。", words:["I","go","to","school","by","bus","every","day."] },
+  { zh:"我的背包在書桌下面。", words:["My","backpack","is","under","the","desk."] },
+  { zh:"櫥櫃裡有許多蘋果。", words:["There","are","many","apples","in","the","cupboard."] },
+  { zh:"她最喜歡吃草莓蛋糕。", words:["She","likes","to","eat","strawberry","cake."] },
+  { zh:"我們週末一起去公園。", words:["We","go","to","the","park","on","weekends."] },
+  { zh:"這隻小狗跑得非常快。", words:["This","little","dog","runs","very","fast."] }
+];
+
+function randInt(min, max) {
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+function shuffle(arr) {
+  return [...arr].sort(() => 0.5 - Math.random());
+}
+
+function generateChineseQuestion(grade) {
+  if (grade === 'low') {
+    const mode = randInt(1, 4);
+    if (mode === 1) {
+      const pool = ZH_PHONETIC_LOW.filter(x => !currentSession.usedPrompts.has("zy_" + x.word));
+      const item = (pool.length ? pool : ZH_PHONETIC_LOW)[randInt(0, (pool.length ? pool : ZH_PHONETIC_LOW).length - 1)];
+      currentSession.usedPrompts.add("zy_" + item.word);
+      return {
+        type: 'mcq', subjectTag: 'zh',
+        prompt: `「${item.word}」的「${item.target}」，注音是哪一個？`,
+        hideZy: [item.target],
+        speak: `${item.word}的${item.target}，注音是哪一個？`,
+        visualHTML: `<div style="font-size:3.8rem;">${item.v}</div>`,
+        options: shuffle(item.opts), ans: item.ans
+      };
+    }
+    if (mode === 2) {
+      const pool = ZH_CHAR_LOW.filter(x => !currentSession.usedPrompts.has("ch_" + x.t));
+      const item = (pool.length ? pool : ZH_CHAR_LOW)[randInt(0, (pool.length ? pool : ZH_CHAR_LOW).length - 1)];
+      currentSession.usedPrompts.add("ch_" + item.t);
+      return {
+        type: 'mcq', subjectTag: 'zh',
+        prompt: item.s, hideZy: [item.t], speak: item.s,
+        visualHTML: `<div style="font-size:3.8rem;">${item.v}</div>`,
+        options: shuffle(item.opts), ans: item.ans
+      };
+    }
+    if (mode === 3) {
+      const pool = ZH_MEASURE_LOW.filter(x => !currentSession.usedPrompts.has("ms_" + x.q));
+      const item = (pool.length ? pool : ZH_MEASURE_LOW)[randInt(0, (pool.length ? pool : ZH_MEASURE_LOW).length - 1)];
+      currentSession.usedPrompts.add("ms_" + item.q);
+      return {
+        type: 'mcq', subjectTag: 'zh',
+        prompt: `${item.q}？（選正確量詞）`,
+        speak: `${item.q.replace("（　）","什麼")}？`,
+        visualHTML: `<div style="font-size:3.8rem;">${item.v}</div>`,
+        options: shuffle(item.opts), ans: item.ans
+      };
+    }
+    // 雙向相反詞
+    const pair = ZH_ANTONYM_PAIRS[randInt(0, ZH_ANTONYM_PAIRS.length - 1)];
+    const flip = Math.random() > 0.5;
+    const askWord = flip ? pair[1] : pair[0];
+    const ansWord = flip ? pair[0] : pair[1];
+    const distractors = shuffle(ZH_ANTONYM_PAIRS.flat().filter(w => w !== askWord && w !== ansWord)).slice(0, 3);
+    return {
+      type: 'mcq', subjectTag: 'zh',
+      prompt: `「${askWord}」的相反詞是哪一個？`,
+      speak: `${askWord}的相反詞是哪一個？`,
+      options: shuffle([ansWord, ...distractors]), ans: ansWord
+    };
+  }
+  const list = grade === 'mid' ? ZH_BANK_MID : ZH_BANK_HIGH;
+  const unused = list.filter(x => !currentSession.usedPrompts.has(x.prompt));
+  const pool = unused.length ? unused : list;
+  const q = pool[randInt(0, pool.length - 1)];
+  currentSession.usedPrompts.add(q.prompt);
+  return {
+    type: 'mcq', subjectTag: 'zh',
+    prompt: q.prompt, speak: q.speak,
+    options: shuffle(q.options), ans: q.ans
+  };
+}
+
+function makeClockSvg(hour, isHalf) {
+  const minAngle = isHalf ? 180 : 0;
+  const hourAngle = ((hour % 12) + (isHalf ? 0.5 : 0)) * 30;
+  return `<svg width="120" height="120" viewBox="0 0 100 100">
+    <circle cx="50" cy="50" r="45" fill="#FFF" stroke="#4299E1" stroke-width="5"/>
+    <text x="50" y="18" text-anchor="middle" font-size="11" font-weight="bold">12</text>
+    <text x="86" y="54" text-anchor="middle" font-size="11" font-weight="bold">3</text>
+    <text x="50" y="90" text-anchor="middle" font-size="11" font-weight="bold">6</text>
+    <text x="14" y="54" text-anchor="middle" font-size="11" font-weight="bold">9</text>
+    <line x1="50" y1="50" x2="50" y2="25" stroke="#2D3748" stroke-width="4" stroke-linecap="round" transform="rotate(${hourAngle} 50 50)"/>
+    <line x1="50" y1="50" x2="50" y2="15" stroke="#E53E3E" stroke-width="2.5" stroke-linecap="round" transform="rotate(${minAngle} 50 50)"/>
+    <circle cx="50" cy="50" r="3.5" fill="#2D3748"/>
+  </svg>`;
+}
+
+function generateMathQuestion(grade, forcedMode = null) {
+  if (grade === 'low' || forcedMode) {
+    const modes = forcedMode ? [forcedMode] : ['math_lineup','math_shape','math_coins','math_add','math_compare','math_clock','math_missing','math_story'];
+    const mode = modes[randInt(0, modes.length - 1)];
+
+    if (mode === 'math_clock') {
+      const hr = randInt(1, 12);
+      const isHalf = Math.random() > 0.5;
+      const ans = isHalf ? `${hr} 點半` : `${hr} 點鐘`;
+      const otherHr = hr === 12 ? 1 : hr + 1;
+      const prevHr = hr === 1 ? 12 : hr - 1;
+      return {
+        type: 'mcq', subjectTag: 'math',
+        prompt: "看一看時鐘，現在是幾點？",
+        speak: "看一看時鐘，現在是幾點？",
+        visualHTML: makeClockSvg(hr, isHalf),
+        options: shuffle([ans, isHalf ? `${hr} 點鐘` : `${hr} 點半`, `${otherHr} 點鐘`, `${prevHr} 點半`]),
+        ans
+      };
+    }
+
+    if (mode === 'math_compare') {
+      const a = randInt(1, 40), b = randInt(1, 40);
+      const ans = a > b ? "＞（大於）" : (a < b ? "＜（小於）" : "＝（等於）");
+      return {
+        type: 'mcq', subjectTag: 'math',
+        prompt: `比大小： ${a} （　） ${b}，中間應該填什麼符號？`,
+        speak: `比大小，${a}和${b}，中間應該填大於、小於還是等於？`,
+        options: ["＞（大於）", "＜（小於）", "＝（等於）"], ans
+      };
+    }
+
+    if (mode === 'math_missing') {
+      const a = randInt(2, 10), b = randInt(2, 10), total = a + b;
+      const opts = new Set([b, b + 1, Math.max(1, b - 1), b + 2]);
+      while (opts.size < 4) opts.add(b + opts.size + 1);
+      return {
+        type: 'mcq', subjectTag: 'math',
+        prompt: `填缺數： ${a} ＋ （　） ＝ ${total}，括號裡是多少？`,
+        speak: `${a}加多少等於${total}？`,
+        options: shuffle(Array.from(opts).map(String)), ans: String(b)
+      };
+    }
+
+    if (mode === 'math_story') {
+      const items = [{n:"蘋果",e:"🍎"},{n:"糖果",e:"🍬"},{n:"鉛筆",e:"✏️"},{n:"蛋糕",e:"🍰"}];
+      const it = items[randInt(0, items.length - 1)];
+      const a = randInt(5, 14), b = randInt(2, a - 1);
+      const isAdd = Math.random() > 0.5;
+      const ans = isAdd ? a + b : a - b;
+      const prompt = isAdd
+        ? `原來有 ${a} 個${it.n}，朋友又給了 ${b} 個，現在一共有幾個？`
+        : `原來有 ${a} 個${it.n}，吃掉了 ${b} 個，還剩下幾個？`;
+      const opts = new Set([ans, ans + 1, Math.max(0, ans - 1), ans + 2]);
+      while (opts.size < 4) opts.add(ans + opts.size + 1);
+      return {
+        type: 'mcq', subjectTag: 'math',
+        prompt, speak: prompt,
+        visualHTML: `<div style="font-size:3.2rem;">${it.e}</div>`,
+        options: shuffle(Array.from(opts).map(String)), ans: String(ans)
+      };
+    }
+
+    if (mode === 'math_lineup') {
+      const pool = [
+        {e:"🐶",n:"小狗"},{e:"🐱",n:"小貓"},{e:"🐰",n:"兔子"},{e:"🐻",n:"小熊"},
+        {e:"🐼",n:"熊貓"},{e:"🦊",n:"狐狸"},{e:"🐸",n:"青蛙"},{e:"🦁",n:"獅子"}
+      ];
+      const shuffled = shuffle(pool).slice(0, 6);
+      const qType = randInt(0, 2);
+      if (qType === 0) {
+        const fromLeft = Math.random() > 0.5;
+        const idx = randInt(0, 5);
+        const dirText = fromLeft ? "左邊" : "右邊";
+        const nth = fromLeft ? idx + 1 : 6 - idx;
+        return {
+          type: 'lineup', subjectTag: 'math',
+          prompt: `從「${dirText}」數起，第 ${nth} 隻是哪一隻動物？（請直接點選動物）`,
+          speak: `從${dirText}數起，第${nth}隻是哪一隻動物？`,
+          lineup: shuffled, ansIndex: idx, ans: `${shuffled[idx].e} ${shuffled[idx].n}`
+        };
+      } else if (qType === 1) {
+        const targetIdx = randInt(1, 4);
+        const askFront = Math.random() > 0.5;
+        const ansIdx = askFront ? targetIdx - 1 : targetIdx + 1;
+        const rel = askFront ? "前面（左邊）" : "後面（右邊）";
+        return {
+          type: 'lineup', subjectTag: 'math',
+          prompt: `排在「${shuffled[targetIdx].n}」${rel}緊鄰的是誰？（請點選動物）`,
+          speak: `排在${shuffled[targetIdx].n}${askFront ? '前面' : '後面'}的是誰？`,
+          lineup: shuffled, ansIndex: ansIdx, ans: `${shuffled[ansIdx].e} ${shuffled[ansIdx].n}`
+        };
+      } else {
+        const targetIdx = randInt(1, 4);
+        return {
+          type: 'mcq', subjectTag: 'math',
+          prompt: `排在「${shuffled[targetIdx].n}」前面（左邊）的一共有幾隻動物？`,
+          speak: `排在${shuffled[targetIdx].n}前面的一共有幾隻動物？`,
+          visualHTML: `<div style="font-size:2rem;letter-spacing:6px;">⬅️ 前面 | ${shuffled.map(x => x.e).join(' ')}</div>`,
+          options: shuffle([String(targetIdx), String(targetIdx + 1), String(Math.max(0, targetIdx - 1)), String(6 - targetIdx)]),
+          ans: String(targetIdx)
+        };
+      }
+    }
+
+    if (mode === 'math_shape') {
+      const shapes = [
+        { name:"三角形", svg:`<polygon points="50,10 90,85 10,85" fill="#FF6B6B" transform="rotate(${randInt(-20,20)} 50 50)"/>` },
+        { name:"圓形", svg:`<circle cx="50" cy="50" r="38" fill="#4ECDC4"/>` },
+        { name:"正方形", svg:`<rect x="18" y="18" width="64" height="64" fill="#FFE66D" stroke="#D69E2E" stroke-width="3"/>` },
+        { name:"長方形", svg:`<rect x="10" y="26" width="80" height="48" fill="#63B3ED"/>` }
+      ];
+      const target = shapes[randInt(0, shapes.length - 1)];
+      return {
+        type: 'mcq', subjectTag: 'math',
+        prompt: "看一看下方的圖形，它是什麼形狀？",
+        speak: "看一看下方的圖形，它是什麼形狀？",
+        visualHTML: `<svg width="110" height="110" viewBox="0 0 100 100">${target.svg}</svg>`,
+        options: shuffle(["三角形","圓形","正方形","長方形"]), ans: target.name
+      };
+    }
+
+    if (mode === 'math_coins') {
+      const price = randInt(12, 48);
+      return {
+        type: 'coins', subjectTag: 'math',
+        prompt: `買一顆魔法糖果需要 ${price} 元，請點擊下方硬幣湊出剛好的金額！`,
+        speak: `買一顆魔法糖果需要${price}元，請點擊下方硬幣湊出剛好的金額！`,
+        targetAmount: price, ans: `${price} 元`
+      };
+    }
+
+    const a = randInt(4, 15), b = randInt(2, 9);
+    const isAdd = Math.random() > 0.4;
+    const ans = isAdd ? a + b : Math.max(a, b) - Math.min(a, b);
+    const left = isAdd ? a : Math.max(a, b);
+    const right = isAdd ? b : Math.min(a, b);
+    const op = isAdd ? "＋" : "－";
+    const opts = new Set([ans, ans + 1, Math.max(0, ans - 1), ans + 2]);
+    while (opts.size < 4) opts.add(ans + opts.size + 1);
+    return {
+      type: 'mcq', subjectTag: 'math',
+      prompt: `算一算： ${left} ${op} ${right} ＝ ？`,
+      speak: `${left}${isAdd ? '加' : '減'}${right}等於多少？`,
+      options: shuffle(Array.from(opts).map(String)), ans: String(ans)
+    };
+  }
+
+  if (grade === 'mid') {
+    const mode = randInt(1, 3);
+    if (mode === 1) {
+      const a = randInt(2, 9), b = randInt(2, 9), ans = a * b;
+      const opts = new Set([ans, ans + a, Math.max(1, ans - b), ans + 2]);
+      while (opts.size < 4) opts.add(ans + opts.size + 3);
+      return {
+        type: 'mcq', subjectTag: 'math',
+        prompt: `九九乘法大挑戰： ${a} × ${b} ＝ ？`,
+        speak: `${a}乘以${b}等於多少？`,
+        options: shuffle(Array.from(opts).map(String)), ans: String(ans)
+      };
+    }
+    if (mode === 2) {
+      const b = randInt(2, 9), ans = randInt(2, 9), a = b * ans;
+      const opts = new Set([ans, ans + 1, Math.max(1, ans - 1), ans + 2]);
+      while (opts.size < 4) opts.add(ans + opts.size + 1);
+      return {
+        type: 'mcq', subjectTag: 'math',
+        prompt: `除法算算看： ${a} ÷ ${b} ＝ ？`,
+        speak: `${a}除以${b}等於多少？`,
+        options: shuffle(Array.from(opts).map(String)), ans: String(ans)
+      };
+    }
+    const w = randInt(4, 15), h = randInt(3, 12), ans = (w + h) * 2;
+    const opts = new Set([ans, w + h, w * h, ans + 2]);
+    while (opts.size < 4) opts.add(ans + opts.size + 4);
+    return {
+      type: 'mcq', subjectTag: 'math',
+      prompt: `長方形長 ${w} 公分、寬 ${h} 公分，周長是幾公分？`,
+      speak: `長方形長${w}公分、寬${h}公分，周長是幾公分？`,
+      options: shuffle(Array.from(opts).map(n => `${n} 公分`)), ans: `${ans} 公分`
+    };
+  }
+
+  const mode = randInt(1, 2);
+  if (mode === 1) {
+    const b = randInt(2, 8), c = randInt(2, 8), a = randInt(12, 35);
+    const ans = a + b * c;
+    const opts = new Set([ans, (a + b) * c, Math.max(1, ans - b), ans + 5]);
+    while (opts.size < 4) opts.add(ans + opts.size + 2);
+    return {
+      type: 'mcq', subjectTag: 'math',
+      prompt: `先乘除後加減： ${a} ＋ ${b} × ${c} ＝ ？`,
+      speak: `${a}加${b}乘以${c}等於多少？`,
+      options: shuffle(Array.from(opts).map(String)), ans: String(ans)
+    };
+  }
+  const denom = [4, 5, 6, 8, 10][randInt(0, 4)];
+  const n1 = randInt(1, denom - 2), n2 = randInt(1, denom - n1);
+  const ans = `${n1 + n2}/${denom}`;
+  const opts = new Set([ans, `${Math.min(denom, n1 + n2 + 1)}/${denom}`, `${Math.max(1, n1 + n2 - 1)}/${denom}`, `${n1 + n2}/${denom * 2}`]);
+  return {
+    type: 'mcq', subjectTag: 'math',
+    prompt: `分數加法： ${n1}/${denom} ＋ ${n2}/${denom} ＝ ？`,
+    speak: `${denom}分之${n1}加${denom}分之${n2}等於多少？`,
+    options: shuffle(Array.from(opts)), ans
+  };
+}
+
+// ==================== 3. STATE & STORAGE ====================
+const PETS = [
+  { id: 'dog', emoji: '🐶', name: '旺旺小狗', rarity: '普通' },
+  { id: 'cat', emoji: '🐱', name: '喵喵波斯', rarity: '普通' },
+  { id: 'rabbit', emoji: '🐰', name: '跳跳雪兔', rarity: '普通' },
+  { id: 'panda', emoji: '🐼', name: '竹林熊貓', rarity: '稀有' },
+  { id: 'fox', emoji: '🦊', name: '聰明赤狐', rarity: '稀有' },
+  { id: 'lion', emoji: '🦁', name: '勇氣小獅', rarity: '稀有' },
+  { id: 'unicorn', emoji: '🦄', name: '彩虹獨角獸', rarity: '傳說' },
+  { id: 'dragon', emoji: '🐉', name: '智慧神龍', rarity: '傳說' }
+];
+
+function getTodayStr() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+
+function createDefaultProfile(id, name, avatar, grade = 'low') {
+  return {
+    id, name, avatar, grade,
+    coins: 60, stars: 0, streak: 0,
+    pets: ['dog'], activePet: 'dog',
+    dailyLog: {}, mistakes: [], customWords: [],
+    rewards: [
+      { id: 'r1', title: '看卡通 / 玩平板 20 分鐘', cost: 20 },
+      { id: 'r2', title: '週末露營烤棉花糖一串', cost: 35 },
+      { id: 'r3', title: '去書店挑一本喜歡的故事書', cost: 60 }
+    ]
+  };
+}
+
+let appState = {
+  activeProfileId: 'local_p1',
+  bopomofo: true,
+  timerEnabled: false,
+  cloudSyncUrl: DEFAULT_CLOUD_SYNC_URL,
+  cloudAuth: null,
+  localProfiles: {
+    local_p1: createDefaultProfile('local_p1', '妹妹 (小一)', '👧', 'low')
+  },
+  cloudProfileData: null
+};
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem('kids_learning_v33_state');
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && parsed.localProfiles) appState = parsed;
+    }
+    if (!appState.cloudSyncUrl) appState.cloudSyncUrl = DEFAULT_CLOUD_SYNC_URL;
+  } catch (e) {}
+}
+
+function saveState() {
+  try { localStorage.setItem('kids_learning_v33_state', JSON.stringify(appState)); } catch (e) {}
+}
+
+function isCloudLoggedIn() {
+  return !!(appState.cloudAuth && appState.cloudAuth.accountId && appState.cloudProfileData);
+}
+
+function getProfile() {
+  if (isCloudLoggedIn()) return appState.cloudProfileData;
+  return appState.localProfiles[appState.activeProfileId] || Object.values(appState.localProfiles)[0];
+}
+
+function getTodayStats() {
+  const p = getProfile();
+  const today = getTodayStr();
+  if (!p.dailyLog[today]) {
+    p.dailyLog[today] = { total: 0, correct: 0, zh: 0, math: 0, en: 0, trophyClaimed: false };
+  }
+  return p.dailyLog[today];
+}
+
+// ==================== 4. UI RENDERING & CLOUD AUTH ====================
+function updateHeaderUI() {
+  const p = getProfile();
+  const todayStats = getTodayStats();
+  const loggedIn = isCloudLoggedIn();
+
+  document.getElementById('active-avatar').textContent = p.avatar;
+  document.getElementById('active-name').textContent = loggedIn ? appState.cloudAuth.accountId : p.name;
+
+  const pill = document.getElementById('profile-pill');
+  const badge = document.getElementById('sync-status-badge');
+  if (loggedIn) {
+    pill.classList.add('cloud-logged-in');
+    badge.className = 'sync-badge cloud';
+    badge.textContent = '☁️ 雲端已登入';
+  } else {
+    pill.classList.remove('cloud-logged-in');
+    badge.className = 'sync-badge local';
+    badge.textContent = '📱 本機紀錄';
+  }
+
+  document.getElementById('stat-coins').textContent = p.coins;
+  document.getElementById('stat-stars').textContent = p.stars;
+  document.getElementById('stat-streak').textContent = p.streak;
+
+  const count = Math.min(15, todayStats.total);
+  document.getElementById('daily-count').textContent = todayStats.total;
+  document.getElementById('daily-progress-fill').style.width = `${(count / 15) * 100}%`;
+  if (todayStats.trophyClaimed) {
+    document.getElementById('daily-subtext').innerHTML = "🎉 <b>今日榮譽大獎盃已領取！</b> 繼續挑戰賺更多金幣吧！";
+  }
+
+  const petObj = PETS.find(x => x.id === p.activePet) || PETS[0];
+  document.getElementById('buddy-avatar').textContent = petObj.emoji;
+  document.getElementById('buddy-name').textContent = petObj.name;
+
+  document.querySelectorAll('.grade-tab').forEach(el => {
+    el.classList.toggle('active', el.dataset.grade === p.grade);
+  });
+
+  document.body.classList.toggle('hide-bopomofo', !appState.bopomofo);
+  document.getElementById('btn-bopomofo').classList.toggle('active', appState.bopomofo);
+  document.getElementById('btn-timer-mode').textContent = appState.timerEnabled ? '⏱️ 整輪限時' : '🌿 無壓力計時';
+}
+
+function openAccountModal() { renderAccountModalUI(); openModal('account-modal'); }
+
+function renderAccountModalUI() {
+  const statusBox = document.getElementById('cloud-account-status');
+  const logoutBtn = document.getElementById('btn-cloud-logout');
+  if (isCloudLoggedIn()) {
+    statusBox.innerHTML = `✅ 目前已登入雲端帳號：<b>${appState.cloudAuth.accountId}</b><br><small style="color:#22543D;">所有闖關成績、金幣、星星與扭蛋圖鑑都會自動儲存在雲端！</small>`;
+    logoutBtn.style.display = 'inline-flex';
+  } else {
+    statusBox.innerHTML = `📱 目前狀態：<b>未登入（純本機儲存模式）</b><br><small style="color:#718096;">您目前的所有遊玩紀錄都自動保存在這台裝置中。</small>`;
+    logoutBtn.style.display = 'none';
+  }
+
+  const list = document.getElementById('profile-list');
+  list.innerHTML = Object.values(appState.localProfiles).map(pr => {
+    const active = !isCloudLoggedIn() && pr.id === appState.activeProfileId;
+    return `
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:12px;background:white;border:2px solid ${active?'#FF6B6B':'#E2E8F0'};cursor:pointer;" onclick="switchLocalProfile('${pr.id}')">
+        <div style="font-weight:900;">${pr.avatar} ${pr.name} ${active?'<span style="color:#E53E3E;font-size:0.8rem;">(使用中)</span>':''}</div>
+        <div>🪙 ${pr.coins} ｜ ⭐ ${pr.stars}</div>
+      </div>
+    `;
+  }).join('');
+}
+
+function loginCloudAccount() {
+  if (!appState.cloudSyncUrl) { alert("⚠️ 尚未綁定雲端資料庫網址！"); return; }
+  const accountId = document.getElementById('login-account-id').value.trim();
+  const pin = document.getElementById('login-account-pin').value.trim();
+  if (!accountId || !pin) { alert("請輸入「玩家代號」與「4 位數密碼」！"); return; }
+
+  const queryUrl = `${appState.cloudSyncUrl}?accountId=${encodeURIComponent(accountId)}&pin=${encodeURIComponent(pin)}`;
+  fetch(queryUrl)
+    .then(res => res.json())
+    .then(data => {
+      if (data.status === 'wrong_pin') { alert("❌ 密碼不正確喔！請確認這組玩家代號的密碼。"); return; }
+      if (data.status === 'found' && data.saveData) {
+        const loadedProfile = JSON.parse(data.saveData);
+        appState.cloudAuth = { accountId, pin };
+        appState.cloudProfileData = loadedProfile;
+        saveState(); updateHeaderUI(); renderAccountModalUI();
+        alert(`✅ 歡迎回來，${accountId}！已自動從雲端載入你的最新進度！`);
+        closeModal('account-modal');
+      } else {
+        const newCloudProfile = createDefaultProfile(accountId, accountId, '👧', 'low');
+        appState.cloudAuth = { accountId, pin };
+        appState.cloudProfileData = newCloudProfile;
+        saveState(); syncToGoogleCloud(true); updateHeaderUI(); renderAccountModalUI();
+        alert(`🎉 已為「${accountId}」建立全新雲端帳號！`);
+        closeModal('account-modal');
+      }
+    })
+    .catch(() => alert("⚠️ 無法連線到雲端資料庫，請確認網路連線。"));
+}
+
+function logoutCloudAccount() {
+  SFX.click();
+  appState.cloudAuth = null; appState.cloudProfileData = null;
+  saveState(); updateHeaderUI(); renderAccountModalUI();
+}
+function switchLocalProfile(id) {
+  SFX.click();
+  appState.cloudAuth = null; appState.cloudProfileData = null;
+  appState.activeProfileId = id;
+  saveState(); updateHeaderUI(); closeModal('account-modal');
+}
+function addLocalProfile() {
+  const name = document.getElementById('new-profile-name').value.trim();
+  const avatar = document.getElementById('new-profile-avatar').value;
+  if (!name) return;
+  const id = 'local_' + Date.now();
+  appState.localProfiles[id] = createDefaultProfile(id, name, avatar, 'low');
+  appState.cloudAuth = null; appState.cloudProfileData = null;
+  appState.activeProfileId = id;
+  saveState(); updateHeaderUI(); closeModal('account-modal');
+}
+function toggleBopomofo() { SFX.click(); appState.bopomofo = !appState.bopomofo; saveState(); updateHeaderUI(); }
+function toggleTimerMode() { SFX.click(); appState.timerEnabled = !appState.timerEnabled; saveState(); updateHeaderUI(); }
+function setGrade(grade) { SFX.click(); getProfile().grade = grade; saveState(); updateHeaderUI(); }
+function openModal(id) { SFX.click(); document.getElementById(id).classList.add('active'); }
+function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+
+function buddyCheer() {
+  SFX.click();
+  const w = document.getElementById('buddy-widget');
+  w.classList.add('cheer');
+  const lines = ["加油！你最棒了！", "仔細看題目，一定會答對！", "再答對幾題就能轉扭蛋囉！"];
+  const msg = lines[randInt(0, lines.length - 1)];
+  document.getElementById('buddy-msg').textContent = msg;
+  speakText(msg, 'zh-TW', 1.0);
+  setTimeout(() => w.classList.remove('cheer'), 1500);
+}
+
+// ==================== 5. GAMEPLAY LOOP (整輪總時間 + 防重複洗牌) ====================
+let currentSession = {
+  subject: 'zh', round: 1, maxRounds: 5, correctCount: 0,
+  currentQ: null, roundTimerInterval: null, roundStartMs: 0,
+  roundElapsedSec: 0, roundMaxSec: 120, usedPrompts: new Set(),
+  records: [], locked: false, coinSum: 0, filledLetters: []
+};
+
+function startSubject(subj) {
+  SFX.click();
+  const p = getProfile();
+  currentSession.subject = subj;
+  currentSession.round = 1;
+  currentSession.correctCount = 0;
+  currentSession.usedPrompts = new Set();
+  currentSession.records = [];
+  currentSession.roundStartMs = Date.now();
+  currentSession.roundElapsedSec = 0;
+  currentSession.roundMaxSec = p.grade === 'low' ? 120 : (p.grade === 'mid' ? 95 : 80);
+
+  document.getElementById('screen-home').classList.remove('active');
+  document.getElementById('screen-play').classList.add('active');
+  startRoundTimer();
+  loadNextQuestion();
+}
+
+function startRoundTimer() {
+  clearInterval(currentSession.roundTimerInterval);
+  const el = document.getElementById('round-timer-display');
+  const update = () => {
+    const sec = Math.max(0, Math.floor((Date.now() - currentSession.roundStartMs) / 1000));
+    currentSession.roundElapsedSec = sec;
+    if (appState.timerEnabled) {
+      const left = Math.max(0, currentSession.roundMaxSec - sec);
+      el.textContent = `⏱️ 整輪剩餘 ${left} 秒（已用 ${sec} 秒）`;
+      if (left <= 0) {
+        clearInterval(currentSession.roundTimerInterval);
+        showRoundSummary();
+      }
+    } else {
+      el.textContent = `⏱️ 整輪已用 ${sec} 秒`;
+    }
+  };
+  update();
+  currentSession.roundTimerInterval = setInterval(update, 500);
+}
+
+function exitGame() {
+  SFX.click();
+  clearInterval(currentSession.roundTimerInterval);
+  goHome();
+}
+function goHome() {
+  document.getElementById('screen-play').classList.remove('active');
+  document.getElementById('screen-home').classList.add('active');
+  updateHeaderUI();
+}
+function playAgain() { startSubject(currentSession.subject); }
+
+function buildQuestionForSession() {
+  const p = getProfile();
+  const subj = currentSession.subject;
+
+  if (subj === 'custom' && p.customWords.length > 0) {
+    return makeEnglishBlankQuestion(p.customWords[randInt(0, p.customWords.length - 1)]);
+  }
+  if (subj === 'mistakes' && p.mistakes.length > 0) {
+    return { ...p.mistakes[randInt(0, p.mistakes.length - 1)], fromMistake: true };
+  }
+  if (subj === 'math_lineup' || subj === 'math_shape' || subj === 'math_clock') {
+    return generateMathQuestion('low', subj);
+  }
+  if (subj === 'en_blank') {
+    const unused = EN_VOCAB_BANK.filter(x => !currentSession.usedPrompts.has(x.word));
+    const pool = unused.length ? unused : EN_VOCAB_BANK;
+    const item = pool[randInt(0, pool.length - 1)];
+    currentSession.usedPrompts.add(item.word);
+    return makeEnglishBlankQuestion(item);
+  }
+  if (subj === 'zh') return generateChineseQuestion(p.grade);
+  if (subj === 'math') return generateMathQuestion(p.grade);
+
+  if (subj === 'en') {
+    if (p.grade === 'low') {
+      const r = Math.random();
+      if (r < 0.33) {
+        const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+        const ch = letters[randInt(0, 25)];
+        const askLower = Math.random() > 0.5;
+        const ans = askLower ? ch.toLowerCase() : ch;
+        const distractors = shuffle(letters.split('').filter(c => c !== ch)).slice(0, 3).map(c => askLower ? c.toLowerCase() : c);
+        return {
+          type: 'mcq', subjectTag: 'en',
+          prompt: askLower ? `大寫字母「${ch}」的小寫是哪一個？` : `小寫字母「${ch.toLowerCase()}」的大寫是哪一個？`,
+          speakEn: ch,
+          options: shuffle([ans, ...distractors]), ans
+        };
+      } else if (r < 0.66) {
+        const unused = EN_VOCAB_BANK.filter(x => !currentSession.usedPrompts.has("enmcq_" + x.word));
+        const pool = unused.length ? unused : EN_VOCAB_BANK;
+        const item = pool[randInt(0, pool.length - 1)];
+        currentSession.usedPrompts.add("enmcq_" + item.word);
+        const distractors = shuffle(EN_VOCAB_BANK.filter(x => x.word !== item.word)).slice(0, 3).map(x => x.word);
+        return {
+          type: 'mcq', subjectTag: 'en',
+          prompt: `聽發音選單字：「${item.zh}」的英文是哪一個？`,
+          visualHTML: `<div style="font-size:3.8rem;">${item.emoji}</div>`,
+          speakEn: item.word,
+          options: shuffle([item.word, ...distractors]), ans: item.word
+        };
+      }
+    }
+    if (p.grade === 'high' && Math.random() > 0.4) {
+      const s = EN_HIGH_SENTENCES[randInt(0, EN_HIGH_SENTENCES.length - 1)];
+      return {
+        type: 'sentence', subjectTag: 'en',
+        prompt: `請排成正確的英文句子：「${s.zh}」`,
+        speakEn: s.words.join(' '), words: s.words, ans: s.words.join(' ')
+      };
+    }
+    const poolAll = [...EN_VOCAB_BANK, ...p.customWords];
+    const unused = poolAll.filter(x => !currentSession.usedPrompts.has(x.word));
+    const pool = unused.length ? unused : poolAll;
+    const item = pool[randInt(0, pool.length - 1)];
+    currentSession.usedPrompts.add(item.word);
+    return makeEnglishBlankQuestion(item);
+  }
+  return generateMathQuestion('low');
+}
+
+function makeEnglishBlankQuestion(item) {
+  const word = item.word.toLowerCase();
+  let blanks = item.blanks;
+  if (!blanks || blanks.length === 0) {
+    blanks = [];
+    for (let i = 1; i < word.length; i += 2) {
+      if (blanks.length < 3) blanks.push(i);
+    }
+  }
+  return {
+    type: 'en_spelling', subjectTag: 'en',
+    prompt: `聽發音並拼出單字：${item.zh || ''}`,
+    visualHTML: `<div style="font-size:3.8rem;">${item.emoji || '📘'}</div>`,
+    word, blanks, speakEn: word, ans: word
+  };
+}
+
+function loadNextQuestion() {
+  currentSession.locked = false;
+  document.getElementById('round-num').textContent = currentSession.round;
+  document.getElementById('feedback-bar').className = 'feedback-bar';
+
+  const q = buildQuestionForSession();
+  currentSession.currentQ = q;
+
+  document.getElementById('q-prompt').innerHTML = renderVerticalZhuyin(q.prompt, q.hideZy || []);
+  const vStage = document.getElementById('visual-stage');
+  if (q.visualHTML) {
+    vStage.style.display = 'flex';
+    vStage.innerHTML = q.visualHTML;
+  } else {
+    vStage.style.display = 'none';
+  }
+
+  document.getElementById('btn-speak-slow').style.display = q.speakEn ? 'inline-flex' : 'none';
+
+  const area = document.getElementById('answer-area');
+  area.innerHTML = '';
+
+  if (q.type === 'mcq') {
+    const grid = document.createElement('div');
+    grid.className = 'options-grid';
+    q.options.forEach(opt => {
+      const btn = document.createElement('button');
+      btn.className = 'option-btn';
+      btn.dataset.value = opt;
+      btn.innerHTML = renderVerticalZhuyin(opt);
+      btn.onclick = () => checkMCQ(btn, opt);
+      grid.appendChild(btn);
+    });
+    area.appendChild(grid);
+  } else if (q.type === 'lineup') {
+    vStage.style.display = 'flex';
+    vStage.innerHTML = `<div style="width:100%;font-size:0.9rem;color:#718096;font-weight:700;">⬅️ 左邊（前面） ━━━━━━━━━━ 右邊（後面） ➡️</div>`;
+    q.lineup.forEach((animal, idx) => {
+      const card = document.createElement('div');
+      card.className = 'lineup-item';
+      card.dataset.idx = idx;
+      card.innerHTML = `<span class="lineup-emoji">${animal.e}</span><span style="font-size:0.85rem;font-weight:800;">${renderVerticalZhuyin(animal.n)}</span>`;
+      card.onclick = () => checkLineup(card, idx);
+      vStage.appendChild(card);
+    });
+  } else if (q.type === 'coins') {
+    currentSession.coinSum = 0;
+    area.innerHTML = `
+      <div style="font-size:1.3rem;font-weight:900;margin:8px 0;">目前錢包金額：<span id="coin-sum-display" style="color:#D69E2E;font-size:1.7rem;">0</span> 元</div>
+      <div class="coin-tray">
+        <button class="coin-btn" onclick="addCoin(10)">10元</button>
+        <button class="coin-btn silver" onclick="addCoin(5)">5元</button>
+        <button class="coin-btn bronze" onclick="addCoin(1)">1元</button>
+      </div>
+      <div style="display:flex;gap:10px;justify-content:center;margin-top:14px;">
+        <button class="icon-btn" onclick="resetCoins()">🔄 重算</button>
+        <button class="btn-primary" onclick="checkCoins()">💰 結帳付款</button>
+      </div>
+    `;
+  } else if (q.type === 'en_spelling') {
+    currentSession.filledLetters = [];
+    renderSpellingUI();
+  } else if (q.type === 'sentence') {
+    currentSession.filledLetters = [];
+    renderSentenceUI();
+  }
+
+  setTimeout(() => speakCurrentQuestion(), 250);
+}
+
+function speakCurrentQuestion() {
+  const q = currentSession.currentQ;
+  if (!q) return;
+  if (q.speakEn) speakText(q.speakEn, 'en-US', 0.85);
+  else if (q.speak) speakText(q.speak, 'zh-TW', 0.95);
+}
+function speakSlowWord() {
+  const q = currentSession.currentQ;
+  if (q && q.word) speakText(`${q.word.split('').join(' - ')} ... ${q.word}`, 'en-US', 0.72);
+}
+
+function checkMCQ(btn, chosen) {
+  if (currentSession.locked) return;
+  const q = currentSession.currentQ;
+  if (chosen === q.ans) {
+    btn.classList.add('correct');
+    handleCorrectAnswer(btn, chosen);
+  } else {
+    btn.classList.add('wrong');
+    document.querySelectorAll('.option-btn').forEach(b => {
+      if (b.dataset.value === q.ans) b.classList.add('correct');
+    });
+    handleWrongAnswer(`差一點點！正確答案是「${q.ans}」`, chosen);
+  }
+}
+
+function checkLineup(card, idx) {
+  if (currentSession.locked) return;
+  const q = currentSession.currentQ;
+  const chosenAnimal = `${q.lineup[idx].e} ${q.lineup[idx].n}`;
+  if (idx === q.ansIndex) {
+    card.classList.add('correct');
+    handleCorrectAnswer(card, chosenAnimal);
+  } else {
+    card.classList.add('wrong');
+    document.querySelectorAll('.lineup-item').forEach(c => {
+      if (Number(c.dataset.idx) === q.ansIndex) c.classList.add('correct');
+    });
+    const rightAnimal = q.lineup[q.ansIndex];
+    handleWrongAnswer(`再數數看喔！正確答案是「${rightAnimal.e} ${rightAnimal.n}」`, chosenAnimal);
+  }
+}
+
+function addCoin(val) {
+  if (currentSession.locked) return;
+  SFX.click();
+  currentSession.coinSum += val;
+  document.getElementById('coin-sum-display').textContent = currentSession.coinSum;
+}
+function resetCoins() {
+  SFX.click();
+  currentSession.coinSum = 0;
+  document.getElementById('coin-sum-display').textContent = 0;
+}
+function checkCoins() {
+  if (currentSession.locked) return;
+  const target = currentSession.currentQ.targetAmount;
+  if (currentSession.coinSum === target) {
+    handleCorrectAnswer(document.getElementById('coin-sum-display'), `${currentSession.coinSum} 元`);
+  } else {
+    handleWrongAnswer(`金額不對喔！你付了 ${currentSession.coinSum} 元，應該是 ${target} 元！`, `${currentSession.coinSum} 元`);
+  }
+}
+
+function renderSpellingUI() {
+  const q = currentSession.currentQ;
+  const area = document.getElementById('answer-area');
+  let fillPtr = 0;
+  let slotsHTML = '<div class="word-slots">';
+  for (let i = 0; i < q.word.length; i++) {
+    if (q.blanks.includes(i)) {
+      const ch = currentSession.filledLetters[fillPtr] || '_';
+      slotsHTML += `<div class="letter-slot blank">${ch}</div>`;
+      fillPtr++;
+    } else {
+      slotsHTML += `<div class="letter-slot">${q.word[i]}</div>`;
+    }
+  }
+  slotsHTML += '</div>';
+
+  const needed = q.blanks.map(idx => q.word[idx]);
+  const distractors = ['a','e','i','o','u','r','s','t','l','p','c','k'].filter(c => !needed.includes(c)).slice(0, 4);
+  if (!q.candidateKeys) q.candidateKeys = shuffle([...needed, ...distractors]);
+
+  let keysHTML = '<div class="candy-keyboard">';
+  q.candidateKeys.forEach(ch => {
+    keysHTML += `<button class="key-btn" onclick="pressCandyKey('${ch}')">${ch}</button>`;
+  });
+  keysHTML += `<button class="key-btn clear" onclick="backspaceCandyKey()">⌫</button></div>`;
+  area.innerHTML = slotsHTML + keysHTML;
+}
+
+function pressCandyKey(ch) {
+  if (currentSession.locked) return;
+  const q = currentSession.currentQ;
+  if (currentSession.filledLetters.length >= q.blanks.length) return;
+  SFX.click();
+  speakText(ch, 'en-US', 1.1);
+  currentSession.filledLetters.push(ch);
+  renderSpellingUI();
+
+  if (currentSession.filledLetters.length === q.blanks.length) {
+    let ptr = 0, built = '';
+    for (let i = 0; i < q.word.length; i++) {
+      built += q.blanks.includes(i) ? currentSession.filledLetters[ptr++] : q.word[i];
+    }
+    if (built === q.word) {
+      speakText(q.word, 'en-US', 0.9);
+      handleCorrectAnswer(document.querySelector('.word-slots'), built);
+    } else {
+      handleWrongAnswer(`拼錯囉！正確拼法是「${q.word}」`, built);
+    }
+  }
+}
+function backspaceCandyKey() {
+  if (currentSession.locked) return;
+  SFX.click();
+  currentSession.filledLetters.pop();
+  renderSpellingUI();
+}
+
+function renderSentenceUI() {
+  const q = currentSession.currentQ;
+  const area = document.getElementById('answer-area');
+  if (!q.shuffledWords) q.shuffledWords = shuffle(q.words);
+  const builtStr = currentSession.filledLetters.join(' ');
+  let html = `<div style="min-height:48px;background:#EBF8FF;border:2px dashed #4299E1;border-radius:14px;padding:10px;font-size:1.25rem;font-weight:800;margin:10px 0;">${builtStr || '點擊下方單字卡排成句子...'}</div>`;
+  html += `<div class="candy-keyboard">`;
+  q.shuffledWords.forEach(w => {
+    const used = currentSession.filledLetters.includes(w);
+    const safeW = w.replace(/'/g, "\\'");
+    html += `<button class="key-btn" style="font-size:1.05rem;opacity:${used?0.4:1}" onclick="pickSentenceWord('${safeW}')">${w}</button>`;
+  });
+  html += `<button class="key-btn clear" onclick="resetSentenceWords()">🔄 重排</button></div>`;
+  area.innerHTML = html;
+}
+function pickSentenceWord(w) {
+  if (currentSession.locked) return;
+  const q = currentSession.currentQ;
+  if (currentSession.filledLetters.includes(w)) return;
+  SFX.click(); speakText(w, 'en-US', 1.0);
+  currentSession.filledLetters.push(w);
+  renderSentenceUI();
+  if (currentSession.filledLetters.length === q.words.length) {
+    const built = currentSession.filledLetters.join(' ');
+    if (built === q.ans) { speakText(q.ans, 'en-US', 0.9); handleCorrectAnswer(document.getElementById('answer-area'), built); }
+    else handleWrongAnswer(`順序不太對喔！正確是：${q.ans}`, built);
+  }
+}
+function resetSentenceWords() { SFX.click(); currentSession.filledLetters = []; renderSentenceUI(); }
+
+// ==================== 6. REWARDS, WRONG PAUSE & ROUND SUMMARY ====================
+function handleCorrectAnswer(sourceEl, chosen) {
+  currentSession.locked = true;
+  SFX.correct();
+
+  const p = getProfile();
+  const todayStats = getTodayStats();
+  const earnedCoins = 12;
+
+  p.coins += earnedCoins;
+  p.streak += 1;
+  currentSession.correctCount += 1;
+
+  todayStats.total += 1;
+  todayStats.correct += 1;
+  const tag = currentSession.currentQ.subjectTag || currentSession.subject;
+  if (todayStats[tag] !== undefined) todayStats[tag] += 1;
+
+  if (currentSession.currentQ.fromMistake) {
+    p.mistakes = p.mistakes.filter(m => m.prompt !== currentSession.currentQ.prompt);
+  }
+
+  currentSession.records.push({
+    prompt: currentSession.currentQ.prompt,
+    hideZy: currentSession.currentQ.hideZy || [],
+    chosen, ans: currentSession.currentQ.ans, isCorrect: true,
+    speak: currentSession.currentQ.speakEn || currentSession.currentQ.speak || currentSession.currentQ.prompt
+  });
+
+  saveState(); updateHeaderUI();
+
+  const fb = document.getElementById('feedback-bar');
+  fb.className = 'feedback-bar ok';
+  fb.innerHTML = `🎉 太厲害了！獲得 <b>+${earnedCoins} 🪙</b>（連勝 ${p.streak} 題）`;
+
+  document.getElementById('buddy-widget').classList.add('cheer');
+  setTimeout(() => {
+    document.getElementById('buddy-widget').classList.remove('cheer');
+    advanceRound();
+  }, 1150);
+}
+
+function handleWrongAnswer(msg, chosen) {
+  currentSession.locked = true;
+  SFX.wrong();
+
+  const p = getProfile();
+  const todayStats = getTodayStats();
+  p.streak = 0;
+  todayStats.total += 1;
+
+  const q = currentSession.currentQ;
+  if (q && !p.mistakes.some(m => m.prompt === q.prompt)) {
+    p.mistakes.push({
+      type: q.type, subjectTag: q.subjectTag, prompt: q.prompt, hideZy: q.hideZy || [],
+      visualHTML: q.visualHTML, options: q.options, ans: q.ans,
+      word: q.word, blanks: q.blanks, speak: q.speak, speakEn: q.speakEn
+    });
+  }
+
+  currentSession.records.push({
+    prompt: q.prompt, hideZy: q.hideZy || [],
+    chosen: chosen || '未作答', ans: q.ans, isCorrect: false,
+    speak: q.speakEn || q.speak || q.prompt
+  });
+
+  saveState(); updateHeaderUI();
+
+  const fb = document.getElementById('feedback-bar');
+  fb.className = 'feedback-bar err';
+  fb.innerHTML = `
+    <div>💡 ${msg}</div>
+    <button class="btn-primary" style="margin-top:12px;width:100%;" onclick="advanceRound()">我知道了，下一題 ➡️</button>
+  `;
+  speakText(msg.replace(/<[^>]*>/g, ''), 'zh-TW', 0.95);
+}
+
+function advanceRound() {
+  if (currentSession.round >= currentSession.maxRounds) showRoundSummary();
+  else { currentSession.round += 1; loadNextQuestion(); }
+}
+
+function calculateRoundStars(correct, total, elapsedSec, grade) {
+  if (correct <= 0) return 0;
+  const acc = correct / total;
+  const targetSec = grade === 'low' ? 100 : (grade === 'mid' ? 75 : 60);
+  if (acc >= 0.8 && elapsedSec <= targetSec) return 3;
+  if (acc === 1) return 3;
+  if (acc >= 0.6) return 2;
+  return 1;
+}
+
+function showRoundSummary() {
+  clearInterval(currentSession.roundTimerInterval);
+  const totalSec = Math.max(1, Math.floor((Date.now() - currentSession.roundStartMs) / 1000));
+  SFX.fanfare();
+  launchConfetti();
+
+  const p = getProfile();
+  const todayStats = getTodayStats();
+  const earnedStars = calculateRoundStars(currentSession.correctCount, currentSession.maxRounds, totalSec, p.grade);
+  p.stars += earnedStars;
+  saveState(); updateHeaderUI();
+
+  if (earnedStars > 0) flyStarsToBadge(document.getElementById('summary-trophy'), earnedStars);
+
+  document.getElementById('summary-stars-banner').textContent =
+    earnedStars > 0 ? `獲得星星：${'⭐'.repeat(earnedStars)}（+${earnedStars} 顆）` : '再接再厲，下次一定拿到星星！';
+
+  document.getElementById('summary-stats').innerHTML =
+    `本輪答對 <b>${currentSession.correctCount} / ${currentSession.maxRounds}</b> 題 ｜ 總耗時 <b>${totalSec} 秒</b><br>今日累計完成 <b>${todayStats.total}</b> 題`;
+
+  const reviewBox = document.getElementById('summary-review-list');
+  reviewBox.innerHTML = currentSession.records.map((r, i) => {
+    const safeSpeak = String(r.speak || r.prompt).replace(/'/g, "\\'");
+    const qHtml = renderVerticalZhuyin(r.prompt, r.hideZy || []);
+    if (r.isCorrect) {
+      return `
+        <div class="review-card ok">
+          <div><b>${i + 1}.</b> ${qHtml}<br>✅ 你的答案：<b>${renderVerticalZhuyin(r.chosen)}</b></div>
+          <button class="icon-btn" onclick="speakText('${safeSpeak}', 'zh-TW')">🔊</button>
+        </div>
+      `;
+    }
+    return `
+      <div class="review-card err">
+        <div><b>${i + 1}.</b> ${qHtml}<br>❌ 你的答案：${renderVerticalZhuyin(r.chosen)} <b>（正確答案：${renderVerticalZhuyin(r.ans)}）</b></div>
+        <button class="icon-btn" onclick="speakText('${safeSpeak}，正確答案是 ${r.ans}', 'zh-TW')">🔊</button>
+      </div>
+    `;
+  }).join('');
+
+  const trophyBanner = document.getElementById('daily-trophy-unlocked');
+  if (todayStats.total >= 15 && !todayStats.trophyClaimed) {
+    todayStats.trophyClaimed = true;
+    p.coins += 50;
+    saveState(); updateHeaderUI();
+    trophyBanner.style.display = 'block';
+  } else {
+    trophyBanner.style.display = 'none';
+  }
+
+  const hintEl = document.getElementById('sync-save-hint');
+  if (isCloudLoggedIn()) {
+    syncToGoogleCloud(false);
+    hintEl.style.color = '#22543D';
+    hintEl.textContent = `☁️ 已自動同步至雲端帳號：${appState.cloudAuth.accountId}`;
+  } else {
+    hintEl.style.color = '#975A16';
+    hintEl.textContent = '📱 未登入雲端，已自動保存在這台裝置（本機）';
+  }
+  openModal('summary-modal');
+}
+
+function flyStarsToBadge(sourceEl, count) {
+  const target = document.getElementById('star-badge').getBoundingClientRect();
+  const src = sourceEl ? sourceEl.getBoundingClientRect() : { left: window.innerWidth/2, top: window.innerHeight/2 };
+  for (let i = 0; i < count; i++) {
+    const star = document.createElement('div');
+    star.className = 'flying-star';
+    star.textContent = '⭐';
+    star.style.left = (src.left + i * 20) + 'px';
+    star.style.top = src.top + 'px';
+    document.body.appendChild(star);
+    requestAnimationFrame(() => {
+      star.style.left = target.left + 'px';
+      star.style.top = target.top + 'px';
+      star.style.transform = 'scale(0.4)';
+      star.style.opacity = '0.2';
+    });
+    setTimeout(() => { SFX.star(); star.remove(); }, 750 + i * 80);
+  }
+}
+
+// ==================== 7. GACHA, REWARD SHOP, STATS, PARENT TOOLS ====================
+function openGachaModal() { renderPetGrid(); openModal('gacha-modal'); }
+function renderPetGrid() {
+  const p = getProfile();
+  document.getElementById('pet-grid').innerHTML = PETS.map(pet => {
+    const owned = p.pets.includes(pet.id), selected = p.activePet === pet.id;
+    return `
+      <div class="pet-card ${owned ? 'owned' : ''} ${selected ? 'selected' : ''}" onclick="selectPet('${pet.id}')">
+        <div style="font-size:2.4rem;">${owned ? pet.emoji : '❓'}</div>
+        <div style="font-size:0.85rem;font-weight:800;">${owned ? pet.name : '未解鎖'}</div>
+        <div style="font-size:0.72rem;color:#B7791F;">${pet.rarity}</div>
+      </div>
+    `;
+  }).join('');
+}
+function pullGacha() {
+  const p = getProfile();
+  if (p.coins < 50) { alert("金幣還不夠 50 枚喔！再去闖關賺金幣吧！"); return; }
+  p.coins -= 50;
+  const mach = document.getElementById('gacha-machine');
+  mach.style.animation = 'shake 0.5s infinite';
+  SFX.tick();
+  setTimeout(() => {
+    mach.style.animation = '';
+    const won = PETS[randInt(0, PETS.length - 1)];
+    if (!p.pets.includes(won.id)) {
+      p.pets.push(won.id); p.activePet = won.id;
+      mach.textContent = won.emoji; SFX.fanfare(); launchConfetti();
+      speakText(`恭喜抽中超可愛的${won.name}！`, 'zh-TW');
+    } else {
+      p.coins += 20; mach.textContent = won.emoji; SFX.correct();
+      alert(`抽到重複的「${won.name}」，自動轉換為 20 枚金幣退還給你！`);
+    }
+    saveState(); if (isCloudLoggedIn()) syncToGoogleCloud(true);
+    updateHeaderUI(); renderPetGrid();
+  }, 800);
+}
+function selectPet(id) {
+  const p = getProfile();
+  if (!p.pets.includes(id)) return;
+  SFX.click(); p.activePet = id; saveState();
+  if (isCloudLoggedIn()) syncToGoogleCloud(true);
+  updateHeaderUI(); renderPetGrid();
+}
+
+function openRewardShop() {
+  const p = getProfile();
+  document.getElementById('reward-list').innerHTML = p.rewards.map(r => `
+    <div style="display:flex;align-items:center;justify-content:space-between;background:#FFFBEB;border:2px solid #F6E05E;padding:12px 16px;border-radius:16px;">
+      <div>
+        <div style="font-weight:900;font-size:1.05rem;">🎁 ${r.title}</div>
+        <div style="color:#B7791F;font-weight:700;">需要 ${r.cost} ⭐</div>
+      </div>
+      <button class="btn-primary" onclick="redeemReward('${r.id}')">兌換</button>
+    </div>
+  `).join('');
+  openModal('reward-modal');
+}
+function redeemReward(id) {
+  const p = getProfile();
+  const r = p.rewards.find(x => x.id === id);
+  if (!r) return;
+  if (p.stars < r.cost) { alert(`星星還差 ${r.cost - p.stars} 顆喔！繼續加油！`); return; }
+  if (confirm(`確定要花費 ${r.cost} 顆星星兌換「${r.title}」嗎？`)) {
+    p.stars -= r.cost; saveState();
+    if (isCloudLoggedIn()) syncToGoogleCloud(true);
+    updateHeaderUI(); SFX.fanfare(); launchConfetti();
+    alert(`🎉 兌換成功！請把這個畫面拿給爸爸媽媽看：\n\n【兌換獎狀】${p.name} 已成功兌換：${r.title}`);
+    openRewardShop();
+  }
+}
+
+function openStatsModal() { switchStatsTab('day'); openModal('stats-modal'); }
+function switchStatsTab(tab) {
+  ['day', 'week', 'month'].forEach(t => document.getElementById('tab-' + t).classList.toggle('active', t === tab));
+  const p = getProfile(), todayStats = getTodayStats(), box = document.getElementById('stats-content');
+  if (tab === 'day') {
+    const acc = todayStats.total > 0 ? Math.round((todayStats.correct / todayStats.total) * 100) : 0;
+    box.innerHTML = `
+      <div style="background:#F0FFF4;border:2px solid #9AE6B4;border-radius:18px;padding:16px;text-align:center;">
+        <div style="font-size:3rem;">${todayStats.trophyClaimed ? '🏆' : '🌟'}</div>
+        <h3>今日戰果摘要 (${getTodayStr()})</h3>
+        <p style="font-size:1.1rem;">總答題數：<b>${todayStats.total} 題</b> ｜ 正確率：<b>${acc}%</b></p>
+        <div style="display:flex;justify-content:space-around;margin-top:12px;font-weight:800;">
+          <span>🏮 國文：${todayStats.zh || 0} 題</span>
+          <span>🚀 數學：${todayStats.math || 0} 題</span>
+          <span>🦄 英文：${todayStats.en || 0} 題</span>
+        </div>
+      </div>`;
+  } else if (tab === 'week') {
+    let barsHTML = '<div class="week-bars">';
+    for (let i = 6; i >= 0; i--) {
+      const d = new Date(); d.setDate(d.getDate() - i);
+      const key = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+      const val = (p.dailyLog[key] && p.dailyLog[key].total) || 0;
+      barsHTML += `<div class="bar-col"><span style="font-size:0.75rem;font-weight:800;">${val}</span><div class="bar-fill" style="height:${Math.max(6, Math.min(100, val * 5))}px;"></div><span style="font-size:0.75rem;color:#718096;">${d.getMonth()+1}/${d.getDate()}</span></div>`;
+    }
+    barsHTML += '</div>';
+    box.innerHTML = `<p style="text-align:center;font-weight:700;">最近 7 天每日練習題數趨勢</p>${barsHTML}`;
+  } else {
+    const now = new Date(), year = now.getFullYear(), month = now.getMonth();
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    let calHTML = `<div style="font-weight:800;text-align:center;">${year} 年 ${month + 1} 月 學習獎盃打卡月曆</div><div class="calendar-grid">`;
+    for (let day = 1; day <= daysInMonth; day++) {
+      const key = `${year}-${String(month+1).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
+      const log = p.dailyLog[key], stamped = log && log.total > 0;
+      calHTML += `<div class="cal-day ${stamped ? 'stamped' : ''}">${day}<span>${log && log.trophyClaimed ? '🏆' : (stamped ? '⭐' : '')}</span></div>`;
+    }
+    calHTML += '</div>';
+    const topMistakes = p.mistakes.slice(0, 5).map(m => `<li>${m.prompt.replace(/<[^>]*>/g, '')} ➔ <b>${m.ans}</b></li>`).join('');
+    calHTML += `<div style="margin-top:14px;background:#FFF5F5;padding:12px;border-radius:14px;"><b>👾 魔王錯題本 TOP 5：</b><ul style="margin:6px 0;padding-left:20px;">${topMistakes || '<li>太棒了！目前沒有錯題！</li>'}</ul></div>`;
+    box.innerHTML = calHTML;
+  }
+}
+
+function openFocusModal() {
+  const p = getProfile();
+  document.getElementById('custom-count').textContent = p.customWords.length;
+  document.getElementById('mistake-count').textContent = p.mistakes.length;
+  openModal('focus-modal');
+}
+function openParentGate() {
+  const a = randInt(6, 10), b = randInt(4, 8);
+  const ans = prompt(`【家長驗證】請輸入 ${a} × ${b} 的答案以進入設定後台：`);
+  if (ans && parseInt(ans, 10) === a * b) openModal('parent-modal');
+  else if (ans !== null) alert("答案不正確喔！");
+}
+function importCustomWords() {
+  const raw = document.getElementById('bulk-import-input').value.trim();
+  if (!raw) return;
+  const p = getProfile();
+  let added = 0;
+  raw.split(/[,，\n]+/).map(s => s.trim()).filter(Boolean).forEach(tok => {
+    const parts = tok.split(/[=:：]/);
+    const word = parts[0].trim().toLowerCase();
+    const zh = parts[1] ? parts[1].trim() : '本週新單字';
+    if (/^[a-z\s-]+$/.test(word)) { p.customWords.push({ word, zh, emoji: '🌟' }); added++; }
+  });
+  saveState(); if (isCloudLoggedIn()) syncToGoogleCloud(true);
+  alert(`✅ 成功加入 ${added} 個新單字！`);
+  document.getElementById('bulk-import-input').value = '';
+}
+function clearCustomWords() {
+  if (confirm("確定要清空所有自訂題目嗎？")) {
+    getProfile().customWords = []; saveState();
+    if (isCloudLoggedIn()) syncToGoogleCloud(true);
+    alert("已清空自訂題庫！");
+  }
+}
+function addRewardItem() {
+  const title = document.getElementById('new-reward-title').value.trim();
+  const cost = parseInt(document.getElementById('new-reward-cost').value, 10);
+  if (!title || !cost) return;
+  getProfile().rewards.push({ id: 'r' + Date.now(), title, cost });
+  saveState(); if (isCloudLoggedIn()) syncToGoogleCloud(true);
+  document.getElementById('new-reward-title').value = '';
+  document.getElementById('new-reward-cost').value = '';
+  alert("✅ 已新增真實獎勵兌換券！");
+}
+
+// ==================== 8. CONFETTI EFFECT ====================
+function launchConfetti() {
+  const canvas = document.getElementById('confetti-canvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+  const pieces = Array.from({ length: 80 }, () => ({
+    x: Math.random() * canvas.width, y: Math.random() * canvas.height - canvas.height,
+    r: Math.random() * 7 + 4,
+    c: ['#FF6B6B','#4ECDC4','#FFE66D','#A06CD5','#45B7D1'][randInt(0, 4)],
+    vy: Math.random() * 4 + 2, vx: Math.random() * 2 - 1
+  }));
+  let frame = 0;
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    pieces.forEach(p => { p.y += p.vy; p.x += p.vx; ctx.fillStyle = p.c; ctx.fillRect(p.x, p.y, p.r, p.r * 1.4); });
+    if (++frame < 110) requestAnimationFrame(draw);
+    else ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+  draw();
+}
+
+// ==================== 9. GOOGLE SHEETS CLOUD SYNC ====================
+function saveCloudSyncUrl() {
+  const url = document.getElementById('google-sync-url').value.trim();
+  appState.cloudSyncUrl = url || DEFAULT_CLOUD_SYNC_URL;
+  saveState(); alert("✅ 已儲存雲端資料庫網址！");
+}
+function syncToGoogleCloud(isSilentBackup = false) {
+  if (!appState.cloudSyncUrl || !isCloudLoggedIn()) return;
+  const p = getProfile();
+  const payload = {
+    action: isSilentBackup ? 'backup_only' : 'round_complete',
+    accountId: appState.cloudAuth.accountId,
+    pin: appState.cloudAuth.pin,
+    timestamp: new Date().toLocaleString('zh-TW'),
+    profileName: appState.cloudAuth.accountId,
+    grade: p.grade === 'low' ? '低年級' : (p.grade === 'mid' ? '中年級' : '高年級'),
+    subject: currentSession.subject,
+    correct: currentSession.correctCount || 0,
+    total: currentSession.maxRounds || 5,
+    coins: p.coins, stars: p.stars, streak: p.streak,
+    saveData: JSON.stringify(p)
+  };
+  fetch(appState.cloudSyncUrl, {
+    method: 'POST', mode: 'no-cors',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(payload)
+  }).catch(() => {});
+}
+function checkFirstLaunchReminder() {
+  try { if (!localStorage.getItem('kids_learning_v33_welcomed')) openModal('welcome-modal'); } catch (e) {}
+}
+function dismissWelcomeModal() {
+  try { localStorage.setItem('kids_learning_v33_welcomed', '1'); } catch (e) {}
+  closeModal('welcome-modal');
+}
+
+// Boot
+loadState();
+if (appState.cloudSyncUrl) {
+  setTimeout(() => {
+    const el = document.getElementById("google-sync-url");
+    if (el) el.value = appState.cloudSyncUrl;
+  }, 300);
+}
+updateHeaderUI();
+checkFirstLaunchReminder();
+</script>
+</body>
+</html>
