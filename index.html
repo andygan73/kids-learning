@@ -2,13 +2,13 @@
 <html lang="zh-TW">
 <head>
 <meta charset="UTF-8">
-<!-- 學習小幫手主程式版本：v3.9.4 iPhone 選項換行與注音防切邊完美修復版 -->
-<meta name="app-version" content="v3.9.4">
+<!-- 學習小幫手主程式版本：v3.9.6 全年級聽力＋生活應用題＋段考考點出處註解大擴充版 -->
+<meta name="app-version" content="v3.9.6">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>國小全科學習大冒險 v3.9.4 iPhone 選項換行與注音防切邊完美修復版</title>
+<title>國小全科學習大冒險 v3.9.6 全年級聽力＋生活應用題＋段考考點出處註解大擴充版</title>
 <style>
   :root {
     --primary: #FF6B6B;
@@ -977,7 +977,7 @@
   </div>
 
   <div style="display:flex;gap:6px;align-items:center;">
-    <span class="version-tag" id="app-version-badge">v3.9.4</span>
+    <span class="version-tag" id="app-version-badge">v3.9.6</span>
     <button class="icon-btn active" id="btn-sound" onclick="toggleSound()">🔊 聲音開</button>
     <button class="icon-btn active" id="btn-bopomofo" onclick="toggleBopomofo()">ㄅㄆㄇ</button>
     <button class="icon-btn" id="btn-timer-mode" onclick="toggleTimerMode()">🌿 無壓力計時</button>
@@ -1029,19 +1029,19 @@
       <div class="subject-card zh" onclick="startSubject('zh')">
         <span class="subject-emoji">🏮</span>
         <div class="subject-title"><ruby>國文<rt>ㄍㄨㄛˊ ㄨㄣˊ</rt></ruby><ruby>魔法館<rt>ㄇㄛˊ ㄈㄚˇ ㄍㄨㄢˇ</rt></ruby></div>
-        <div class="subject-desc">注音、量詞、相反詞、標點符號、疊字詞、筆畫部首與改錯字</div>
+        <div class="subject-desc">低年級注音量詞、中年級部首修辭、高年級成語詩詞與語病修改</div>
       </div>
 
       <div class="subject-card math" onclick="startSubject('math')">
         <span class="subject-emoji">🚀</span>
         <div class="subject-title"><ruby>數學<rt>ㄕㄨˋ ㄒㄩㄝˊ</rt></ruby><ruby>冒險島<rt>ㄇㄠˋ ㄒㄧㄢˇ ㄉㄠˇ</rt></ruby></div>
-        <div class="subject-desc">排隊、時鐘、硬幣、合與分、找規律、位值、連加減與應用題</div>
+        <div class="subject-desc">低年級時鐘硬幣、中年級乘除周長面積小數、高年級四則分數折扣速率</div>
       </div>
 
       <div class="subject-card en" onclick="startSubject('en')">
         <span class="subject-emoji">🦄</span>
         <div class="subject-title">ABC <ruby>雙語<rt>ㄕㄨㄤ ㄩˇ</rt></ruby><ruby>探險家<rt>ㄊㄢˋ ㄒㄧㄢˇ ㄐㄧㄚ</rt></ruby></div>
-        <div class="subject-desc">自然發音首音、生活對話問答、a/an文法、42個單字拼讀與句子</div>
+        <div class="subject-desc">低年級發音對話、中年級現在式與介系詞、高年級過去式比較級與造句</div>
       </div>
 
       <div class="subject-card focus" onclick="openFocusModal()">
@@ -1084,6 +1084,7 @@
         </button>
       </div>
 
+      <div id="q-source-badge" style="display:none;background:#EDF2F7;color:#2D3748;border:1.5px solid #CBD5E0;border-radius:12px;padding:5px 10px;font-size:0.82rem;font-weight:800;margin-bottom:8px;text-align:left;line-height:1.45;"></div>
       <div class="q-prompt" id="q-prompt">題目載入中...</div>
       <div class="visual-stage" id="visual-stage" style="display:none;"></div>
       <div id="answer-area"></div>
@@ -1282,7 +1283,7 @@
 </div>
 
 <script>
-const APP_VERSION = "v3.9.4";
+const APP_VERSION = "v3.9.6";
 const DEFAULT_CLOUD_SYNC_URL = "https://script.google.com/macros/s/AKfycbwl8YbNAndlO-nYaosGZ-kvWZNAKYkr7XcQHwqj2LkpJkkSbWUuxtaahi9j9p4ycIS7sA/exec";
 
 // ==================== 0. 國字直式注音引擎 ====================
@@ -1897,7 +1898,559 @@ const EN_SCHOOL_EXAM_PACK_LOW = [
   { q:"【國小段考練習】聽到「How old are you?」，是在問什麼？", ans:"你幾歲了", opts:["你幾歲了","你叫什麼名字","你好嗎","這是什麼顏色"], v:"🎂", tip:"How old are you? 是詢問年齡，通常回答 I'm ... years old." }
 ];
 
+
+// ==================== v3.9.5 中高年級（3～6年級）全科豐富題庫與多題型引擎 ====================
+const ZH_BANK_MID_EXTRA = [
+  { prompt:"【國小段考練習】修辭法辨識：「太陽公公露出了笑臉」，這句話用了哪種修辭？", speak:"太陽公公露出了笑臉，這句話用了哪種修辭？", options:["擬人法","排比法","誇飾法","設問法"], ans:"擬人法", tip:"把太陽當作人一樣會「露出笑臉」，是擬人法。" },
+  { prompt:"【國小段考練習】修辭法辨識：「這座山高得快要頂破天了」，這句話用了哪種修辭？", speak:"這座山高得快要頂破天了，這句話用了哪種修辭？", options:["誇飾法","擬人法","頂真法","回文法"], ans:"誇飾法", tip:"「高得頂破天」是超越常理的放大描述，屬於誇飾法。" },
+  { prompt:"【國小段考練習】近義詞配對：「專注」和下面哪一個詞語意思最相近？", speak:"專注和下面哪一個詞語意思最相近？", options:["專心","分心","馬虎","隨便"], ans:"專心", tip:"「專注」與「專心」都表示集中精神做事。" },
+  { prompt:"【國小段考練習】反義詞配對：「謙虛」的相反詞是哪一個？", speak:"謙虛的相反詞是哪一個？", options:["驕傲","客氣","禮貌","勤勞"], ans:"驕傲", tip:"「謙虛」指不自滿，相反詞是「驕傲」。" },
+  { prompt:"【國小段考練習】成語運用：形容人做事非常有恆心、不放棄，可以用哪個成語？", speak:"形容人做事非常有恆心不放棄，可以用哪個成語？", options:["堅持不懈","半途而廢","三心二意","守株待兔"], ans:"堅持不懈", tip:"「堅持不懈」形容努力到底、毫不鬆懈。" },
+  { prompt:"【國小段考練習】成語運用：形容大家意見一致、齊心協力，可以用哪個成語？", speak:"形容大家齊心協力，可以用哪個成語？", options:["同心協力","各自為政","七嘴八舌","自私自利"], ans:"同心協力", tip:"「同心協力」指心往一處想、力往一處使。" },
+  { prompt:"【深度素養題】閱讀理解：「小芸每次寫完作業都會自己檢查一遍，所以很少粗心寫錯。」這段話主要告訴我們什麼？", speak:"小芸每次寫完作業都會自己檢查一遍，這段話告訴我們什麼？", options:["養成檢查習慣能減少粗心錯誤","作業寫越快越好","不用檢查也不會寫錯","只需要寫數學作業"], ans:"養成檢查習慣能減少粗心錯誤", tip:"因果關係明確：「自己檢查」→「很少粗心寫錯」。" },
+  { prompt:"【國小段考練習】字形辨析：「（　）實」與「成（　）」，括號裡依序應該填哪兩個字？", speak:"誠實與成功，依序應該填哪兩個字？", options:["誠、功","成、誠","城、工","程、公"], ans:"誠、功", tip:"言字旁的「誠」實，力字旁的「功」勞。" }
+];
+
+const ZH_BANK_HIGH_EXTRA = [
+  { prompt:"【國小段考練習】修辭法辨識：「讀書好，好讀書，讀好書。」這句話運用了哪種修辭？", speak:"讀書好，好讀書，讀好書，運用了哪種修辭？", options:["回文法","設問法","擬人法","借代法"], ans:"回文法", tip:"把相同詞彙調換順序反覆運用，形成語意循環，是回文法。" },
+  { prompt:"【國小段考練習】修辭法辨識：「什麼是真正的勇氣？就是明知困難卻依然前行。」這句話用了哪種修辭？", speak:"什麼是真正的勇氣？就是明知困難卻依然前行，用了哪種修辭？", options:["設問法（提問）","誇飾法","對偶法","感嘆法"], ans:"設問法（提問）", tip:"自己提出問題並緊接著自己回答，稱為「提問」。" },
+  { prompt:"【國小段考練習】成語辨析：比喻做事多此一舉，反而把事情弄糟，是哪個成語？", speak:"比喻做事多此一舉反而弄糟，是哪個成語？", options:["畫蛇添足","畫龍點睛","雪中送炭","錦上添花"], ans:"畫蛇添足", tip:"替蛇畫上多餘的腳，比喻多此一舉、弄巧成拙。" },
+  { prompt:"【國小段考練習】成語辨析：比喻在別人最困難的時候給予及時幫助，是哪個成語？", speak:"比喻在別人最困難的時候給予及時幫助，是哪個成語？", options:["雪中送炭","落井下石","袖手旁觀","火上加油"], ans:"雪中送炭", tip:"在寒冷下雪時送來木炭，比喻急人之困。" },
+  { prompt:"【國小段考練習】古典詩句賞析：「欲窮千里目，更上一層樓。」這兩句詩蘊含什麼道理？", speak:"欲窮千里目，更上一層樓，蘊含什麼道理？", options:["站得更高才能看得更遠，勉勵不斷精進","樓梯爬起來很累","眼睛視力要好好保養","千里之外沒有風景"], ans:"站得更高才能看得更遠，勉勵不斷精進", tip:"王之渙《登鸛雀樓》名句，勉勵人不斷提升自己、拓展眼界。" },
+  { prompt:"【國小段考練習】古典詩句賞析：「誰言寸草心，報得三春暉。」這首詩歌頌的是哪一種情感？", speak:"誰言寸草心，報得三春暉，歌頌的是哪一種情感？", options:["偉大無私的母愛","朋友離別的感傷","邊塞戰士的豪情","田園農耕的樂趣"], ans:"偉大無私的母愛", tip:"孟郊《遊子吟》，以春陽光輝比喻母親的恩情。" },
+  { prompt:"【深度素養題】語病修改：「經過老師耐心的指導，使我的作文進步了許多。」這句話缺少主語，怎麼改最通順？", speak:"經過老師耐心的指導，使我的作文進步了許多，怎麼改最通順？", options:["刪掉「使」字，讓「我的作文」當主語","把「老師」改成「同學」","把「許多」刪掉","在句尾加上問號"], ans:"刪掉「使」字，讓「我的作文」當主語", tip:"介詞「經過」與「使」連用會淹沒主語，刪去「使」字即可。" },
+  { prompt:"【國小段考練習】關聯詞填空：「（　）明天下雨，運動會（　）延期舉行。」最適合填哪組關聯詞？", speak:"如果明天下雨，運動會就延期舉行，最適合填哪組關聯詞？", options:["如果……就……","雖然……但是……","不但……而且……","因為……所以……"], ans:"如果……就……", tip:"假設條件關係：假設下雨這個情況發生，結果就是延期。" }
+];
+
+const EN_MID_GRAMMAR_BANK = [
+  { q:"【國小段考練習】What ____ you doing now? — I'm reading a book.", ans:"are", opts:["are","is","am","do"], v:"📖", tip:"主詞是 you，現在進行式 be 動詞搭配 are。" },
+  { q:"【國小段考練習】He ____ to school by bike every morning.", ans:"goes", opts:["goes","go","going","went"], v:"🚲", tip:"every morning 表示習慣（現在簡單式），主詞 He 為第三人稱單數，動詞加 es → goes。" },
+  { q:"【國小段考練習】____ is the weather today? — It's sunny and warm.", ans:"How", opts:["How","What","Where","Who"], v:"☀️", tip:"詢問天氣用 How is the weather? 或 What's the weather like?。" },
+  { q:"【國小段考練習】What time ____ you get up? — I get up at seven.", ans:"do", opts:["do","does","are","is"], v:"⏰", tip:"一般動詞 get up 形成問句，主詞為 you 時用助動詞 do。" },
+  { q:"【國小段考練習】The cat is ____ the box.（貓在箱子裡面）", ans:"in", opts:["in","on","under","next"], v:"📦", tip:"in 表示「在……裡面」，on 是「在……上面」，under 是「在……下面」。" },
+  { q:"【國小段考練習】Can she swim? — Yes, she ____.", ans:"can", opts:["can","do","is","does"], v:"🏊", tip:"用 Can 問，簡答就用 can 回答。" }
+];
+
+const EN_HIGH_GRAMMAR_BANK = [
+  { q:"【國小段考練習】My brother ____ basketball with his friends yesterday afternoon.", ans:"played", opts:["played","plays","is playing","will play"], v:"🏀", tip:"yesterday afternoon 是過去時間，動詞用過去式 played。" },
+  { q:"【國小段考練習】Look! The children ____ happily in the playground.", ans:"are running", opts:["are running","run","ran","runs"], v:"🏃", tip:"句首有 Look! 提示動作正在進行，主詞 children 为複數，用 are running。" },
+  { q:"【國小段考練習】Mount Jade (玉山) is the ____ mountain in Taiwan.", ans:"highest", opts:["highest","higher","high","more high"], v:"⛰️", tip:"在台灣範圍內比較（in Taiwan）且前面有 the，用最高級 highest。" },
+  { q:"【國小段考練習】How ____ milk do we need for the cake?", ans:"much", opts:["much","many","old","often"], v:"🥛", tip:"milk（牛奶）是不可數名詞，詢問數量多少用 How much。" },
+  { q:"【國小段考練習】How ____ apples are there in the basket?", ans:"many", opts:["many","much","long","tall"], v:"🍎", tip:"apples 是可數名詞複數，詢問數量用 How many。" },
+  { q:"【深度素養題】Tina was sick, ____ she didn't go to school today.", ans:"so", opts:["so","but","or","because"], v:"🤒", tip:"前面是原因（生病），後面是結果（沒去上學），連接詞用 so（所以）。" }
+];
+
+function generateMidHighMathRich(grade) {
+  if (grade === 'mid' || grade === 'high') {
+    const richMath = generateMidHighMathRich(grade);
+    if (richMath) return richMath;
+  }
+  if (grade === 'mid') {
+    const mode = pickNoRepeat('math_mid_modes', ['mul','div','perim','area','time_add','money_change','decimal_add','two_step'], m => m);
+    if (mode === 'area') {
+      const w = randInt(5, 14), h = randInt(3, 10), ans = w * h;
+      const opts = new Set([ans, (w + h) * 2, ans + w, Math.max(2, ans - h)]);
+      while (opts.size < 4) opts.add(ans + opts.size * 3 + 1);
+      return {
+        type: 'mcq', subjectTag: 'math',
+        prompt: `【國小段考練習】面積計算：長方形長 ${w} 公分、寬 ${h} 公分，面積是幾平方公分？`,
+        speak: `長方形長${w}公分、寬${h}公分，面積是幾平方公分？`,
+        tip: `長方形面積 ＝ 長 × 寬 ＝ ${w} × ${h} ＝ ${ans} 平方公分。`,
+        options: shuffle(Array.from(opts).map(n => `${n} 平方公分`)), ans: `${ans} 平方公分`
+      };
+    }
+    if (mode === 'time_add') {
+      const startH = randInt(8, 10), startM = [10, 15, 20][randInt(0, 2)], dur = [25, 30, 35][randInt(0, 2)];
+      const endM = startM + dur;
+      const ans = `${startH} 時 ${endM} 分`;
+      const opts = shuffle([ans, `${startH} 時 ${endM - 10} 分`, `${startH + 1} 時 ${endM - 30} 分`, `${startH} 時 ${Math.min(59, endM + 5)} 分`]);
+      return {
+        type: 'mcq', subjectTag: 'math',
+        prompt: `【國小段考練習】時間計算：上午 ${startH} 時 ${startM} 分開始上課，經過 ${dur} 分鐘後是幾時幾分？`,
+        speak: `上午${startH}時${startM}分開始上課，經過${dur}分鐘後是幾時幾分？`,
+        tip: `分鐘直接相加：${startM} 分 ＋ ${dur} 分 ＝ ${endM} 分，所以是 ${ans}。`,
+        options: opts, ans
+      };
+    }
+    if (mode === 'money_change') {
+      const price = randInt(125, 380);
+      const ans = 500 - price;
+      const opts = new Set([ans, ans + 10, Math.max(10, ans - 10), ans + 100]);
+      while (opts.size < 4) opts.add(ans + opts.size * 5);
+      return {
+        type: 'mcq', subjectTag: 'math',
+        prompt: `【國小段考練習】購物找零：買一本 ${price} 元的百科全書，付一張 500 元鈔票，要找回幾元？`,
+        speak: `買一本${price}元的書，付500元，要找回幾元？`,
+        tip: `500 － ${price} ＝ ${ans} 元。`,
+        options: shuffle(Array.from(opts).map(n => `${n} 元`)), ans: `${ans} 元`
+      };
+    }
+    if (mode === 'decimal_add') {
+      const a1 = randInt(1, 5), a2 = randInt(1, 8), b1 = randInt(1, 4), b2 = randInt(1, 9 - a2);
+      const ans = `${a1 + b1}.${a2 + b2}`;
+      const opts = shuffle([ans, `${a1 + b1 + 1}.${a2 + b2}`, `${a1 + b1}.${Math.max(1, a2 + b2 - 1)}`, `${Math.max(1, a1 + b1 - 1)}.${a2 + b2}`]);
+      return {
+        type: 'mcq', subjectTag: 'math',
+        prompt: `【國小段考練習】一位小數加法： ${a1}.${a2} ＋ ${b1}.${b2} ＝ ？`,
+        speak: `${a1}點${a2}加${b1}點${b2}等於多少？`,
+        tip: `小數點對齊相加：十分位 ${a2}＋${b2}＝${a2 + b2}，個位 ${a1}＋${b1}＝${a1 + b1}，答案是 ${ans}。`,
+        options: opts, ans
+      };
+    }
+    return null;
+  }
+
+  // High grade (5-6)
+  const mode = pickNoRepeat('math_high_modes', ['order_ops','frac_add','unit_km','percent','ratio','avg','speed','tri_area'], m => m);
+  if (mode === 'percent') {
+    const orig = [200, 400, 500, 800, 1000][randInt(0, 4)];
+    const disc = [7, 8, 9][randInt(0, 2)]; // 7折, 8折, 9折
+    const ans = orig * disc / 10;
+    const opts = new Set([ans, orig - ans, orig * (disc - 1) / 10, ans + 50]);
+    while (opts.size < 4) opts.add(ans + opts.size * 20);
+    return {
+      type: 'mcq', subjectTag: 'math',
+      prompt: `【國小段考練習】百分率與折扣：原價 ${orig} 元的背包打 ${disc} 折出售，售價是幾元？`,
+      speak: `原價${orig}元的背包打${disc}折出售，售價是幾元？`,
+      tip: `打 ${disc} 折就是原價 × ${disc * 10}%（0.${disc}）：${orig} × 0.${disc} ＝ ${ans} 元。`,
+      options: shuffle(Array.from(opts).map(n => `${n} 元`)), ans: `${ans} 元`
+    };
+  }
+  if (mode === 'avg') {
+    const s1 = randInt(80, 92), s2 = randInt(84, 96), s3 = 270 - s1 - s2;
+    const ans = 90;
+    return {
+      type: 'mcq', subjectTag: 'math',
+      prompt: `【國小段考練習】平均數計算：小宇三次數學測驗分別考了 ${s1} 分、${s2} 分和 ${s3} 分，平均是幾分？`,
+      speak: `三次數學測驗分別考了${s1}分、${s2}分和${s3}分，平均是幾分？`,
+      tip: `先算總分：${s1} ＋ ${s2} ＋ ${s3} ＝ 270 分，再除以 3 次 ＝ 90 分。`,
+      options: shuffle(["90 分", "88 分", "92 分", "85 分"]), ans: "90 分"
+    };
+  }
+  if (mode === 'speed') {
+    const spd = [60, 70, 80][randInt(0, 2)], hr = randInt(2, 4), ans = spd * hr;
+    const opts = new Set([ans, spd + hr, ans + spd, Math.max(30, ans - spd)]);
+    while (opts.size < 4) opts.add(ans + opts.size * 15);
+    return {
+      type: 'mcq', subjectTag: 'math',
+      prompt: `【國小段考練習】速率應用：汽車以時速 ${spd} 公里行駛了 ${hr} 小時，一共行駛了幾公里？`,
+      speak: `汽車以時速${spd}公里行駛了${hr}小時，一共行駛了幾公里？`,
+      tip: `距離 ＝ 速率 × 時間 ＝ ${spd} × ${hr} ＝ ${ans} 公里。`,
+      options: shuffle(Array.from(opts).map(n => `${n} 公里`)), ans: `${ans} 公里`
+    };
+  }
+  if (mode === 'tri_area') {
+    const base = randInt(6, 16), h = [4, 6, 8, 10][randInt(0, 3)], ans = (base * h) / 2;
+    const opts = new Set([ans, base * h, ans + base, Math.max(4, ans - 4)]);
+    while (opts.size < 4) opts.add(ans + opts.size * 3);
+    return {
+      type: 'mcq', subjectTag: 'math',
+      prompt: `【國小段考練習】三角形面積：底邊長 ${base} 公分、高 ${h} 公分的三角形，面積是多少？`,
+      speak: `底邊長${base}公分、高${h}公分的三角形，面積是多少？`,
+      tip: `三角形面積 ＝ 底 × 高 ÷ 2 ＝ ${base} × ${h} ÷ 2 ＝ ${ans} 平方公分。`,
+      options: shuffle(Array.from(opts).map(n => `${n} 平方公分`)), ans: `${ans} 平方公分`
+    };
+  }
+  if (mode === 'ratio') {
+    const mult = randInt(3, 7);
+    const ans = 2 * mult;
+    return {
+      type: 'mcq', subjectTag: 'math',
+      prompt: `【國小段考練習】比與比值：調配果汁時，濃縮汁與開水的比是 2：5，若用了 ${5 * mult} 毫升開水，需要多少濃縮汁？`,
+      speak: `濃縮汁與開水的比是2比5，若用了${5 * mult}毫升開水，需要多少濃縮汁？`,
+      tip: `開水從 5 變成 ${5 * mult} 是放大了 ${mult} 倍，所以濃縮汁也要放大 ${mult} 倍：2 × ${mult} ＝ ${ans} 毫升。`,
+      options: shuffle([`${ans} 毫升`, `${ans + 2} 毫升`, `${mult * 5} 毫升`, `${Math.max(2, ans - 2)} 毫升`]), ans: `${ans} 毫升`
+    };
+  }
+  return null;
+}
+
+
+// ==================== v3.9.6 國文聽力＋英文聽力＋英文句子聽力＋數學應用題＋考點出處註解大擴充 ====================
+const ZH_LISTENING_BANK = {
+  low: [
+    {
+      source: "【段考高頻考點｜國語聽力理解（一～二年級）】",
+      note: "考點註解：訓練聽取時間、地點與關鍵動作，常見於低年級期中／期末聽力測驗。",
+      audio: "明天早上八點，請小朋友帶水壺和帽子，在學校大門口集合，我們要去動物園校外教學。",
+      prompt: "聽一聽廣播，明天早上八點要在哪裡集合？",
+      options: ["學校大門口", "動物園門口", "教室裡面", "公園操場"],
+      ans: "學校大門口",
+      tip: "廣播中提到：「在學校大門口集合」。"
+    },
+    {
+      source: "【段考高頻考點｜國語聽力理解（一～二年級）】",
+      note: "考點註解：辨別對話中的因果與天氣應對，符合低年級生活語文課綱。",
+      audio: "媽媽對小宇說：外面正在刮大風又下雨，出門記得穿上雨衣，不要只帶小雨傘喔！",
+      prompt: "聽一聽，媽媽提醒小宇出門要穿什麼？",
+      options: ["穿上雨衣", "戴太陽眼鏡", "穿短袖背心", "帶游泳圈"],
+      ans: "穿上雨衣",
+      tip: "媽媽說刮大風又下雨，提醒記得「穿上雨衣」。"
+    },
+    {
+      source: "【段考高頻考點｜國語聽力理解（一～二年級）】",
+      note: "考點註解：抓取短文主旨與順序細節，常考於看圖聽故事題型。",
+      audio: "小兔子在森林裡採了五顆紅草莓，牠把兩顆送給小松鼠，自己留下三顆帶回家。",
+      prompt: "聽一聽故事，小兔子最後帶了幾顆草莓回家？",
+      options: ["3 顆", "5 顆", "2 顆", "7 顆"],
+      ans: "3 顆",
+      tip: "小兔子「自己留下三顆帶回家」。"
+    },
+    {
+      source: "【段考高頻考點｜國語聽力理解（一～二年級）】",
+      note: "考點註解：校園生活禮貌與規則聽辨，對應國小低年級生活與國語領域。",
+      audio: "圖書館阿姨說：進到圖書館請輕聲細語，看完故事書要放回原來的書架上。",
+      prompt: "聽一聽，在圖書館看完書要怎麼做？",
+      options: ["放回原來的書架上", "大聲念給同學聽", "帶回家不用還", "放在地上"],
+      ans: "放回原來的書架上",
+      tip: "阿姨提醒：「看完故事書要放回原來的書架上」。"
+    }
+  ],
+  mid: [
+    {
+      source: "【段考高頻考點｜國語聽力理解（三～四年級）】",
+      note: "考點註解：中年級聽力常考「活動通知單」細節篩選（日期、攜帶物品、注意事項）。",
+      audio: "各位三年級同學請注意，本週五下午兩點將在禮堂舉辦說故事比賽，參賽同學請提前十分鐘到後台報到，並自備水壺。",
+      prompt: "聽一聽通知，參賽同學應該在幾點幾分到後台報到？",
+      options: ["下午 1 點 50 分", "下午 2 點 10 分", "上午 2 點整", "下午 2 點半"],
+      ans: "下午 1 點 50 分",
+      tip: "比賽是下午 2 點開始，「提前十分鐘」報到就是 1 點 50 分。"
+    },
+    {
+      source: "【段考高頻考點｜國語聽力理解（三～四年級）】",
+      note: "考點註解：成語典故聽力推論，測驗學生是否聽懂故事背後的寓意。",
+      audio: "古時候有個人為了讓禾苗快點長高，就把每一株禾苗往上拔高一點，結果隔天禾苗全部枯死了。",
+      prompt: "聽完這段故事，它告訴我們什麼道理？",
+      options: ["做事不能違反自然規律、急於求成", "每天拔草植物就會長得更快", "農夫每天都很辛苦", "禾苗不需要澆水"],
+      ans: "做事不能違反自然規律、急於求成",
+      tip: "這是「揠苗助長」的典故，比喻急於求成反而壞事。"
+    },
+    {
+      source: "【段考高頻考點｜國語聽力理解（三～四年級）】",
+      note: "考點註解：自然科普短文聽辨，訓練聽出特徵與原因。",
+      audio: "變色龍會隨著周圍環境的顏色與溫度改變皮膚顏色，這不僅能幫助牠躲避天敵，也能用來傳達心情。",
+      prompt: "聽一聽短文，變色龍改變皮膚顏色有什麼功用？",
+      options: ["躲避天敵與傳達心情", "讓自己跑得更快", "吸引小鳥來吃牠", "在冬天保暖"],
+      ans: "躲避天敵與傳達心情",
+      tip: "短文中提到兩個功用：「躲避天敵」和「傳達心情」。"
+    }
+  ],
+  high: [
+    {
+      source: "【段考高頻考點｜國語聽力理解（五～六年級）】",
+      note: "考點註解：高年級聽力常考「觀點比較與推論」，須聽出講者的核心立場與建議。",
+      audio: "許多同學習慣在睡前滑手機，但螢幕藍光會抑制褪黑激素分泌，使大腦誤以為還是白天，導致入睡困難。專家建議睡前一小時應遠離電子螢幕，改以閱讀紙本書放鬆。",
+      prompt: "根據這段語音報導，睡前滑手機為什麼會影響睡眠？",
+      options: ["螢幕藍光會抑制褪黑激素分泌，讓大腦誤以為是白天", "手機電池會發熱燙傷手", "紙本書太重讓人睡不著", "晚上網路速度比較慢"],
+      ans: "螢幕藍光會抑制褪黑激素分泌，讓大腦誤以為是白天",
+      tip: "抓出因果關鍵：「藍光抑制褪黑激素分泌，使大腦誤以為還是白天」。"
+    },
+    {
+      source: "【段考高頻考點｜國語聽力理解（五～六年級）】",
+      note: "考點註解：環境永續與素養議題聽辨，常見於高年級國語文素養評量。",
+      audio: "海綿城市的概念，是指城市像海綿一樣，下雨時能吸水、蓄水、滲水與淨水，需要時再將儲存的水釋放出來加以利用，有效減少都市淹水與熱島效應。",
+      prompt: "聽完介紹，下列哪一項不屬於「海綿城市」在下雨時的功能？",
+      options: ["大量排放廢水到河川", "吸水與蓄水", "滲水與淨水", "減少都市淹水"],
+      ans: "大量排放廢水到河川",
+      tip: "海綿城市在下雨時是「吸水、蓄水、滲水、淨水」，並非排放廢水。"
+    }
+  ]
+};
+
+const EN_SENTENCE_LISTENING_BANK = {
+  low: [
+    {
+      source: "【段考高頻考點｜英語單字與生活句聽力（一～二年級）】",
+      note: "考點註解：國小低年級英語聽力常考「聽句辨圖意」，測驗基本顏色、動物與物品句型。",
+      speakEn: "It is a yellow banana.",
+      prompt: "聽英文句子，選出正確的中文意思：",
+      visualHTML: "<div style='font-size:3.2rem;'>🎧🍌</div>",
+      options: ["這是一根黃色的香蕉。", "這是一顆紅色的蘋果。", "這是一隻黑色的小狗。", "這是一本藍色的書。"],
+      ans: "這是一根黃色的香蕉。",
+      tip: "關鍵字：yellow（黃色的）、banana（香蕉）。"
+    },
+    {
+      source: "【段考高頻考點｜英語單字與生活句聽力（一～二年級）】",
+      note: "考點註解：教室日常指令與禮貌問候聽力，常見於期中聽力測驗第一大題。",
+      speakEn: "Please open your book and look at page ten.",
+      prompt: "聽英文句子，老師請你做什麼？",
+      visualHTML: "<div style='font-size:3.2rem;'>🎧📖</div>",
+      options: ["請打開書本看第 10 頁。", "請關上書本並起立。", "請把鉛筆放進書包。", "請去擦黑板。"],
+      ans: "請打開書本看第 10 頁。",
+      tip: "open your book（打開你的書）、page ten（第 10 頁）。"
+    },
+    {
+      source: "【段考高頻考點｜英語單字與生活句聽力（一～二年級）】",
+      note: "考點註解：數字與年齡聽辨，訓練分辨 seven / eight / nine / ten 的發音。",
+      speakEn: "I am eight years old.",
+      prompt: "聽英文句子，說話的小朋友今年幾歲？",
+      visualHTML: "<div style='font-size:3.2rem;'>🎧🎂</div>",
+      options: ["8 歲", "7 歲", "9 歲", "10 歲"],
+      ans: "8 歲",
+      tip: "eight 是數字 8，I am eight years old 是「我今年 8 歲」。"
+    },
+    {
+      source: "【段考高頻考點｜英語單字與生活句聽力（一～二年級）】",
+      note: "考點註解：家庭成員與職業／稱謂單字聽辨。",
+      speakEn: "She is my mother. She is a teacher.",
+      prompt: "聽英文句子，選出正確的中文意思：",
+      visualHTML: "<div style='font-size:3.2rem;'>🎧👩‍🏫</div>",
+      options: ["她是我的媽媽，她是一位老師。", "他是我的爸爸，他是一位醫生。", "她是我的姊姊，她是一位學生。", "他是我的哥哥，他喜歡跑步。"],
+      ans: "她是我的媽媽，她是一位老師。",
+      tip: "mother（媽媽）、teacher（老師）。"
+    }
+  ],
+  mid: [
+    {
+      source: "【段考高頻考點｜英語句子與對話聽力（三～四年級）】",
+      note: "考點註解：中年級英語聽力必考「方位介系詞（in / on / under）」與物品位置判斷。",
+      speakEn: "The ruler is under the desk, and the pencil is on the book.",
+      prompt: "聽英文句子，尺（ruler）在哪裡？",
+      visualHTML: "<div style='font-size:3.2rem;'>🎧📏</div>",
+      options: ["在書桌下面", "在書本上面", "在書包裡面", "在椅子後面"],
+      ans: "在書桌下面",
+      tip: "The ruler is under the desk → 尺在書桌下面（under）。"
+    },
+    {
+      source: "【段考高頻考點｜英語句子與對話聽力（三～四年級）】",
+      note: "考點註解：星期與日常活動聽力，常見於三、四年級期末英語聽力測驗。",
+      speakEn: "We have English class on Monday and Thursday.",
+      prompt: "聽英文句子，我們星期幾有英文課？",
+      visualHTML: "<div style='font-size:3.2rem;'>🎧🗓️</div>",
+      options: ["星期一和星期四", "星期二和星期五", "星期三和星期六", "每天都有"],
+      ans: "星期一和星期四",
+      tip: "Monday（星期一）、Thursday（星期四）。"
+    },
+    {
+      source: "【段考高頻考點｜英語句子與對話聽力（三～四年級）】",
+      note: "考點註解：天氣與穿著／活動建議句型聽力。",
+      speakEn: "It is rainy today. Let's stay home and read books.",
+      prompt: "聽英文句子，今天天氣如何？他們打算做什麼？",
+      visualHTML: "<div style='font-size:3.2rem;'>🎧🌧️</div>",
+      options: ["今天下雨，待在家看書", "今天晴天，去公園踢球", "今天下雪，去堆雪人", "今天刮風，去放風箏"],
+      ans: "今天下雨，待在家看書",
+      tip: "rainy（下雨的）、stay home and read books（待在家看書）。"
+    }
+  ],
+  high: [
+    {
+      source: "【段考高頻考點｜英語短文與長句聽力（五～六年級）】",
+      note: "考點註解：高年級英語聽力常考「交通方式＋時間花費」短文理解。",
+      speakEn: "David usually goes to school by MRT. It takes him about fifteen minutes.",
+      prompt: "聽英文短文，David 搭捷運上學大約需要多久？",
+      visualHTML: "<div style='font-size:3.2rem;'>🎧🚇</div>",
+      options: ["大約 15 分鐘", "大約 50 分鐘", "大約 5 分鐘", "大約 30 分鐘"],
+      ans: "大約 15 分鐘",
+      tip: "注意區分 fifteen（15）與 fifty（50），文中說 fifteen minutes（15 分鐘）。"
+    },
+    {
+      source: "【段考高頻考點｜英語短文與長句聽力（五～六年級）】",
+      note: "考點註解：過去式週末活動與地點聽辨，對應國小高年級課綱重點。",
+      speakEn: "Last Sunday, Amy visited her grandparents in Tainan and ate delicious beef soup.",
+      prompt: "聽英文短文，Amy 上週日去哪裡做了什麼？",
+      visualHTML: "<div style='font-size:3.2rem;'>🎧🍜</div>",
+      options: ["去台南拜訪祖父母並喝了牛肉湯", "去台北逛動物園並吃漢堡", "去高雄看海並吃冰淇淋", "待在家裡寫功課"],
+      ans: "去台南拜訪祖父母並喝了牛肉湯",
+      tip: "visited her grandparents in Tainan（去台南拜訪祖父母）、ate delicious beef soup（喝美味牛肉湯）。"
+    },
+    {
+      source: "【段考高頻考點｜英語短文與長句聽力（五～六年級）】",
+      note: "考點註解：生活購物與價格計算英語聽力，整合數字與生活情境。",
+      speakEn: "Excuse me, how much is the sandwich? It is forty-five dollars.",
+      prompt: "聽英文對話，一個三明治多少錢？",
+      visualHTML: "<div style='font-size:3.2rem;'>🎧🥪</div>",
+      options: ["45 元", "54 元", "14 元", "40 元"],
+      ans: "45 元",
+      tip: "forty-five dollars 是 45 元。"
+    }
+  ]
+};
+
+function generateRichMathWordProblem(grade) {
+  if (grade === 'low') {
+    const mode = pickNoRepeat('math_wp_low', ['bus','compare_more','split_share','coins_buy','lineup_total'], m => m);
+    if (mode === 'bus') {
+      const start = randInt(8, 15), off = randInt(2, 5), on = randInt(2, 6);
+      const ans = start - off + on;
+      const opts = new Set([ans, start + off + on, Math.max(1, ans - 1), ans + 2]);
+      while (opts.size < 4) opts.add(ans + opts.size + 1);
+      return {
+        type: 'mcq', subjectTag: 'math',
+        source: "【段考高頻考點｜數學加減兩步驟應用題（一～二年級）】",
+        note: "考點註解：公車上下車是低年級段考必考題型，下車用減法、上車用加法。",
+        prompt: `公車上原本有 ${start} 位乘客，到站後下車了 ${off} 位，又上車了 ${on} 位，現在車上有幾位乘客？`,
+        speak: `公車上原本有${start}位乘客，下車了${off}位，又上車了${on}位，現在車上有幾位乘客？`,
+        tip: `先算下車後剩下：${start} － ${off} ＝ ${start - off} 位，再加上車的 ${on} 位 ＝ ${ans} 位。`,
+        options: shuffle(Array.from(opts).map(n => `${n} 位`)), ans: `${ans} 位`
+      };
+    }
+    if (mode === 'compare_more') {
+      const a = randInt(9, 18), diff = randInt(3, 7);
+      const askLess = Math.random() > 0.5;
+      const ans = askLess ? a - diff : a + diff;
+      const opts = new Set([ans, askLess ? a + diff : a - diff, ans + 1, Math.max(1, ans - 1)]);
+      while (opts.size < 4) opts.add(ans + opts.size + 2);
+      return {
+        type: 'mcq', subjectTag: 'math',
+        source: "【段考高頻考點｜數學比較型應用題（一～二年級）】",
+        note: "考點註解：訓練辨別「誰比誰多／少」，避免看到「多」就一律用加法的陷阱。",
+        prompt: askLess
+          ? `哥哥有 ${a} 張貼紙，妹妹比哥哥少 ${diff} 張，妹妹有幾張貼紙？`
+          : `小華有 ${a} 顆彈珠，小明比小華多 ${diff} 顆，小明有幾顆彈珠？`,
+        speak: askLess
+          ? `哥哥有${a}張貼紙，妹妹比哥哥少${diff}張，妹妹有幾張貼紙？`
+          : `小華有${a}顆彈珠，小明比小華多${diff}顆，小明有幾顆彈珠？`,
+        tip: askLess ? `妹妹比較少，所以用減法：${a} － ${diff} ＝ ${ans} 張。` : `小明比較多，所以用加法：${a} ＋ ${diff} ＝ ${ans} 顆。`,
+        options: shuffle(Array.from(opts).map(n => `${n} ${askLess ? '張' : '顆'}`)), ans: `${ans} ${askLess ? '張' : '顆'}`
+      };
+    }
+    if (mode === 'lineup_total') {
+      const front = randInt(3, 7), back = randInt(2, 6);
+      const ans = front + back + 1;
+      const opts = new Set([ans, front + back, ans + 1, Math.max(2, ans - 2)]);
+      while (opts.size < 4) opts.add(ans + opts.size + 1);
+      return {
+        type: 'mcq', subjectTag: 'math',
+        source: "【段考高頻考點｜數學排隊問題應用題（一～二年級）】",
+        note: "考點註解：經典排隊陷阱題！前面的人數＋後面的人數，最後一定要「加回自己（＋1）」。",
+        prompt: `小朋友排隊買冰淇淋，小美的前面有 ${front} 個人，後面有 ${back} 個人，這一排一共有幾個人？`,
+        speak: `小美的前面有${front}個人，後面有${back}個人，這一排一共有幾個人？`,
+        tip: `前面 ${front} 人 ＋ 小美自己 1 人 ＋ 後面 ${back} 人 ＝ ${ans} 個人。`,
+        options: shuffle(Array.from(opts).map(n => `${n} 個人`)), ans: `${ans} 個人`
+      };
+    }
+    if (mode === 'coins_buy') {
+      const p1 = randInt(12, 25), p2 = randInt(10, 20), ans = p1 + p2;
+      const opts = new Set([ans, ans + 10, Math.max(5, ans - 5), ans + 1]);
+      while (opts.size < 4) opts.add(ans + opts.size + 2);
+      return {
+        type: 'mcq', subjectTag: 'math',
+        source: "【段考高頻考點｜數學購物付錢應用題（一～二年級）】",
+        note: "考點註解：結合生活文具店購物場景，練習兩位數不進位／進位加法。",
+        prompt: `一本筆記本 ${p1} 元，一塊橡皮擦 ${p2} 元，各買一個一共要付幾元？`,
+        speak: `一本筆記本${p1}元，一塊橡皮擦${p2}元，各買一個一共要付幾元？`,
+        tip: `把兩樣價錢合起來：${p1} ＋ ${p2} ＝ ${ans} 元。`,
+        options: shuffle(Array.from(opts).map(n => `${n} 元`)), ans: `${ans} 元`
+      };
+    }
+    const groups = randInt(3, 5), per = [2, 5][randInt(0, 1)], ans = groups * per;
+    const opts = new Set([ans, groups + per, ans + per, Math.max(2, ans - per)]);
+    while (opts.size < 4) opts.add(ans + opts.size + 1);
+    return {
+      type: 'mcq', subjectTag: 'math',
+      source: "【段考高頻考點｜數學同數連加應用題（二年級）】",
+      note: "考點註解：二年級乘法前置概念，練習幾個一數的連加應用。",
+      prompt: `一袋蘋果有 ${per} 顆，媽媽買了 ${groups} 袋，一共有幾顆蘋果？`,
+      speak: `一袋蘋果有${per}顆，媽媽買了${groups}袋，一共有幾顆蘋果？`,
+      tip: `${per} 顆有 ${groups} 袋，連加 ${groups} 次（${per} × ${groups}）＝ ${ans} 顆。`,
+      options: shuffle(Array.from(opts).map(n => `${n} 顆`)), ans: `${ans} 顆`
+    };
+  }
+
+  if (grade === 'mid') {
+    const mode = pickNoRepeat('math_wp_mid', ['box_rem','age_diff','multi_buy','fence_tree'], m => m);
+    if (mode === 'box_rem') {
+      const total = randInt(55, 95), perBox = [6, 8, 9][randInt(0, 2)];
+      const boxes = Math.floor(total / perBox), rem = total % perBox;
+      return {
+        type: 'mcq', subjectTag: 'math',
+        source: "【段考高頻考點｜數學有餘數除法應用題（三～四年級）】",
+        note: "考點註解：中年級段考必考「裝盒與剩下多少」，測驗商與餘數的意義。",
+        prompt: `麵包店烤了 ${total} 個蛋塔，每 ${perBox} 個裝成一盒，最多可以裝滿幾盒？還剩下幾個？`,
+        speak: `麵包店烤了${total}個蛋塔，每${perBox}個裝成一盒，最多可以裝滿幾盒？還剩下幾個？`,
+        tip: `${total} ÷ ${perBox} ＝ ${boxes} 盒 … 餘 ${rem} 個，所以裝滿 ${boxes} 盒、剩 ${rem} 個。`,
+        options: shuffle([`裝滿 ${boxes} 盒，剩 ${rem} 個`, `裝滿 ${boxes + 1} 盒，剩 ${rem} 個`, `裝滿 ${boxes} 盒，剩 ${Math.max(0, rem - 1)} 個`, `裝滿 ${Math.max(1, boxes - 1)} 盒，剩 ${rem + 1} 個`]),
+        ans: `裝滿 ${boxes} 盒，剩 ${rem} 個`
+      };
+    }
+    if (mode === 'multi_buy') {
+      const pen = randInt(15, 28), cnt = randInt(3, 5), ruler = randInt(12, 25);
+      const ans = pen * cnt + ruler;
+      const opts = new Set([ans, (pen + ruler) * cnt, ans + 10, Math.max(10, ans - 10)]);
+      while (opts.size < 4) opts.add(ans + opts.size * 5);
+      return {
+        type: 'mcq', subjectTag: 'math',
+        source: "【段考高頻考點｜數學先乘後加兩步驟應用題（三～四年級）】",
+        note: "考點註解：測驗在生活情境中先算多件單價總和、再加上另一項商品的兩步驟解題能力。",
+        prompt: `一枝原子筆 ${pen} 元，一把尺 ${ruler} 元。小傑買了 ${cnt} 枝原子筆和 1 把尺，一共要付多少元？`,
+        speak: `一枝原子筆${pen}元，一把尺${ruler}元，買了${cnt}枝原子筆和1把尺，一共要付多少元？`,
+        tip: `先算 ${cnt} 枝原子筆：${pen} × ${cnt} ＝ ${pen * cnt} 元，再加上 1 把尺 ${ruler} 元 ＝ ${ans} 元。`,
+        options: shuffle(Array.from(opts).map(n => `${n} 元`)), ans: `${ans} 元`
+      };
+    }
+    const dist = randInt(120, 240), seg = randInt(4, 6), ans = dist * seg;
+    const opts = new Set([ans, dist + seg, ans + dist, Math.max(100, ans - dist)]);
+    while (opts.size < 4) opts.add(ans + opts.size * 20);
+    return {
+      type: 'mcq', subjectTag: 'math',
+      source: "【段考高頻考點｜數學間隔與路線長度應用題（三～四年級）】",
+      note: "考點註解：校園與街道常見「相鄰兩棵樹距離」問題，N 棵樹之間有 N－1 個間隔。",
+      prompt: `人行道旁種了 ${seg + 1} 棵路樹，相鄰兩棵樹之間的距離都是 ${dist} 公分，從第 1 棵到第 ${seg + 1} 棵樹共距離多少公分？`,
+      speak: `人行道旁種了${seg + 1}棵路樹，相鄰兩棵樹距離${dist}公分，從第1棵到第${seg + 1}棵共距離多少公分？`,
+      tip: `${seg + 1} 棵樹之間共有 ${seg} 個間隔，總距離 ＝ ${dist} × ${seg} ＝ ${ans} 公分。`,
+      options: shuffle(Array.from(opts).map(n => `${n} 公分`)), ans: `${ans} 公分`
+    };
+  }
+
+  // High grade (5-6) word problems
+  const mode = pickNoRepeat('math_wp_high', ['discount_bundle','chicken_rabbit','work_rate','water_tank'], m => m);
+  if (mode === 'discount_bundle') {
+    const unit = [120, 150, 200][randInt(0, 2)], qty = 4;
+    // 買3送1 等於付3件的錢拿4件
+    const ans = unit * 3;
+    return {
+      type: 'mcq', subjectTag: 'math',
+      source: "【段考高頻考點｜數學促銷方案比較應用題（五～六年級）】",
+      note: "考點註解：高年級素養必考「買三送一」與「打折」實付金額計算，釐清實際需付費件數。",
+      prompt: `文具店舉辦週年慶，原價 ${unit} 元的資料夾「買 3 送 1」。老師一共需要 ${qty} 個資料夾，最少要付多少元？`,
+      speak: `原價${unit}元的資料夾買3送1，老師需要${qty}個，最少要付多少元？`,
+      tip: `「買 3 送 1」表示付 3 個的錢就能帶走 4 個，所以只需付 ${unit} × 3 ＝ ${ans} 元。`,
+      options: shuffle([`${ans} 元`, `${unit * 4} 元`, `${unit * 2} 元`, `${ans + 50} 元`]), ans: `${ans} 元`
+    };
+  }
+  if (mode === 'chicken_rabbit') {
+    // 雞兔同籠簡化版：共 10 隻，腳共 28 隻
+    const totalHeads = 10, rabbits = randInt(3, 7), chickens = totalHeads - rabbits;
+    const totalLegs = rabbits * 4 + chickens * 2;
+    return {
+      type: 'mcq', subjectTag: 'math',
+      source: "【段考高頻考點｜數學雞兔同籠推理應用題（五～六年級）】",
+      note: "考點註解：經典數量關係推理題，可先假設全部都是雞（2隻腳），再由多出來的腳數算出兔子數量。",
+      prompt: `農場裡養了雞和兔子共 ${totalHeads} 隻，數一數牠們的腳一共有 ${totalLegs} 隻，請問農場裡有幾隻兔子？`,
+      speak: `雞和兔子共${totalHeads}隻，腳一共有${totalLegs}隻，請問有幾隻兔子？`,
+      tip: `假設 10 隻全都是雞，共有 20 隻腳；多出來的 ${totalLegs - 20} 隻腳，每 2 隻換成 1 隻兔子，所以兔子有 (${totalLegs}－20)÷2 ＝ ${rabbits} 隻。`,
+      options: shuffle([`${rabbits} 隻`, `${chickens} 隻`, `${Math.min(9, rabbits + 1)} 隻`, `${Math.max(1, rabbits - 1)} 隻`]),
+      ans: `${rabbits} 隻`
+    };
+  }
+  const len = randInt(20, 40), wid = randInt(15, 25), depth = randInt(10, 20);
+  const ans = len * wid * depth;
+  return {
+    type: 'mcq', subjectTag: 'math',
+    source: "【段考高頻考點｜數學長方體容積與水量應用題（五～六年級）】",
+    note: "考點註解：結合水箱注水深度計算體積（長 × 寬 × 水深），常見於五年級下學期體積單元段考。",
+    prompt: `一個長方體水族箱裡面長 ${len} 公分、寬 ${wid} 公分，倒入水後水深為 ${depth} 公分，水族箱裡的水體積是多少立方公分？`,
+    speak: `長方體水族箱長${len}公分、寬${wid}公分，水深${depth}公分，水的體積是多少立方公分？`,
+    tip: `水的體積 ＝ 內部底面積 × 水深 ＝ ${len} × ${wid} × ${depth} ＝ ${ans} 立方公分。`,
+    options: shuffle([`${ans} 立方公分`, `${(len + wid) * depth} 立方公分`, `${ans + 1000} 立方公分`, `${Math.max(500, ans - 500)} 立方公分`]),
+    ans: `${ans} 立方公分`
+  };
+}
+
 function generateChineseQuestion(grade) {
+  if (Math.random() < 0.28) {
+    const lPool = ZH_LISTENING_BANK[grade] || ZH_LISTENING_BANK.low;
+    const item = pickNoRepeat('zh_listen_' + grade, lPool, x => x.prompt);
+    return {
+      type: 'mcq', subjectTag: 'zh',
+      source: item.source, note: item.note,
+      prompt: `🎧【國文聽力】${item.prompt}`,
+      speak: item.audio,
+      tip: item.tip,
+      visualHTML: `<div style="font-size:3rem;">🎧👂</div><div style="font-size:0.88rem;color:#2B6CB0;font-weight:800;">請點擊上方「聽題目發音」仔細聽短文再作答！</div>`,
+      options: shuffle(item.options), ans: item.ans
+    };
+  }
   if (grade === 'low') {
     if (Math.random() < 0.22) {
       const item = pickNoRepeat('zh_deep_low', ZH_DEEP_LOW, x => x.q);
@@ -2027,21 +2580,16 @@ function generateChineseQuestion(grade) {
       options: shuffle([pickedAnt.ans, ...distractors]), ans: pickedAnt.ans
     };
   }
-  if (grade === 'mid' && Math.random() < 0.3) {
-    const q = pickNoRepeat('zh_deep_mid', ZH_DEEP_MID, x => x.prompt);
-    return { type: 'mcq', subjectTag: 'zh', prompt: q.prompt, speak: q.speak, tip: q.tip, options: shuffle(q.options), ans: q.ans };
+  if (grade === 'mid') {
+    const midPool = [...ZH_BANK_MID, ...ZH_BANK_MID_EXTRA, ...ZH_DEEP_MID];
+    const q = pickNoRepeat('zh_mid_all', midPool, x => x.prompt);
+    return { type: 'mcq', subjectTag: 'zh', prompt: q.prompt, speak: q.speak, tip: q.tip || '', options: shuffle(q.options), ans: q.ans };
   }
-  if (grade === 'high' && Math.random() < 0.35) {
-    const q = pickNoRepeat('zh_deep_high', ZH_DEEP_HIGH, x => x.prompt);
-    return { type: 'mcq', subjectTag: 'zh', prompt: q.prompt, speak: q.speak, tip: q.tip, options: shuffle(q.options), ans: q.ans };
+  if (grade === 'high') {
+    const highPool = [...ZH_BANK_HIGH, ...ZH_BANK_HIGH_EXTRA, ...ZH_DEEP_HIGH];
+    const q = pickNoRepeat('zh_high_all', highPool, x => x.prompt);
+    return { type: 'mcq', subjectTag: 'zh', prompt: q.prompt, speak: q.speak, tip: q.tip || '', options: shuffle(q.options), ans: q.ans };
   }
-  const list = grade === 'mid' ? ZH_BANK_MID : ZH_BANK_HIGH;
-  const q = pickNoRepeat('zh_' + grade, list, x => x.prompt);
-  return {
-    type: 'mcq', subjectTag: 'zh',
-    prompt: q.prompt, speak: q.speak,
-    options: shuffle(q.options), ans: q.ans
-  };
 }
 
 function makeClockSvg(hour, isHalf) {
@@ -2060,6 +2608,9 @@ function makeClockSvg(hour, isHalf) {
 }
 
 function generateMathQuestion(grade, forcedMode = null) {
+  if (!forcedMode && Math.random() < 0.34) {
+    return generateRichMathWordProblem(grade);
+  }
   if (grade === 'low' || forcedMode) {
     const modes = forcedMode ? [forcedMode] : ['math_lineup','math_shape','math_coins','math_add','math_compare','math_clock','math_missing','math_story','math_split10','math_pattern','math_placevalue','math_chain','math_step1','math_inverse','math_count_dots','math_ten_plus','math_exam_pack'];
     const mode = forcedMode ? forcedMode : pickNoRepeat('math_low_modes', modes, m => m);
@@ -2786,6 +3337,19 @@ function buildSingleQuestionRaw() {
   if (subj === 'math') return generateMathQuestion(p.grade);
 
   if (subj === 'en') {
+    if (Math.random() < 0.32) {
+      const ePool = EN_SENTENCE_LISTENING_BANK[p.grade] || EN_SENTENCE_LISTENING_BANK.low;
+      const item = pickNoRepeat('en_sent_listen_' + p.grade, ePool, x => x.speakEn);
+      return {
+        type: 'mcq', subjectTag: 'en',
+        source: item.source, note: item.note,
+        prompt: `🎧【英文聽力】${item.prompt}`,
+        visualHTML: item.visualHTML,
+        speakEn: item.speakEn,
+        tip: item.tip,
+        options: shuffle(item.options), ans: item.ans
+      };
+    }
     if (p.grade === 'low') {
       if (Math.random() < 0.25) {
         const item = pickNoRepeat('en_deep_low', EN_DEEP_LOW, x => x.q);
@@ -2882,26 +3446,51 @@ function buildSingleQuestionRaw() {
         };
       }
     }
-    if (p.grade === 'mid' && Math.random() < 0.3) {
-      const item = pickNoRepeat('en_deep_mid', EN_DEEP_MID, x => x.q);
-      return {
-        type: 'mcq', subjectTag: 'en', prompt: item.q,
-        visualHTML: `<div style="font-size:3.5rem;">${item.v}</div>`,
-        speakEn: item.q.replace(/【[^】]+】/g, ""), tip: item.tip,
-        options: shuffle(item.opts), ans: item.ans
-      };
+    if (p.grade === 'mid') {
+      const midEnMode = pickNoRepeat('en_mid_modes', ['grammar','deep','vocab_mcq','spelling'], m => m);
+      if (midEnMode === 'grammar' || midEnMode === 'deep') {
+        const item = pickNoRepeat('en_mid_all_mcq', [...EN_MID_GRAMMAR_BANK, ...EN_DEEP_MID], x => x.q);
+        return {
+          type: 'mcq', subjectTag: 'en', prompt: item.q,
+          visualHTML: `<div style="font-size:3.5rem;">${item.v}</div>`,
+          speakEn: item.q.replace(/【[^】]+】/g, ""), tip: item.tip || '',
+          options: shuffle(item.opts), ans: item.ans
+        };
+      }
+      if (midEnMode === 'vocab_mcq') {
+        const item = pickNoRepeat('en_mid_vocab_mcq', EN_VOCAB_BANK, x => x.word);
+        const distractors = shuffle(EN_VOCAB_BANK.filter(x => x.word !== item.word)).slice(0, 3).map(x => x.word);
+        return {
+          type: 'mcq', subjectTag: 'en',
+          prompt: `【國小段考練習】單字理解：「${item.zh}」的英文單字是哪一個？`,
+          visualHTML: `<div style="font-size:3.6rem;">${item.emoji}</div>`,
+          speakEn: item.word, options: shuffle([item.word, ...distractors]), ans: item.word
+        };
+      }
     }
-    if (p.grade === 'high' && Math.random() > 0.35) {
-      if (Math.random() < 0.45) {
+    if (p.grade === 'high') {
+      const highEnMode = pickNoRepeat('en_high_modes', ['grammar','sentence','deep_sentence','spelling'], m => m);
+      if (highEnMode === 'grammar') {
+        const item = pickNoRepeat('en_high_grammar', EN_HIGH_GRAMMAR_BANK, x => x.q);
+        return {
+          type: 'mcq', subjectTag: 'en', prompt: item.q,
+          visualHTML: `<div style="font-size:3.5rem;">${item.v}</div>`,
+          speakEn: item.q.replace(/【[^】]+】/g, ""), tip: item.tip || '',
+          options: shuffle(item.opts), ans: item.ans
+        };
+      }
+      if (highEnMode === 'deep_sentence') {
         const d = pickNoRepeat('en_deep_high', EN_DEEP_HIGH, x => x.zh);
         return { type: 'sentence', subjectTag: 'en', prompt: `請排成正確的英文句子：${d.zh}`, speakEn: d.words.join(' '), tip: d.tip, words: d.words, ans: d.words.join(' ') };
       }
-      const s = pickNoRepeat('en_sentences', EN_HIGH_SENTENCES, x => x.zh);
-      return {
-        type: 'sentence', subjectTag: 'en',
-        prompt: `請排成正確的英文句子：「${s.zh}」`,
-        speakEn: s.words.join(' '), words: s.words, ans: s.words.join(' ')
-      };
+      if (highEnMode === 'sentence') {
+        const s = pickNoRepeat('en_sentences', EN_HIGH_SENTENCES, x => x.zh);
+        return {
+          type: 'sentence', subjectTag: 'en',
+          prompt: `請排成正確的英文句子：「${s.zh}」`,
+          speakEn: s.words.join(' '), words: s.words, ans: s.words.join(' ')
+        };
+      }
     }
     const poolAll = [...EN_VOCAB_BANK, ...EN_SCHOOL_EXT_BANK, ...EN_G12_EXTRA_VOCAB, ...p.customWords];
     const item = pickNoRepeat('en_spelling_pool', poolAll, x => x.word);
@@ -2950,6 +3539,13 @@ function loadNextQuestion() {
   const q = buildQuestionForSession();
   currentSession.currentQ = q;
 
+  const srcBadge = document.getElementById('q-source-badge');
+  if (srcBadge) {
+    const inferredSrc = q.source || (String(q.prompt).includes('【深度素養題】') ? '【素養延伸題庫｜情境推理應用】' : '【國小段考高頻考點｜課綱核心題庫】');
+    const inferredNote = q.note || '';
+    srcBadge.style.display = 'block';
+    srcBadge.innerHTML = `📌 <b>${inferredSrc}</b>${inferredNote ? `<br><span style="color:#4A5568;font-weight:600;">${inferredNote}</span>` : ''}`;
+  }
   document.getElementById('q-prompt').innerHTML = renderVerticalZhuyin(q.prompt, q.hideZy || []);
   const vStage = document.getElementById('visual-stage');
   if (q.visualHTML) {
@@ -3280,7 +3876,7 @@ function handleCorrectAnswer(sourceEl, chosen) {
   saveState(); updateHeaderUI();
 
   const qNow = currentSession.currentQ;
-  const tipBox = qNow && qNow.tip ? `<div style="margin-top:8px;padding:8px 12px;background:#FFFFFF;border-radius:12px;font-size:0.95rem;color:#2D3748;text-align:left;">💡 <b>解題解析：</b>${renderVerticalZhuyin(qNow.tip)}</div>` : "";
+  const tipBox = (qNow && (qNow.tip || qNow.note)) ? `<div style="margin-top:8px;padding:8px 12px;background:#FFFFFF;border-radius:12px;font-size:0.95rem;color:#2D3748;text-align:left;">${qNow.tip ? `💡 <b>解題解析：</b>${renderVerticalZhuyin(qNow.tip)}` : ""}${qNow.note ? `<div style="margin-top:4px;font-size:0.86rem;color:#4A5568;">📚 ${qNow.note}</div>` : ""}</div>` : "";
   const strokeOrderHtml = getStrokeOrderVisualHTML(qNow && qNow.prompt);
   const fb = document.getElementById('feedback-bar');
   fb.className = 'feedback-bar ok';
@@ -3329,7 +3925,7 @@ function handleWrongAnswer(msg, chosen) {
 
   saveState(); updateHeaderUI();
 
-  const errTipBox = q && q.tip ? `<div style="margin-top:8px;padding:8px 12px;background:#FFFFFF;border-radius:12px;font-size:0.95rem;color:#2D3748;text-align:left;">💡 <b>解題解析：</b>${renderVerticalZhuyin(q.tip)}</div>` : "";
+  const errTipBox = (q && (q.tip || q.note)) ? `<div style="margin-top:8px;padding:8px 12px;background:#FFFFFF;border-radius:12px;font-size:0.95rem;color:#2D3748;text-align:left;">${q.tip ? `💡 <b>解題解析：</b>${renderVerticalZhuyin(q.tip)}` : ""}${q.note ? `<div style="margin-top:4px;font-size:0.86rem;color:#4A5568;">📚 ${q.note}</div>` : ""}</div>` : "";
   const strokeOrderErrHtml = getStrokeOrderVisualHTML(q && q.prompt);
   const fb = document.getElementById('feedback-bar');
   fb.className = 'feedback-bar err';
