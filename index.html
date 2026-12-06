@@ -2,13 +2,13 @@
 <html lang="zh-TW">
 <head>
 <meta charset="UTF-8">
-<!-- 學習小幫手主程式版本：v3.7.2 筆畫順序視覺回饋版 -->
-<meta name="app-version" content="v3.7.2">
+<!-- 學習小幫手主程式版本：v3.9.1 校外段考題型與題庫擴充版 -->
+<meta name="app-version" content="v3.9.1">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>國小全科學習大冒險 v3.7.2 筆畫順序視覺回饋版</title>
+<title>國小全科學習大冒險 v3.9.1 校外段考題型與題庫擴充版</title>
 <style>
   :root {
     --primary: #FF6B6B;
@@ -169,6 +169,31 @@
   .screen { display: none; animation: fadeIn 0.3s ease; }
   .screen.active { display: block; }
   @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    .daily-greet-card {
+    background: #FFFBEB;
+    border: 3px solid #F6E05E;
+    border-radius: 20px;
+    padding: 14px 18px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: 0 6px 14px rgba(236, 201, 75, 0.16);
+  }
+  .daily-greet-title {
+    font-size: 1.15rem;
+    font-weight: 900;
+    color: #975A16;
+    line-height: 1.65;
+  }
+  .daily-greet-sub {
+    font-size: 0.92rem;
+    color: #744210;
+    line-height: 1.6;
+    margin-top: 2px;
+  }
 
   .daily-banner {
     background: linear-gradient(120deg, #667EEA 0%, #764BA2 100%);
@@ -737,7 +762,7 @@
   </div>
 
   <div style="display:flex;gap:6px;align-items:center;">
-    <span class="version-tag" id="app-version-badge">v3.7.2</span>
+    <span class="version-tag" id="app-version-badge">v3.9.1</span>
     <button class="icon-btn active" id="btn-sound" onclick="toggleSound()">🔊 聲音開</button>
     <button class="icon-btn active" id="btn-bopomofo" onclick="toggleBopomofo()">ㄅㄆㄇ</button>
     <button class="icon-btn" id="btn-timer-mode" onclick="toggleTimerMode()">🌿 無壓力計時</button>
@@ -748,6 +773,14 @@
 <div class="container">
   <!-- HOME SCREEN -->
   <div id="screen-home" class="screen active">
+        <div class="daily-greet-card" id="daily-greet-card" style="display:none;">
+      <div>
+        <div class="daily-greet-title" id="daily-greet-title"></div>
+        <div class="daily-greet-sub" id="daily-greet-sub"></div>
+      </div>
+      <button class="speak-btn" style="margin-bottom:0;white-space:nowrap;" onclick="replayDailyWelcomeVoice()">🔊 再聽一次</button>
+    </div>
+
     <div class="daily-banner">
       <div>
         <div style="font-size:1.2rem;font-weight:900;">
@@ -1034,7 +1067,7 @@
 </div>
 
 <script>
-const APP_VERSION = "v3.7.2";
+const APP_VERSION = "v3.9.1";
 const DEFAULT_CLOUD_SYNC_URL = "https://script.google.com/macros/s/AKfycbwl8YbNAndlO-nYaosGZ-kvWZNAKYkr7XcQHwqj2LkpJkkSbWUuxtaahi9j9p4ycIS7sA/exec";
 
 // ==================== 0. 國字直式注音引擎 ====================
@@ -1522,10 +1555,166 @@ const EN_CLASSROOM_CMDS = [
   { q:"Be quiet, please.", ans:"請安靜。", opts:["請安靜。","請起立。","請唱歌。","請拍手。"], v:"🤫" }
 ];
 
+
+// ==================== v3.8 深度題型與解題提示引擎 ====================
+// 出處標註原則：國小段考與課綱常見練習標註「【國小段考練習】」，高階推理／情境應用延伸標註「【深度素養題】」。
+
+const ZH_DEEP_LOW = [
+  { q:"【深度素養題】小華想在「春天」去公園野餐，下面哪一句話最適合用來邀請朋友？", ans:"明天一起去公園野餐好不好？", opts:["明天一起去公園野餐好不好？","雨傘忘記帶了。","這顆蘋果好甜喔！","現在是三點半。"], tip:"邀請別人一起做某件事，通常會用問句徵求對方意見或一起行動。" },
+  { q:"【深度素養題】「妹妹把故事書收好，『再』去洗手。」這裡的「再」表示什麼？", ans:"事情還沒發生，接著要做", opts:["事情還沒發生，接著要做","事情已經發生過了","表示非常生氣","表示數量很多"], tip:"「再＋動作」常用在表示接下來要做的事；「已經／又」多跟已發生或重複有關。" },
+  { q:"【國小段考練習】「河」和「海」都有「氵」部，這兩個字的意思通常跟什麼有關？", ans:"水或河川海洋", opts:["水或河川海洋","樹木或森林","火焰或燈光","說話或聲音"], tip:"「氵（三點水）」是水部，跟水、河流、海洋等有關。" },
+  { q:"【國小段考練習】「樹」和「林」都有「木」部，這兩個字的意思跟什麼有關？", ans:"樹木或木頭", opts:["樹木或木頭","天氣或雲朵","動物或尾巴","食物或味道"], tip:"「木」部與樹木、植物、木製品有關，兩棵「木」合起來是「林」。" }
+];
+
+const ZH_DEEP_MID = [
+  { prompt:"【深度素養題】閱讀短句：「阿明每天提早十分鐘到校，先擦黑板再整理書包。」哪一項推論最合理？", speak:"阿明每天提早十分鐘到校，先擦黑板再整理書包，哪一項推論最合理？", options:["他是負責任、做事有條理的學生","他每天都會遲到十分鐘","他不喜歡上學","他只負責擦黑板不整理書包"], ans:"他是負責任、做事有條理的學生", tip:"從「提早到校」與「先……再……」可以看出時間規劃與負責態度。" },
+  { prompt:"【國小段考練習】「他雖然遇到困難，『卻』沒有放棄。」括號中「卻」的作用是？", speak:"他雖然遇到困難，卻沒有放棄，卻的作用是什麼？", options:["轉折語氣，表示出乎意料地堅持","表示因果關係，因為所以","表示並列，兩件事同時發生","表示時間先後"], ans:"轉折語氣，表示出乎意料地堅持", tip:"前面說「遇到困難」，後面接「沒有放棄」，屬於語意轉折。" },
+  { prompt:"【國小段考練習】下面哪一組詞語的結構都是「動賓式」（前面是動作，後面是對象）？", speak:"下面哪一組詞語都是動賓結構？", options:["刷牙、寫字、看書","高大、明亮、快樂","花朵、星星、老師","慢慢、輕輕、悄悄"], ans:"刷牙、寫字、看書", tip:"「刷」牙、「寫」字、「看」書都是「動詞＋受詞（動作對象）」的組合。" },
+  { prompt:"【深度素養題】「教室裡安靜無聲，大家都在專心聽講。」這句話最可能發生在什麼時候？", speak:"教室裡安靜無聲，大家都在專心聽講，最可能發生在什麼時候？", options:["上課或考試時","下課操場奔跑時","午休吃點心時","放學排隊回家時"], ans:"上課或考試時", tip:"抓取線索「安靜無聲」、「專心聽講」，可推論是在上課或考試情境。" }
+];
+
+const ZH_DEEP_HIGH = [
+  { prompt:"【深度素養題】「工欲善其事，必先利其器。」這句話最適合用來勉勵誰？", speak:"工欲善其事，必先利其器，最適合用來勉勵誰？", options:["動手做事前先準備好工具與方法的人","只靠運氣不想努力的人","遇到問題立刻放棄的人","只會空想不行動的人"], ans:"動手做事前先準備好工具與方法的人", tip:"「利其器」指把工具磨銳利、準備好條件，強調事前準備的重要性。" },
+  { prompt:"【國小段考練習】「春風又綠江南岸」中的「綠」字原本是形容詞，在這裡被轉化為動詞，意思是？", speak:"春風又綠江南岸中的綠字，在這裡的意思是什麼？", options:["吹綠了／使大地變綠","綠色的顏料","一種植物名稱","代表寒冷的天氣"], ans:"吹綠了／使大地變綠", tip:"詞性轉化（形容詞作動詞）：春風吹過，讓江南岸邊變綠了。" },
+  { prompt:"【深度素養題】文章中先提出「都市熱島效應」，接著分析原因並提出「增加綠地與透水鋪面」，這種寫作結構屬於？", speak:"先提現象再分析原因並給出對策，屬於哪種寫作結構？", options:["問題—原因—解決對策","純粹時間順序記敘","人物對話描寫","正反兩方辯論"], ans:"問題—原因—解決對策", tip:"抓出段落脈絡：現象（熱島）→ 成因 → 改善做法（綠地、透水）。" },
+  { prompt:"【國小段考練習】下列哪一組詞語感情色彩「一褒一貶」（一個稱讚、一個批評）？", speak:"下列哪一組詞語是一褒一貶？", options:["虛心／驕傲","勤勞／努力","誠實／老實","勇敢／無畏"], ans:"虛心／驕傲", tip:"「虛心」是稱讚態度謙虛，「驕傲」在此指自滿自大，帶有貶義。" }
+];
+
+const EN_DEEP_LOW = [
+  { q:"【深度素養題】It's raining outside. What should you take?", ans:"An umbrella.", opts:["An umbrella.","A sunglasses.","A swimsuit.","An ice cream."], v:"🌧️", tip:"外面下雨（raining outside），出門最適合帶雨傘（An umbrella）。" },
+  { q:"【國小段考練習】A: What is this? B: ____ an eraser.", ans:"It's", opts:["It's","I'm","They're","We're"], v:"🧽", tip:"問單數物品是什麼（What is this?），回答用 It's...。" },
+  { q:"【深度素養題】You see your teacher in the morning. You say:", ans:"Good morning, Teacher.", opts:["Good morning, Teacher.","Good night, Mom.","Thank you very much.","I'm seven."], v:"🌅", tip:"早上遇到老師打招呼，說 Good morning。" }
+];
+
+const EN_DEEP_MID = [
+  { q:"【國小段考練習】There ____ two apples and a book on the desk.", ans:"are", opts:["are","is","am","be"], v:"🍎", tip:"靠近 be 動詞的主詞是 two apples（複數），所以用 are。" },
+  { q:"【深度素養題】Tom is hungry, so he wants to eat some ____.", ans:"bread", opts:["bread","pencils","rulers","windows"], v:"🍞", tip:"肚子餓（hungry）會想吃食物，bread（麵包）是可吃的食物。" },
+  { q:"【國小段考練習】____ your name? — My name is Lisa.", ans:"What's", opts:["What's","Where's","How's","Who's"], v:"📛", tip:"詢問名字用 What's your name?。" }
+];
+
+const EN_DEEP_HIGH = [
+  { zh:"【深度素養題】我昨天在圖書館借了三本書。", words:["I","borrowed","three","books","from","the","library","yesterday."], tip:"注意過去時間 yesterday，動詞用過去式 borrowed，地點介系詞用 from ... library。" },
+  { zh:"【深度素養題】如果明天不下雨，我們就去爬山。", words:["If","it","doesn't","rain","tomorrow,","we","will","go","hiking."], tip:"條件句中，主詞 it 為第三人稱單數否定用 doesn't rain，未來計畫用 will go hiking。" }
+];
+
+
+// ==================== v3.9 一二年級國英數大擴充題庫 ====================
+// 出處標註原則：國小常見段考與課綱練習標註「【國小段考練習】」，高階推理／情境應用延伸標註「【深度素養題】」。
+
+const ZH_G12_EXTRA_PHONETIC = [
+  { word:"小鳥", target:"鳥", ans:"ㄋㄧㄠˇ", opts:["ㄋㄧㄠˇ","ㄋㄧㄠˊ","ㄇㄧㄠˇ","ㄌㄧㄠˇ"], v:"🐦" },
+  { word:"白雲", target:"白", ans:"ㄅㄞˊ", opts:["ㄅㄞˊ","ㄅㄞˇ","ㄆㄞˊ","ㄅㄞˋ"], v:"☁️" },
+  { word:"高山", target:"山", ans:"ㄕㄢ", opts:["ㄕㄢ","ㄙㄢ","ㄕㄢˊ","ㄔㄢ"], v:"⛰️" },
+  { word:"大樹", target:"樹", ans:"ㄕㄨˋ", opts:["ㄕㄨˋ","ㄙㄨˋ","ㄕㄨ","ㄔㄨˋ"], v:"🌳" },
+  { word:"小花", target:"花", ans:"ㄏㄨㄚ", opts:["ㄏㄨㄚ","ㄎㄨㄚ","ㄏㄨㄚˊ","ㄈㄚ"], v:"🌸" },
+  { word:"猴子", target:"猴", ans:"ㄏㄡˊ", opts:["ㄏㄡˊ","ㄏㄡˇ","ㄍㄡˊ","ㄏㄡˋ"], v:"🐵" },
+  { word:"老虎", target:"虎", ans:"ㄏㄨˇ", opts:["ㄏㄨˇ","ㄏㄨˊ","ㄈㄨˇ","ㄍㄨˇ"], v:"🐯" },
+  { word:"企鵝", target:"企", ans:"ㄑㄧˋ", opts:["ㄑㄧˋ","ㄑㄧˇ","ㄐㄧˋ","ㄒㄧˋ"], v:"🐧" },
+  { word:"海豚", target:"豚", ans:"ㄊㄨㄣˊ", opts:["ㄊㄨㄣˊ","ㄊㄨㄣˇ","ㄉㄨㄣˊ","ㄔㄨㄣˊ"], v:"🐬" },
+  { word:"果汁", target:"汁", ans:"ㄓ", opts:["ㄓ","ㄗ","ㄓˊ","ㄔ"], v:"🧃" },
+  { word:"餅乾", target:"餅", ans:"ㄅㄧㄥˇ", opts:["ㄅㄧㄥˇ","ㄆㄧㄥˇ","ㄅㄧㄥ","ㄅㄧㄥˊ"], v:"🍪" },
+  { word:"彩虹", target:"彩", ans:"ㄘㄞˇ", opts:["ㄘㄞˇ","ㄔㄞˇ","ㄘㄞˊ","ㄗㄞˇ"], v:"🌈" }
+];
+
+const ZH_G12_EXTRA_MEASURE = [
+  { q:"草地上有一（　）可愛的小兔", ans:"隻", opts:["隻","把","本","朵"], v:"🐰" },
+  { q:"書包裡放了一（　）新鉛筆", ans:"枝", opts:["枝","張","輛","碗"], v:"✏️" },
+  { q:"池塘裡開了三（　）荷花", ans:"朵", opts:["朵","顆","條","輛"], v:"🌸" },
+  { q:"桌上擺了兩（　）大西瓜", ans:"顆", opts:["顆","張","本","雙"], v:"🍉" },
+  { q:"媽媽買了一（　）紅色的外套", ans:"件", opts:["件","雙","條","把"], v:"🧥" },
+  { q:"馬路上開過一（　）白色的車", ans:"輛", opts:["輛","架","隻","顆"], v:"🚗" },
+  { q:"天空飛來一（　）大老鷹", ans:"隻", opts:["隻","把","本","輛"], v:"🦅" },
+  { q:"桌上有一（　）香甜的果汁", ans:"杯", opts:["杯","雙","架","棵"], v:"🧃" }
+];
+
+const ZH_G12_EXTRA_TONE_QUIZ = [
+  { q:"【國小段考練習】「花」的注音「ㄏㄨㄚ」，是第幾聲？", ans:"一聲（高平聲）", opts:["一聲（高平聲）","二聲（上揚聲）","三聲（轉折聲）","四聲（下降聲）"], v:"🌸", tip:"「ㄏㄨㄚ」沒有聲調符號，是一聲，發音平平高高的。" },
+  { q:"【國小段考練習】「河」的注音「ㄏㄜˊ」，是第幾聲？", ans:"二聲（上揚聲）", opts:["二聲（上揚聲）","一聲（高平聲）","三聲（轉折聲）","四聲（下降聲）"], v:"🌊", tip:"「ˊ」是二聲，聲音由中往上升，像往上揚起。" },
+  { q:"【國小段考練習】「草」的注音「ㄘㄠˇ」，是第幾聲？", ans:"三聲（轉折聲）", opts:["三聲（轉折聲）","一聲（高平聲）","二聲（上揚聲）","四聲（下降聲）"], v:"🌿", tip:"「ˇ」是三聲，聲音先往下再往上揚。" },
+  { q:"【國小段考練習】「大」的注音「ㄉㄚˋ」，是第幾聲？", ans:"四聲（下降聲）", opts:["四聲（下降聲）","一聲（高平聲）","二聲（上揚聲）","三聲（轉折聲）"], v:"👍", tip:"「ˋ」是四聲，聲音從高往下重重落下。" },
+  { q:"【國小段考練習】「子」在詞語「兔子」裡常念成什麼音？", ans:"輕聲（˙ㄗ）", opts:["輕聲（˙ㄗ）","一聲（ㄗ）","二聲（ㄗˊ）","四聲（ㄗˋ）"], v:"🐰", tip:"「兔子」的「子」念得輕又短，是輕聲「˙ㄗ」。" }
+];
+
+const EN_G12_EXTRA_VOCAB = [
+  { word:"bed", zh:"【國小段考練習】床", emoji:"🛏️", blanks:[1] },
+  { word:"desk", zh:"【國小段考練習】書桌", emoji:"🪑", blanks:[1,2] },
+  { word:"door", zh:"【國小段考練習】門", emoji:"🚪", blanks:[1,2] },
+  { word:"duck", zh:"【國小段考練習】鴨子", emoji:"🦆", blanks:[1,2] },
+  { word:"goat", zh:"【國小段考練習】山羊", emoji:"🐐", blanks:[1,2] },
+  { word:"hand", zh:"【國小段考練習】手", emoji:"✋", blanks:[1,2] },
+  { word:"lamp", zh:"【國小段考練習】檯燈", emoji:"💡", blanks:[1,2] },
+  { word:"pear", zh:"【國小段考練習】梨子", emoji:"🍐", blanks:[1,2] }
+];
+
+const EN_G12_EXTRA_COLORS_NUMS = [
+  { q:"【國小段考練習】What color is a strawberry?", ans:"It's red.", opts:["It's red.","It's blue.","It's black.","It's white."], v:"🍓", tip:"草莓通常是紅色的（red），回答 It's red.。" },
+  { q:"【國小段考練習】What color is a banana?", ans:"It's yellow.", opts:["It's yellow.","It's green.","It's purple.","It's pink."], v:"🍌", tip:"香蕉通常是黃色的（yellow），回答 It's yellow.。" },
+  { q:"【國小段考練習】數一數：3 + 4 ＝ ？用英文怎麼說？", ans:"seven", opts:["seven","six","eight","five"], v:"🔢", tip:"3 加 4 等於 7，英文是 seven。" },
+  { q:"【國小段考練習】數一數：10 - 2 ＝ ？用英文怎麼說？", ans:"eight", opts:["eight","seven","nine","six"], v:"🔢", tip:"10 減 2 等於 8，英文是 eight。" }
+];
+
+
+// ==================== v3.9.1 各校常見段考與素養題型擴充 ====================
+// 註：此批題目係依據公開國小段考常見考點（如注音拼音、量詞、錢幣組合、生活問答與句意理解）整理組題，並非直接複製單一學校受限考卷。
+
+const ZH_SCHOOL_EXAM_PACK_LOW = [
+  { q:"【國小段考練習】「小貓在屋頂上曬太陽」，哪一個字是動物？", ans:"貓", opts:["貓","屋","頂","陽"], v:"🐱", tip:"「貓」是一種常見的小動物，屋頂與太陽不是動物。" },
+  { q:"【國小段考練習】「弟弟把玩具收進箱子裡」，這句話是說弟弟做了什麼？", ans:"收拾玩具", opts:["收拾玩具","去買新鞋","在公園畫畫","幫媽媽洗碗"], v:"📦", tip:"抓出關鍵詞「玩具收進箱子裡」，就是把玩具收拾好。" },
+  { q:"【國小段考練習】「雨停了，天空出現一道美麗的彩虹」，什麼時候會看到彩虹？", ans:"下雨過後", opts:["下雨過後","半夜睡覺時","刮大風下雪時","吃早餐的時候"], v:"🌈", tip:"從「雨停了」可以知道是在雨後看到彩虹。" },
+  { q:"【國小段考練習】「我有一（　）新尺」，括號裡最適合填哪個量詞？", ans:"把", opts:["把","隻","顆","碗"], v:"📏", tip:"尺、雨傘、剪刀等長條或可拿取的物品，常用「把」當量詞。" },
+  { q:"【國小段考練習】「媽媽切了一（　）西瓜」，括號裡最適合填哪個量詞？", ans:"塊", opts:["塊","雙","輛","本"], v:"🍉", tip:"切開的西瓜或蛋糕常用「塊」來計算。" },
+  { q:"【國小段考練習】下面哪一個詞語跟「夜晚」的意思相反？", ans:"白天", opts:["白天","晚上","黑夜","午夜"], v:"☀️", tip:"「白天」和「夜晚」是一組相反詞。" }
+];
+
+const MATH_SCHOOL_EXAM_PACK_LOW = [
+  { q:"【國小段考練習】小美有 1 個 10 元和 3 個 1 元，一共有幾元？", ans:"13 元", opts:["13 元","10 元","31 元","16 元"], v:"🪙", tip:"10 元 ＋ 1 元 × 3 ＝ 13 元。" },
+  { q:"【國小段考練習】小宇有 2 個 5 元硬幣，合起來是幾元？", ans:"10 元", opts:["10 元","5 元","7 元","15 元"], v:"🪙", tip:"2 個 5 元就是 5 ＋ 5 ＝ 10 元。" },
+  { q:"【國小段考練習】現在是 7 點鐘，再過 1 小時是幾點？", ans:"8 點鐘", opts:["8 點鐘","6 點鐘","7 點半","9 點鐘"], v:"🕒", tip:"7 點再過 1 小時，時針往後走 1 格到 8 點鐘。" },
+  { q:"【國小段考練習】公車上有 9 個人，到站下了 4 個人，車上還剩幾個人？", ans:"5 個人", opts:["5 個人","13 個人","4 個人","6 個人"], v:"🚌", tip:"車上剩下的人數用減法：9 － 4 ＝ 5 個人。" },
+  { q:"【國小段考練習】18 這個數的「十位數字」是幾？", ans:"1", opts:["1","8","18","9"], v:"🔢", tip:"18 是 1 個十和 8 個一，十位數字是 1。" },
+  { q:"【國小段考練習】把 12 顆糖果平分給 2 個小朋友，每人分到幾顆？", ans:"6 顆", opts:["6 顆","10 顆","4 顆","8 顆"], v:"🍬", tip:"12 可以分成一樣多的兩份，每份是 6 顆。" }
+];
+
+const EN_SCHOOL_EXAM_PACK_LOW = [
+  { q:"【國小段考練習】A: What color is it? B: It's ____.", ans:"blue", opts:["blue","seven","book","dog"], v:"🔵", tip:"問顏色（What color），回答顏色詞 blue（藍色）。" },
+  { q:"【國小段考練習】聽到「Close your book.」，老師希望你做什麼？", ans:"把書本關起來", opts:["把書本關起來","把書本打開","站起來","去洗手"], v:"📕", tip:"Close your book 意思是「關上你的書」。" },
+  { q:"【國小段考練習】「蘋果」的英文單字是哪一個？", ans:"apple", opts:["apple","banana","orange","pear"], v:"🍎", tip:"apple 是蘋果，開頭是母音 a，前面常用 an apple。" },
+  { q:"【國小段考練習】聽到「How old are you?」，是在問什麼？", ans:"你幾歲了", opts:["你幾歲了","你叫什麼名字","你好嗎","這是什麼顏色"], v:"🎂", tip:"How old are you? 是詢問年齡，通常回答 I'm ... years old." }
+];
+
 function generateChineseQuestion(grade) {
   if (grade === 'low') {
+    if (Math.random() < 0.22) {
+      const item = pickNoRepeat('zh_deep_low', ZH_DEEP_LOW, x => x.q);
+      return {
+        type: 'mcq', subjectTag: 'zh',
+        prompt: item.q, speak: item.q.replace(/【[^】]+】/g, ""),
+        tip: item.tip,
+        options: shuffle(item.opts), ans: item.ans
+      };
+    }
     // 輪換題型，避免同一輪連續抽到單一題型
-    const mode = pickNoRepeat('zh_low_modes', [1,2,3,4,5,6,7,8,9,10], m => String(m));
+    const mode = pickNoRepeat('zh_low_modes', [1,2,3,4,5,6,7,8,9,10,11,12], m => String(m));
+    if (mode === 12) {
+      const item = pickNoRepeat('zh_exam_pack_low', ZH_SCHOOL_EXAM_PACK_LOW, x => x.q);
+      return {
+        type: 'mcq', subjectTag: 'zh',
+        prompt: item.q, speak: item.q.replace(/【[^】]+】/g, ""),
+        tip: item.tip,
+        visualHTML: `<div style="font-size:3.5rem;">${item.v}</div>`,
+        options: shuffle(item.opts), ans: item.ans
+      };
+    }
+    if (mode === 11) {
+      const item = pickNoRepeat('zh_tone_q', ZH_G12_EXTRA_TONE_QUIZ, x => x.q);
+      return {
+        type: 'mcq', subjectTag: 'zh',
+        prompt: item.q, speak: item.q.replace(/【[^】]+】/g, ""),
+        tip: item.tip,
+        visualHTML: `<div style="font-size:3.5rem;">${item.v}</div>`,
+        options: shuffle(item.opts), ans: item.ans
+      };
+    }
     if (mode === 9) {
       const item = pickNoRepeat('zh_ext_char', ZH_SCHOOL_EXT_LOW, x => x.t);
       return {
@@ -1583,7 +1772,7 @@ function generateChineseQuestion(grade) {
       };
     }
     if (mode === 1) {
-      const item = pickNoRepeat('zh_zy', ZH_PHONETIC_LOW, x => x.word);
+      const item = pickNoRepeat('zh_zy', [...ZH_PHONETIC_LOW, ...ZH_G12_EXTRA_PHONETIC], x => x.word);
       return {
         type: 'mcq', subjectTag: 'zh',
         prompt: `【國小段考練習】「${item.word}」的「${item.target}」，注音是哪一個？`,
@@ -1603,7 +1792,7 @@ function generateChineseQuestion(grade) {
       };
     }
     if (mode === 3) {
-      const item = pickNoRepeat('zh_measure', ZH_MEASURE_LOW, x => x.q);
+      const item = pickNoRepeat('zh_measure', [...ZH_MEASURE_LOW, ...ZH_G12_EXTRA_MEASURE], x => x.q);
       return {
         type: 'mcq', subjectTag: 'zh',
         prompt: `【國小段考練習】${item.q}？（選正確量詞）`,
@@ -1622,6 +1811,14 @@ function generateChineseQuestion(grade) {
       speak: `${pickedAnt.ask}的相反詞是哪一個？`,
       options: shuffle([pickedAnt.ans, ...distractors]), ans: pickedAnt.ans
     };
+  }
+  if (grade === 'mid' && Math.random() < 0.3) {
+    const q = pickNoRepeat('zh_deep_mid', ZH_DEEP_MID, x => x.prompt);
+    return { type: 'mcq', subjectTag: 'zh', prompt: q.prompt, speak: q.speak, tip: q.tip, options: shuffle(q.options), ans: q.ans };
+  }
+  if (grade === 'high' && Math.random() < 0.35) {
+    const q = pickNoRepeat('zh_deep_high', ZH_DEEP_HIGH, x => x.prompt);
+    return { type: 'mcq', subjectTag: 'zh', prompt: q.prompt, speak: q.speak, tip: q.tip, options: shuffle(q.options), ans: q.ans };
   }
   const list = grade === 'mid' ? ZH_BANK_MID : ZH_BANK_HIGH;
   const q = pickNoRepeat('zh_' + grade, list, x => x.prompt);
@@ -1649,7 +1846,7 @@ function makeClockSvg(hour, isHalf) {
 
 function generateMathQuestion(grade, forcedMode = null) {
   if (grade === 'low' || forcedMode) {
-    const modes = forcedMode ? [forcedMode] : ['math_lineup','math_shape','math_coins','math_add','math_compare','math_clock','math_missing','math_story','math_split10','math_pattern','math_placevalue','math_chain','math_step1','math_inverse'];
+    const modes = forcedMode ? [forcedMode] : ['math_lineup','math_shape','math_coins','math_add','math_compare','math_clock','math_missing','math_story','math_split10','math_pattern','math_placevalue','math_chain','math_step1','math_inverse','math_count_dots','math_ten_plus','math_exam_pack'];
     const mode = forcedMode ? forcedMode : pickNoRepeat('math_low_modes', modes, m => m);
 
 
@@ -1759,6 +1956,50 @@ function generateMathQuestion(grade, forcedMode = null) {
         prompt: `【國小段考練習】已知 ${a} ＋ ${b} ＝ ${sum}，那麼 ${sum} － ${b} ＝ （　）？`,
         speak: `已知${a}加${b}等於${sum}，那麼${sum}減${b}等於多少？`,
         options: shuffle(Array.from(opts).map(String)), ans: String(a)
+      };
+    }
+
+
+    if (mode === 'math_count_dots') {
+      const cnt = randInt(5, 12);
+      const icons = ["⭐","🍎","🎈","🐶","🌸"];
+      const ic = icons[randInt(0, icons.length - 1)];
+      const opts = new Set([cnt, cnt + 1, Math.max(1, cnt - 1), cnt + 2]);
+      while (opts.size < 4) opts.add(cnt + opts.size + 1);
+      return {
+        type: 'mcq', subjectTag: 'math',
+        prompt: `【國小段考練習】數一數，下面一共有幾個 ${ic}？`,
+        speak: `數一數，下面一共有幾個？`,
+        tip: `可以 5 個一組圈起來數，或一個一個點數，共 ${cnt} 個。`,
+        visualHTML: `<div style="font-size:2.1rem;line-height:1.5;letter-spacing:4px;">${ic.repeat(cnt)}</div>`,
+        options: shuffle(Array.from(opts).map(String)), ans: String(cnt)
+      };
+    }
+
+    if (mode === 'math_ten_plus') {
+      const a = randInt(10, 18), b = randInt(1, 5);
+      const isAdd = Math.random() > 0.45 && (a + b <= 20);
+      const ans = isAdd ? a + b : a - b;
+      const opts = new Set([ans, ans + 1, Math.max(1, ans - 1), ans + 2]);
+      while (opts.size < 4) opts.add(ans + opts.size + 1);
+      return {
+        type: 'mcq', subjectTag: 'math',
+        prompt: isAdd ? `【國小段考練習】 ${a} ＋ ${b} ＝ ？` : `【國小段考練習】 ${a} － ${b} ＝ ？`,
+        speak: isAdd ? `${a}加${b}等於多少？` : `${a}減${b}等於多少？`,
+        tip: isAdd ? `把 ${a} 記在心裡，往後數 ${b} 步就是 ${ans}。` : `從 ${a} 往前數 ${b} 步就是 ${ans}。`,
+        options: shuffle(Array.from(opts).map(String)), ans: String(ans)
+      };
+    }
+
+
+    if (mode === 'math_exam_pack') {
+      const item = pickNoRepeat('math_exam_pack_low', MATH_SCHOOL_EXAM_PACK_LOW, x => x.q);
+      return {
+        type: 'mcq', subjectTag: 'math',
+        prompt: item.q, speak: item.q.replace(/【[^】]+】/g, ""),
+        tip: item.tip,
+        visualHTML: `<div style="font-size:3.5rem;">${item.v}</div>`,
+        options: shuffle(item.opts), ans: item.ans
       };
     }
 
@@ -1915,6 +2156,18 @@ function generateMathQuestion(grade, forcedMode = null) {
   }
 
   if (grade === 'mid') {
+    if (Math.random() < 0.3) {
+      const pack = randInt(4, 8), each = randInt(5, 12), eaten = randInt(2, pack * each - 1);
+      const ans = pack * each - eaten;
+      const opts = new Set([ans, pack * each, ans + 2, Math.max(1, ans - 2)]);
+      while (opts.size < 4) opts.add(ans + opts.size + 3);
+      const prompt = `【深度素養題】兩步驟應用：買了 ${pack} 盒餅乾，每盒 ${each} 片，吃掉 ${eaten} 片後還剩幾片？`;
+      return {
+        type: 'mcq', subjectTag: 'math', prompt, speak: prompt.replace("【深度素養題】",""),
+        tip: `先算總片數：${pack} × ${each} ＝ ${pack * each} 片，再減去吃掉的 ${eaten} 片 ＝ ${ans} 片。`,
+        options: shuffle(Array.from(opts).map(n => `${n} 片`)), ans: `${ans} 片`
+      };
+    }
     const mode = randInt(1, 3);
     if (mode === 1) {
       const a = randInt(2, 9), b = randInt(2, 9), ans = a * b;
@@ -1966,6 +2219,18 @@ function generateMathQuestion(grade, forcedMode = null) {
   const n1 = randInt(1, denom - 2), n2 = randInt(1, denom - n1);
   const ans = `${n1 + n2}/${denom}`;
   const opts = new Set([ans, `${Math.min(denom, n1 + n2 + 1)}/${denom}`, `${Math.max(1, n1 + n2 - 1)}/${denom}`, `${n1 + n2}/${denom * 2}`]);
+  if (Math.random() < 0.35) {
+    const km = randInt(2, 6), m = randInt(100, 800);
+    const ans = km * 1000 + m;
+    const opts = new Set([ans, km * 100 + m, ans + 100, Math.max(100, ans - 100)]);
+    while (opts.size < 4) opts.add(ans + opts.size * 50 + 100);
+    const prompt = `【國小段考練習】長度單位換算： ${km} 公里 ${m} 公尺 ＝ （　）公尺？`;
+    return {
+      type: 'mcq', subjectTag: 'math', prompt, speak: prompt.replace(/【[^】]+】/g, ""),
+      tip: `1 公里 ＝ 1000 公尺，所以 ${km} 公里是 ${km * 1000} 公尺，再加上 ${m} 公尺 ＝ ${ans} 公尺。`,
+      options: shuffle(Array.from(opts).map(n => `${n} 公尺`)), ans: `${ans} 公尺`
+    };
+  }
   return {
     type: 'mcq', subjectTag: 'math',
     prompt: `分數加法： ${n1}/${denom} ＋ ${n2}/${denom} ＝ ？`,
@@ -2209,7 +2474,7 @@ function toggleSound() {
   updateHeaderUI();
 }
 function toggleTimerMode() { SFX.click(); appState.timerEnabled = !appState.timerEnabled; saveState(); updateHeaderUI(); }
-function setGrade(grade) { SFX.click(); getProfile().grade = grade; saveState(); updateHeaderUI(); }
+function setGrade(grade) { SFX.click(); getProfile().grade = grade; saveState(); updateHeaderUI(); checkDailyFirstOpenGreeting(); }
 function openModal(id) { SFX.click(); document.getElementById(id).classList.add('active'); }
 function closeModal(id) { document.getElementById(id).classList.remove('active'); }
 
@@ -2307,7 +2572,38 @@ function buildSingleQuestionRaw() {
 
   if (subj === 'en') {
     if (p.grade === 'low') {
-      const enMode = pickNoRepeat('en_low_modes', ['dialogue','classroom','article','phonics','letter','vocab_mcq','spelling'], m => m);
+      if (Math.random() < 0.25) {
+        const item = pickNoRepeat('en_deep_low', EN_DEEP_LOW, x => x.q);
+        return {
+          type: 'mcq', subjectTag: 'en', prompt: item.q,
+          visualHTML: `<div style="font-size:3.5rem;">${item.v}</div>`,
+          speakEn: item.q.replace(/【[^】]+】/g, ""), tip: item.tip,
+          options: shuffle(item.opts), ans: item.ans
+        };
+      }
+      const enMode = pickNoRepeat('en_low_modes', ['dialogue','classroom','color_num','exam_pack','article','phonics','letter','vocab_mcq','spelling'], m => m);
+      if (enMode === 'exam_pack') {
+        const item = pickNoRepeat('en_exam_pack_low', EN_SCHOOL_EXAM_PACK_LOW, x => x.q);
+        return {
+          type: 'mcq', subjectTag: 'en',
+          prompt: item.q,
+          visualHTML: `<div style="font-size:3.5rem;">${item.v}</div>`,
+          speakEn: item.q.replace(/【[^】]+】/g, ""),
+          tip: item.tip,
+          options: shuffle(item.opts), ans: item.ans
+        };
+      }
+      if (enMode === 'color_num') {
+        const item = pickNoRepeat('en_color_num', EN_G12_EXTRA_COLORS_NUMS, x => x.q);
+        return {
+          type: 'mcq', subjectTag: 'en',
+          prompt: item.q,
+          visualHTML: `<div style="font-size:3.5rem;">${item.v}</div>`,
+          speakEn: item.q.replace(/【[^】]+】/g, ""),
+          tip: item.tip,
+          options: shuffle(item.opts), ans: item.ans
+        };
+      }
       if (enMode === 'classroom') {
         const item = pickNoRepeat('en_classroom', EN_CLASSROOM_CMDS, x => x.q);
         return {
@@ -2371,7 +2667,20 @@ function buildSingleQuestionRaw() {
         };
       }
     }
-    if (p.grade === 'high' && Math.random() > 0.4) {
+    if (p.grade === 'mid' && Math.random() < 0.3) {
+      const item = pickNoRepeat('en_deep_mid', EN_DEEP_MID, x => x.q);
+      return {
+        type: 'mcq', subjectTag: 'en', prompt: item.q,
+        visualHTML: `<div style="font-size:3.5rem;">${item.v}</div>`,
+        speakEn: item.q.replace(/【[^】]+】/g, ""), tip: item.tip,
+        options: shuffle(item.opts), ans: item.ans
+      };
+    }
+    if (p.grade === 'high' && Math.random() > 0.35) {
+      if (Math.random() < 0.45) {
+        const d = pickNoRepeat('en_deep_high', EN_DEEP_HIGH, x => x.zh);
+        return { type: 'sentence', subjectTag: 'en', prompt: `請排成正確的英文句子：${d.zh}`, speakEn: d.words.join(' '), tip: d.tip, words: d.words, ans: d.words.join(' ') };
+      }
       const s = pickNoRepeat('en_sentences', EN_HIGH_SENTENCES, x => x.zh);
       return {
         type: 'sentence', subjectTag: 'en',
@@ -2379,7 +2688,7 @@ function buildSingleQuestionRaw() {
         speakEn: s.words.join(' '), words: s.words, ans: s.words.join(' ')
       };
     }
-    const poolAll = [...EN_VOCAB_BANK, ...EN_SCHOOL_EXT_BANK, ...p.customWords];
+    const poolAll = [...EN_VOCAB_BANK, ...EN_SCHOOL_EXT_BANK, ...EN_G12_EXTRA_VOCAB, ...p.customWords];
     const item = pickNoRepeat('en_spelling_pool', poolAll, x => x.word);
     return makeEnglishBlankQuestion(item);
   }
@@ -2690,6 +2999,41 @@ function getStrokeOrderVisualHTML(promptText) {
   `;
 }
 
+
+// ==================== v3.8.1 豐富鼓勵語音與溫和引導 ====================
+const PRAISE_VOICES = [
+  "太棒了！你答對囉，繼續保持下去！",
+  "哇，反應真快！這題完全難不倒你！",
+  "好厲害喔！一步一步往前衝，超讚的！",
+  "答對啦！你的專注力越來越棒了！",
+  "漂亮！這題算得很仔細，給你一個大大的讚！"
+];
+
+const STREAK_VOICES = [
+  "已經連續答對好幾題了，氣勢超強！",
+  "連勝火熱中，你今天狀態超級好！"
+];
+
+const GENTLE_COACH_VOICES = [
+  "沒關係，這題我們一起看清楚再來一次！",
+  "差一點點就對了，先看解析，下一題一定可以！",
+  "別灰心，錯題剛好幫我們找到可以更熟的地方！",
+  "慢慢來不急，看懂正確答案就是進步囉！"
+];
+
+function pickPraiseVoice(streakCount) {
+  if (streakCount >= 3 && Math.random() < 0.45) {
+    return STREAK_VOICES[randInt(0, STREAK_VOICES.length - 1)];
+  }
+  return PRAISE_VOICES[randInt(0, PRAISE_VOICES.length - 1)];
+}
+
+function pickGentleCoachVoice(detailMsg) {
+  const opener = GENTLE_COACH_VOICES[randInt(0, GENTLE_COACH_VOICES.length - 1)];
+  const cleanDetail = String(detailMsg || "").replace(/<[^>]*>/g, "").trim();
+  return cleanDetail ? `${opener} ${cleanDetail}` : opener;
+}
+
 function handleCorrectAnswer(sourceEl, chosen) {
   currentSession.locked = true;
   SFX.correct();
@@ -2720,15 +3064,21 @@ function handleCorrectAnswer(sourceEl, chosen) {
 
   saveState(); updateHeaderUI();
 
-  const strokeOrderHtml = getStrokeOrderVisualHTML(currentSession.currentQ && currentSession.currentQ.prompt);
+  const qNow = currentSession.currentQ;
+  const tipBox = qNow && qNow.tip ? `<div style="margin-top:8px;padding:8px 12px;background:#FFFFFF;border-radius:12px;font-size:0.95rem;color:#2D3748;text-align:left;">💡 <b>解題解析：</b>${renderVerticalZhuyin(qNow.tip)}</div>` : "";
+  const strokeOrderHtml = getStrokeOrderVisualHTML(qNow && qNow.prompt);
   const fb = document.getElementById('feedback-bar');
   fb.className = 'feedback-bar ok';
-  fb.innerHTML = strokeOrderHtml
-    ? `<div>🎉 太厲害了！獲得 <b>+${earnedCoins} 🪙</b>（連勝 ${p.streak} 題）</div>${strokeOrderHtml}<button class="btn-primary" style="margin-top:12px;width:100%;" onclick="advanceRound()">看懂筆畫順序了，下一題 ➡️</button>`
+  const hasPauseDetail = !!(strokeOrderHtml || tipBox);
+  fb.innerHTML = hasPauseDetail
+    ? `<div>🎉 太厲害了！獲得 <b>+${earnedCoins} 🪙</b>（連勝 ${p.streak} 題）</div>${tipBox}${strokeOrderHtml}<button class="btn-primary" style="margin-top:12px;width:100%;" onclick="advanceRound()">看懂解析了，下一題 ➡️</button>`
     : `🎉 太厲害了！獲得 <b>+${earnedCoins} 🪙</b>（連勝 ${p.streak} 題）`;
 
+  const praiseLine = pickPraiseVoice(p.streak);
+  document.getElementById('buddy-msg').textContent = praiseLine;
+  speakText(praiseLine, 'zh-TW', 1.02);
   document.getElementById('buddy-widget').classList.add('cheer');
-  if (!strokeOrderHtml) {
+  if (!hasPauseDetail) {
     setTimeout(() => {
       document.getElementById('buddy-widget').classList.remove('cheer');
       advanceRound();
@@ -2764,15 +3114,19 @@ function handleWrongAnswer(msg, chosen) {
 
   saveState(); updateHeaderUI();
 
+  const errTipBox = q && q.tip ? `<div style="margin-top:8px;padding:8px 12px;background:#FFFFFF;border-radius:12px;font-size:0.95rem;color:#2D3748;text-align:left;">💡 <b>解題解析：</b>${renderVerticalZhuyin(q.tip)}</div>` : "";
   const strokeOrderErrHtml = getStrokeOrderVisualHTML(q && q.prompt);
   const fb = document.getElementById('feedback-bar');
   fb.className = 'feedback-bar err';
   fb.innerHTML = `
     <div>💡 ${msg}</div>
+    ${errTipBox}
     ${strokeOrderErrHtml}
     <button class="btn-primary" style="margin-top:12px;width:100%;" onclick="advanceRound()">我知道了，下一題 ➡️</button>
   `;
-  speakText(msg.replace(/<[^>]*>/g, ''), 'zh-TW', 0.95);
+  const coachLine = pickGentleCoachVoice(msg);
+  document.getElementById('buddy-msg').textContent = GENTLE_COACH_VOICES[0];
+  speakText(coachLine, 'zh-TW', 0.95);
 }
 
 function advanceRound() {
@@ -3089,6 +3443,68 @@ function dismissWelcomeModal() {
   closeModal('welcome-modal');
 }
 
+
+// ==================== v3.8.2 每日首次打開歡迎與鼓勵語音（一二年級友善） ====================
+const DAILY_WELCOME_LINES_LOW = [
+  "早安／你好呀！今天新的一天開始了，我們一起慢慢闖關、開心學國文、英文和數學吧！",
+  "歡迎回來！今天只要一步一步來，答對答錯都沒關係，我們一起加油喔！",
+  "嗨！新的一天到囉！准备好和夥伴一起探險了嗎？你一定可以的！"
+];
+
+const DAILY_WELCOME_LINES_GENERAL = [
+  "歡迎回來！今天也是好好學習的一天，選一個科目開始挑戰吧！",
+  "新的一天開始囉！專心看題目、仔細算一算，你一定表現得很棒！"
+];
+
+let lastDailyWelcomeVoice = "";
+
+function getDailyWelcomeLine(grade) {
+  const pool = grade === 'low' ? DAILY_WELCOME_LINES_LOW : DAILY_WELCOME_LINES_GENERAL;
+  const todayKey = getTodayStr();
+  const idx = Math.abs(todayKey.split('-').reduce((acc, n) => acc * 31 + parseInt(n, 10), 7)) % pool.length;
+  return pool[idx];
+}
+
+function replayDailyWelcomeVoice() {
+  SFX.click();
+  const line = lastDailyWelcomeVoice || getDailyWelcomeLine(getProfile().grade);
+  speakText(line, 'zh-TW', 0.95);
+}
+
+function checkDailyFirstOpenGreeting() {
+  const p = getProfile();
+  const today = getTodayStr();
+  const greetKey = `kids_learning_daily_greet_${p.id || 'default'}_${today}`;
+  const card = document.getElementById('daily-greet-card');
+  const titleEl = document.getElementById('daily-greet-title');
+  const subEl = document.getElementById('daily-greet-sub');
+  if (!card || !titleEl || !subEl) return;
+
+  const line = getDailyWelcomeLine(p.grade);
+  lastDailyWelcomeVoice = line;
+
+  let alreadyGreetedToday = false;
+  try {
+    alreadyGreetedToday = localStorage.getItem(greetKey) === '1';
+  } catch (e) {}
+
+  titleEl.innerHTML = `🌟 ${renderVerticalZhuyin('今日歡迎小勇士')}`;
+  subEl.innerHTML = renderVerticalZhuyin(line);
+  card.style.display = 'flex';
+  if (document.getElementById('buddy-msg')) {
+    document.getElementById('buddy-msg').textContent = '今天也要開心學喔！';
+  }
+
+  if (!alreadyGreetedToday) {
+    try {
+      localStorage.setItem(greetKey, '1');
+    } catch (e) {}
+    setTimeout(() => {
+      speakText(line, 'zh-TW', 0.95);
+    }, 450);
+  }
+}
+
 // Boot
 loadState();
 if (appState.cloudSyncUrl) {
@@ -3099,6 +3515,7 @@ if (appState.cloudSyncUrl) {
 }
 updateHeaderUI();
 checkFirstLaunchReminder();
+checkDailyFirstOpenGreeting();
 </script>
 </body>
 </html>
