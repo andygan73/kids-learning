@@ -2,13 +2,13 @@
 <html lang="zh-TW">
 <head>
 <meta charset="UTF-8">
-<!-- 學習小幫手主程式版本：v3.9.1 校外段考題型與題庫擴充版 -->
-<meta name="app-version" content="v3.9.1">
+<!-- 學習小幫手主程式版本：v3.9.2 iPhone 手機版面優化版 -->
+<meta name="app-version" content="v3.9.2">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>國小全科學習大冒險 v3.9.1 校外段考題型與題庫擴充版</title>
+<title>國小全科學習大冒險 v3.9.2 iPhone 手機版面優化版</title>
 <style>
   :root {
     --primary: #FF6B6B;
@@ -741,6 +741,98 @@
     pointer-events: none;
     z-index: 300;
   }
+
+  @media (max-width: 640px) {
+    .top-bar {
+      padding: 8px 10px;
+      gap: 6px;
+    }
+    .profile-selector {
+      padding: 4px 10px;
+      font-size: 0.9rem;
+      gap: 6px;
+    }
+    .stats-pills {
+      gap: 5px;
+    }
+    .pill {
+      padding: 4px 9px;
+      font-size: 0.85rem;
+    }
+    .icon-btn {
+      padding: 5px 8px;
+      font-size: 0.82rem;
+      border-radius: 10px;
+    }
+    .version-tag {
+      padding: 2px 7px;
+      font-size: 0.72rem;
+    }
+    .container {
+      padding: 12px 12px 110px;
+    }
+    .daily-greet-card {
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 12px 14px;
+      gap: 10px;
+    }
+    .daily-greet-title {
+      font-size: 1.05rem;
+    }
+    .daily-greet-sub {
+      font-size: 0.9rem;
+    }
+    .daily-banner {
+      padding: 14px 14px;
+      gap: 10px;
+    }
+    .grade-tabs {
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+    .grade-tab {
+      padding: 10px 4px;
+      font-size: 0.95rem;
+      border-radius: 14px;
+    }
+    .grade-tab small {
+      font-size: 0.75rem;
+    }
+    .subject-card {
+      padding: 16px 14px;
+      border-radius: 20px;
+    }
+    .subject-emoji {
+      font-size: 2.8rem;
+    }
+    .subject-title {
+      font-size: 1.25rem;
+    }
+    .nav-cards {
+      gap: 8px;
+    }
+    .nav-card-btn {
+      padding: 11px 6px;
+      font-size: 0.88rem;
+      border-radius: 14px;
+    }
+    .buddy-widget {
+      bottom: 10px;
+      left: 10px;
+      right: 10px;
+      border-radius: 18px;
+      padding: 6px 12px;
+      justify-content: flex-start;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      z-index: 95;
+    }
+    .buddy-avatar {
+      font-size: 1.65rem;
+    }
+  }
+
 </style>
 </head>
 <body>
@@ -762,7 +854,7 @@
   </div>
 
   <div style="display:flex;gap:6px;align-items:center;">
-    <span class="version-tag" id="app-version-badge">v3.9.1</span>
+    <span class="version-tag" id="app-version-badge">v3.9.2</span>
     <button class="icon-btn active" id="btn-sound" onclick="toggleSound()">🔊 聲音開</button>
     <button class="icon-btn active" id="btn-bopomofo" onclick="toggleBopomofo()">ㄅㄆㄇ</button>
     <button class="icon-btn" id="btn-timer-mode" onclick="toggleTimerMode()">🌿 無壓力計時</button>
@@ -1067,7 +1159,7 @@
 </div>
 
 <script>
-const APP_VERSION = "v3.9.1";
+const APP_VERSION = "v3.9.2";
 const DEFAULT_CLOUD_SYNC_URL = "https://script.google.com/macros/s/AKfycbwl8YbNAndlO-nYaosGZ-kvWZNAKYkr7XcQHwqj2LkpJkkSbWUuxtaahi9j9p4ycIS7sA/exec";
 
 // ==================== 0. 國字直式注音引擎 ====================
