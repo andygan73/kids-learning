@@ -2,11 +2,13 @@
 <html lang="zh-TW">
 <head>
 <meta charset="UTF-8">
+<!-- 學習小幫手主程式版本：v3.6.3 版本標註版 -->
+<meta name="app-version" content="v3.6.3">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>國小全科學習大冒險 v3.6.2 跨輪防重複修復版</title>
+<title>國小全科學習大冒險 v3.6.3 版本標註版</title>
 <style>
   :root {
     --primary: #FF6B6B;
@@ -129,6 +131,16 @@
   .pill-coins { background: #FEFCBF; color: #B7791F; border: 2px solid #F6E05E; }
   .pill-stars { background: #FEEBC8; color: #C05621; border: 2px solid #FBD38D; }
   .pill-streak { background: #FED7D7; color: #C53030; border: 2px solid #FEB2B2; }
+
+  .version-tag {
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: #4A5568;
+    background: #EDF2F7;
+    border: 1.5px solid #CBD5E0;
+    border-radius: 999px;
+    padding: 3px 9px;
+  }
 
   .icon-btn {
     background: #FFFFFF;
@@ -722,7 +734,8 @@
     <div class="pill pill-streak">🔥 <span id="stat-streak">0</span></div>
   </div>
 
-  <div style="display:flex;gap:6px;">
+  <div style="display:flex;gap:6px;align-items:center;">
+    <span class="version-tag" id="app-version-badge">v3.6.3</span>
     <button class="icon-btn active" id="btn-sound" onclick="toggleSound()">🔊 聲音開</button>
     <button class="icon-btn active" id="btn-bopomofo" onclick="toggleBopomofo()">ㄅㄆㄇ</button>
     <button class="icon-btn" id="btn-timer-mode" onclick="toggleTimerMode()">🌿 無壓力計時</button>
@@ -1019,6 +1032,7 @@
 </div>
 
 <script>
+const APP_VERSION = "v3.6.3";
 const DEFAULT_CLOUD_SYNC_URL = "https://script.google.com/macros/s/AKfycbwl8YbNAndlO-nYaosGZ-kvWZNAKYkr7XcQHwqj2LkpJkkSbWUuxtaahi9j9p4ycIS7sA/exec";
 
 // ==================== 0. 國字直式注音引擎 ====================
