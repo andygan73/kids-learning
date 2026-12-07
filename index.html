@@ -2,13 +2,13 @@
 <html lang="zh-TW">
 <head>
 <meta charset="UTF-8">
-<!-- 學習小幫手主程式版本：v4.8.5 每輪題目增加到 10 題 -->
-<meta name="app-version" content="v4.8.5">
+<!-- 學習小幫手主程式版本：v4.8.6 每輪題目增加到 10 題 -->
+<meta name="app-version" content="v4.8.6">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>國小全科學習大冒險 v4.8.5 每輪題目增加到 10 題（含直式／橫式加減法與小一數學段考特訓）</title>
+<title>國小全科學習大冒險 v4.8.6 每輪題目增加到 10 題（含直式／橫式加減法與小一數學段考特訓）</title>
 <style>
   :root {
     --primary: #FF6B6B;
@@ -957,7 +957,7 @@
   }
 
 
-  /* ==================== v4.8.5 詩詞朗讀館樣式 ==================== */
+  /* ==================== v4.8.6 詩詞朗讀館樣式 ==================== */
   .subject-card.poetry {
     border-color: #FBD38D;
     background: linear-gradient(180deg, #FFFBEB 0%, #FFFFFF 100%);
@@ -1028,7 +1028,7 @@
   }
 
 
-  /* ==================== v4.8.5 Hang Out 1 單字卡與單元題型樣式 ==================== */
+  /* ==================== v4.8.6 Hang Out 1 單字卡與單元題型樣式 ==================== */
   .ho1-unit-bar {
     display: flex;
     flex-wrap: wrap;
@@ -1074,7 +1074,7 @@
   .ho1-word-u { font-size: 0.72rem; color: #718096; font-weight: 700; }
 
 
-  /* ==================== v4.8.5 手機直覺版面與防遮擋優化 ==================== */
+  /* ==================== v4.8.6 手機直覺版面與防遮擋優化 ==================== */
   body.playing-mode .buddy-widget {
     display: none !important;
   }
@@ -1117,7 +1117,7 @@
   }
 
 
-  /* ==================== v4.8.5 20以內直式／橫式加法專攻樣式 ==================== */
+  /* ==================== v4.8.6 20以內直式／橫式加法專攻樣式 ==================== */
   .vcalc-card {
     display: inline-flex;
     flex-direction: column;
@@ -1196,51 +1196,61 @@
   }
 
 
-  /* ==================== v4.8.5 答題不佳神特效（暖心復活雨／加油氣泡／打氣神光） ==================== */
-  #encouragement-canvas {
+  /* ==================== v4.8.6 依日期自動切換節日氣氛背景 ==================== */
+  #festival-bg-canvas {
     position: fixed;
     inset: 0;
     pointer-events: none;
-    z-index: 295;
+    z-index: 1;
   }
-  .comeback-banner {
-    background: linear-gradient(135deg, #EBF8FF 0%, #E6FFFA 55%, #FAF5FF 100%);
-    border: 3px solid #63B3ED;
-    border-radius: 20px;
-    padding: 12px 14px;
-    margin: 10px 0;
-    box-shadow: 0 8px 20px rgba(66, 153, 225, 0.22);
-    animation: gentleFloatIn 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  .top-bar, .container, .buddy-widget {
+    position: relative;
   }
-  .comeback-icon {
-    font-size: 2.2rem;
-    display: inline-block;
-    animation: heartBeatSoft 1.1s ease-in-out infinite;
+  .top-bar { z-index: 100; }
+  .container { z-index: 10; }
+  .buddy-widget { z-index: 90; }
+
+  body.fest-xmas {
+    background: linear-gradient(135deg, #F0FFF4 0%, #FFF5F5 50%, #EBF8FF 100%);
   }
-  @keyframes heartBeatSoft {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.12); }
+  body.fest-cny {
+    background: linear-gradient(135deg, #FFF5F5 0%, #FEFCBF 52%, #FFFBEB 100%);
   }
-  @keyframes gentleFloatIn {
-    0% { opacity: 0; transform: translateY(10px) scale(0.96); }
-    100% { opacity: 1; transform: translateY(0) scale(1); }
+  body.fest-children {
+    background: linear-gradient(135deg, #EBF8FF 0%, #FEFCBF 50%, #F0FFF4 100%);
   }
-  .question-box.comeback-aura {
-    border-color: #63B3ED;
-    box-shadow: 0 0 24px rgba(99, 179, 237, 0.45);
-    animation: auraPulse 1.2s ease-in-out 2;
+  body.fest-dragonboat {
+    background: linear-gradient(135deg, #E6FFFA 0%, #F0FFF4 55%, #EBF8FF 100%);
   }
-  @keyframes auraPulse {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.015); }
+  body.fest-midautumn {
+    background: linear-gradient(135deg, #FAF5FF 0%, #FEFCBF 55%, #FFFBEB 100%);
   }
+  body.fest-halloween {
+    background: linear-gradient(135deg, #FAF5FF 0%, #FEEBC8 55%, #FFF5F7 100%);
+  }
+
+  .festival-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #FFFBEB;
+    border: 1.5px solid #F6E05E;
+    color: #744210;
+    cursor: pointer;
+    transition: transform 0.12s;
+  }
+  .festival-pill:active { transform: scale(0.94); }
 
 </style>
 </head>
 <body>
 
+<canvas id="festival-bg-canvas"></canvas>
 <canvas id="confetti-canvas"></canvas>
-<canvas id="encouragement-canvas"></canvas>
 
 <!-- Top Bar -->
 <header class="top-bar">
@@ -1257,7 +1267,8 @@
   </div>
 
   <div style="display:flex;gap:6px;align-items:center;">
-    <span class="version-tag" id="app-version-badge">v4.8.5</span>
+    <span class="version-tag" id="app-version-badge">v4.8.6</span>
+ <button class="festival-pill" id="btn-festival-theme" onclick="toggleFestivalTheme()" title="點擊切換或暫停節日背景特效">🎄 聖誕氣氛</button>
     <button class="icon-btn active" id="btn-sound" onclick="toggleSound()">🔊 聲音開</button>
     <button class="icon-btn active" id="btn-bopomofo" onclick="toggleBopomofo()">ㄅㄆㄇ</button>
     <button class="icon-btn" id="btn-timer-mode" onclick="toggleTimerMode()">🌿 無壓力計時</button>
@@ -1436,11 +1447,6 @@
   <div class="modal-card" style="text-align:center;">
     <div style="font-size:3.8rem;" id="summary-trophy">🏆</div>
     <h2 style="margin:6px 0;"><ruby>闖關<rt>ㄔㄨㄤˇ ㄍㄨㄢ</rt></ruby><ruby>表現<rt>ㄅㄧㄠˇ ㄒㄧㄢˋ</rt></ruby><ruby>結算<rt>ㄐㄧㄝˊ ㄙㄨㄢˋ</rt></ruby>！</h2>
-    <div id="comeback-encouragement-banner" class="comeback-banner" style="display:none;">
-      <div><span class="comeback-icon">🌈💪✨</span></div>
-      <div style="font-size:1.15rem;font-weight:900;color:#2B6CB0;margin-top:4px;">這輪有點難度沒關係，你已經很努力完賽了！</div>
-      <div style="font-size:0.9rem;color:#2C5282;margin-top:2px;">送你 <b>+15 🪙 勇氣加油金幣</b> 與暖心打氣光雨，休息一下再出發一定更棒！</div>
-    </div>
     <div id="summary-stars-banner" style="font-size:1.5rem;font-weight:900;color:#D69E2E;margin:6px 0;"></div>
     <p id="summary-stats" style="font-size:1.05rem;font-weight:700;color:#4A5568;margin:6px 0;"></p>
     <div id="sync-save-hint" style="font-size:0.85rem;font-weight:800;margin:6px 0;"></div>
@@ -1737,7 +1743,7 @@
 </div>
 
 <script>
-const APP_VERSION = "v4.8.5";
+const APP_VERSION = "v4.8.6";
 const DEFAULT_CLOUD_SYNC_URL = "https://script.google.com/macros/s/AKfycbwl8YbNAndlO-nYaosGZ-kvWZNAKYkr7XcQHwqj2LkpJkkSbWUuxtaahi9j9p4ycIS7sA/exec";
 
 // ==================== 0. 國字直式注音引擎 ====================
@@ -1892,9 +1898,6 @@ const SFX = {
   tick: () => playTone(880, 'sine', 0.05, 0, 0.1),
   fanfare: () => {
     [523, 659, 784, 1046, 784, 1046].forEach((f, i) => playTone(f, 'triangle', 0.2, i * 0.12));
-  },
-  gentleCheer: () => {
-    [392.0, 440.0, 523.25, 659.25].forEach((f, i) => playTone(f, 'sine', 0.26, i * 0.14, 0.22));
   }
 };
 
@@ -2899,7 +2902,7 @@ function generateRichMathWordProblem(grade) {
 }
 
 
-// ==================== v4.8.5 小一上國語《語文百寶箱四》13字專屬題庫（注音／部首／外筆畫／總筆畫／看注音選國字） ====================
+// ==================== v4.8.6 小一上國語《語文百寶箱四》13字專屬題庫（注音／部首／外筆畫／總筆畫／看注音選國字） ====================
 const ZH_G1_BOX4_CHARS = [
   { char:"請", zy:"ㄑㄧㄥˇ", rad:"言部", ext:8, tot:15, word:"請問", emoji:"🙋",
     zyOpts:["ㄑㄧㄥˇ","ㄑㄧㄥˊ","ㄑㄧㄥˋ","ㄑㄧㄣˇ"],
@@ -2969,7 +2972,7 @@ const ZH_G1_BOX4_CHARS = [
 ];
 
 
-// ==================== v4.8.5 國小一年級上學期詩詞選（五言絕句全 24 首：逐句朗讀＋白話賞析＋詩句接龍測驗） ====================
+// ==================== v4.8.6 國小一年級上學期詩詞選（五言絕句全 24 首：逐句朗讀＋白話賞析＋詩句接龍測驗） ====================
 const G1_SEM1_POEMS = [
   { no: 1, page: 1, title: "答人", dynasty: "唐", author: "太上隱者",
     lines: ["偶來松樹下，", "高枕石頭眠。", "山中無曆日，", "寒盡不知年。"],
@@ -3181,7 +3184,7 @@ function completePoemRecitation() {
 }
 
 
-// ==================== v4.8.5 Hang Out 1 學校單字庫（1a～5b 全100筆）＋單字卡＆多題型出題引擎 ====================
+// ==================== v4.8.6 Hang Out 1 學校單字庫（1a～5b 全100筆）＋單字卡＆多題型出題引擎 ====================
 const HANGOUT1_WORDS = [
   { u:"1a", en:"backpack", zh:"後背包", emoji:"🎒" },
   { u:"1a", en:"stapler", zh:"釘書機", emoji:"📎" },
@@ -3732,7 +3735,7 @@ function makeClockSvg(hour, isHalf) {
 }
 
 
-// ==================== v4.8.5 小一上數學作業簿全 9 單元專屬題庫引擎 ====================
+// ==================== v4.8.6 小一上數學作業簿全 9 單元專屬題庫引擎 ====================
 function generateG1Sem1TextbookMath() {
   const unit = pickNoRepeat('g1_sem1_math_units', [
     'u1_count10', 'u2_length', 'u3_split_merge', 'u4_order_qty',
@@ -4123,7 +4126,7 @@ function generateG1Sem1TextbookMath() {
 }
 
 
-// ==================== v4.8.5 國小一年級 20 以內直式／橫式加減法專攻引擎 ====================
+// ==================== v4.8.6 國小一年級 20 以內直式／橫式加減法專攻引擎 ====================
 let selectedAdd20Style = 'mixed';
 let selectedAdd20Num = 'ALL';
 
@@ -4921,7 +4924,8 @@ function toggleSound() {
   updateHeaderUI();
 }
 function toggleTimerMode() { SFX.click(); appState.timerEnabled = !appState.timerEnabled; saveState(); updateHeaderUI(); }
-function setGrade(grade) { SFX.click(); getProfile().grade = grade; saveState(); updateHeaderUI(); checkDailyFirstOpenGreeting(); }
+function setGrade(grade) { SFX.click(); getProfile().grade = grade; saveState(); updateHeaderUI(); checkDailyFirstOpenGreeting();
+applyAutoFestivalTheme(); }
 function openModal(id) { SFX.click(); document.getElementById(id).classList.add('active'); }
 function closeModal(id) { document.getElementById(id).classList.remove('active'); }
 
@@ -4998,7 +5002,7 @@ function goHome() {
 function playAgain() { startSubject(currentSession.subject); }
 
 
-// ==================== v4.8.5 小一數學段考高頻考點題庫 ====================
+// ==================== v4.8.6 小一數學段考高頻考點題庫 ====================
 const G1_KANG_MATH_BANK = [
   {
     source: "【小一數學段考｜夠不夠與差幾份】",
@@ -5773,16 +5777,8 @@ function handleWrongAnswer(msg, chosen) {
     ${strokeOrderErrHtml}
     <button class="btn-primary" style="margin-top:12px;width:100%;" onclick="advanceRound()">我知道了，下一題 ➡️</button>
   `;
-  launchEncouragementEffect('single');
-  const qBox = document.querySelector('.question-box');
-  if (qBox) {
-    qBox.classList.remove('comeback-aura');
-    void qBox.offsetWidth;
-    qBox.classList.add('comeback-aura');
-    setTimeout(() => qBox.classList.remove('comeback-aura'), 2500);
-  }
   const coachLine = pickGentleCoachVoice(msg);
-  document.getElementById('buddy-msg').textContent = '沒關係，再看一次就懂囉！';
+  document.getElementById('buddy-msg').textContent = GENTLE_COACH_VOICES[0];
   speakText(coachLine, 'zh-TW', 0.95);
   setTimeout(() => { fb.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, 120);
 }
@@ -5802,82 +5798,22 @@ function calculateRoundStars(correct, total, elapsedSec, grade) {
   return 1;
 }
 
-function launchEncouragementEffect(mode = 'round') {
-  const canvas = document.getElementById('encouragement-canvas');
-  if (!canvas) return;
-  const ctx = canvas.getContext('2d');
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
-  const icons = mode === 'round' ? ['🌈','💪','✨','🍀','🫧','💙'] : ['🫧','✨','💪','🍀'];
-  const count = mode === 'round' ? 65 : 28;
-  const particles = Array.from({ length: count }, () => ({
-    x: Math.random() * canvas.width,
-    y: canvas.height + Math.random() * 140,
-    vy: -(Math.random() * 2.4 + 1.5),
-    vx: Math.sin(Math.random() * Math.PI * 2) * 1.3,
-    size: Math.random() * 14 + 18,
-    alpha: 0.95,
-    icon: icons[randInt(0, icons.length - 1)],
-    phase: Math.random() * Math.PI * 2
-  }));
-  let frame = 0;
-  const maxFrames = mode === 'round' ? 120 : 65;
-  function draw() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    particles.forEach(pt => {
-      pt.phase += 0.08;
-      pt.y += pt.vy;
-      pt.x += pt.vx + Math.sin(pt.phase) * 0.7;
-      pt.alpha = Math.max(0, 1 - frame / maxFrames);
-      ctx.save();
-      ctx.globalAlpha = pt.alpha;
-      ctx.font = `${pt.size}px sans-serif`;
-      ctx.fillText(pt.icon, pt.x, pt.y);
-      ctx.restore();
-    });
-    if (++frame < maxFrames) requestAnimationFrame(draw);
-    else ctx.clearRect(0, 0, canvas.width, canvas.height);
-  }
-  draw();
-}
-
 function showRoundSummary() {
   clearInterval(currentSession.roundTimerInterval);
   const totalSec = Math.max(1, Math.floor((Date.now() - currentSession.roundStartMs) / 1000));
+  SFX.fanfare();
+  launchConfetti();
+
   const p = getProfile();
   const todayStats = getTodayStats();
-  const ratio = currentSession.correctCount / Math.max(1, currentSession.maxRounds);
-  const isLowScoreRound = ratio < 0.5;
-
-  let encouragementBonus = 0;
-  if (isLowScoreRound) {
-    SFX.gentleCheer();
-    launchEncouragementEffect('round');
-    encouragementBonus = 15;
-    p.coins += encouragementBonus;
-  } else {
-    SFX.fanfare();
-    launchConfetti();
-  }
-
   const earnedStars = calculateRoundStars(currentSession.correctCount, currentSession.maxRounds, totalSec, p.grade);
   p.stars += earnedStars;
   saveState(); updateHeaderUI();
 
   if (earnedStars > 0) flyStarsToBadge(document.getElementById('summary-trophy'), earnedStars);
 
-  const comebackBanner = document.getElementById('comeback-encouragement-banner');
-  const trophyEl = document.getElementById('summary-trophy');
-  if (comebackBanner) comebackBanner.style.display = isLowScoreRound ? 'block' : 'none';
-  if (trophyEl) trophyEl.textContent = isLowScoreRound ? '🌈' : '🏆';
-
-  const bonusNote = encouragementBonus > 0 ? `（含暖心加油獎金 +${encouragementBonus} 🪙）` : '';
   document.getElementById('summary-stars-banner').textContent =
-    earnedStars > 0 ? `獲得星星：${'⭐'.repeat(earnedStars)}（+${earnedStars} 顆）${bonusNote}` : `再接再厲，下次一定拿到星星！${bonusNote}`;
-
-  if (isLowScoreRound) {
-    speakText("這輪題目比較有挑戰性，你已經很努力完成囉！送你十五枚勇氣金幣，休息一下再來一定更棒！", "zh-TW", 0.96);
-  }
+    earnedStars > 0 ? `獲得星星：${'⭐'.repeat(earnedStars)}（+${earnedStars} 顆）` : '再接再厲，下次一定拿到星星！';
 
   document.getElementById('summary-stats').innerHTML =
     `本輪答對 <b>${currentSession.correctCount} / ${currentSession.maxRounds}</b> 題 ｜ 總耗時 <b>${totalSec} 秒</b><br>今日累計完成 <b>${todayStats.total}</b> 題`;
@@ -6241,7 +6177,7 @@ function checkDailyFirstOpenGreeting() {
 }
 
 
-// ==================== v4.8.5 課本大綱自動上傳（照片／文字）＋雲端題庫自動載入 ====================
+// ==================== v4.8.6 課本大綱自動上傳（照片／文字）＋雲端題庫自動載入 ====================
 let cloudDynamicBank = [];
 let pendingSyllabusImageBase64 = "";
 let pendingSyllabusImageMime = "";
@@ -6389,6 +6325,149 @@ function fetchCloudQuestionBank(showAlert = false) {
     .catch(() => {
       if (showAlert) alert("⚠️ 目前網路或權限無法讀取雲端題庫，已使用本機快取題庫。");
     });
+}
+
+
+// ==================== v4.8.6 依日期自動切換節日氣氛背景引擎 ====================
+const FESTIVAL_THEMES = {
+  cny: {
+    id: 'cny',
+    className: 'fest-cny',
+    label: '🧧 新春喜氣',
+    icons: ['🧧', '🏮', '✨', '🌸', '🪙'],
+    count: 16
+  },
+  children: {
+    id: 'children',
+    className: 'fest-children',
+    label: '🎈 兒童節快樂',
+    icons: ['🎈', '🪁', '🌈', '⭐', '🫧'],
+    count: 16
+  },
+  dragonboat: {
+    id: 'dragonboat',
+    className: 'fest-dragonboat',
+    label: '🐲 端午粽香',
+    icons: ['🥟', '🌿', '🐉', '💧', '✨'],
+    count: 14
+  },
+  midautumn: {
+    id: 'midautumn',
+    className: 'fest-midautumn',
+    label: '🌕 中秋月圓',
+    icons: ['🌕', '🐇', '⭐', '✨', '🏮'],
+    count: 15
+  },
+  halloween: {
+    id: 'halloween',
+    className: 'fest-halloween',
+    label: '🎃 萬聖派對',
+    icons: ['🎃', '👻', '🦇', '🍬', '✨'],
+    count: 15
+  },
+  xmas: {
+    id: 'xmas',
+    className: 'fest-xmas',
+    label: '🎄 聖誕雪花',
+    icons: ['❄️', '🎄', '⭐', '🎁', '✨'],
+    count: 18
+  }
+};
+
+let festivalAnimId = null;
+
+function detectAutoFestivalByDate(d = new Date()) {
+  const m = d.getMonth() + 1;
+  const day = d.getDate();
+  if (m === 1 || (m === 2 && day <= 25)) return FESTIVAL_THEMES.cny;
+  if ((m === 3 && day >= 25) || (m === 4 && day <= 10)) return FESTIVAL_THEMES.children;
+  if ((m === 5 && day >= 25) || (m === 6 && day <= 25)) return FESTIVAL_THEMES.dragonboat;
+  if ((m === 9 && day >= 10) || (m === 10 && day <= 5)) return FESTIVAL_THEMES.midautumn;
+  if ((m === 10 && day >= 20) || (m === 11 && day <= 2)) return FESTIVAL_THEMES.halloween;
+  if (m === 12) return FESTIVAL_THEMES.xmas;
+  return null;
+}
+
+function toggleFestivalTheme() {
+  SFX.click();
+  if (typeof appState.festivalEnabled === 'undefined') appState.festivalEnabled = true;
+  appState.festivalEnabled = !appState.festivalEnabled;
+  saveState();
+  applyAutoFestivalTheme();
+}
+
+function applyAutoFestivalTheme() {
+  const body = document.body;
+  Object.values(FESTIVAL_THEMES).forEach(t => body.classList.remove(t.className));
+  if (festivalAnimId) {
+    cancelAnimationFrame(festivalAnimId);
+    festivalAnimId = null;
+  }
+  const canvas = document.getElementById('festival-bg-canvas');
+  if (canvas) {
+    const ctx = canvas.getContext('2d');
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+
+  const theme = detectAutoFestivalByDate(new Date());
+  const btn = document.getElementById('btn-festival-theme');
+  if (!theme) {
+    if (btn) btn.style.display = 'none';
+    return;
+  }
+
+  const enabled = appState.festivalEnabled !== false;
+  if (btn) {
+    btn.style.display = 'inline-flex';
+    btn.textContent = enabled ? theme.label : '🌿 節日背景關';
+    btn.style.opacity = enabled ? '1' : '0.7';
+  }
+
+  if (!enabled || !canvas) return;
+  body.classList.add(theme.className);
+
+  const ctx = canvas.getContext('2d');
+  const resize = () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  };
+  resize();
+
+  const flakes = Array.from({ length: theme.count }, () => ({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    vy: Math.random() * 0.65 + 0.35,
+    vx: (Math.random() - 0.5) * 0.4,
+    size: Math.random() * 10 + 16,
+    alpha: Math.random() * 0.28 + 0.18,
+    icon: theme.icons[randInt(0, theme.icons.length - 1)],
+    phase: Math.random() * Math.PI * 2
+  }));
+
+  function step() {
+    if (canvas.width !== window.innerWidth || canvas.height !== window.innerHeight) resize();
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    const playingScale = document.body.classList.contains('playing-mode') ? 0.45 : 1.0;
+    flakes.forEach(f => {
+      f.phase += 0.02;
+      f.y += f.vy;
+      f.x += f.vx + Math.sin(f.phase) * 0.35;
+      if (f.y > canvas.height + 30) {
+        f.y = -24;
+        f.x = Math.random() * canvas.width;
+      }
+      if (f.x > canvas.width + 30) f.x = -20;
+      if (f.x < -30) f.x = canvas.width + 20;
+
+      ctx.save();
+      ctx.globalAlpha = f.alpha * playingScale;
+      ctx.font = `${f.size}px sans-serif`;
+      ctx.fillText(f.icon, f.x, f.y);
+      ctx.restore();
+    });
+    festivalAnimId = requestAnimationFrame(step);
+  }
+  festivalAnimId = requestAnimationFrame(step);
 }
 
 // Boot
