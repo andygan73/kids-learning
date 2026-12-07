@@ -2,13 +2,13 @@
 <html lang="zh-TW">
 <head>
 <meta charset="UTF-8">
-<!-- 學習小幫手主程式版本：v4.4.0 小一上詩詞朗讀＋全24首五言絕句互動練習＋100%全注音版 -->
-<meta name="app-version" content="v4.4.0">
+<!-- 學習小幫手主程式版本：v4.5.0 Hang Out 1 單元單字卡＋多題型出題引擎＋100%全注音版 -->
+<meta name="app-version" content="v4.5.0">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>國小全科學習大冒險 v4.4.0 小一上詩詞朗讀＋全24首五言絕句互動練習＋100%全注音版</title>
+<title>國小全科學習大冒險 v4.5.0 Hang Out 1 單元單字卡＋多題型出題引擎＋100%全注音版</title>
 <style>
   :root {
     --primary: #FF6B6B;
@@ -957,7 +957,7 @@
   }
 
 
-  /* ==================== v4.4.0 詩詞朗讀館樣式 ==================== */
+  /* ==================== v4.5.0 詩詞朗讀館樣式 ==================== */
   .subject-card.poetry {
     border-color: #FBD38D;
     background: linear-gradient(180deg, #FFFBEB 0%, #FFFFFF 100%);
@@ -1027,6 +1027,52 @@
     color: #2C5282;
   }
 
+
+  /* ==================== v4.5.0 Hang Out 1 單字卡與單元題型樣式 ==================== */
+  .ho1-unit-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: center;
+    margin: 10px 0 12px;
+  }
+  .ho1-unit-btn {
+    background: #FFFFFF;
+    border: 2px solid #9AE6B4;
+    color: #22543D;
+    border-radius: 999px;
+    padding: 5px 11px;
+    font-size: 0.85rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .ho1-unit-btn.active {
+    background: #38A169;
+    color: #FFFFFF;
+    border-color: #2F855A;
+  }
+  .ho1-word-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(142px, 1fr));
+    gap: 8px;
+    max-height: 360px;
+    overflow-y: auto;
+    padding: 4px;
+  }
+  .ho1-word-card {
+    background: #F7FAFC;
+    border: 2px solid #CBD5E0;
+    border-radius: 14px;
+    padding: 9px 8px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.12s, background 0.15s;
+  }
+  .ho1-word-card:active { transform: scale(0.96); background: #EBF8FF; }
+  .ho1-word-en { font-size: 1.02rem; font-weight: 900; color: #2B6CB0; }
+  .ho1-word-zh { font-size: 0.88rem; color: #4A5568; margin-top: 2px; line-height: 1.65; }
+  .ho1-word-u { font-size: 0.72rem; color: #718096; font-weight: 700; }
+
 </style>
 </head>
 <body>
@@ -1048,7 +1094,7 @@
   </div>
 
   <div style="display:flex;gap:6px;align-items:center;">
-    <span class="version-tag" id="app-version-badge">v4.4.0</span>
+    <span class="version-tag" id="app-version-badge">v4.5.0</span>
     <button class="icon-btn active" id="btn-sound" onclick="toggleSound()">🔊 聲音開</button>
     <button class="icon-btn active" id="btn-bopomofo" onclick="toggleBopomofo()">ㄅㄆㄇ</button>
     <button class="icon-btn" id="btn-timer-mode" onclick="toggleTimerMode()">🌿 無壓力計時</button>
@@ -1288,6 +1334,7 @@
     <h2 style="text-align:center;">🎯 <ruby>考前<rt>ㄎㄠˇ ㄑㄧㄢˊ</rt></ruby><ruby>特訓營<rt>ㄊㄜˋ ㄒㄩㄣˋ ㄧㄥˊ</rt></ruby></h2>
     <div style="display:flex;flex-direction:column;gap:10px;margin-top:12px;">
       <button class="option-btn" style="font-size:1.1rem;background:#FFF5F5;border-color:#FEB2B2;color:#C53030;" onclick="closeModal('focus-modal');startSubject('zh_box4')">🏮 小一國語《語文百寶箱四》部首／國字／注音考前特訓</button>
+      <button class="option-btn" style="font-size:1.1rem;background:#EBF8FF;border-color:#90CDF4;color:#2B6CB0;" onclick="closeModal('focus-modal');openHangOut1Modal()">🔤 Hang Out 1 學校單字卡（1a～5b 聽讀＋多題型）</button>
       <button class="option-btn" style="font-size:1.1rem;background:#FFFBEB;border-color:#F6E05E;color:#975A16;" onclick="closeModal('focus-modal');openPoetryModal()">📜 國小一年級上學期詩詞選（24首五言絕句朗讀＋測驗）</button>
       <button class="option-btn" style="font-size:1.1rem;" onclick="closeModal('focus-modal');startSubject('custom')">⭐ 家長匯入的本週新題庫 (<span id="custom-count">0</span> 題)</button>
       <button class="option-btn" style="font-size:1.1rem;" onclick="closeModal('focus-modal');startSubject('mistakes')">👾 魔王錯題本特訓 (<span id="mistake-count">0</span> 題)</button>
@@ -1431,6 +1478,28 @@
   </div>
 </div>
 
+
+<!-- MODAL: Hang Out 1 Spelling Words (單字卡點讀＋多題型測驗) -->
+<div class="modal-backdrop" id="ho1-modal">
+  <div class="modal-card">
+    <button class="close-modal" onclick="closeModal('ho1-modal')">✕</button>
+    <h2 style="text-align:center;margin-top:0;">🔤 <ruby>Hang Out 1 學校單字與題型特訓<rt>ㄏㄤ ㄠˋ ㄊ ㄨㄢ ㄕㄨㄝˊ ㄒㄧㄠˋ ㄉㄢ ㄗˋ ㄩˇ ㄊㄧˊ ㄒㄧㄥˊ ㄊㄜˋ ㄒㄩㄣˋ</rt></ruby></h2>
+    <p style="text-align:center;font-size:0.88rem;color:#4A5568;margin:0 0 8px;">
+      共收錄照片 1a～5b 全部 <b>100 筆</b>單字／片語／句型。可點單字卡聽發音，或直接出多題型考題！
+    </p>
+
+    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:8px;">
+      <button class="btn-primary" onclick="closeModal('ho1-modal');startSubject('en_ho1_quiz')">🎯 開始 Hang Out 1 多題型測驗</button>
+      <button class="btn-secondary" onclick="closeModal('ho1-modal');startSubject('en_ho1_spell')">✍️ 缺字拼字專攻</button>
+    </div>
+
+    <div class="ho1-unit-bar" id="ho1-unit-bar"></div>
+    <div class="ho1-word-grid" id="ho1-word-grid"></div>
+
+    <button class="btn-back-fun btn-back-modal" onclick="closeModal('ho1-modal')"><span class="back-icon">⬅️</span><span><ruby>返回<rt>ㄈㄢˇ ㄏㄨㄟˊ</rt></ruby><ruby>首頁<rt>ㄕㄡˇ ㄧㄝˋ</rt></ruby></span></button>
+  </div>
+</div>
+
 <!-- MODAL: Parent Dashboard -->
 <div class="modal-backdrop" id="parent-modal">
   <div class="modal-card">
@@ -1469,7 +1538,7 @@
 </div>
 
 <script>
-const APP_VERSION = "v4.4.0";
+const APP_VERSION = "v4.5.0";
 const DEFAULT_CLOUD_SYNC_URL = "https://script.google.com/macros/s/AKfycbwl8YbNAndlO-nYaosGZ-kvWZNAKYkr7XcQHwqj2LkpJkkSbWUuxtaahi9j9p4ycIS7sA/exec";
 
 // ==================== 0. 國字直式注音引擎 ====================
@@ -1564,6 +1633,7 @@ const ZY_DICT = {
   "概":"ㄍㄞˋ","標":"ㄅㄧㄠ","樣":"ㄧㄤˋ","添":"ㄊㄧㄢ","照":"ㄓㄠˋ","管":"ㄍㄨㄢˇ","艸":"ㄘㄠˇ","被":"ㄅㄟˋ","規":"ㄍㄨㄟ","觀":"ㄍㄨㄢ",
   "話":"ㄏㄨㄚˋ","靜":"ㄐㄧㄥˋ","頭":"ㄊㄡˊ","館":"ㄍㄨㄢˇ","鬧":"ㄋㄠˋ",
   "伯":"ㄅㄛˊ", "佔":"ㄓㄢˋ", "併":"ㄅㄧㄥˋ", "倉":"ㄘㄤ", "側":"ㄘㄜˋ", "優":"ㄧㄡ", "凰":"ㄏㄨㄤˊ", "博":"ㄅㄛˊ", "史":"ㄕˇ", "墊":"ㄉㄧㄢˋ", "寵":"ㄔㄨㄥˇ", "彎":"ㄨㄢ", "抱":"ㄅㄠˋ", "拉":"ㄌㄚ", "擁":"ㄩㄥˇ", "柔":"ㄖㄡˊ", "柱":"ㄓㄨˋ", "浪":"ㄌㄤˋ", "滾":"ㄍㄨㄣˇ", "烈":"ㄌㄧㄝˋ", "熟":"ㄕㄡˊ", "猜":"ㄘㄞ", "礎":"ㄔㄨˇ", "籃":"ㄌㄢˊ", "粉":"ㄈㄣˇ", "緞":"ㄉㄨㄢˋ", "繩":"ㄕㄥˊ", "罐":"ㄍㄨㄢˋ", "膏":"ㄍㄠ", "膠":"ㄐㄧㄠ", "萌":"ㄇㄥˊ",
+  "丨":"ㄍㄨㄣˇ", "克":"ㄎㄜˋ", "叔":"ㄕㄨˊ", "啦":"˙ㄌㄚ", "圾":"ㄐㄧ", "垃":"ㄌㄚ", "娃":"ㄨㄚˊ", "嬤":"ㄇㄚ", "孩":"ㄏㄞˊ", "屜":"ㄊㄧˋ", "幅":"ㄈㄨˊ", "捺":"ㄋㄚˋ", "攀":"ㄆㄢ", "桶":"ㄊㄨㄥˇ", "楚":"ㄔㄨˇ", "沿":"ㄧㄢˊ", "灰":"ㄏㄨㄟ", "爺":"ㄧㄝˊ", "翅":"ㄔˋ", "翻":"ㄈㄢ", "膀":"ㄅㄤˇ", "舅":"ㄐㄧㄡˋ", "芹":"ㄑㄧㄣˊ", "蠟":"ㄌㄚˋ", "釘":"ㄉㄧㄥ", "靴":"ㄒㄩㄝ", "預":"ㄩˋ", "騎":"ㄑㄧˊ", "麥":"ㄇㄞˋ",
   "丈":"ㄓㄤˋ", "些":"ㄒㄧㄝ", "仙":"ㄒㄧㄢ", "似":"ㄙˋ", "佩":"ㄆㄟˋ", "偷":"ㄊㄡ", "傍":"ㄅㄤˋ", "初":"ㄔㄨ", "劉":"ㄌㄧㄡˊ", "匹":"ㄆㄧˇ", "印":"ㄧㄣˋ", "危":"ㄨㄟˊ", "厭":"ㄧㄢˋ", "君":"ㄐㄩㄣ", "吳":"ㄨˊ", "唐":"ㄊㄤˊ", "啼":"ㄊㄧˊ", "嘯":"ㄒㄧㄠˋ", "嚐":"ㄔㄤˊ", "失":"ㄕ", "娘":"ㄋㄧㄤˊ", "婆":"ㄆㄛˊ", "嫁":"ㄐㄧㄚˋ", "孤":"ㄍㄨ", "孫":"ㄙㄨㄣ", "宗":"ㄗㄨㄥ", "宿":"ㄙㄨˋ", "寂":"ㄐㄧˋ", "寺":"ㄙˋ", "尋":"ㄒㄩㄣˊ", "居":"ㄐㄩ", "嶺":"ㄌㄧㄥˇ", "巡":"ㄒㄩㄣˊ", "幽":"ㄧㄡ", "彷":"ㄈㄤˇ", "彼":"ㄅㄧˇ", "彿":"ㄈㄛˊ", "徑":"ㄐㄧㄥˋ", "復":"ㄈㄨˋ", "微":"ㄨㄟˊ", "德":"ㄉㄜˊ", "忙":"ㄇㄤˊ", "怕":"ㄆㄚˋ", "怯":"ㄑㄧㄝˋ", "恨":"ㄏㄣˋ", "悉":"ㄒㄧ", "悠":"ㄧㄡ", "悶":"ㄇㄣ", "惱":"ㄋㄠˇ", "愁":"ㄔㄡˊ", "憫":"ㄇㄧㄣˇ", "憾":"ㄏㄢˋ", "懷":"ㄏㄨㄞˊ", "扉":"ㄈㄟ", "抬":"ㄊㄞˊ", "挺":"ㄊㄧㄥˇ", "掛":"ㄍㄨㄚˋ", "掩":"ㄧㄢˇ", "擷":"ㄒㄧㄝˊ", "敬":"ㄐㄧㄥˋ", "斗":"ㄉㄡˇ", "昏":"ㄏㄨㄣ", "易":"ㄧˋ", "映":"ㄧㄥˋ", "暮":"ㄇㄨˋ", "曉":"ㄒㄧㄠˇ", "曠":"ㄎㄨㄤˋ", "李":"ㄌㄧˇ", "杜":"ㄉㄨˋ", "東":"ㄉㄨㄥ", "枕":"ㄓㄣˇ", "染":"ㄖㄢˇ", "柳":"ㄌㄧㄡˇ", "柴":"ㄔㄞˊ", "歸":"ㄍㄨㄟ", "汗":"ㄏㄢˋ", "沖":"ㄔㄨㄥ", "泊":"ㄅㄛˊ", "泥":"ㄋㄧˊ", "洮":"ㄊㄠˊ", "洲":"ㄓㄡ", "浦":"ㄆㄨˇ", "浩":"ㄏㄠˋ", "消":"ㄒㄧㄠ", "涼":"ㄌㄧㄤˊ", "渚":"ㄓㄨˇ", "渡":"ㄉㄨˋ", "湧":"ㄩㄥˇ", "滅":"ㄇㄧㄝˋ", "漁":"ㄩˊ", "演":"ㄧㄢˇ", "濛":"ㄇㄥˊ", "煙":"ㄧㄢ", "煩":"ㄈㄢˊ", "爐":"ㄌㄨˊ", "牧":"ㄇㄨˋ", "琴":"ㄑㄧㄣˊ", "甫":"ㄈㄨˇ", "疆":"ㄐㄧㄤ", "疑":"ㄧˊ", "皆":"ㄐㄧㄝ", "盡":"ㄐㄧㄣˋ", "盯":"ㄉㄧㄥ", "眾":"ㄓㄨㄥˋ", "禁":"ㄐㄧㄣˋ", "秋":"ㄑㄧㄡ", "移":"ㄧˊ", "穩":"ㄨㄣˇ", "窺":"ㄎㄨㄟ", "童":"ㄊㄨㄥˊ", "笠":"ㄌㄧˋ", "篁":"ㄏㄨㄤˊ", "米":"ㄇㄧˇ", "粒":"ㄌㄧˋ", "紳":"ㄕㄣ", "絕":"ㄐㄩㄝˊ", "維":"ㄨㄟˊ", "綺":"ㄑㄧˇ", "緣":"ㄩㄢˊ", "罷":"ㄅㄚˋ", "群":"ㄑㄩㄣˊ", "羹":"ㄍㄥ", "翁":"ㄨㄥ", "翰":"ㄏㄢˋ", "脆":"ㄘㄨㄟˋ", "膩":"ㄋㄧˋ", "膽":"ㄉㄢˇ", "臨":"ㄌㄧㄣˊ", "舒":"ㄕㄨ", "舟":"ㄓㄡ", "艘":"ㄙㄠ", "芽":"ㄧㄚˊ", "苔":"ㄊㄞˊ", "萬":"ㄨㄢˋ", "葛":"ㄍㄜˇ", "蓋":"ㄍㄞˋ", "蓑":"ㄙㄨㄛ", "蜀":"ㄕㄨˇ", "螘":"ㄧˇ", "詠":"ㄩㄥˇ", "諳":"ㄢ", "諸":"ㄓㄨ", "豆":"ㄉㄡˋ", "賈":"ㄐㄧㄚˇ", "蹤":"ㄗㄨㄥ", "軍":"ㄐㄩㄣ", "辰":"ㄔㄣˊ", "迷":"ㄇㄧˊ", "遣":"ㄑㄧㄢˇ", "遺":"ㄧˊ", "邱":"ㄑㄧㄡ", "鄉":"ㄒㄧㄤ", "鄙":"ㄅㄧˇ", "酒":"ㄐㄧㄡˇ", "醅":"ㄆㄟ", "醇":"ㄔㄨㄣˊ", "釀":"ㄋㄧㄤˋ", "采":"ㄘㄞˇ", "釣":"ㄉㄧㄠˋ", "鋤":"ㄔㄨˊ", "鍋":"ㄍㄨㄛ", "閒":"ㄒㄧㄢˊ", "院":"ㄩㄢˋ", "陣":"ㄓㄣˋ", "隱":"ㄧㄣˇ", "雕":"ㄉㄧㄠ", "雜":"ㄗㄚˊ", "霜":"ㄕㄨㄤ", "霧":"ㄨˋ", "韋":"ㄨㄟˊ", "頓":"ㄉㄨㄣˋ", "願":"ㄩㄢˋ", "飄":"ㄆㄧㄠ", "飧":"ㄙㄨㄣ", "飲":"ㄧㄣˇ", "駕":"ㄐㄧㄚˋ", "驅":"ㄑㄩ", "驚":"ㄐㄧㄥ", "魏":"ㄨㄟˋ", "鮮":"ㄒㄧㄢ",
   "丟":"ㄉㄧㄡ", "丶":"ㄉㄧㄢˇ", "丿":"ㄆㄧㄝˇ", "乙":"ㄧˇ", "亅":"ㄐㄩㄝˊ", "亠":"ㄊㄡˊ", "京":"ㄐㄧㄥ", "亭":"ㄊㄧㄥˊ", "冂":"ㄐㄩㄥ", "厶":"ㄙ", "土":"ㄊㄨˇ", "夕":"ㄒㄧˋ", "察":"ㄔㄚˊ", "寶":"ㄅㄠˇ", "撇":"ㄆㄧㄝˇ", "框":"ㄎㄨㄤ", "橫":"ㄏㄥˊ", "沙":"ㄕㄚ", "犬":"ㄑㄩㄢˇ", "聞":"ㄨㄣˊ", "鉤":"ㄍㄡ", "葵":"ㄎㄨㄟˊ", "術":"ㄕㄨˋ", "衝":"ㄔㄨㄥ", "銀":"ㄧㄣˊ", "錶":"ㄅㄧㄠˇ", "雅":"ㄧㄚˇ", "雷":"ㄌㄟˊ", "骰":"ㄕㄞˇ", "鳳":"ㄈㄥˋ",
   "七":"ㄑㄧ", "且":"ㄑㄧㄝˇ", "为":"ㄨㄟˋ", "主":"ㄓㄨˇ", "久":"ㄐㄧㄡˇ", "乎":"ㄏㄨ", "也":"ㄧㄝˇ", "予":"ㄩˇ", "井":"ㄐㄧㄥˇ", "交":"ㄐㄧㄠ", "享":"ㄒㄧㄤˇ", "亻":"ㄖㄣˊ", "介":"ㄐㄧㄝˋ", "仍":"ㄖㄥˊ", "任":"ㄖㄣˋ", "份":"ㄈㄣˋ", "伴":"ㄅㄢˋ", "伸":"ㄕㄣ", "但":"ㄉㄢˋ", "何":"ㄏㄜˊ", "佳":"ㄐㄧㄚ", "依":"ㄧ", "便":"ㄅㄧㄢˋ", "促":"ㄘㄨˋ", "信":"ㄒㄧㄣˋ", "修":"ㄒㄧㄡ", "倒":"ㄉㄠˋ", "候":"ㄏㄡˋ", "偉":"ㄨㄟˇ", "停":"ㄊㄧㄥˊ", "偵":"ㄓㄣ", "偶":"ㄡˇ", "傑":"ㄐㄧㄝˊ", "備":"ㄅㄟˋ", "傲":"ㄠˋ", "傷":"ㄕㄤ", "僅":"ㄐㄧㄣˇ", "價":"ㄐㄧㄚˋ", "充":"ㄔㄨㄥ", "光":"ㄍㄨㄤ", "免":"ㄇㄧㄢˇ", "內":"ㄋㄟˋ", "兩":"ㄌㄧㄤˇ", "八":"ㄅㄚ", "六":"ㄌㄧㄡˋ", "其":"ㄑㄧˊ", "典":"ㄉㄧㄢˇ", "冒":"ㄇㄠˋ", "准":"ㄓㄨㄣˇ", "切":"ㄑㄧㄝ", "列":"ㄌㄧㄝˋ", "判":"ㄆㄢˋ", "別":"ㄅㄧㄝˊ", "刪":"ㄕㄢ", "刮":"ㄍㄨㄚ", "制":"ㄓˋ", "刻":"ㄎㄜˋ", "則":"ㄗㄜˊ", "劃":"ㄏㄨㄚˋ", "助":"ㄓㄨˋ", "努":"ㄋㄨˇ", "勉":"ㄇㄧㄢˇ", "勞":"ㄌㄠˊ", "勤":"ㄑㄧㄣˊ", "北":"ㄅㄟˇ", "區":"ㄑㄩ", "千":"ㄑㄧㄢ", "升":"ㄕㄥ", "協":"ㄒㄧㄝˊ", "南":"ㄋㄢˊ", "卻":"ㄑㄩㄝˋ", "參":"ㄘㄢ", "受":"ㄕㄡˋ", "另":"ㄌㄧㄥˋ", "各":"ㄍㄜˋ", "名":"ㄇㄧㄥˊ", "吟":"ㄧㄣˊ", "否":"ㄈㄡˇ", "含":"ㄏㄢˊ", "吸":"ㄒㄧ", "吹":"ㄔㄨㄟ", "告":"ㄍㄠˋ", "味":"ㄨㄟˋ", "品":"ㄆㄧㄣˇ", "員":"ㄩㄢˊ", "售":"ㄕㄡˋ", "商":"ㄕㄤ", "善":"ㄕㄢˋ", "喻":"ㄩˋ", "嗨":"ㄏㄞ", "嘆":"ㄊㄢˋ", "嘴":"ㄗㄨㄟˇ", "器":"ㄑㄧˋ", "噴":"ㄆㄣ", "因":"ㄧㄣ", "圈":"ㄑㄩㄢ", "圍":"ㄨㄟˊ", "坐":"ㄗㄨㄛˋ", "城":"ㄔㄥˊ", "域":"ㄩˋ", "基":"ㄐㄧ", "堅":"ㄐㄧㄢ", "堆":"ㄉㄨㄟ", "報":"ㄅㄠˋ", "塔":"ㄊㄚˇ", "塘":"ㄊㄤˊ", "塞":"ㄙㄞ", "境":"ㄐㄧㄥˋ", "壞":"ㄏㄨㄞˋ", "士":"ㄕˋ", "壺":"ㄏㄨˊ", "备":"ㄅㄟˋ", "外":"ㄨㄞˋ", "夥":"ㄏㄨㄛˇ", "夫":"ㄈㄨ", "夾":"ㄐㄧㄚˊ", "奔":"ㄅㄣ", "套":"ㄊㄠˋ", "始":"ㄕˇ", "姨":"ㄧˊ", "孟":"ㄇㄥˋ", "宇":"ㄩˇ", "守":"ㄕㄡˇ", "安":"ㄢ", "客":"ㄎㄜˋ", "容":"ㄖㄨㄥˊ", "寄":"ㄐㄧˋ", "富":"ㄈㄨˋ", "寒":"ㄏㄢˊ", "寓":"ㄩˋ", "寸":"ㄘㄨㄣˋ", "將":"ㄐㄧㄤ", "導":"ㄉㄠˇ", "尾":"ㄨㄟˇ", "屋":"ㄨ", "展":"ㄓㄢˇ", "層":"ㄘㄥˊ", "屬":"ㄕㄨˇ", "岸":"ㄢˋ", "川":"ㄔㄨㄢ", "工":"ㄍㄨㄥ", "巧":"ㄑㄧㄠˇ", "己":"ㄐㄧˇ", "市":"ㄕˋ", "希":"ㄒㄧ", "帝":"ㄉㄧˋ", "幕":"ㄇㄨˋ", "幫":"ㄅㄤ", "庭":"ㄊㄧㄥˊ", "廣":"ㄍㄨㄤˇ", "廳":"ㄊㄧㄥ", "延":"ㄧㄢˊ", "弄":"ㄋㄨㄥˋ", "彈":"ㄉㄢˋ", "彙":"ㄏㄨㄟˋ", "影":"ㄧㄥˇ", "往":"ㄨㄤˇ", "循":"ㄒㄩㄣˊ", "徵":"ㄓㄥ", "忄":"ㄒㄧㄣ", "性":"ㄒㄧㄥˋ", "恩":"ㄣ", "感":"ㄍㄢˇ", "慣":"ㄍㄨㄢˋ", "慶":"ㄑㄧㄥˋ", "懂":"ㄉㄨㄥˇ", "懈":"ㄒㄧㄝˋ", "戴":"ㄉㄞˋ", "扌":"ㄕㄡˇ", "扣":"ㄎㄡˋ", "批":"ㄆㄧ", "抑":"ㄧˋ", "抓":"ㄓㄨㄚ", "折":"ㄓㄜˊ", "拍":"ㄆㄞ", "拓":"ㄊㄨㄛˋ", "拔":"ㄅㄚˊ", "拙":"ㄓㄨㄛˊ", "招":"ㄓㄠ", "拜":"ㄅㄞˋ", "拾":"ㄕˊ", "持":"ㄔˊ", "指":"ㄓˇ", "捷":"ㄐㄧㄝˊ", "採":"ㄘㄞˇ", "探":"ㄊㄢˋ", "推":"ㄊㄨㄟ", "描":"ㄇㄧㄠˊ", "揚":"ㄧㄤˊ", "揠":"ㄧㄚˋ", "援":"ㄩㄢˊ", "播":"ㄅㄛ", "據":"ㄐㄩˋ", "擬":"ㄋㄧˇ", "擴":"ㄎㄨㄛˋ", "擺":"ㄅㄞˇ", "攜":"ㄒㄧ", "支":"ㄓ", "收":"ㄕㄡ", "放":"ㄈㄤˋ", "效":"ㄒㄧㄠˋ", "敘":"ㄒㄩˋ", "敢":"ㄍㄢˇ", "斷":"ㄉㄨㄢˋ", "族":"ㄗㄨˊ", "旨":"ㄓˇ", "昨":"ㄗㄨㄛˊ", "暉":"ㄏㄨㄟ", "曬":"ㄕㄞˋ", "替":"ㄊㄧˋ", "望":"ㄨㄤˋ", "期":"ㄑㄧˊ", "松":"ㄙㄨㄥ", "析":"ㄒㄧ", "枯":"ㄎㄨ", "柄":"ㄅㄧㄥˇ", "某":"ㄇㄡˇ", "查":"ㄔㄚˊ", "株":"ㄓㄨ", "核":"ㄏㄜˊ", "根":"ㄍㄣ", "梨":"ㄌㄧˊ", "梯":"ㄊㄧ", "棄":"ㄑㄧˋ", "植":"ㄓˊ", "業":"ㄧㄝˋ", "構":"ㄍㄡˋ", "樓":"ㄌㄡˊ", "檢":"ㄐㄧㄢˇ", "檯":"ㄊㄞˊ", "權":"ㄑㄩㄢˊ", "欲":"ㄩˋ", "此":"ㄘˇ", "歲":"ㄙㄨㄟˋ", "死":"ㄙˇ", "毫":"ㄏㄠˊ", "氵":"ㄕㄨㄟˇ", "求":"ㄑㄧㄡˊ", "江":"ㄐㄧㄤ", "池":"ㄔˊ", "決":"ㄐㄩㄝˊ", "汽":"ㄑㄧˋ", "況":"ㄎㄨㄤˋ", "泌":"ㄇㄧˋ", "洋":"ㄧㄤˊ", "淇":"ㄑㄧˊ", "淋":"ㄌㄧㄣˊ", "淨":"ㄐㄧㄥˋ", "淹":"ㄧㄢ", "渙":"ㄏㄨㄢˋ", "測":"ㄘㄜˋ", "準":"ㄓㄨㄣˇ", "溫":"ㄨㄣ", "滑":"ㄏㄨㄚˊ", "滲":"ㄕㄣˋ", "澆":"ㄐㄧㄠ", "澈":"ㄔㄜˋ", "澡":"ㄗㄠˇ", "激":"ㄐㄧ", "濃":"ㄋㄨㄥˊ", "瀏":"ㄌㄧㄡˊ", "灣":"ㄨㄢ", "炭":"ㄊㄢˋ", "焰":"ㄧㄢˋ", "煮":"ㄓㄨˇ", "燙":"ㄊㄤˋ", "父":"ㄈㄨˋ", "版":"ㄅㄢˇ", "牠":"ㄊㄚ", "特":"ㄊㄜˋ", "玉":"ㄩˋ", "珠":"ㄓㄨ", "理":"ㄌㄧˇ", "環":"ㄏㄨㄢˊ", "產":"ㄔㄢˇ", "界":"ㄐㄧㄝˋ", "畏":"ㄨㄟˋ", "留":"ㄌㄧㄡˊ", "當":"ㄉㄤ", "病":"ㄅㄧㄥˋ", "眠":"ㄇㄧㄢˊ", "睡":"ㄕㄨㄟˋ", "破":"ㄆㄛˋ", "磨":"ㄇㄛˊ", "示":"ㄕˋ", "祖":"ㄗㄨˇ", "票":"ㄆㄧㄠˋ", "禮":"ㄌㄧˇ", "禾":"ㄏㄜˊ", "私":"ㄙ", "科":"ㄎㄜ", "程":"ㄔㄥˊ", "稍":"ㄕㄠ", "稱":"ㄔㄥ", "窮":"ㄑㄩㄥˊ", "站":"ㄓㄢˋ", "章":"ㄓㄤ", "策":"ㄘㄜˋ", "箏":"ㄓㄥ", "節":"ㄐㄧㄝˊ", "範":"ㄈㄢˋ", "篩":"ㄕㄞ", "簡":"ㄐㄧㄢˇ", "籠":"ㄌㄨㄥˊ", "粗":"ㄘㄨ", "粹":"ㄘㄨㄟˋ", "糟":"ㄗㄠ", "系":"ㄒㄧˋ", "約":"ㄩㄝ", "納":"ㄋㄚˋ", "素":"ㄙㄨˋ", "索":"ㄙㄨㄛˇ", "紹":"ㄕㄠˋ", "絡":"ㄌㄨㄛˋ", "統":"ㄊㄨㄥˇ", "經":"ㄐㄧㄥ", "綱":"ㄍㄤ", "綿":"ㄇㄧㄢˊ", "縮":"ㄙㄨㄛ", "義":"ㄧˋ", "者":"ㄓㄜˇ", "耐":"ㄋㄞˋ", "耕":"ㄍㄥ", "聯":"ㄌㄧㄢˊ", "職":"ㄓˊ", "肉":"ㄖㄡˋ", "肚":"ㄉㄨˋ", "脈":"ㄇㄞˋ", "腳":"ㄐㄧㄠˇ", "膚":"ㄈㄨ", "臉":"ㄌㄧㄢˇ", "致":"ㄓˋ", "興":"ㄒㄧㄥ", "舉":"ㄐㄩˇ", "舌":"ㄕㄜˊ", "般":"ㄅㄢ", "色":"ㄙㄜˋ", "芸":"ㄩㄣˊ", "苗":"ㄇㄧㄠˊ", "若":"ㄖㄨㄛˋ", "荷":"ㄏㄜˊ", "落":"ㄌㄨㄛˋ", "蓄":"ㄒㄩˋ", "蘊":"ㄩㄣˋ", "處":"ㄔㄨˋ", "虛":"ㄒㄩ", "蛇":"ㄕㄜˊ", "螢":"ㄧㄥˊ", "行":"ㄒㄧㄥˊ", "街":"ㄐㄧㄝ", "表":"ㄅㄧㄠˇ", "袋":"ㄉㄞˋ", "袖":"ㄒㄧㄡˋ", "製":"ㄓˋ", "褒":"ㄅㄠ", "褪":"ㄊㄨㄟˋ", "覆":"ㄈㄨˋ", "見":"ㄐㄧㄢˋ", "視":"ㄕˋ", "親":"ㄑㄧㄣ", "覺":"ㄐㄩㄝˊ", "覽":"ㄌㄢˇ", "訁":"ㄧㄢˊ", "訓":"ㄒㄩㄣˋ", "訪":"ㄈㄤˇ", "訴":"ㄙㄨˋ", "註":"ㄓㄨˋ", "詢":"ㄒㄩㄣˊ", "試":"ㄕˋ", "詩":"ㄕ", "誇":"ㄎㄨㄚ", "誠":"ㄔㄥˊ", "誤":"ㄨˋ", "課":"ㄎㄜˋ", "調":"ㄉㄧㄠˋ", "論":"ㄌㄨㄣˋ", "謂":"ㄨㄟˋ", "謙":"ㄑㄧㄢ", "講":"ㄐㄧㄤˇ", "識":"ㄕˋ", "議":"ㄧˋ", "讚":"ㄗㄢˋ", "豐":"ㄈㄥ", "豪":"ㄏㄠˊ", "貌":"ㄇㄠˋ", "負":"ㄈㄨˋ", "責":"ㄗㄜˊ", "貶":"ㄅㄧㄢˇ", "賓":"ㄅㄧㄣ", "賞":"ㄕㄤˇ", "購":"ㄍㄡˋ", "賽":"ㄙㄞˋ", "越":"ㄩㄝˋ", "趣":"ㄑㄩˋ", "距":"ㄐㄩˋ", "跟":"ㄍㄣ", "跨":"ㄎㄨㄚˋ", "踢":"ㄊㄧ", "躲":"ㄉㄨㄛˇ", "輝":"ㄏㄨㄟ", "辦":"ㄅㄢˋ", "辨":"ㄅㄧㄢˋ", "辭":"ㄘˊ", "辯":"ㄅㄧㄢˋ", "農":"ㄋㄨㄥˊ", "述":"ㄕㄨˋ", "透":"ㄊㄡˋ", "逛":"ㄍㄨㄤˋ", "速":"ㄙㄨˋ", "造":"ㄗㄠˋ", "運":"ㄩㄣˋ", "遍":"ㄅㄧㄢˋ", "達":"ㄉㄚˊ", "違":"ㄨㄟˊ", "適":"ㄕˋ", "遲":"ㄔˊ", "避":"ㄅㄧˋ", "邀":"ㄧㄠ", "那":"ㄋㄚˋ", "郊":"ㄐㄧㄠ", "配":"ㄆㄟˋ", "醒":"ㄒㄧㄥˇ", "醫":"ㄧ", "釋":"ㄕˋ", "野":"ㄧㄝˇ", "釐":"ㄌㄧˊ", "針":"ㄓㄣ", "鈔":"ㄔㄠ", "銳":"ㄖㄨㄟˋ", "銷":"ㄒㄧㄠ", "鋪":"ㄆㄨ", "錦":"ㄐㄧㄣˇ", "鍵":"ㄐㄧㄢˋ", "閱":"ㄩㄝˋ", "阱":"ㄐㄧㄥˇ", "阿":"ㄚ", "降":"ㄐㄧㄤˋ", "陷":"ㄒㄧㄢˋ", "隊":"ㄉㄨㄟˋ", "隔":"ㄍㄜˊ", "際":"ㄐㄧˋ", "隨":"ㄙㄨㄟˊ", "險":"ㄒㄧㄢˇ", "雀":"ㄑㄩㄝˋ", "雄":"ㄒㄩㄥˊ", "集":"ㄐㄧˊ", "雖":"ㄙㄨㄟ", "離":"ㄌㄧˊ", "零":"ㄌㄧㄥˊ", "靠":"ㄎㄠˋ", "響":"ㄒㄧㄤˇ", "頁":"ㄧㄝˋ", "頂":"ㄉㄧㄥˇ", "項":"ㄒㄧㄤˋ", "須":"ㄒㄩ", "頌":"ㄙㄨㄥˋ", "頻":"ㄆㄧㄣˊ", "顏":"ㄧㄢˊ", "顯":"ㄒㄧㄢˇ", "食":"ㄕˊ", "飾":"ㄕˋ", "養":"ㄧㄤˇ", "餐":"ㄘㄢ", "餓":"ㄜˋ", "駛":"ㄕˇ", "驕":"ㄐㄧㄠ", "驟":"ㄓㄡˋ", "鬆":"ㄙㄨㄥ", "鷹":"ㄧㄥ", "鸛":"ㄍㄨㄢˋ", "麗":"ㄌㄧˋ", "鼓":"ㄍㄨˇ", "鼠":"ㄕㄨˇ", "齊":"ㄑㄧˊ", "齡":"ㄌㄧㄥˊ"
@@ -2628,7 +2698,7 @@ function generateRichMathWordProblem(grade) {
 }
 
 
-// ==================== v4.4.0 小一上國語《語文百寶箱四》13字專屬題庫（注音／部首／外筆畫／總筆畫／看注音選國字） ====================
+// ==================== v4.5.0 小一上國語《語文百寶箱四》13字專屬題庫（注音／部首／外筆畫／總筆畫／看注音選國字） ====================
 const ZH_G1_BOX4_CHARS = [
   { char:"請", zy:"ㄑㄧㄥˇ", rad:"言部", ext:8, tot:15, word:"請問", emoji:"🙋",
     zyOpts:["ㄑㄧㄥˇ","ㄑㄧㄥˊ","ㄑㄧㄥˋ","ㄑㄧㄣˇ"],
@@ -2698,7 +2768,7 @@ const ZH_G1_BOX4_CHARS = [
 ];
 
 
-// ==================== v4.4.0 國小一年級上學期詩詞選（五言絕句全 24 首：逐句朗讀＋白話賞析＋詩句接龍測驗） ====================
+// ==================== v4.5.0 國小一年級上學期詩詞選（五言絕句全 24 首：逐句朗讀＋白話賞析＋詩句接龍測驗） ====================
 const G1_SEM1_POEMS = [
   { no: 1, page: 1, title: "答人", dynasty: "唐", author: "太上隱者",
     lines: ["偶來松樹下，", "高枕石頭眠。", "山中無曆日，", "寒盡不知年。"],
@@ -2907,6 +2977,224 @@ function completePoemRecitation() {
   } else {
     playFullPoem(0.88);
   }
+}
+
+
+// ==================== v4.5.0 Hang Out 1 學校單字庫（1a～5b 全100筆）＋單字卡＆多題型出題引擎 ====================
+const HANGOUT1_WORDS = [
+  { u:"1a", en:"backpack", zh:"後背包", emoji:"🎒" },
+  { u:"1a", en:"stapler", zh:"釘書機", emoji:"📎" },
+  { u:"1a", en:"textbook", zh:"課本", emoji:"📘" },
+  { u:"1a", en:"notebook", zh:"筆記本", emoji:"📓" },
+  { u:"1a", en:"crayon", zh:"蠟筆", emoji:"🖍️" },
+  { u:"1a", en:"ruler", zh:"尺", emoji:"📏" },
+  { u:"1a", en:"eraser", zh:"橡皮擦", emoji:"🧽" },
+  { u:"1a", en:"do / does", zh:"助動詞（做／問句）", emoji:"❓" },
+  { u:"1a", en:"marker", zh:"彩色筆／麥克筆", emoji:"🖊️" },
+  { u:"1a", en:"have / has", zh:"有", emoji:"✋" },
+  { u:"1b", en:"computer", zh:"電腦", emoji:"💻" },
+  { u:"1b", en:"special", zh:"特別的", emoji:"✨" },
+  { u:"1b", en:"students", zh:"學生們", emoji:"🧑‍🎓" },
+  { u:"1b", en:"art class", zh:"美術課", emoji:"🎨" },
+  { u:"1b", en:"future", zh:"未來", emoji:"🚀" },
+  { u:"1b", en:"cute", zh:"可愛的", emoji:"🥰" },
+  { u:"1b", en:"tablet", zh:"平板電腦", emoji:"📱" },
+  { u:"1b", en:"Tuesday", zh:"星期二", emoji:"📅" },
+  { u:"1b", en:"video", zh:"影片", emoji:"🎬" },
+  { u:"1b", en:"boots", zh:"靴子", emoji:"🥾" },
+  { u:"2a", en:"video game", zh:"電玩遊戲", emoji:"🎮" },
+  { u:"2a", en:"doll", zh:"洋娃娃", emoji:"🪆" },
+  { u:"2a", en:"puzzle", zh:"拼圖", emoji:"🧩" },
+  { u:"2a", en:"birthday", zh:"生日", emoji:"🎂" },
+  { u:"2a", en:"blocks", zh:"積木", emoji:"🧱" },
+  { u:"2a", en:"presents", zh:"禮物們", emoji:"🎁" },
+  { u:"2a", en:"is / are", zh:"是（be 動詞）", emoji:"💬" },
+  { u:"2a", en:"airplane", zh:"飛機", emoji:"✈️" },
+  { u:"2a", en:"jump rope", zh:"跳繩", emoji:"🪢" },
+  { u:"2a", en:"build", zh:"建造／拼組", emoji:"🏗️" },
+  { u:"2b", en:"baseball glove", zh:"棒球手套", emoji:"🥎" },
+  { u:"2b", en:"my", zh:"我的", emoji:"👆" },
+  { u:"2b", en:"board game", zh:"桌上遊戲／桌遊", emoji:"🎲" },
+  { u:"2b", en:"your", zh:"你的／你們的", emoji:"👉" },
+  { u:"2b", en:"rollerblades", zh:"直排輪鞋", emoji:"🛼" },
+  { u:"2b", en:"different", zh:"不同的", emoji:"🔀" },
+  { u:"2b", en:"hula hoop", zh:"呼啦圈", emoji:"⭕" },
+  { u:"2b", en:"pony", zh:"小馬", emoji:"🐴" },
+  { u:"2b", en:"skateboard", zh:"滑板", emoji:"🛹" },
+  { u:"2b", en:"wings", zh:"翅膀", emoji:"🪽" },
+  { u:"3a", en:"cupboard", zh:"櫥櫃", emoji:"🗄️" },
+  { u:"3a", en:"picture", zh:"圖畫／照片", emoji:"🖼️" },
+  { u:"3a", en:"whiteboard", zh:"白板", emoji:"📋" },
+  { u:"3a", en:"desk", zh:"書桌", emoji:"🪑" },
+  { u:"3a", en:"easel", zh:"畫架", emoji:"🎨" },
+  { u:"3a", en:"chair", zh:"椅子", emoji:"💺" },
+  { u:"3a", en:"poster", zh:"海報", emoji:"🪧" },
+  { u:"3a", en:"these / those", zh:"這些／那些", emoji:"👉" },
+  { u:"3a", en:"bookcase", zh:"書櫃", emoji:"📚" },
+  { u:"3a", en:"this / that", zh:"這／那", emoji:"👆" },
+  { u:"3b", en:"a drawing", zh:"一幅畫", emoji:"✏️" },
+  { u:"3b", en:"drawer", zh:"抽屜", emoji:"🗄️" },
+  { u:"3b", en:"wastebasket", zh:"垃圾桶", emoji:"🗑️" },
+  { u:"3b", en:"chalk", zh:"粉筆", emoji:"🖍️" },
+  { u:"3b", en:"calendar", zh:"月曆／日曆", emoji:"🗓️" },
+  { u:"3b", en:"learning", zh:"學習", emoji:"📖" },
+  { u:"3b", en:"mat", zh:"墊子", emoji:"🧘" },
+  { u:"3b", en:"history", zh:"歷史", emoji:"🏛️" },
+  { u:"3b", en:"map", zh:"地圖", emoji:"🗺️" },
+  { u:"3b", en:"teacher", zh:"老師", emoji:"👩‍🏫" },
+  { u:"4a", en:"mother", zh:"媽媽", emoji:"👩" },
+  { u:"4a", en:"children", zh:"孩子們／小朋友", emoji:"🧒" },
+  { u:"4a", en:"father", zh:"爸爸", emoji:"👨" },
+  { u:"4a", en:"family", zh:"家庭／家人", emoji:"👨‍👩‍👧‍👦" },
+  { u:"4a", en:"sister", zh:"姊姊／妹妹", emoji:"👧" },
+  { u:"4a", en:"friend", zh:"朋友", emoji:"🤝" },
+  { u:"4a", en:"brother", zh:"哥哥／弟弟", emoji:"👦" },
+  { u:"4a", en:"isn't", zh:"不是（is not）", emoji:"🚫" },
+  { u:"4a", en:"parents", zh:"父母／爸媽", emoji:"👫" },
+  { u:"4a", en:"aren't", zh:"不是（are not）", emoji:"🚫" },
+  { u:"4b", en:"spend time", zh:"花時間", emoji:"⏳" },
+  { u:"4b", en:"city", zh:"城市", emoji:"🏙️" },
+  { u:"4b", en:"aunt", zh:"阿姨／姑姑／伯母", emoji:"👩" },
+  { u:"4b", en:"celery", zh:"芹菜", emoji:"🥬" },
+  { u:"4b", en:"uncle", zh:"叔叔／伯伯／舅舅", emoji:"🧔" },
+  { u:"4b", en:"neighbor", zh:"鄰居", emoji:"🏠" },
+  { u:"4b", en:"grandparents", zh:"祖父母／外公外婆", emoji:"👵" },
+  { u:"4b", en:"grandma", zh:"奶奶／阿嬤／外婆", emoji:"👵" },
+  { u:"4b", en:"cell phone", zh:"手機", emoji:"📱" },
+  { u:"4b", en:"grandpa", zh:"爺爺／阿公／外公", emoji:"👴" },
+  { u:"5a", en:"drink", zh:"喝", emoji:"🥤" },
+  { u:"5a", en:"fly", zh:"飛", emoji:"🕊️" },
+  { u:"5a", en:"eat", zh:"吃", emoji:"🍽️" },
+  { u:"5a", en:"jump", zh:"跳", emoji:"🦘" },
+  { u:"5a", en:"run", zh:"跑", emoji:"🏃" },
+  { u:"5a", en:"sleep", zh:"睡覺", emoji:"😴" },
+  { u:"5a", en:"walk", zh:"走路", emoji:"🚶" },
+  { u:"5a", en:"breakfast", zh:"早餐", emoji:"🍳" },
+  { u:"5a", en:"swim", zh:"游泳", emoji:"🏊" },
+  { u:"5a", en:"late", zh:"晚的／遲到的", emoji:"⏰" },
+  { u:"5b", en:"treat", zh:"招待／請客／點心", emoji:"🍬" },
+  { u:"5b", en:"helmet", zh:"安全帽", emoji:"🪖" },
+  { u:"5b", en:"snake", zh:"蛇", emoji:"🐍" },
+  { u:"5b", en:"trampoline", zh:"彈跳床", emoji:"🤸" },
+  { u:"5b", en:"rabbit", zh:"兔子", emoji:"🐰" },
+  { u:"5b", en:"climb", zh:"攀爬", emoji:"🧗" },
+  { u:"5b", en:"horse", zh:"馬", emoji:"🐎" },
+  { u:"5b", en:"ride", zh:"騎乘", emoji:"🚴" },
+  { u:"5b", en:"exercise", zh:"運動", emoji:"🏋️" },
+  { u:"5b", en:"bay", zh:"海灣", emoji:"🏖️" }
+];
+
+let selectedHo1Unit = "ALL";
+
+function openHangOut1Modal() {
+  selectedHo1Unit = "ALL";
+  renderHo1UnitBar();
+  renderHo1WordCards();
+  openModal('ho1-modal');
+}
+
+function renderHo1UnitBar() {
+  const units = ["ALL", "1a", "1b", "2a", "2b", "3a", "3b", "4a", "4b", "5a", "5b"];
+  const bar = document.getElementById('ho1-unit-bar');
+  if (!bar) return;
+  bar.innerHTML = units.map(u => `
+    <button class="ho1-unit-btn ${selectedHo1Unit === u ? 'active' : ''}" onclick="selectHo1Unit('${u}')">
+      ${u === 'ALL' ? '全部 (100)' : u}
+    </button>
+  `).join('');
+}
+
+function selectHo1Unit(u) {
+  SFX.click();
+  selectedHo1Unit = u;
+  renderHo1UnitBar();
+  renderHo1WordCards();
+}
+
+function renderHo1WordCards() {
+  const grid = document.getElementById('ho1-word-grid');
+  if (!grid) return;
+  const list = selectedHo1Unit === "ALL"
+    ? HANGOUT1_WORDS
+    : HANGOUT1_WORDS.filter(x => x.u === selectedHo1Unit);
+
+  grid.innerHTML = list.map(w => {
+    const safeEn = w.en.replace(/'/g, "\'");
+    return `
+      <div class="ho1-word-card" onclick="speakText('${safeEn}', 'en-US', 0.88)">
+        <div class="ho1-word-u">${w.u} 🔊</div>
+        <div style="font-size:1.5rem;margin:2px 0;">${w.emoji || '🔤'}</div>
+        <div class="ho1-word-en">${w.en}</div>
+        <div class="ho1-word-zh">${renderVerticalZhuyin(w.zh)}</div>
+      </div>
+    `;
+  }).join('');
+}
+
+function generateHangOut1Question(modeOverride = null) {
+  const pool = selectedHo1Unit === "ALL"
+    ? HANGOUT1_WORDS
+    : (HANGOUT1_WORDS.filter(x => x.u === selectedHo1Unit).length >= 4
+        ? HANGOUT1_WORDS.filter(x => x.u === selectedHo1Unit)
+        : HANGOUT1_WORDS);
+
+  const item = pickNoRepeat('en_ho1_' + selectedHo1Unit, pool, x => x.en);
+  const qType = modeOverride || pickNoRepeat('en_ho1_qtypes', ['en_to_zh', 'zh_to_en', 'listen_to_en', 'spell'], t => t);
+
+  if (qType === 'spell' && /^[a-z]+$/.test(item.en) && item.en.length >= 3) {
+    const blanks = [];
+    for (let i = 1; i < item.en.length; i += 2) {
+      if (blanks.length < 3) blanks.push(i);
+    }
+    return {
+      type: 'en_spelling', subjectTag: 'en',
+      source: `【Hang Out 1｜單元 ${item.u} 缺字拼字】`,
+      note: `考點註解：單字「${item.en}」中文意思是「${item.zh}」。`,
+      prompt: `拼出單字（${item.u}）：${item.zh}`,
+      visualHTML: `<div style="font-size:3.5rem;">${item.emoji || '🔤'}</div>`,
+      word: item.en, blanks, speakEn: item.en, ans: item.en
+    };
+  }
+
+  if (qType === 'zh_to_en') {
+    const distractors = shuffle(HANGOUT1_WORDS.filter(x => x.en !== item.en)).slice(0, 3).map(x => x.en);
+    return {
+      type: 'mcq', subjectTag: 'en',
+      source: `【Hang Out 1｜單元 ${item.u} 中翻英】`,
+      note: `考點註解：單元 ${item.u} 核心單字「${item.en}」＝「${item.zh}」。`,
+      prompt: `「${item.zh}」的英文是哪一個？`,
+      visualHTML: `<div style="font-size:3.4rem;">${item.emoji || '🔤'}</div>`,
+      speakEn: item.en,
+      tip: `答案是 ${item.en}（${item.zh}）。`,
+      options: shuffle([item.en, ...distractors]), ans: item.en
+    };
+  }
+
+  if (qType === 'listen_to_en') {
+    const distractors = shuffle(HANGOUT1_WORDS.filter(x => x.en !== item.en)).slice(0, 3).map(x => x.en);
+    return {
+      type: 'mcq', subjectTag: 'en',
+      source: `【Hang Out 1｜單元 ${item.u} 聽音辨字】`,
+      note: `考點註解：點選「聽題目發音」，聽出正確的英文單字或片語。`,
+      prompt: `🎧 聽一聽發音，選出你聽到的英文（${item.u}）：`,
+      visualHTML: `<div style="font-size:3.2rem;">🎧🔤</div>`,
+      speakEn: item.en,
+      tip: `聽到的英文是 ${item.en}（${item.zh}）。`,
+      options: shuffle([item.en, ...distractors]), ans: item.en
+    };
+  }
+
+  const distractors = shuffle(HANGOUT1_WORDS.filter(x => x.en !== item.en)).slice(0, 3).map(x => x.zh);
+  return {
+    type: 'mcq', subjectTag: 'en',
+    source: `【Hang Out 1｜單元 ${item.u} 英翻中】`,
+    note: `考點註解：看英文「${item.en}」選出正確中文意思。`,
+    prompt: `英文「${item.en}」的意思是什麼？`,
+    visualHTML: `<div style="font-size:3.4rem;">${item.emoji || '🔤'}</div>`,
+    speakEn: item.en,
+    tip: `${item.en} 的中文意思是「${item.zh}」。`,
+    options: shuffle([item.zh, ...distractors]), ans: item.zh
+  };
 }
 
 function generateG1PoetryQuestion() {
@@ -3243,7 +3531,7 @@ function makeClockSvg(hour, isHalf) {
 }
 
 
-// ==================== v4.4.0 小一上數學作業簿全 9 單元專屬題庫引擎 ====================
+// ==================== v4.5.0 小一上數學作業簿全 9 單元專屬題庫引擎 ====================
 function generateG1Sem1TextbookMath() {
   const unit = pickNoRepeat('g1_sem1_math_units', [
     'u1_count10', 'u2_length', 'u3_split_merge', 'u4_order_qty',
@@ -4358,7 +4646,16 @@ function buildSingleQuestionRaw() {
   if (subj === 'zh') return generateChineseQuestion(p.grade);
   if (subj === 'math') return generateMathQuestion(p.grade);
 
+  if (subj === 'en_ho1_quiz') {
+    return generateHangOut1Question();
+  }
+  if (subj === 'en_ho1_spell') {
+    return generateHangOut1Question('spell');
+  }
   if (subj === 'en') {
+    if (p.grade === 'low' && Math.random() < 0.3) {
+      return generateHangOut1Question();
+    }
     if (Math.random() < 0.32) {
       const ePool = EN_SENTENCE_LISTENING_BANK[p.grade] || EN_SENTENCE_LISTENING_BANK.low;
       const item = pickNoRepeat('en_sent_listen_' + p.grade, ePool, x => x.speakEn);
@@ -5356,7 +5653,7 @@ function checkDailyFirstOpenGreeting() {
 }
 
 
-// ==================== v4.4.0 課本大綱自動上傳（照片／文字）＋雲端題庫自動載入 ====================
+// ==================== v4.5.0 課本大綱自動上傳（照片／文字）＋雲端題庫自動載入 ====================
 let cloudDynamicBank = [];
 let pendingSyllabusImageBase64 = "";
 let pendingSyllabusImageMime = "";
