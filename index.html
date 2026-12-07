@@ -2,13 +2,13 @@
 <html lang="zh-TW">
 <head>
 <meta charset="UTF-8">
-<!-- 學習小幫手主程式版本：v3.9.6 全年級聽力＋生活應用題＋段考考點出處註解大擴充版 -->
-<meta name="app-version" content="v3.9.6">
+<!-- 學習小幫手主程式版本：v4.4.0 小一上詩詞朗讀＋全24首五言絕句互動練習＋100%全注音版 -->
+<meta name="app-version" content="v4.4.0">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>國小全科學習大冒險 v3.9.6 全年級聽力＋生活應用題＋段考考點出處註解大擴充版</title>
+<title>國小全科學習大冒險 v4.4.0 小一上詩詞朗讀＋全24首五言絕句互動練習＋100%全注音版</title>
 <style>
   :root {
     --primary: #FF6B6B;
@@ -956,6 +956,77 @@
     }
   }
 
+
+  /* ==================== v4.4.0 詩詞朗讀館樣式 ==================== */
+  .subject-card.poetry {
+    border-color: #FBD38D;
+    background: linear-gradient(180deg, #FFFBEB 0%, #FFFFFF 100%);
+  }
+  .poem-select-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+    gap: 10px;
+    margin: 12px 0;
+  }
+  .poem-chip-btn {
+    background: #FFFFFF;
+    border: 2.5px solid #F6E05E;
+    border-radius: 16px;
+    padding: 10px 8px;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 3px 8px rgba(236, 201, 75, 0.16);
+    transition: transform 0.12s, background 0.15s;
+  }
+  .poem-chip-btn:active { transform: scale(0.95); }
+  .poem-chip-btn.read-done {
+    background: #F0FFF4;
+    border-color: #68D391;
+  }
+  .poem-stage-card {
+    background: #FFFDF5;
+    border: 3px solid #F6E05E;
+    border-radius: 22px;
+    padding: 18px 14px;
+    margin: 12px 0;
+    text-align: center;
+  }
+  .poem-line-btn {
+    background: #FFFFFF;
+    border: 2.5px solid #E2E8F0;
+    border-radius: 16px;
+    padding: 12px 14px;
+    margin: 8px auto;
+    max-width: 460px;
+    font-size: 1.48rem;
+    font-weight: 900;
+    line-height: 2.1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    transition: all 0.18s;
+  }
+  .poem-line-btn:active { transform: scale(0.97); }
+  .poem-line-btn.speaking-now {
+    background: #FEFCBF;
+    border-color: #D69E2E;
+    box-shadow: 0 4px 12px rgba(214, 158, 46, 0.25);
+    transform: scale(1.02);
+  }
+  .poem-meaning-box {
+    background: #EBF8FF;
+    border: 2px solid #90CDF4;
+    border-radius: 14px;
+    padding: 10px 12px;
+    margin-top: 12px;
+    text-align: left;
+    font-size: 0.96rem;
+    line-height: 1.75;
+    color: #2C5282;
+  }
+
 </style>
 </head>
 <body>
@@ -977,7 +1048,7 @@
   </div>
 
   <div style="display:flex;gap:6px;align-items:center;">
-    <span class="version-tag" id="app-version-badge">v3.9.6</span>
+    <span class="version-tag" id="app-version-badge">v4.4.0</span>
     <button class="icon-btn active" id="btn-sound" onclick="toggleSound()">🔊 聲音開</button>
     <button class="icon-btn active" id="btn-bopomofo" onclick="toggleBopomofo()">ㄅㄆㄇ</button>
     <button class="icon-btn" id="btn-timer-mode" onclick="toggleTimerMode()">🌿 無壓力計時</button>
@@ -1049,9 +1120,15 @@
         <div class="subject-title"><ruby>考前<rt>ㄎㄠˇ ㄑㄧㄢˊ</rt></ruby><ruby>特訓營<rt>ㄊㄜˋ ㄒㄩㄣˋ ㄧㄥˊ</rt></ruby></div>
         <div class="subject-desc"><ruby>專攻<rt>ㄓㄨㄢ ㄍㄨㄥ</rt></ruby><ruby>本週<rt>ㄅㄣˇ ㄓㄡ</rt></ruby><ruby>新單字<rt>ㄒㄧㄣ ㄉㄢ ㄗˋ</rt></ruby>、<ruby>單一<rt>ㄉㄢ ㄧ</rt></ruby><ruby>題型<rt>ㄊㄧˊ ㄒㄧㄥˊ</rt></ruby><ruby>與<rt>ㄩˇ</rt></ruby><ruby>魔王<rt>ㄇㄛˊ ㄨㄤˊ</rt></ruby><ruby>錯題本<rt>ㄘㄨㄛˋ ㄊㄧˊ ㄅㄣˇ</rt></ruby></div>
       </div>
+
+      <div class="subject-card poetry" onclick="openPoetryModal()">
+        <span class="subject-emoji">📜</span>
+        <div class="subject-title"><ruby>詩詞<rt>ㄕ ㄘˊ</rt></ruby><ruby>朗讀館<rt>ㄌㄤˇ ㄉㄨˊ ㄍㄨㄢˇ</rt></ruby></div>
+        <div class="subject-desc">國小一年級上學期詩詞選全 24 首五言絕句：逐句跟讀、全詩朗讀與接龍測驗</div>
+      </div>
     </div>
 
-    <div class="nav-cards">
+    <div class="nav-cards" style="grid-template-columns: repeat(2, 1fr);">
       <div class="nav-card-btn" onclick="openGachaModal()">
         🎰 <ruby>萌寵<rt>ㄇㄥˊ ㄔㄨㄥˇ</rt></ruby><ruby>扭蛋機<rt>ㄋㄧㄡˇ ㄉㄢˋ ㄐㄧ</rt></ruby>
       </div>
@@ -1060,6 +1137,9 @@
       </div>
       <div class="nav-card-btn" onclick="openStatsModal()">
         📅 <ruby>日週月<rt>ㄖˋ ㄓㄡ ㄩㄝˋ</rt></ruby><ruby>統計<rt>ㄊㄨㄥˇ ㄐㄧˋ</rt></ruby>
+      </div>
+      <div class="nav-card-btn" style="background:#EBF8FF;border-color:#90CDF4;color:#2B6CB0;" onclick="openTextbookUploadModal()">
+        📤 <ruby>上傳<rt>ㄕㄤˋ ㄔㄨㄢˊ</rt></ruby><ruby>課本<rt>ㄎㄜˋ ㄅㄣˇ</rt></ruby><ruby>大綱<rt>ㄉㄚˋ ㄍㄤ</rt></ruby>
       </div>
     </div>
   </div>
@@ -1207,6 +1287,8 @@
     <button class="close-modal" onclick="closeModal('focus-modal')">✕</button>
     <h2 style="text-align:center;">🎯 <ruby>考前<rt>ㄎㄠˇ ㄑㄧㄢˊ</rt></ruby><ruby>特訓營<rt>ㄊㄜˋ ㄒㄩㄣˋ ㄧㄥˊ</rt></ruby></h2>
     <div style="display:flex;flex-direction:column;gap:10px;margin-top:12px;">
+      <button class="option-btn" style="font-size:1.1rem;background:#FFF5F5;border-color:#FEB2B2;color:#C53030;" onclick="closeModal('focus-modal');startSubject('zh_box4')">🏮 小一國語《語文百寶箱四》部首／國字／注音考前特訓</button>
+      <button class="option-btn" style="font-size:1.1rem;background:#FFFBEB;border-color:#F6E05E;color:#975A16;" onclick="closeModal('focus-modal');openPoetryModal()">📜 國小一年級上學期詩詞選（24首五言絕句朗讀＋測驗）</button>
       <button class="option-btn" style="font-size:1.1rem;" onclick="closeModal('focus-modal');startSubject('custom')">⭐ 家長匯入的本週新題庫 (<span id="custom-count">0</span> 題)</button>
       <button class="option-btn" style="font-size:1.1rem;" onclick="closeModal('focus-modal');startSubject('mistakes')">👾 魔王錯題本特訓 (<span id="mistake-count">0</span> 題)</button>
       <button class="option-btn" style="font-size:1.1rem;" onclick="closeModal('focus-modal');startSubject('en_blank')">🔤 英文長單字缺字填空 (backpack / cupboard...)</button>
@@ -1242,6 +1324,110 @@
       <button class="btn-secondary" style="background:#38A169;" onclick="dismissWelcomeModal();openAccountModal();">☁️ 登入雲端帳號</button>
       <button class="btn-primary" onclick="dismissWelcomeModal();SFX.click();">🚀 不登入，直接本機開玩！</button>
     </div>
+  </div>
+</div>
+
+
+<!-- MODAL: Textbook Syllabus Upload (Photo / Text -> GAS AI -> Cloud Bank + Email Notify) -->
+<div class="modal-backdrop" id="syllabus-modal">
+  <div class="modal-card">
+    <button class="close-modal" onclick="closeModal('syllabus-modal')">✕</button>
+    <h2 style="text-align:center;margin-top:0;">📤 上傳課本目錄／大綱（AI 自動出題＋通知）</h2>
+    <p style="font-size:0.9rem;color:#4A5568;line-height:1.55;margin-top:0;">
+      拍下課本目錄照片或貼上單元大綱文字，系統會自動傳送到雲端後端，呼叫 Gemini AI 轉成選擇題、聽力題與考點註解，並寄 Email 通知管理員！
+    </p>
+
+    <div style="background:#F0FFF4;border:2px solid #9AE6B4;border-radius:14px;padding:10px 12px;margin-bottom:12px;font-size:0.86rem;color:#22543D;">
+      ☁️ <b>雲端共享題庫狀態：</b><span id="cloud-bank-status">正在檢查雲端題庫...</span>
+      <button class="icon-btn" style="margin-top:6px;font-size:0.8rem;" onclick="fetchCloudQuestionBank(true)">🔄 立即同步最新雲端題庫</button>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
+      <div>
+        <label style="font-size:0.85rem;font-weight:800;">年級階段</label>
+        <select id="syllabus-grade">
+          <option value="low">低年級 (1～2年級)</option>
+          <option value="mid">中年級 (3～4年級)</option>
+          <option value="high">高年級 (5～6年級)</option>
+        </select>
+      </div>
+      <div>
+        <label style="font-size:0.85rem;font-weight:800;">科目類別</label>
+        <select id="syllabus-subject">
+          <option value="zh">🏮 國文（含聽力）</option>
+          <option value="math">🚀 數學（含應用題）</option>
+          <option value="en">🦄 英文（含單字句子聽力）</option>
+        </select>
+      </div>
+    </div>
+
+    <div style="margin-bottom:10px;">
+      <label style="font-size:0.85rem;font-weight:800;">1️⃣ 拍照或選擇課本目錄圖片（選填）</label>
+      <input type="file" id="syllabus-image-input" accept="image/*" style="margin-top:4px;font-size:0.9rem;" onchange="previewSyllabusImage(this)">
+      <div id="syllabus-img-preview" style="margin-top:6px;text-align:center;"></div>
+    </div>
+
+    <div style="margin-bottom:12px;">
+      <label style="font-size:0.85rem;font-weight:800;">2️⃣ 或直接貼上課本目錄／單元大綱文字（選填）</label>
+      <textarea id="syllabus-text-input" rows="4" placeholder="範例：康軒一下國語第一課：春天的花園、生字：春、花、朵、開..."></textarea>
+    </div>
+
+    <div id="syllabus-upload-msg" style="display:none;padding:10px 12px;border-radius:12px;font-size:0.9rem;font-weight:800;margin-bottom:10px;"></div>
+
+    <button class="btn-primary" id="btn-submit-syllabus" style="width:100%;" onclick="submitTextbookSyllabus()">🚀 上傳大綱並自動產生題庫</button>
+    <button class="btn-back-fun btn-back-modal" onclick="closeModal('syllabus-modal')"><span class="back-icon">⬅️</span><span><ruby>返回<rt>ㄈㄢˇ ㄏㄨㄟˊ</rt></ruby><ruby>首頁<rt>ㄕㄡˇ ㄧㄝˋ</rt></ruby></span></button>
+  </div>
+</div>
+
+
+<!-- MODAL: Poetry Recitation & Quiz (國小一年級上學期詩詞選 24首五言絕句) -->
+<div class="modal-backdrop" id="poetry-modal">
+  <div class="modal-card">
+    <button class="close-modal" onclick="stopPoemSpeech();closeModal('poetry-modal')">✕</button>
+    <h2 style="text-align:center;margin-top:0;">📜 <ruby>國小<rt>ㄍㄨㄛˊ ㄒㄧㄠˇ</rt></ruby><ruby>一年級<rt>ㄧ ㄋㄧㄢˊ ㄐㄧˊ</rt></ruby><ruby>上學期<rt>ㄕㄤˋ ㄒㄩㄝˊ ㄑㄧˊ</rt></ruby><ruby>詩詞選<rt>ㄕ ㄘˊ ㄒㄩㄢˇ</rt></ruby></h2>
+    <p style="text-align:center;font-size:0.9rem;color:#744210;margin:0 0 10px;">
+      共收錄課本目錄全 <b>24 首</b>五言絕句（已朗讀完成 <b id="poem-read-count">0</b> / 24 首）
+    </p>
+
+    <div id="poetry-list-view">
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px;">
+        <button class="btn-primary" onclick="closeModal('poetry-modal');startSubject('zh_poetry')">🎯 開始詩詞接龍與作者測驗</button>
+      </div>
+      <div class="poem-select-grid" id="poem-select-grid"></div>
+    </div>
+
+    <div id="poetry-reader-view" style="display:none;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+        <button class="icon-btn" onclick="backToPoemList()">⬅️ 回詩詞目錄</button>
+        <div style="font-size:0.85rem;font-weight:800;color:#975A16;" id="poem-page-badge">第 1 首</div>
+      </div>
+
+      <div class="poem-stage-card">
+        <div style="font-size:1.65rem;font-weight:900;color:#744210;line-height:1.9;" id="poem-reader-title"></div>
+        <div style="font-size:1.05rem;font-weight:800;color:#975A16;margin-bottom:10px;" id="poem-reader-author"></div>
+
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:12px;">
+          <button class="speak-btn" style="margin-bottom:0;" onclick="playFullPoem(0.88)">🔊 全詩朗讀（正常）</button>
+          <button class="speak-btn" style="margin-bottom:0;background:#FFF5F5;border-color:#FEB2B2;color:#C53030;" onclick="playFullPoem(0.66)">🐢 慢速跟讀（逐句）</button>
+          <button class="icon-btn" onclick="stopPoemSpeech()">⏹️ 停止</button>
+        </div>
+
+        <div id="poem-lines-container"></div>
+
+        <div class="poem-meaning-box" id="poem-reader-meaning"></div>
+
+        <div style="margin-top:14px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+          <button class="btn-secondary" style="background:#38A169;" id="btn-claim-poem-reward" onclick="completePoemRecitation()">🌟 我跟讀完了！領取 +15 🪙 金幣</button>
+        </div>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;gap:10px;margin-top:10px;">
+        <button class="icon-btn" style="flex:1;justify-content:center;" onclick="switchPoemByOffset(-1)">⬅️ 上一首</button>
+        <button class="icon-btn" style="flex:1;justify-content:center;" onclick="switchPoemByOffset(1)">下一首 ➡️</button>
+      </div>
+    </div>
+
+    <button class="btn-back-fun btn-back-modal" onclick="stopPoemSpeech();closeModal('poetry-modal')"><span class="back-icon">⬅️</span><span><ruby>返回<rt>ㄈㄢˇ ㄏㄨㄟˊ</rt></ruby><ruby>首頁<rt>ㄕㄡˇ ㄧㄝˋ</rt></ruby></span></button>
   </div>
 </div>
 
@@ -1283,7 +1469,7 @@
 </div>
 
 <script>
-const APP_VERSION = "v3.9.6";
+const APP_VERSION = "v4.4.0";
 const DEFAULT_CLOUD_SYNC_URL = "https://script.google.com/macros/s/AKfycbwl8YbNAndlO-nYaosGZ-kvWZNAKYkr7XcQHwqj2LkpJkkSbWUuxtaahi9j9p4ycIS7sA/exec";
 
 // ==================== 0. 國字直式注音引擎 ====================
@@ -1376,7 +1562,11 @@ const ZY_DICT = {
   "估":"ㄍㄨ","冠":"ㄍㄨㄢˋ","冬":"ㄉㄨㄥ","古":"ㄍㄨˇ","吵":"ㄔㄠˇ","呀":"˙ㄧㄚ","呢":"˙ㄋㄜ","呼":"ㄏㄨ","哇":"ㄨㄚ","喝":"ㄏㄜ",
   "嘟":"ㄉㄨ","固":"ㄍㄨˋ","姑":"ㄍㄨ","官":"ㄍㄨㄢ","律":"ㄌㄩˋ","念":"ㄋㄧㄢˋ","悄":"ㄑㄧㄠˇ","昌":"ㄔㄤ","暖":"ㄋㄨㄢˇ","朗":"ㄌㄤˇ",
   "概":"ㄍㄞˋ","標":"ㄅㄧㄠ","樣":"ㄧㄤˋ","添":"ㄊㄧㄢ","照":"ㄓㄠˋ","管":"ㄍㄨㄢˇ","艸":"ㄘㄠˇ","被":"ㄅㄟˋ","規":"ㄍㄨㄟ","觀":"ㄍㄨㄢ",
-  "話":"ㄏㄨㄚˋ","靜":"ㄐㄧㄥˋ","頭":"ㄊㄡˊ","館":"ㄍㄨㄢˇ","鬧":"ㄋㄠˋ"
+  "話":"ㄏㄨㄚˋ","靜":"ㄐㄧㄥˋ","頭":"ㄊㄡˊ","館":"ㄍㄨㄢˇ","鬧":"ㄋㄠˋ",
+  "伯":"ㄅㄛˊ", "佔":"ㄓㄢˋ", "併":"ㄅㄧㄥˋ", "倉":"ㄘㄤ", "側":"ㄘㄜˋ", "優":"ㄧㄡ", "凰":"ㄏㄨㄤˊ", "博":"ㄅㄛˊ", "史":"ㄕˇ", "墊":"ㄉㄧㄢˋ", "寵":"ㄔㄨㄥˇ", "彎":"ㄨㄢ", "抱":"ㄅㄠˋ", "拉":"ㄌㄚ", "擁":"ㄩㄥˇ", "柔":"ㄖㄡˊ", "柱":"ㄓㄨˋ", "浪":"ㄌㄤˋ", "滾":"ㄍㄨㄣˇ", "烈":"ㄌㄧㄝˋ", "熟":"ㄕㄡˊ", "猜":"ㄘㄞ", "礎":"ㄔㄨˇ", "籃":"ㄌㄢˊ", "粉":"ㄈㄣˇ", "緞":"ㄉㄨㄢˋ", "繩":"ㄕㄥˊ", "罐":"ㄍㄨㄢˋ", "膏":"ㄍㄠ", "膠":"ㄐㄧㄠ", "萌":"ㄇㄥˊ",
+  "丈":"ㄓㄤˋ", "些":"ㄒㄧㄝ", "仙":"ㄒㄧㄢ", "似":"ㄙˋ", "佩":"ㄆㄟˋ", "偷":"ㄊㄡ", "傍":"ㄅㄤˋ", "初":"ㄔㄨ", "劉":"ㄌㄧㄡˊ", "匹":"ㄆㄧˇ", "印":"ㄧㄣˋ", "危":"ㄨㄟˊ", "厭":"ㄧㄢˋ", "君":"ㄐㄩㄣ", "吳":"ㄨˊ", "唐":"ㄊㄤˊ", "啼":"ㄊㄧˊ", "嘯":"ㄒㄧㄠˋ", "嚐":"ㄔㄤˊ", "失":"ㄕ", "娘":"ㄋㄧㄤˊ", "婆":"ㄆㄛˊ", "嫁":"ㄐㄧㄚˋ", "孤":"ㄍㄨ", "孫":"ㄙㄨㄣ", "宗":"ㄗㄨㄥ", "宿":"ㄙㄨˋ", "寂":"ㄐㄧˋ", "寺":"ㄙˋ", "尋":"ㄒㄩㄣˊ", "居":"ㄐㄩ", "嶺":"ㄌㄧㄥˇ", "巡":"ㄒㄩㄣˊ", "幽":"ㄧㄡ", "彷":"ㄈㄤˇ", "彼":"ㄅㄧˇ", "彿":"ㄈㄛˊ", "徑":"ㄐㄧㄥˋ", "復":"ㄈㄨˋ", "微":"ㄨㄟˊ", "德":"ㄉㄜˊ", "忙":"ㄇㄤˊ", "怕":"ㄆㄚˋ", "怯":"ㄑㄧㄝˋ", "恨":"ㄏㄣˋ", "悉":"ㄒㄧ", "悠":"ㄧㄡ", "悶":"ㄇㄣ", "惱":"ㄋㄠˇ", "愁":"ㄔㄡˊ", "憫":"ㄇㄧㄣˇ", "憾":"ㄏㄢˋ", "懷":"ㄏㄨㄞˊ", "扉":"ㄈㄟ", "抬":"ㄊㄞˊ", "挺":"ㄊㄧㄥˇ", "掛":"ㄍㄨㄚˋ", "掩":"ㄧㄢˇ", "擷":"ㄒㄧㄝˊ", "敬":"ㄐㄧㄥˋ", "斗":"ㄉㄡˇ", "昏":"ㄏㄨㄣ", "易":"ㄧˋ", "映":"ㄧㄥˋ", "暮":"ㄇㄨˋ", "曉":"ㄒㄧㄠˇ", "曠":"ㄎㄨㄤˋ", "李":"ㄌㄧˇ", "杜":"ㄉㄨˋ", "東":"ㄉㄨㄥ", "枕":"ㄓㄣˇ", "染":"ㄖㄢˇ", "柳":"ㄌㄧㄡˇ", "柴":"ㄔㄞˊ", "歸":"ㄍㄨㄟ", "汗":"ㄏㄢˋ", "沖":"ㄔㄨㄥ", "泊":"ㄅㄛˊ", "泥":"ㄋㄧˊ", "洮":"ㄊㄠˊ", "洲":"ㄓㄡ", "浦":"ㄆㄨˇ", "浩":"ㄏㄠˋ", "消":"ㄒㄧㄠ", "涼":"ㄌㄧㄤˊ", "渚":"ㄓㄨˇ", "渡":"ㄉㄨˋ", "湧":"ㄩㄥˇ", "滅":"ㄇㄧㄝˋ", "漁":"ㄩˊ", "演":"ㄧㄢˇ", "濛":"ㄇㄥˊ", "煙":"ㄧㄢ", "煩":"ㄈㄢˊ", "爐":"ㄌㄨˊ", "牧":"ㄇㄨˋ", "琴":"ㄑㄧㄣˊ", "甫":"ㄈㄨˇ", "疆":"ㄐㄧㄤ", "疑":"ㄧˊ", "皆":"ㄐㄧㄝ", "盡":"ㄐㄧㄣˋ", "盯":"ㄉㄧㄥ", "眾":"ㄓㄨㄥˋ", "禁":"ㄐㄧㄣˋ", "秋":"ㄑㄧㄡ", "移":"ㄧˊ", "穩":"ㄨㄣˇ", "窺":"ㄎㄨㄟ", "童":"ㄊㄨㄥˊ", "笠":"ㄌㄧˋ", "篁":"ㄏㄨㄤˊ", "米":"ㄇㄧˇ", "粒":"ㄌㄧˋ", "紳":"ㄕㄣ", "絕":"ㄐㄩㄝˊ", "維":"ㄨㄟˊ", "綺":"ㄑㄧˇ", "緣":"ㄩㄢˊ", "罷":"ㄅㄚˋ", "群":"ㄑㄩㄣˊ", "羹":"ㄍㄥ", "翁":"ㄨㄥ", "翰":"ㄏㄢˋ", "脆":"ㄘㄨㄟˋ", "膩":"ㄋㄧˋ", "膽":"ㄉㄢˇ", "臨":"ㄌㄧㄣˊ", "舒":"ㄕㄨ", "舟":"ㄓㄡ", "艘":"ㄙㄠ", "芽":"ㄧㄚˊ", "苔":"ㄊㄞˊ", "萬":"ㄨㄢˋ", "葛":"ㄍㄜˇ", "蓋":"ㄍㄞˋ", "蓑":"ㄙㄨㄛ", "蜀":"ㄕㄨˇ", "螘":"ㄧˇ", "詠":"ㄩㄥˇ", "諳":"ㄢ", "諸":"ㄓㄨ", "豆":"ㄉㄡˋ", "賈":"ㄐㄧㄚˇ", "蹤":"ㄗㄨㄥ", "軍":"ㄐㄩㄣ", "辰":"ㄔㄣˊ", "迷":"ㄇㄧˊ", "遣":"ㄑㄧㄢˇ", "遺":"ㄧˊ", "邱":"ㄑㄧㄡ", "鄉":"ㄒㄧㄤ", "鄙":"ㄅㄧˇ", "酒":"ㄐㄧㄡˇ", "醅":"ㄆㄟ", "醇":"ㄔㄨㄣˊ", "釀":"ㄋㄧㄤˋ", "采":"ㄘㄞˇ", "釣":"ㄉㄧㄠˋ", "鋤":"ㄔㄨˊ", "鍋":"ㄍㄨㄛ", "閒":"ㄒㄧㄢˊ", "院":"ㄩㄢˋ", "陣":"ㄓㄣˋ", "隱":"ㄧㄣˇ", "雕":"ㄉㄧㄠ", "雜":"ㄗㄚˊ", "霜":"ㄕㄨㄤ", "霧":"ㄨˋ", "韋":"ㄨㄟˊ", "頓":"ㄉㄨㄣˋ", "願":"ㄩㄢˋ", "飄":"ㄆㄧㄠ", "飧":"ㄙㄨㄣ", "飲":"ㄧㄣˇ", "駕":"ㄐㄧㄚˋ", "驅":"ㄑㄩ", "驚":"ㄐㄧㄥ", "魏":"ㄨㄟˋ", "鮮":"ㄒㄧㄢ",
+  "丟":"ㄉㄧㄡ", "丶":"ㄉㄧㄢˇ", "丿":"ㄆㄧㄝˇ", "乙":"ㄧˇ", "亅":"ㄐㄩㄝˊ", "亠":"ㄊㄡˊ", "京":"ㄐㄧㄥ", "亭":"ㄊㄧㄥˊ", "冂":"ㄐㄩㄥ", "厶":"ㄙ", "土":"ㄊㄨˇ", "夕":"ㄒㄧˋ", "察":"ㄔㄚˊ", "寶":"ㄅㄠˇ", "撇":"ㄆㄧㄝˇ", "框":"ㄎㄨㄤ", "橫":"ㄏㄥˊ", "沙":"ㄕㄚ", "犬":"ㄑㄩㄢˇ", "聞":"ㄨㄣˊ", "鉤":"ㄍㄡ", "葵":"ㄎㄨㄟˊ", "術":"ㄕㄨˋ", "衝":"ㄔㄨㄥ", "銀":"ㄧㄣˊ", "錶":"ㄅㄧㄠˇ", "雅":"ㄧㄚˇ", "雷":"ㄌㄟˊ", "骰":"ㄕㄞˇ", "鳳":"ㄈㄥˋ",
+  "七":"ㄑㄧ", "且":"ㄑㄧㄝˇ", "为":"ㄨㄟˋ", "主":"ㄓㄨˇ", "久":"ㄐㄧㄡˇ", "乎":"ㄏㄨ", "也":"ㄧㄝˇ", "予":"ㄩˇ", "井":"ㄐㄧㄥˇ", "交":"ㄐㄧㄠ", "享":"ㄒㄧㄤˇ", "亻":"ㄖㄣˊ", "介":"ㄐㄧㄝˋ", "仍":"ㄖㄥˊ", "任":"ㄖㄣˋ", "份":"ㄈㄣˋ", "伴":"ㄅㄢˋ", "伸":"ㄕㄣ", "但":"ㄉㄢˋ", "何":"ㄏㄜˊ", "佳":"ㄐㄧㄚ", "依":"ㄧ", "便":"ㄅㄧㄢˋ", "促":"ㄘㄨˋ", "信":"ㄒㄧㄣˋ", "修":"ㄒㄧㄡ", "倒":"ㄉㄠˋ", "候":"ㄏㄡˋ", "偉":"ㄨㄟˇ", "停":"ㄊㄧㄥˊ", "偵":"ㄓㄣ", "偶":"ㄡˇ", "傑":"ㄐㄧㄝˊ", "備":"ㄅㄟˋ", "傲":"ㄠˋ", "傷":"ㄕㄤ", "僅":"ㄐㄧㄣˇ", "價":"ㄐㄧㄚˋ", "充":"ㄔㄨㄥ", "光":"ㄍㄨㄤ", "免":"ㄇㄧㄢˇ", "內":"ㄋㄟˋ", "兩":"ㄌㄧㄤˇ", "八":"ㄅㄚ", "六":"ㄌㄧㄡˋ", "其":"ㄑㄧˊ", "典":"ㄉㄧㄢˇ", "冒":"ㄇㄠˋ", "准":"ㄓㄨㄣˇ", "切":"ㄑㄧㄝ", "列":"ㄌㄧㄝˋ", "判":"ㄆㄢˋ", "別":"ㄅㄧㄝˊ", "刪":"ㄕㄢ", "刮":"ㄍㄨㄚ", "制":"ㄓˋ", "刻":"ㄎㄜˋ", "則":"ㄗㄜˊ", "劃":"ㄏㄨㄚˋ", "助":"ㄓㄨˋ", "努":"ㄋㄨˇ", "勉":"ㄇㄧㄢˇ", "勞":"ㄌㄠˊ", "勤":"ㄑㄧㄣˊ", "北":"ㄅㄟˇ", "區":"ㄑㄩ", "千":"ㄑㄧㄢ", "升":"ㄕㄥ", "協":"ㄒㄧㄝˊ", "南":"ㄋㄢˊ", "卻":"ㄑㄩㄝˋ", "參":"ㄘㄢ", "受":"ㄕㄡˋ", "另":"ㄌㄧㄥˋ", "各":"ㄍㄜˋ", "名":"ㄇㄧㄥˊ", "吟":"ㄧㄣˊ", "否":"ㄈㄡˇ", "含":"ㄏㄢˊ", "吸":"ㄒㄧ", "吹":"ㄔㄨㄟ", "告":"ㄍㄠˋ", "味":"ㄨㄟˋ", "品":"ㄆㄧㄣˇ", "員":"ㄩㄢˊ", "售":"ㄕㄡˋ", "商":"ㄕㄤ", "善":"ㄕㄢˋ", "喻":"ㄩˋ", "嗨":"ㄏㄞ", "嘆":"ㄊㄢˋ", "嘴":"ㄗㄨㄟˇ", "器":"ㄑㄧˋ", "噴":"ㄆㄣ", "因":"ㄧㄣ", "圈":"ㄑㄩㄢ", "圍":"ㄨㄟˊ", "坐":"ㄗㄨㄛˋ", "城":"ㄔㄥˊ", "域":"ㄩˋ", "基":"ㄐㄧ", "堅":"ㄐㄧㄢ", "堆":"ㄉㄨㄟ", "報":"ㄅㄠˋ", "塔":"ㄊㄚˇ", "塘":"ㄊㄤˊ", "塞":"ㄙㄞ", "境":"ㄐㄧㄥˋ", "壞":"ㄏㄨㄞˋ", "士":"ㄕˋ", "壺":"ㄏㄨˊ", "备":"ㄅㄟˋ", "外":"ㄨㄞˋ", "夥":"ㄏㄨㄛˇ", "夫":"ㄈㄨ", "夾":"ㄐㄧㄚˊ", "奔":"ㄅㄣ", "套":"ㄊㄠˋ", "始":"ㄕˇ", "姨":"ㄧˊ", "孟":"ㄇㄥˋ", "宇":"ㄩˇ", "守":"ㄕㄡˇ", "安":"ㄢ", "客":"ㄎㄜˋ", "容":"ㄖㄨㄥˊ", "寄":"ㄐㄧˋ", "富":"ㄈㄨˋ", "寒":"ㄏㄢˊ", "寓":"ㄩˋ", "寸":"ㄘㄨㄣˋ", "將":"ㄐㄧㄤ", "導":"ㄉㄠˇ", "尾":"ㄨㄟˇ", "屋":"ㄨ", "展":"ㄓㄢˇ", "層":"ㄘㄥˊ", "屬":"ㄕㄨˇ", "岸":"ㄢˋ", "川":"ㄔㄨㄢ", "工":"ㄍㄨㄥ", "巧":"ㄑㄧㄠˇ", "己":"ㄐㄧˇ", "市":"ㄕˋ", "希":"ㄒㄧ", "帝":"ㄉㄧˋ", "幕":"ㄇㄨˋ", "幫":"ㄅㄤ", "庭":"ㄊㄧㄥˊ", "廣":"ㄍㄨㄤˇ", "廳":"ㄊㄧㄥ", "延":"ㄧㄢˊ", "弄":"ㄋㄨㄥˋ", "彈":"ㄉㄢˋ", "彙":"ㄏㄨㄟˋ", "影":"ㄧㄥˇ", "往":"ㄨㄤˇ", "循":"ㄒㄩㄣˊ", "徵":"ㄓㄥ", "忄":"ㄒㄧㄣ", "性":"ㄒㄧㄥˋ", "恩":"ㄣ", "感":"ㄍㄢˇ", "慣":"ㄍㄨㄢˋ", "慶":"ㄑㄧㄥˋ", "懂":"ㄉㄨㄥˇ", "懈":"ㄒㄧㄝˋ", "戴":"ㄉㄞˋ", "扌":"ㄕㄡˇ", "扣":"ㄎㄡˋ", "批":"ㄆㄧ", "抑":"ㄧˋ", "抓":"ㄓㄨㄚ", "折":"ㄓㄜˊ", "拍":"ㄆㄞ", "拓":"ㄊㄨㄛˋ", "拔":"ㄅㄚˊ", "拙":"ㄓㄨㄛˊ", "招":"ㄓㄠ", "拜":"ㄅㄞˋ", "拾":"ㄕˊ", "持":"ㄔˊ", "指":"ㄓˇ", "捷":"ㄐㄧㄝˊ", "採":"ㄘㄞˇ", "探":"ㄊㄢˋ", "推":"ㄊㄨㄟ", "描":"ㄇㄧㄠˊ", "揚":"ㄧㄤˊ", "揠":"ㄧㄚˋ", "援":"ㄩㄢˊ", "播":"ㄅㄛ", "據":"ㄐㄩˋ", "擬":"ㄋㄧˇ", "擴":"ㄎㄨㄛˋ", "擺":"ㄅㄞˇ", "攜":"ㄒㄧ", "支":"ㄓ", "收":"ㄕㄡ", "放":"ㄈㄤˋ", "效":"ㄒㄧㄠˋ", "敘":"ㄒㄩˋ", "敢":"ㄍㄢˇ", "斷":"ㄉㄨㄢˋ", "族":"ㄗㄨˊ", "旨":"ㄓˇ", "昨":"ㄗㄨㄛˊ", "暉":"ㄏㄨㄟ", "曬":"ㄕㄞˋ", "替":"ㄊㄧˋ", "望":"ㄨㄤˋ", "期":"ㄑㄧˊ", "松":"ㄙㄨㄥ", "析":"ㄒㄧ", "枯":"ㄎㄨ", "柄":"ㄅㄧㄥˇ", "某":"ㄇㄡˇ", "查":"ㄔㄚˊ", "株":"ㄓㄨ", "核":"ㄏㄜˊ", "根":"ㄍㄣ", "梨":"ㄌㄧˊ", "梯":"ㄊㄧ", "棄":"ㄑㄧˋ", "植":"ㄓˊ", "業":"ㄧㄝˋ", "構":"ㄍㄡˋ", "樓":"ㄌㄡˊ", "檢":"ㄐㄧㄢˇ", "檯":"ㄊㄞˊ", "權":"ㄑㄩㄢˊ", "欲":"ㄩˋ", "此":"ㄘˇ", "歲":"ㄙㄨㄟˋ", "死":"ㄙˇ", "毫":"ㄏㄠˊ", "氵":"ㄕㄨㄟˇ", "求":"ㄑㄧㄡˊ", "江":"ㄐㄧㄤ", "池":"ㄔˊ", "決":"ㄐㄩㄝˊ", "汽":"ㄑㄧˋ", "況":"ㄎㄨㄤˋ", "泌":"ㄇㄧˋ", "洋":"ㄧㄤˊ", "淇":"ㄑㄧˊ", "淋":"ㄌㄧㄣˊ", "淨":"ㄐㄧㄥˋ", "淹":"ㄧㄢ", "渙":"ㄏㄨㄢˋ", "測":"ㄘㄜˋ", "準":"ㄓㄨㄣˇ", "溫":"ㄨㄣ", "滑":"ㄏㄨㄚˊ", "滲":"ㄕㄣˋ", "澆":"ㄐㄧㄠ", "澈":"ㄔㄜˋ", "澡":"ㄗㄠˇ", "激":"ㄐㄧ", "濃":"ㄋㄨㄥˊ", "瀏":"ㄌㄧㄡˊ", "灣":"ㄨㄢ", "炭":"ㄊㄢˋ", "焰":"ㄧㄢˋ", "煮":"ㄓㄨˇ", "燙":"ㄊㄤˋ", "父":"ㄈㄨˋ", "版":"ㄅㄢˇ", "牠":"ㄊㄚ", "特":"ㄊㄜˋ", "玉":"ㄩˋ", "珠":"ㄓㄨ", "理":"ㄌㄧˇ", "環":"ㄏㄨㄢˊ", "產":"ㄔㄢˇ", "界":"ㄐㄧㄝˋ", "畏":"ㄨㄟˋ", "留":"ㄌㄧㄡˊ", "當":"ㄉㄤ", "病":"ㄅㄧㄥˋ", "眠":"ㄇㄧㄢˊ", "睡":"ㄕㄨㄟˋ", "破":"ㄆㄛˋ", "磨":"ㄇㄛˊ", "示":"ㄕˋ", "祖":"ㄗㄨˇ", "票":"ㄆㄧㄠˋ", "禮":"ㄌㄧˇ", "禾":"ㄏㄜˊ", "私":"ㄙ", "科":"ㄎㄜ", "程":"ㄔㄥˊ", "稍":"ㄕㄠ", "稱":"ㄔㄥ", "窮":"ㄑㄩㄥˊ", "站":"ㄓㄢˋ", "章":"ㄓㄤ", "策":"ㄘㄜˋ", "箏":"ㄓㄥ", "節":"ㄐㄧㄝˊ", "範":"ㄈㄢˋ", "篩":"ㄕㄞ", "簡":"ㄐㄧㄢˇ", "籠":"ㄌㄨㄥˊ", "粗":"ㄘㄨ", "粹":"ㄘㄨㄟˋ", "糟":"ㄗㄠ", "系":"ㄒㄧˋ", "約":"ㄩㄝ", "納":"ㄋㄚˋ", "素":"ㄙㄨˋ", "索":"ㄙㄨㄛˇ", "紹":"ㄕㄠˋ", "絡":"ㄌㄨㄛˋ", "統":"ㄊㄨㄥˇ", "經":"ㄐㄧㄥ", "綱":"ㄍㄤ", "綿":"ㄇㄧㄢˊ", "縮":"ㄙㄨㄛ", "義":"ㄧˋ", "者":"ㄓㄜˇ", "耐":"ㄋㄞˋ", "耕":"ㄍㄥ", "聯":"ㄌㄧㄢˊ", "職":"ㄓˊ", "肉":"ㄖㄡˋ", "肚":"ㄉㄨˋ", "脈":"ㄇㄞˋ", "腳":"ㄐㄧㄠˇ", "膚":"ㄈㄨ", "臉":"ㄌㄧㄢˇ", "致":"ㄓˋ", "興":"ㄒㄧㄥ", "舉":"ㄐㄩˇ", "舌":"ㄕㄜˊ", "般":"ㄅㄢ", "色":"ㄙㄜˋ", "芸":"ㄩㄣˊ", "苗":"ㄇㄧㄠˊ", "若":"ㄖㄨㄛˋ", "荷":"ㄏㄜˊ", "落":"ㄌㄨㄛˋ", "蓄":"ㄒㄩˋ", "蘊":"ㄩㄣˋ", "處":"ㄔㄨˋ", "虛":"ㄒㄩ", "蛇":"ㄕㄜˊ", "螢":"ㄧㄥˊ", "行":"ㄒㄧㄥˊ", "街":"ㄐㄧㄝ", "表":"ㄅㄧㄠˇ", "袋":"ㄉㄞˋ", "袖":"ㄒㄧㄡˋ", "製":"ㄓˋ", "褒":"ㄅㄠ", "褪":"ㄊㄨㄟˋ", "覆":"ㄈㄨˋ", "見":"ㄐㄧㄢˋ", "視":"ㄕˋ", "親":"ㄑㄧㄣ", "覺":"ㄐㄩㄝˊ", "覽":"ㄌㄢˇ", "訁":"ㄧㄢˊ", "訓":"ㄒㄩㄣˋ", "訪":"ㄈㄤˇ", "訴":"ㄙㄨˋ", "註":"ㄓㄨˋ", "詢":"ㄒㄩㄣˊ", "試":"ㄕˋ", "詩":"ㄕ", "誇":"ㄎㄨㄚ", "誠":"ㄔㄥˊ", "誤":"ㄨˋ", "課":"ㄎㄜˋ", "調":"ㄉㄧㄠˋ", "論":"ㄌㄨㄣˋ", "謂":"ㄨㄟˋ", "謙":"ㄑㄧㄢ", "講":"ㄐㄧㄤˇ", "識":"ㄕˋ", "議":"ㄧˋ", "讚":"ㄗㄢˋ", "豐":"ㄈㄥ", "豪":"ㄏㄠˊ", "貌":"ㄇㄠˋ", "負":"ㄈㄨˋ", "責":"ㄗㄜˊ", "貶":"ㄅㄧㄢˇ", "賓":"ㄅㄧㄣ", "賞":"ㄕㄤˇ", "購":"ㄍㄡˋ", "賽":"ㄙㄞˋ", "越":"ㄩㄝˋ", "趣":"ㄑㄩˋ", "距":"ㄐㄩˋ", "跟":"ㄍㄣ", "跨":"ㄎㄨㄚˋ", "踢":"ㄊㄧ", "躲":"ㄉㄨㄛˇ", "輝":"ㄏㄨㄟ", "辦":"ㄅㄢˋ", "辨":"ㄅㄧㄢˋ", "辭":"ㄘˊ", "辯":"ㄅㄧㄢˋ", "農":"ㄋㄨㄥˊ", "述":"ㄕㄨˋ", "透":"ㄊㄡˋ", "逛":"ㄍㄨㄤˋ", "速":"ㄙㄨˋ", "造":"ㄗㄠˋ", "運":"ㄩㄣˋ", "遍":"ㄅㄧㄢˋ", "達":"ㄉㄚˊ", "違":"ㄨㄟˊ", "適":"ㄕˋ", "遲":"ㄔˊ", "避":"ㄅㄧˋ", "邀":"ㄧㄠ", "那":"ㄋㄚˋ", "郊":"ㄐㄧㄠ", "配":"ㄆㄟˋ", "醒":"ㄒㄧㄥˇ", "醫":"ㄧ", "釋":"ㄕˋ", "野":"ㄧㄝˇ", "釐":"ㄌㄧˊ", "針":"ㄓㄣ", "鈔":"ㄔㄠ", "銳":"ㄖㄨㄟˋ", "銷":"ㄒㄧㄠ", "鋪":"ㄆㄨ", "錦":"ㄐㄧㄣˇ", "鍵":"ㄐㄧㄢˋ", "閱":"ㄩㄝˋ", "阱":"ㄐㄧㄥˇ", "阿":"ㄚ", "降":"ㄐㄧㄤˋ", "陷":"ㄒㄧㄢˋ", "隊":"ㄉㄨㄟˋ", "隔":"ㄍㄜˊ", "際":"ㄐㄧˋ", "隨":"ㄙㄨㄟˊ", "險":"ㄒㄧㄢˇ", "雀":"ㄑㄩㄝˋ", "雄":"ㄒㄩㄥˊ", "集":"ㄐㄧˊ", "雖":"ㄙㄨㄟ", "離":"ㄌㄧˊ", "零":"ㄌㄧㄥˊ", "靠":"ㄎㄠˋ", "響":"ㄒㄧㄤˇ", "頁":"ㄧㄝˋ", "頂":"ㄉㄧㄥˇ", "項":"ㄒㄧㄤˋ", "須":"ㄒㄩ", "頌":"ㄙㄨㄥˋ", "頻":"ㄆㄧㄣˊ", "顏":"ㄧㄢˊ", "顯":"ㄒㄧㄢˇ", "食":"ㄕˊ", "飾":"ㄕˋ", "養":"ㄧㄤˇ", "餐":"ㄘㄢ", "餓":"ㄜˋ", "駛":"ㄕˇ", "驕":"ㄐㄧㄠ", "驟":"ㄓㄡˋ", "鬆":"ㄙㄨㄥ", "鷹":"ㄧㄥ", "鸛":"ㄍㄨㄢˋ", "麗":"ㄌㄧˋ", "鼓":"ㄍㄨˇ", "鼠":"ㄕㄨˇ", "齊":"ㄑㄧˊ", "齡":"ㄌㄧㄥˊ"
 };
 
 function renderVerticalZhuyin(text, hideChars = []) {
@@ -2437,6 +2627,445 @@ function generateRichMathWordProblem(grade) {
   };
 }
 
+
+// ==================== v4.4.0 小一上國語《語文百寶箱四》13字專屬題庫（注音／部首／外筆畫／總筆畫／看注音選國字） ====================
+const ZH_G1_BOX4_CHARS = [
+  { char:"請", zy:"ㄑㄧㄥˇ", rad:"言部", ext:8, tot:15, word:"請問", emoji:"🙋",
+    zyOpts:["ㄑㄧㄥˇ","ㄑㄧㄥˊ","ㄑㄧㄥˋ","ㄑㄧㄣˇ"],
+    radOpts:["言部","月部","青部","口部"],
+    charOpts:["請","清","晴","情"],
+    strokeNote:"左邊「言」7 畫 ＋ 右邊「青」8 畫 ＝ 總共 15 畫。" },
+  { char:"問", zy:"ㄨㄣˋ", rad:"門部", ext:3, tot:11, word:"問題", emoji:"❓",
+    zyOpts:["ㄨㄣˋ","ㄨㄣˇ","ㄨㄣˊ","ㄨㄥˋ"],
+    radOpts:["門部","口部","日部","目部"],
+    charOpts:["問","門","間","聞"],
+    strokeNote:"外框「門」8 畫 ＋ 裡面「口」3 畫 ＝ 總共 11 畫（第一筆直豎要寫長）。" },
+  { char:"草", zy:"ㄘㄠˇ", rad:"艸部", ext:6, tot:10, word:"草地", emoji:"🌿",
+    zyOpts:["ㄘㄠˇ","ㄔㄠˇ","ㄘㄠˊ","ㄗㄠˇ"],
+    radOpts:["艸部","木部","日部","十部"],
+    charOpts:["草","早","花","菜"],
+    strokeNote:"上面「艸（草字頭）」4 畫 ＋ 下面「早」6 畫 ＝ 總共 10 畫。" },
+  { char:"天", zy:"ㄊㄧㄢ", rad:"大部", ext:1, tot:4, word:"天空", emoji:"☁️",
+    zyOpts:["ㄊㄧㄢ","ㄊㄧㄢˊ","ㄊㄧㄢˇ","ㄉㄧㄢ"],
+    radOpts:["大部","一部","二部","人部"],
+    charOpts:["天","大","太","夫"],
+    strokeNote:"「大」部 3 畫 ＋ 上面一橫 1 畫 ＝ 總共 4 畫。" },
+  { char:"有", zy:"ㄧㄡˇ", rad:"月部", ext:2, tot:6, word:"沒有", emoji:"🎁",
+    zyOpts:["ㄧㄡˇ","ㄧㄡˊ","ㄧㄡˋ","ㄧㄡ"],
+    radOpts:["月部","肉部","大部","木部"],
+    charOpts:["有","友","月","右"],
+    strokeNote:"上面一撇一橫 2 畫 ＋ 下面「月」4 畫 ＝ 總共 6 畫。" },
+  { char:"多", zy:"ㄉㄨㄛ", rad:"夕部", ext:3, tot:6, word:"多少", emoji:"🔢",
+    zyOpts:["ㄉㄨㄛ","ㄉㄨㄛˊ","ㄉㄨㄛˇ","ㄊㄨㄛ"],
+    radOpts:["夕部","大部","月部","人部"],
+    charOpts:["多","夕","名","外"],
+    strokeNote:"上面「夕」3 畫 ＋ 下面「夕」3 畫 ＝ 總共 6 畫。" },
+  { char:"高", zy:"ㄍㄠ", rad:"高部", ext:0, tot:10, word:"高大", emoji:"🏔️",
+    zyOpts:["ㄍㄠ","ㄎㄠ","ㄍㄠˊ","ㄍㄠˋ"],
+    radOpts:["高部","亠部","口部","冂部"],
+    charOpts:["高","亮","亭","京"],
+    strokeNote:"「高」本身就是部首（高部），部首外 0 畫，總共 10 畫。" },
+  { char:"星", zy:"ㄒㄧㄥ", rad:"日部", ext:5, tot:9, word:"星星", emoji:"⭐",
+    zyOpts:["ㄒㄧㄥ","ㄒㄧㄣ","ㄒㄧㄥˊ","ㄑㄧㄥ"],
+    radOpts:["日部","生部","目部","白部"],
+    charOpts:["星","生","晴","晶"],
+    strokeNote:"上面「日」4 畫 ＋ 下面「生」5 畫 ＝ 總共 9 畫。" },
+  { char:"少", zy:"ㄕㄠˇ", rad:"小部", ext:1, tot:4, word:"多少", emoji:"🤏",
+    zyOpts:["ㄕㄠˇ","ㄙㄠˇ","ㄕㄠˋ","ㄔㄠˇ"],
+    radOpts:["小部","丿部","木部","水部"],
+    charOpts:["少","小","沙","水"],
+    strokeNote:"上面「小」3 畫 ＋ 下面一撇 1 畫 ＝ 總共 4 畫（第一筆直豎要寫短）。" },
+  { char:"太", zy:"ㄊㄞˋ", rad:"大部", ext:1, tot:4, word:"太陽", emoji:"☀️",
+    zyOpts:["ㄊㄞˋ","ㄉㄞˋ","ㄊㄞˇ","ㄊㄞ"],
+    radOpts:["大部","丶部","天部","木部"],
+    charOpts:["太","大","天","犬"],
+    strokeNote:"「大」3 畫 ＋ 下面一點 1 畫 ＝ 總共 4 畫。" },
+  { char:"了", zy:"˙ㄌㄜ", rad:"亅部", ext:1, tot:2, word:"好了", emoji:"👌",
+    zyOpts:["˙ㄌㄜ","ㄌㄜˋ","ㄌㄧㄠˇ","ㄋㄜ˙"],
+    radOpts:["亅部","乙部","一部","子部"],
+    charOpts:["了","子","乙","九"],
+    strokeNote:"「亅（豎鉤）」1 畫 ＋ 上面橫撇 1 畫 ＝ 總共 2 畫。" },
+  { char:"水", zy:"ㄕㄨㄟˇ", rad:"水部", ext:0, tot:4, word:"河水", emoji:"💧",
+    zyOpts:["ㄕㄨㄟˇ","ㄙㄨㄟˇ","ㄕㄨㄟˊ","ㄔㄨㄟˇ"],
+    radOpts:["水部","亅部","木部","火部"],
+    charOpts:["水","冰","永","木"],
+    strokeNote:"「水」本身就是部首（水部），部首外 0 畫，總共 4 畫。" },
+  { char:"去", zy:"ㄑㄩˋ", rad:"厶部", ext:3, tot:5, word:"來去", emoji:"🚶",
+    zyOpts:["ㄑㄩˋ","ㄑㄩˇ","ㄐㄩˋ","ㄒㄩˋ"],
+    radOpts:["厶部","土部","大部","口部"],
+    charOpts:["去","土","丟","雲"],
+    strokeNote:"上面「土」3 畫 ＋ 下面「厶」2 畫 ＝ 總共 5 畫。" }
+];
+
+
+// ==================== v4.4.0 國小一年級上學期詩詞選（五言絕句全 24 首：逐句朗讀＋白話賞析＋詩句接龍測驗） ====================
+const G1_SEM1_POEMS = [
+  { no: 1, page: 1, title: "答人", dynasty: "唐", author: "太上隱者",
+    lines: ["偶來松樹下，", "高枕石頭眠。", "山中無曆日，", "寒盡不知年。"],
+    meaning: "偶然來到大松樹下，枕著石頭安穩地睡一覺。深山裡沒有日曆，天氣變冷或回暖了，也不知道現在是哪一年。" },
+  { no: 2, page: 5, title: "登鸛雀樓", dynasty: "唐", author: "王之渙",
+    lines: ["白日依山盡，", "黃河入海流。", "欲窮千里目，", "更上一層樓。"],
+    meaning: "夕陽靠著西山慢慢落下，黃河的水滾滾流向大海。想要看到千里以外更遠的風景，就要再往上一層樓登高。" },
+  { no: 3, page: 9, title: "相思", dynasty: "唐", author: "王維",
+    lines: ["紅豆生南國，", "春來發幾枝。", "願君多采擷，", "此物最相思。"],
+    meaning: "鮮紅的紅豆生長在南方，春天來了又長出幾枝新芽呢？希望你多採摘一些紅豆，因為它最能代表思念朋友的心情。" },
+  { no: 4, page: 13, title: "雜詩", dynasty: "唐", author: "王維",
+    lines: ["君自故鄉來，", "應知故鄉事。", "來日綺窗前，", "寒梅著花未？"],
+    meaning: "你剛從我們的故鄉回來，應該知道故鄉近來的消息。你動身那天，雕花窗前的那棵寒梅開花了沒有？" },
+  { no: 5, page: 17, title: "靜夜思", dynasty: "唐", author: "李白",
+    lines: ["床前明月光，", "疑是地上霜。", "舉頭望明月，", "低頭思故鄉。"],
+    meaning: "明亮的月光照在床前，還以為是地上結了一層白霜。抬起頭看著天上的明月，低下頭不禁思念起遠方的故鄉。" },
+  { no: 6, page: 21, title: "夜宿山寺", dynasty: "唐", author: "李白",
+    lines: ["危樓高百尺，", "手可摘星辰。", "不敢高聲語，", "恐驚天上人。"],
+    meaning: "山上寺院的高樓好像有百尺高，伸出手彷彿就能摘到天上的星星。在這裡不敢大聲說話，怕驚動了天上的神仙。" },
+  { no: 7, page: 25, title: "登樂遊原", dynasty: "唐", author: "李商隱",
+    lines: ["向晚意不適，", "驅車登古原。", "夕陽無限好，", "只是近黃昏。"],
+    meaning: "傍晚時分心情有些悶悶不樂，駕著馬車登上古老的樂遊原散心。眼前的夕陽景色真是無限美好，只是已經接近黃昏了。" },
+  { no: 8, page: 29, title: "秋浦歌", dynasty: "唐", author: "李白",
+    lines: ["白髮三千丈，", "緣愁似個長。", "不知明鏡裡，", "何處得秋霜？"],
+    meaning: "我的白頭髮好像有三千丈那麼長，都是因為心中的煩惱才變得這麼長。不知道明亮的鏡子裡，是從哪裡染上了像秋霜一樣的白髮？" },
+  { no: 9, page: 33, title: "春曉", dynasty: "唐", author: "孟浩然",
+    lines: ["春眠不覺曉，", "處處聞啼鳥。", "夜來風雨聲，", "花落知多少？"],
+    meaning: "春天的夜晚睡得好香甜，不知不覺天已經亮了，到處都聽見小鳥清脆的叫聲。想起昨晚刮風下雨的聲音，不知道有多少花朵被吹落了？" },
+  { no: 10, page: 37, title: "江雪", dynasty: "唐", author: "柳宗元",
+    lines: ["千山鳥飛絕，", "萬徑人蹤滅。", "孤舟蓑笠翁，", "獨釣寒江雪。"],
+    meaning: "所有的山頭都看不到飛鳥，所有的小路也看不見行人的腳印。只有一艘孤單的小船，船上披著蓑衣、戴著斗笠的老漁翁，獨自在寒冷下雪的江面上釣魚。" },
+  { no: 11, page: 41, title: "憫農詩", dynasty: "唐", author: "李紳",
+    lines: ["鋤禾日當午，", "汗滴禾下土。", "誰知盤中飧，", "粒粒皆辛苦。"],
+    meaning: "大中午太陽最熱的時候，農夫還在田裡除草，汗水一滴滴落在泥土裡。誰知道我們碗盤裡的每一頓飯，每一粒米都是農夫辛苦種出來的呢！" },
+  { no: 12, page: 45, title: "尋隱者不遇", dynasty: "唐", author: "賈島",
+    lines: ["松下問童子，", "言師採藥去。", "只在此山中，", "雲深不知處。"],
+    meaning: "在松樹下向小童子打聽師父的去向，童子說師父上山採藥去了。他就在這座山裡面，只是山上雲霧太濃，不知道在什麼地方。" },
+  { no: 13, page: 51, title: "新嫁娘", dynasty: "唐", author: "王建",
+    lines: ["三日入廚下，", "洗手作羹湯。", "未諳姑食性，", "先遣小姑嚐。"],
+    meaning: "剛嫁過來第三天就進廚房，洗淨雙手煮了一鍋鮮美的湯。因為還不熟悉婆婆的飲食口味，先請小姑幫忙品嚐看看。" },
+  { no: 14, page: 55, title: "鹿柴", dynasty: "唐", author: "王維",
+    lines: ["空山不見人，", "但聞人語響。", "返景入深林，", "復照青苔上。"],
+    meaning: "空曠寂靜的山林裡看不見人影，只聽見遠處傳來隱約的說話聲。夕陽的餘暉照進幽深的樹林，又映照在綠油油的青苔上。" },
+  { no: 15, page: 59, title: "竹里館", dynasty: "唐", author: "王維",
+    lines: ["獨坐幽篁裡，", "彈琴復長嘯。", "深林人不知，", "明月來相照。"],
+    meaning: "獨自坐在幽靜的竹林裡面，一邊彈琴一邊放聲長嘯。這片深密的竹林裡沒有別人知道，只有天上的明月靜靜地來照亮我。" },
+  { no: 16, page: 63, title: "送別", dynasty: "唐", author: "王維",
+    lines: ["山中相送罷，", "日暮掩柴扉。", "春草明年綠，", "王孫歸不歸？"],
+    meaning: "在山中送別好朋友之後，傍晚時分我關上了柴門。等到明年春天的青草再次變綠時，好朋友你會不會回來呢？" },
+  { no: 17, page: 67, title: "問劉十九", dynasty: "唐", author: "白居易",
+    lines: ["綠螘新醅酒，", "紅泥小火爐。", "晚來天欲雪，", "能飲一杯無？"],
+    meaning: "家裡剛釀好了香醇的新酒，紅泥小火爐也生起了溫暖的火。傍晚天色看起來快要下雪了，你要不要過來一起喝一杯暖暖身呢？" },
+  { no: 18, page: 71, title: "哥舒歌", dynasty: "唐", author: "西鄙人",
+    lines: ["北斗七星高，", "哥舒夜帶刀。", "至今窺牧馬，", "不敢過臨洮。"],
+    meaning: "夜空中的北斗七星高高掛著，將軍哥舒翰在夜晚佩帶著寶刀巡守邊疆。直到現在，敵人想偷窺或來放牧馬匹，都不敢越過臨洮這個地方。" },
+  { no: 19, page: 75, title: "渡漢江", dynasty: "唐", author: "李頻",
+    lines: ["嶺外音書斷，", "經冬復歷春。", "近鄉情更怯，", "不敢問來人。"],
+    meaning: "離開家鄉在嶺南的時候消息全斷了，度過了冬天又經歷了春天。如今越靠近家鄉，心情反而越緊張膽怯，不敢向迎面走來的鄉親打聽家裡的消息。" },
+  { no: 20, page: 79, title: "八陣圖", dynasty: "唐", author: "杜甫",
+    lines: ["功蓋三分國，", "名成八陣圖。", "江流石不轉，", "遺恨失吞吳。"],
+    meaning: "諸葛亮的功績在魏、蜀、吳三國時期最為傑出，他排演的八陣圖更是名揚天下。即使長江水日夜沖刷，陣圖的石頭依然不動，只留下未能聯合東吳、統一天下的遺憾。" },
+  { no: 21, page: 83, title: "宿建德江", dynasty: "唐", author: "孟浩然",
+    lines: ["移舟泊煙渚，", "日暮客愁新。", "野曠天低樹，", "江清月近人。"],
+    meaning: "把小船停靠在煙霧迷濛的小沙洲旁，傍晚時分出門在外的思鄉之情又湧上心頭。原野空曠，遠處的天空看起來比樹還低；江水清澈，水裡的月亮倒影離人好近。" },
+  { no: 22, page: 87, title: "小松", dynasty: "唐", author: "王建",
+    lines: ["小松初數尺，", "未有直生枝。", "閒即旁邊立，", "看多長卻遲。"],
+    meaning: "這棵小松樹剛長到幾尺高，還沒有長出筆直挺拔的樹枝。我一有空就站在它旁邊看它，天天盯著看，反而覺得它長得好慢呀！" },
+  { no: 23, page: 91, title: "秋夜寄邱員外", dynasty: "唐", author: "韋應物",
+    lines: ["懷君屬秋夜，", "散步詠涼天。", "空山松子落，", "幽人應未眠。"],
+    meaning: "在這樣微涼的秋夜裡特別懷念你，我一邊散步一邊吟詠著清涼的秋色。寂靜的山林裡傳來松子掉落的聲音，隱居在山中的你應該也還沒睡吧？" },
+  { no: 24, page: 95, title: "獨坐敬亭山", dynasty: "唐", author: "李白",
+    lines: ["眾鳥高飛盡，", "孤雲獨去閒。", "相看兩不厭，", "只有敬亭山。"],
+    meaning: "天上的群鳥都已經高高飛走了，最後一片孤單的雲也悠閒地飄遠了。彼此靜靜看著怎麼看也不會膩的，就只有眼前的敬亭山了。" }
+];
+
+let activePoemIndex = 0;
+let poemSpeechTimer = null;
+
+function openPoetryModal() {
+  renderPoetryCatalog();
+  backToPoemList();
+  openModal('poetry-modal');
+}
+
+function renderPoetryCatalog() {
+  const p = getProfile();
+  if (!Array.isArray(p.readPoems)) p.readPoems = [];
+  const countEl = document.getElementById('poem-read-count');
+  if (countEl) countEl.textContent = p.readPoems.length;
+
+  const grid = document.getElementById('poem-select-grid');
+  if (!grid) return;
+  grid.innerHTML = G1_SEM1_POEMS.map((pm, idx) => {
+    const done = p.readPoems.includes(pm.no);
+    return `
+      <div class="poem-chip-btn ${done ? 'read-done' : ''}" onclick="openPoemReader(${idx})">
+        <div style="font-size:0.75rem;color:#975A16;font-weight:800;">第 ${pm.no} 首（p.${pm.page}）${done ? ' ✅' : ''}</div>
+        <div style="font-size:1.12rem;font-weight:900;margin:3px 0;line-height:1.6;">${renderVerticalZhuyin(pm.title)}</div>
+        <div style="font-size:0.8rem;color:#4A5568;font-weight:700;">（${pm.dynasty}）${pm.author}</div>
+      </div>
+    `;
+  }).join('');
+}
+
+function backToPoemList() {
+  stopPoemSpeech();
+  renderPoetryCatalog();
+  document.getElementById('poetry-reader-view').style.display = 'none';
+  document.getElementById('poetry-list-view').style.display = 'block';
+}
+
+function openPoemReader(idx) {
+  SFX.click();
+  stopPoemSpeech();
+  activePoemIndex = (idx + G1_SEM1_POEMS.length) % G1_SEM1_POEMS.length;
+  const pm = G1_SEM1_POEMS[activePoemIndex];
+  const p = getProfile();
+  if (!Array.isArray(p.readPoems)) p.readPoems = [];
+
+  document.getElementById('poetry-list-view').style.display = 'none';
+  document.getElementById('poetry-reader-view').style.display = 'block';
+  document.getElementById('poem-page-badge').textContent = `第 ${pm.no} / 24 首（課本第 ${pm.page} 頁）`;
+  document.getElementById('poem-reader-title').innerHTML = renderVerticalZhuyin(pm.title);
+  document.getElementById('poem-reader-author').innerHTML = `（${renderVerticalZhuyin(pm.dynasty)}）${renderVerticalZhuyin(pm.author)}`;
+
+  const linesBox = document.getElementById('poem-lines-container');
+  linesBox.innerHTML = pm.lines.map((line, i) => `
+    <div class="poem-line-btn" id="poem-line-${i}" onclick="speakSinglePoemLine(${i})">
+      <span>${renderVerticalZhuyin(line)}</span>
+      <span style="font-size:1.15rem;">🔊</span>
+    </div>
+  `).join('');
+
+  document.getElementById('poem-reader-meaning').innerHTML =
+    `💡 <b>白話意思：</b>${renderVerticalZhuyin(pm.meaning)}`;
+
+  const btnReward = document.getElementById('btn-claim-poem-reward');
+  if (p.readPoems.includes(pm.no)) {
+    btnReward.textContent = "✅ 本首已跟讀完成（點擊可再朗讀複習）";
+  } else {
+    btnReward.textContent = "🌟 我跟讀完了！領取 +15 🪙 金幣";
+  }
+}
+
+function switchPoemByOffset(delta) {
+  openPoemReader(activePoemIndex + delta);
+}
+
+function stopPoemSpeech() {
+  clearTimeout(poemSpeechTimer);
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  document.querySelectorAll('.poem-line-btn').forEach(el => el.classList.remove('speaking-now'));
+}
+
+function speakSinglePoemLine(lineIdx) {
+  stopPoemSpeech();
+  const pm = G1_SEM1_POEMS[activePoemIndex];
+  const lineEl = document.getElementById(`poem-line-${lineIdx}`);
+  if (lineEl) lineEl.classList.add('speaking-now');
+  speakText(pm.lines[lineIdx], 'zh-TW', 0.85);
+  poemSpeechTimer = setTimeout(() => {
+    if (lineEl) lineEl.classList.remove('speaking-now');
+  }, 2400);
+}
+
+function playFullPoem(rate = 0.88) {
+  stopPoemSpeech();
+  const pm = G1_SEM1_POEMS[activePoemIndex];
+  const segments = [
+    { text: `${pm.title}，${pm.dynasty}代，${pm.author}。`, lineIdx: -1, delay: 2300 },
+    ...pm.lines.map((ln, idx) => ({ text: ln, lineIdx: idx, delay: rate < 0.75 ? 2900 : 2200 }))
+  ];
+
+  let step = 0;
+  function runStep() {
+    document.querySelectorAll('.poem-line-btn').forEach(el => el.classList.remove('speaking-now'));
+    if (step >= segments.length) return;
+    const cur = segments[step];
+    if (cur.lineIdx >= 0) {
+      const el = document.getElementById(`poem-line-${cur.lineIdx}`);
+      if (el) el.classList.add('speaking-now');
+    }
+    speakText(cur.text, 'zh-TW', rate);
+    step++;
+    poemSpeechTimer = setTimeout(runStep, cur.delay);
+  }
+  runStep();
+}
+
+function completePoemRecitation() {
+  const pm = G1_SEM1_POEMS[activePoemIndex];
+  const p = getProfile();
+  if (!Array.isArray(p.readPoems)) p.readPoems = [];
+  if (!p.readPoems.includes(pm.no)) {
+    p.readPoems.push(pm.no);
+    p.coins += 15;
+    saveState();
+    updateHeaderUI();
+    if (isCloudLoggedIn()) syncToGoogleCloud(true);
+    SFX.fanfare();
+    launchConfetti();
+    const msg = `太棒了！完成《${pm.title}》朗讀，獲得 15 枚金幣！`;
+    document.getElementById('buddy-msg').textContent = msg;
+    speakText(msg, 'zh-TW', 1.0);
+    openPoemReader(activePoemIndex);
+  } else {
+    playFullPoem(0.88);
+  }
+}
+
+function generateG1PoetryQuestion() {
+  const pm = pickNoRepeat('zh_g1_poems', G1_SEM1_POEMS, x => String(x.no));
+  const mode = pickNoRepeat('zh_g1_poem_modes', ['next_line', 'author', 'meaning', 'listen_title'], m => m);
+
+  if (mode === 'next_line') {
+    const pairIdx = Math.random() > 0.5 ? 0 : 2;
+    const given = pm.lines[pairIdx];
+    const ans = pm.lines[pairIdx + 1];
+    const distractors = shuffle(
+      G1_SEM1_POEMS.filter(x => x.no !== pm.no).map(x => x.lines[pairIdx + 1])
+    ).slice(0, 3);
+    return {
+      type: 'mcq', subjectTag: 'zh',
+      source: `【小一上詩詞選｜第 ${pm.no} 首《${pm.title}》詩句接龍】`,
+      note: `考點註解：（${pm.dynasty}）${pm.author}《${pm.title}》：${pm.lines.join('')}`,
+      prompt: `詩句接龍：「${given}」的下一句是什麼？`,
+      speak: `${pm.title}，${given}的下一句是什麼？`,
+      tip: `全詩為：「${pm.lines.join('')}」`,
+      visualHTML: `<div style="font-size:3rem;">📜</div>`,
+      options: shuffle([ans, ...distractors]), ans
+    };
+  }
+
+  if (mode === 'author') {
+    const ans = pm.author;
+    const uniqueAuthors = Array.from(new Set(G1_SEM1_POEMS.map(x => x.author).filter(a => a !== ans)));
+    const distractors = shuffle(uniqueAuthors).slice(0, 3);
+    return {
+      type: 'mcq', subjectTag: 'zh',
+      source: `【小一上詩詞選｜第 ${pm.no} 首《${pm.title}》作者認識】`,
+      note: `考點註解：《${pm.title}》是${pm.dynasty}代詩人「${pm.author}」的作品。`,
+      prompt: `「${pm.lines[0]}${pm.lines[1]}」這首《${pm.title}》是哪一位詩人寫的？`,
+      speak: `${pm.lines[0]}${pm.lines[1]}，這首${pm.title}是哪一位詩人寫的？`,
+      tip: `《${pm.title}》的作者是${pm.dynasty}代詩人「${pm.author}」。`,
+      visualHTML: `<div style="font-size:3rem;">✍️</div>`,
+      options: shuffle([ans, ...distractors]), ans
+    };
+  }
+
+  if (mode === 'meaning') {
+    const ans = pm.title;
+    const distractors = shuffle(G1_SEM1_POEMS.filter(x => x.no !== pm.no).map(x => x.title)).slice(0, 3);
+    return {
+      type: 'mcq', subjectTag: 'zh',
+      source: `【小一上詩詞選｜第 ${pm.no} 首《${pm.title}》詩意理解】`,
+      note: `考點註解：根據詩句畫面聯想對應的詩名。`,
+      prompt: `詩意猜詩名：「${pm.meaning}」這是哪一首詩？`,
+      speak: `${pm.meaning}，這是哪一首詩？`,
+      tip: `答案是《${pm.title}》（${pm.lines.join('')}）。`,
+      visualHTML: `<div style="font-size:3rem;">🏮</div>`,
+      options: shuffle([ans, ...distractors]), ans
+    };
+  }
+
+  return {
+    type: 'mcq', subjectTag: 'zh',
+    source: `【小一上詩詞選｜第 ${pm.no} 首《${pm.title}》聽朗讀辨詩句】`,
+    note: `考點註解：聽語音朗讀，選出詩中出現的第一句詩文。`,
+    prompt: `🎧 聽一聽《${pm.title}》的朗讀，這首詩的第一句是什麼？`,
+    speak: `${pm.title}，${pm.author}。${pm.lines.join('')}`,
+    tip: `《${pm.title}》第一句是：「${pm.lines[0]}」`,
+    visualHTML: `<div style="font-size:3rem;">🎧📜</div>`,
+    options: shuffle(pm.lines), ans: pm.lines[0]
+  };
+}
+
+function generateG1Box4ChineseQuestion() {
+  const item = pickNoRepeat('zh_g1_box4_chars', ZH_G1_BOX4_CHARS, x => x.char);
+  const qType = pickNoRepeat('zh_g1_box4_qtypes', [
+    'zy_quiz', 'radical_quiz', 'total_strokes', 'ext_strokes', 'char_from_zy', 'stroke_compare'
+  ], t => t);
+
+  if (qType === 'zy_quiz') {
+    return {
+      type: 'mcq', subjectTag: 'zh',
+      source: "【小一上國語｜語文百寶箱四：國字注音】",
+      note: `考點註解：詞語「${item.word}」中的「${item.char}」讀作「${item.zy}」（${item.rad}，共 ${item.tot} 畫）。`,
+      prompt: `「${item.word}」的「${item.char}」，注音是哪一個？`,
+      hideZy: [item.char],
+      speak: `${item.word}的${item.char}，注音是哪一個？`,
+      tip: `「${item.char}」的注音是「${item.zy}」，部首是${item.rad}。`,
+      visualHTML: `<div style="font-size:3.5rem;">${item.emoji}</div>`,
+      options: shuffle(item.zyOpts), ans: item.zy
+    };
+  }
+
+  if (qType === 'radical_quiz') {
+    return {
+      type: 'mcq', subjectTag: 'zh',
+      source: "【小一上國語｜語文百寶箱四：認識部首】",
+      note: `考點註解：認識課本生字部首，「${item.char}」屬於「${item.rad}」。`,
+      prompt: `「${item.char}」這個字是什麼部首？`,
+      speak: `${item.char}這個字是什麼部首？`,
+      tip: `「${item.char}」的部首是「${item.rad}」。${item.strokeNote}`,
+      visualHTML: `<div style="font-size:3.5rem;">${item.emoji}</div>`,
+      options: shuffle(item.radOpts), ans: item.rad
+    };
+  }
+
+  if (qType === 'total_strokes') {
+    const t = item.tot;
+    const opts = new Set([`${t} 畫`, `${t + 1} 畫`, `${Math.max(1, t - 1)} 畫`, `${t + 2} 畫`]);
+    while (opts.size < 4) opts.add(`${t + opts.size + 1} 畫`);
+    return {
+      type: 'mcq', subjectTag: 'zh',
+      source: "【小一上國語｜語文百寶箱四：總筆畫數】",
+      note: `考點註解：練習數出「${item.char}」的總筆畫數（${item.rad}，部首外 ${item.ext} 畫）。`,
+      prompt: `「${item.char}」這個字一共有幾畫？`,
+      speak: `${item.char}這個字一共有幾畫？`,
+      tip: item.strokeNote,
+      visualHTML: `<div style="font-size:3.5rem;">${item.emoji}</div>`,
+      options: shuffle(Array.from(opts)), ans: `${t} 畫`
+    };
+  }
+
+  if (qType === 'ext_strokes') {
+    const e = item.ext;
+    const opts = new Set([`${e} 畫`, `${item.tot} 畫`, `${e + 1} 畫`, `${e + 2} 畫`]);
+    while (opts.size < 4) opts.add(`${e + opts.size + 2} 畫`);
+    return {
+      type: 'mcq', subjectTag: 'zh',
+      source: "【小一上國語｜語文百寶箱四：部首外筆畫數】",
+      note: `考點註解：先扣掉「${item.rad}」的筆畫，再數剩下的部首外筆畫數。`,
+      prompt: `「${item.char}」是「${item.rad}」，扣掉部首後，部首外還有幾畫？`,
+      speak: `${item.char}是${item.rad}，扣掉部首後，部首外還有幾畫？`,
+      tip: item.strokeNote,
+      visualHTML: `<div style="font-size:3.5rem;">${item.emoji}</div>`,
+      options: shuffle(Array.from(opts)), ans: `${e} 畫`
+    };
+  }
+
+  if (qType === 'char_from_zy') {
+    return {
+      type: 'mcq', subjectTag: 'zh',
+      source: "【小一上國語｜語文百寶箱四：看注音選國字】",
+      note: `考點註解：根據注音「${item.zy}」和詞語提示「${item.word}」，選出正確國字。`,
+      prompt: `詞語「${item.word}」中，讀作「${item.zy}」的是哪一個國字？`,
+      hideZy: [item.char],
+      speak: `詞語${item.word}中，讀作${item.zy}的是哪一個國字？`,
+      tip: `正確國字是「${item.char}」（${item.rad}，共 ${item.tot} 畫）。`,
+      visualHTML: `<div style="font-size:3.5rem;">${item.emoji}</div>`,
+      options: shuffle(item.charOpts), ans: item.char
+    };
+  }
+
+  return {
+    type: 'mcq', subjectTag: 'zh',
+    source: "【小一上國語｜語文百寶箱四：我會認字（筆畫長短觀察）】",
+    note: "考點註解：課本第 40 頁「我會認字」重點：比較「問、草、星、少」第一筆直豎的長短。",
+    prompt: "觀察「問、草、星、少」這四個字的第一筆「直豎」，哪一個字的第一筆直豎最長？",
+    speak: "觀察問、草、星、少這四個字的第一筆直豎，哪一個字的第一筆直豎最長？",
+    tip: "「問」左邊門框的第一筆直豎最長；「少」中間的第一筆直豎最短！",
+    visualHTML: `<div style="font-size:2.2rem;font-weight:900;letter-spacing:8px;">問　草　星　少</div>`,
+    options: shuffle(["問", "草", "星", "少"]), ans: "問"
+  };
+}
+
 function generateChineseQuestion(grade) {
   if (Math.random() < 0.28) {
     const lPool = ZH_LISTENING_BANK[grade] || ZH_LISTENING_BANK.low;
@@ -2452,6 +3081,12 @@ function generateChineseQuestion(grade) {
     };
   }
   if (grade === 'low') {
+    if (Math.random() < 0.18) {
+      return generateG1PoetryQuestion();
+    }
+    if (Math.random() < 0.45) {
+      return generateG1Box4ChineseQuestion();
+    }
     if (Math.random() < 0.22) {
       const item = pickNoRepeat('zh_deep_low', ZH_DEEP_LOW, x => x.q);
       return {
@@ -2607,7 +3242,344 @@ function makeClockSvg(hour, isHalf) {
   </svg>`;
 }
 
+
+// ==================== v4.4.0 小一上數學作業簿全 9 單元專屬題庫引擎 ====================
+function generateG1Sem1TextbookMath() {
+  const unit = pickNoRepeat('g1_sem1_math_units', [
+    'u1_count10', 'u2_length', 'u3_split_merge', 'u4_order_qty',
+    'u5_count30', 'u6_addition', 'u7_shapes', 'u8_sub_app', 'u9_clock'
+  ], u => u);
+
+  if (unit === 'u1_count10') {
+    const sub = randInt(1, 3);
+    if (sub === 1) {
+      const cnt = randInt(6, 10);
+      const emojis = ["🍎", "🍓", "🎈", "🐟", "⭐"];
+      const em = emojis[randInt(0, emojis.length - 1)];
+      const opts = shuffle([String(cnt), String(cnt - 1), String(Math.min(10, cnt + 1)), String(cnt - 2)]);
+      return {
+        type: 'mcq', subjectTag: 'math',
+        source: "【小一上數學｜第 1 單元：數到 10】",
+        note: "考點註解：點數 1 到 10 的物品數量，可 5 個一組圈起來再往下數。",
+        prompt: `數一數，下面一共有幾個 ${em}？`,
+        speak: `數一數，下面一共有幾個？`,
+        tip: `先數出 5 個，再接著往後數，一共有 ${cnt} 個。`,
+        visualHTML: `<div style="font-size:2.3rem;letter-spacing:5px;">${em.repeat(cnt)}</div>`,
+        options: opts, ans: String(cnt)
+      };
+    }
+    if (sub === 2) {
+      const pairs = [
+        { num: "7", zh: "七", opts: ["七", "六", "八", "九"] },
+        { num: "8", zh: "八", opts: ["八", "七", "九", "六"] },
+        { num: "9", zh: "九", opts: ["九", "八", "十", "七"] },
+        { num: "10", zh: "十", opts: ["十", "九", "八", "七"] }
+      ];
+      const p = pairs[randInt(0, pairs.length - 1)];
+      return {
+        type: 'mcq', subjectTag: 'math',
+        source: "【小一上數學｜第 1 單元：數到 10】",
+        note: "考點註解：阿拉伯數字與國字數字讀寫對應。",
+        prompt: `數字「${p.num}」的國字怎麼寫？`,
+        speak: `數字${p.num}的國字怎麼寫？`,
+        tip: `${p.num} 讀作「${p.zh}」。`,
+        options: shuffle(p.opts), ans: p.zh
+      };
+    }
+    return {
+      type: 'mcq', subjectTag: 'math',
+      source: "【小一上數學｜第 1 單元：數到 10（0 的認識）】",
+      note: "考點註解：理解「一個也沒有」用數字 0 表示。",
+      prompt: "盤子裡原本有 3 顆草莓，全部都被吃光光了，現在盤子裡有幾顆草莓？",
+      speak: "盤子裡原本有3顆草莓，全部都被吃光光了，現在盤子裡有幾顆草莓？",
+      tip: "全部吃光光、一個也沒有，要用「0 顆」表示。",
+      visualHTML: `<div style="font-size:3.2rem;">🍽️</div>`,
+      options: shuffle(["0 顆", "1 顆", "3 顆", "10 顆"]), ans: "0 顆"
+    };
+  }
+
+  if (unit === 'u2_length') {
+    const mode = pickNoRepeat('g1_u2_modes', ['align_bars', 'grid_count', 'curved_vs_straight', 'tall_short'], m => m);
+    if (mode === 'align_bars') {
+      const lenA = randInt(4, 7), lenB = lenA + randInt(2, 3), lenC = Math.max(2, lenA - 2);
+      const askLongest = Math.random() > 0.5;
+      const ans = askLongest ? "藍色鉛筆" : "綠色鉛筆";
+      return {
+        type: 'mcq', subjectTag: 'math',
+        source: "【小一上數學｜第 2 單元：比長短】",
+        note: "考點註解：三枝鉛筆都對齊左邊同一條起點線時，直接看右邊伸得最長或最短。",
+        prompt: askLongest ? "三枝鉛筆左邊都對齊了，哪一枝「最長」？" : "三枝鉛筆左邊都對齊了，哪一枝「最短」？",
+        speak: askLongest ? "三枝鉛筆左邊都對齊了，哪一枝最長？" : "三枝鉛筆左邊都對齊了，哪一枝最短？",
+        tip: "三枝鉛筆左邊起點有對齊，藍色最長、綠色最短。",
+        visualHTML: `<div style="text-align:left;width:100%;font-weight:800;line-height:1.9;">
+          <div>🔴 紅色鉛筆：<span style="display:inline-block;height:14px;width:${lenA * 22}px;background:#FC8181;border-radius:6px;"></span></div>
+          <div>🔵 藍色鉛筆：<span style="display:inline-block;height:14px;width:${lenB * 22}px;background:#63B3ED;border-radius:6px;"></span></div>
+          <div>🟢 綠色鉛筆：<span style="display:inline-block;height:14px;width:${lenC * 22}px;background:#68D391;border-radius:6px;"></span></div>
+        </div>`,
+        options: shuffle(["紅色鉛筆", "藍色鉛筆", "綠色鉛筆"]), ans
+      };
+    }
+    if (mode === 'grid_count') {
+      const g1 = randInt(5, 8), g2 = g1 + 2;
+      return {
+        type: 'mcq', subjectTag: 'math',
+        source: "【小一上數學｜第 2 單元：比長短（數格子比較）】",
+        note: "考點註解：當兩條線起點沒有對齊時，可以數一數各佔了幾個一樣大的方格。",
+        prompt: `黃色緞帶佔了 ${g1} 格，粉紅緞帶佔了 ${g2} 格，粉紅緞帶比黃色緞帶多幾格？`,
+        speak: `黃色緞帶佔了${g1}格，粉紅緞帶佔了${g2}格，粉紅緞帶比黃色緞帶多幾格？`,
+        tip: `${g2} 格 － ${g1} 格 ＝ 多 2 格。`,
+        visualHTML: `<div style="font-size:1.5rem;line-height:1.7;">🟡 ${"🟨".repeat(g1)}<br>🌸 ${"🟪".repeat(g2)}</div>`,
+        options: shuffle(["多 2 格", "多 1 格", "多 3 格", "一樣長"]), ans: "多 2 格"
+      };
+    }
+    if (mode === 'curved_vs_straight') {
+      return {
+        type: 'mcq', subjectTag: 'math',
+        source: "【小一上數學｜第 2 單元：比長短（直線與彎曲線）】",
+        note: "考點註解：經典段考觀念題！兩端對齊時，彎彎曲曲的繩子拉直後會比筆直的繩子更長。",
+        prompt: "兩條繩子的頭和尾都對齊，一條拉得直直的，另一條彎彎曲曲的，哪一條拉直後比較長？",
+        speak: "兩條繩子的頭和尾都對齊，一條直直的，另一條彎彎曲曲的，哪一條比較長？",
+        tip: "頭尾對齊時，彎彎曲曲的路線走比較遠，所以拉直後比較長！",
+        visualHTML: `<div style="font-size:1.8rem;">直繩：━━━━━━━━<br>彎繩：〰️〰️〰️〰️</div>`,
+        options: shuffle(["彎彎曲曲的那一條", "直直的那一條", "兩條一樣長"]), ans: "彎彎曲曲的那一條"
+      };
+    }
+    return {
+      type: 'mcq', subjectTag: 'math',
+      source: "【小一上數學｜第 2 單元：比長短（比高矮）】",
+      note: "考點註解：比高矮時要站在同一個平面上才公平。",
+      prompt: "小狗站在地上和站在箱子上的小貓一樣高，請問誰本來比較高？",
+      speak: "小狗站在地上和站在箱子上的小貓一樣高，請問誰本來比較高？",
+      tip: "小貓墊了箱子才跟小狗一樣高，表示小狗本來就比較高！",
+      visualHTML: `<div style="font-size:2.6rem;">🐶　　🐱📦</div>`,
+      options: shuffle(["小狗比較高", "小貓比較高", "兩隻一樣高"]), ans: "小狗比較高"
+    };
+  }
+
+  if (unit === 'u3_split_merge') {
+    const total = [6, 7, 8, 9, 10][randInt(0, 4)];
+    const part1 = randInt(1, total - 1);
+    const part2 = total - part1;
+    const askMerge = Math.random() > 0.5;
+    if (askMerge) {
+      const opts = new Set([total, total + 1, Math.max(2, total - 1), total + 2]);
+      while (opts.size < 4) opts.add(total + opts.size);
+      return {
+        type: 'mcq', subjectTag: 'math',
+        source: "【小一上數學｜第 3 單元：分與合】",
+        note: "考點註解：熟練 10 以內數的合成，為加減法打基礎。",
+        prompt: `合起來是多少？ ${part1} 和 ${part2} 合起來是（　）？`,
+        speak: `${part1}和${part2}合起來是多少？`,
+        tip: `${part1} 個和 ${part2} 個合起來一共有 ${total} 個。`,
+        visualHTML: `<div style="font-size:1.6rem;font-weight:900;">🔵 ${part1} ＋ 🟡 ${part2} ➔ ❓</div>`,
+        options: shuffle(Array.from(opts).map(String)), ans: String(total)
+      };
+    }
+    const opts = new Set([part2, part2 + 1, Math.max(0, part2 - 1), part2 + 2]);
+    while (opts.size < 4) opts.add(part2 + opts.size);
+    return {
+      type: 'mcq', subjectTag: 'math',
+      source: "【小一上數學｜第 3 單元：分與合（10 的好朋友）】",
+      note: "考點註解：把一個數分成兩堆，找出另一堆的數量。",
+      prompt: `分一分： ${total} 顆糖果可以分成 ${part1} 顆和（　）顆？`,
+      speak: `${total}顆糖果可以分成${part1}顆和幾顆？`,
+      tip: `${total} 可以分成 ${part1} 和 ${part2}。`,
+      visualHTML: `<div style="font-size:1.6rem;font-weight:900;">🍬 ${total} ➔ 【 ${part1} 】和【 ❓ 】</div>`,
+      options: shuffle(Array.from(opts).map(String)), ans: String(part2)
+    };
+  }
+
+  if (unit === 'u4_order_qty') {
+    const animals = [
+      { e: "🐶", n: "小狗" }, { e: "🐱", n: "小貓" }, { e: "🐰", n: "兔子" },
+      { e: "🐻", n: "小熊" }, { e: "🐼", n: "熊貓" }, { e: "🦊", n: "狐狸" }, { e: "🐸", n: "青蛙" }
+    ];
+    const row = shuffle(animals).slice(0, 6);
+    const nth = randInt(2, 5);
+    const askCount = Math.random() > 0.5;
+    if (askCount) {
+      return {
+        type: 'mcq', subjectTag: 'math',
+        source: "【小一上數學｜第 4 單元：順序和多少】",
+        note: "考點註解：區分「第幾個（只算 1 隻）」與「有幾個（全部圈起來有幾隻）」。",
+        prompt: `從左邊數起，把前 ${nth} 隻動物圈起來，圈起來的一共有「幾隻」動物？`,
+        speak: `從左邊數起，把前${nth}隻動物圈起來，圈起來的一共有幾隻動物？`,
+        tip: `前 ${nth} 隻就是從第 1 隻數到第 ${nth} 隻，一共有 ${nth} 隻。`,
+        visualHTML: `<div style="font-size:2.1rem;letter-spacing:6px;">⬅️ ${row.map(x => x.e).join(' ')}</div>`,
+        options: shuffle([`${nth} 隻`, `${nth + 1} 隻`, `${nth - 1} 隻`, "6 隻"]), ans: `${nth} 隻`
+      };
+    }
+    const target = row[nth - 1];
+    return {
+      type: 'mcq', subjectTag: 'math',
+      source: "【小一上數學｜第 4 單元：順序和多少】",
+      note: "考點註解：從左邊或右邊點數順序，找出排在第幾個的動物。",
+      prompt: `從左邊數起，排在「第 ${nth} 個」的是哪一隻動物？`,
+      speak: `從左邊數起，排在第${nth}個的是哪一隻動物？`,
+      tip: `從左邊開始數：第 1 個是 ${row[0].n}，數到第 ${nth} 個是 ${target.n}。`,
+      visualHTML: `<div style="font-size:2.1rem;letter-spacing:6px;">⬅️ ${row.map(x => x.e).join(' ')}</div>`,
+      options: shuffle(row.slice(0, 4).some(x => x.n === target.n) ? row.slice(0, 4).map(x => `${x.e} ${x.n}`) : [target, ...row.slice(0, 3)].map(x => `${x.e} ${x.n}`)),
+      ans: `${target.e} ${target.n}`
+    };
+  }
+
+  if (unit === 'u5_count30') {
+    const mode = pickNoRepeat('g1_u5_modes', ['tens_ones', 'skip_count', 'before_after', 'compare30'], m => m);
+    if (mode === 'tens_ones') {
+      const tens = randInt(1, 2), ones = randInt(1, 9);
+      const ans = tens * 10 + ones;
+      const opts = shuffle([String(ans), String(ones * 10 + tens), String(ans + 1), String(ans - 1)]);
+      return {
+        type: 'mcq', subjectTag: 'math',
+        source: "【小一上數學｜第 5 單元：數到 30】",
+        note: "考點註解：認識 11 到 30 的十位與個位（1 條積木代表 10 個）。",
+        prompt: `${tens} 個十和 ${ones} 個一合起來是多少？`,
+        speak: `${tens}個十和${ones}個一合起來是多少？`,
+        tip: `${tens} 個十是 ${tens * 10}，再加上 ${ones} 個一，就是 ${ans}。`,
+        visualHTML: `<div style="font-size:1.5rem;font-weight:900;">🟧十位：${tens}　🟦個位：${ones}</div>`,
+        options: opts, ans: String(ans)
+      };
+    }
+    if (mode === 'skip_count') {
+      const isFive = Math.random() > 0.5;
+      if (isFive) {
+        const start = [5, 10][randInt(0, 1)];
+        const seq = [start, start + 5, start + 10, start + 15];
+        const ans = start + 20;
+        return {
+          type: 'mcq', subjectTag: 'math',
+          source: "【小一上數學｜第 5 單元：數到 30（5 個一數）】",
+          note: "考點註解：練習 5 個一數（5、10、15、20、25、30）。",
+          prompt: `5 個一數： ${seq.join('、')}、（　），括號裡要填多少？`,
+          speak: `5個一數，${seq.join('，')}，括號裡要填多少？`,
+          tip: `每次多 5，${seq[3]} 再加 5 就是 ${ans}。`,
+          options: shuffle([String(ans), String(ans - 1), String(ans + 5), String(ans - 5)]), ans: String(ans)
+        };
+      }
+      const start = randInt(6, 10) * 2;
+      const seq = [start, start + 2, start + 4, start + 6];
+      const ans = start + 8;
+      return {
+        type: 'mcq', subjectTag: 'math',
+        source: "【小一上數學｜第 5 單元：數到 30（2 個一數）】",
+        note: "考點註解：練習 2 個一數的數列規律。",
+        prompt: `2 個一數： ${seq.join('、')}、（　），下一個數是多少？`,
+        speak: `2個一數，${seq.join('，')}，下一個數是多少？`,
+        tip: `每次多 2，${seq[3]} 再加 2 就是 ${ans}。`,
+        options: shuffle([String(ans), String(ans + 1), String(ans - 1), String(ans + 2)]), ans: String(ans)
+      };
+    }
+    if (mode === 'before_after') {
+      const n = randInt(12, 29);
+      const askBefore = Math.random() > 0.5;
+      const ans = askBefore ? n - 1 : n + 1;
+      return {
+        type: 'mcq', subjectTag: 'math',
+        source: "【小一上數學｜第 5 單元：數到 30】",
+        note: "考點註解：找出 30 以內某數的前一個數（少 1）或後一個數（多 1）。",
+        prompt: askBefore ? `在數線上，${n} 的「前一個數」是多少？` : `在數線上，${n} 的「後一個數」是多少？`,
+        speak: askBefore ? `${n}的前一個數是多少？` : `${n}的後一個數是多少？`,
+        tip: askBefore ? `往回數 1 個：${n} － 1 ＝ ${ans}。` : `往後數 1 個：${n} ＋ 1 ＝ ${ans}。`,
+        options: shuffle([String(ans), String(n), String(askBefore ? n + 1 : n - 1), String(ans + 2)]), ans: String(ans)
+      };
+    }
+    const a = randInt(14, 29), b = randInt(11, 28);
+    if (a === b) return generateG1Sem1TextbookMath();
+    const bigger = Math.max(a, b);
+    return {
+      type: 'mcq', subjectTag: 'math',
+      source: "【小一上數學｜第 5 單元：數到 30（比大小）】",
+      note: "考點註解：比較 30 以內兩個數的大小，先比十位再比個位。",
+      prompt: `${a} 和 ${b} 哪一個數比較大？`,
+      speak: `${a}和${b}哪一個數比較大？`,
+      tip: `${bigger} 比 ${Math.min(a, b)} 大。`,
+      options: shuffle([`${a}`, `${b}`, "兩個一樣大"]), ans: `${bigger}`
+    };
+  }
+
+  if (unit === 'u6_addition') {
+    const a = randInt(3, 9), b = randInt(2, 9);
+    const ans = a + b;
+    const opts = new Set([ans, ans + 1, ans - 1, ans + 2]);
+    while (opts.size < 4) opts.add(ans + opts.size + 1);
+    return {
+      type: 'mcq', subjectTag: 'math',
+      source: "【小一上數學｜第 6 單元：加一加】",
+      note: "考點註解：練習「併加型」與「添加型」加法算式計算。",
+      prompt: `樹上原本有 ${a} 隻小鳥，又飛來了 ${b} 隻，樹上現在一共有幾隻小鳥？`,
+      speak: `樹上原本有${a}隻小鳥，又飛來了${b}隻，樹上現在一共有幾隻小鳥？`,
+      tip: `把原本的 ${a} 隻和飛來的 ${b} 隻合起來：${a} ＋ ${b} ＝ ${ans} 隻。`,
+      visualHTML: `<div style="font-size:2.6rem;">🐦 × ${a}　➕　🐦 × ${b}</div>`,
+      options: shuffle(Array.from(opts).map(n => `${n} 隻`)), ans: `${ans} 隻`
+    };
+  }
+
+  if (unit === 'u7_shapes') {
+    const sub = Math.random() > 0.45;
+    if (sub) {
+      const solids = [
+        { name: "球", desc: "滾來滾去、每個方向看都圓圓的，像籃球和彈珠", emoji: "⚽" },
+        { name: "正方體", desc: "有 6 個平平的面，每個面都是正方形，像骰子和魔術方塊", emoji: "🎲" },
+        { name: "長方體", desc: "有 6 個平平的面，像牙膏盒、面紙盒和課本", emoji: "📦" },
+        { name: "圓柱", desc: "上下兩個面是圓形、側邊彎彎的可以滾動，像罐頭和膠水瓶", emoji: "🥫" }
+      ];
+      const t = solids[randInt(0, solids.length - 1)];
+      return {
+        type: 'mcq', subjectTag: 'math',
+        source: "【小一上數學｜第 7 單元：認識形狀（立體形體）】",
+        note: "考點註解：辨認生活中的立體形體特徵（球、正方體、長方體、圓柱）。",
+        prompt: `形狀猜猜看：「${t.desc}」，這是哪一種立體形體？`,
+        speak: `${t.desc}，這是哪一種立體形體？`,
+        tip: `${t.emoji} 是「${t.name}」的特徵喔！`,
+        visualHTML: `<div style="font-size:3.6rem;">${t.emoji}</div>`,
+        options: shuffle(["球", "正方體", "長方體", "圓柱"]), ans: t.name
+      };
+    }
+    return generateMathQuestion('low', 'math_shape');
+  }
+
+  if (unit === 'u8_sub_app') {
+    const a = randInt(8, 15), b = randInt(3, 7);
+    const ans = a - b;
+    const opts = new Set([ans, a + b, ans + 1, Math.max(1, ans - 1)]);
+    while (opts.size < 4) opts.add(ans + opts.size + 1);
+    return {
+      type: 'mcq', subjectTag: 'math',
+      source: "【小一上數學｜第 8 單元：減一減與加減應用】",
+      note: "考點註解：練習「比多少」的減法應用題，找出兩數量相差多少。",
+      prompt: `紅氣球有 ${a} 顆，藍氣球有 ${b} 顆，紅氣球比藍氣球多幾顆？`,
+      speak: `紅氣球有${a}顆，藍氣球有${b}顆，紅氣球比藍氣球多幾顆？`,
+      tip: `比多幾顆要用減法算相差：${a} － ${b} ＝ ${ans} 顆。`,
+      visualHTML: `<div style="font-size:2.4rem;">🎈紅 ${a} 顆　🆚　🎈藍 ${b} 顆</div>`,
+      options: shuffle(Array.from(opts).map(n => `${n} 顆`)), ans: `${ans} 顆`
+    };
+  }
+
+  const hr = randInt(1, 12);
+  const isHalf = Math.random() > 0.5;
+  const ans = isHalf ? `${hr} 點半` : `${hr} 點鐘`;
+  const nextHr = hr === 12 ? 1 : hr + 1;
+  return {
+    type: 'mcq', subjectTag: 'math',
+    source: "【小一上數學｜第 9 單元：讀鐘錶】",
+    note: "考點註解：長針指著 12 是整點，長針指著 6 是半點（注意短針在兩個數字中間）。",
+    prompt: isHalf
+      ? `時鐘的長針指著 6，短針指在 ${hr} 和 ${nextHr} 的中間，現在是幾點？`
+      : `時鐘的長針指著 12，短針指著 ${hr}，現在是幾點？`,
+    speak: isHalf
+      ? `時鐘的長針指著6，短針指在${hr}和${nextHr}的中間，現在是幾點？`
+      : `時鐘的長針指著12，短針指著${hr}，現在是幾點？`,
+    tip: isHalf ? `長針指著 6 就是「半點」，短針剛走過 ${hr}，所以是 ${hr} 點半。` : `長針指著 12 就是「整點」，短針指著 ${hr}，所以是 ${hr} 點鐘。`,
+    visualHTML: makeClockSvg(hr, isHalf),
+    options: shuffle([ans, isHalf ? `${hr} 點鐘` : `${hr} 點半`, `${nextHr} 點鐘`, `${nextHr} 點半`]),
+    ans
+  };
+}
+
 function generateMathQuestion(grade, forcedMode = null) {
+  if (!forcedMode && grade === 'low' && Math.random() < 0.6) {
+    return generateG1Sem1TextbookMath();
+  }
   if (!forcedMode && Math.random() < 0.34) {
     return generateRichMathWordProblem(grade);
   }
@@ -3010,11 +3982,27 @@ const PETS = [
   { id: 'dog', emoji: '🐶', name: '旺旺小狗', rarity: '普通' },
   { id: 'cat', emoji: '🐱', name: '喵喵波斯', rarity: '普通' },
   { id: 'rabbit', emoji: '🐰', name: '跳跳雪兔', rarity: '普通' },
+  { id: 'hamster', emoji: '🐹', name: '葵花倉鼠', rarity: '普通' },
+  { id: 'chick', emoji: '🐥', name: '元氣小雞', rarity: '普通' },
+  { id: 'frog', emoji: '🐸', name: '跳跳青蛙', rarity: '普通' },
+  { id: 'piggy', emoji: '🐷', name: '粉紅小豬', rarity: '普通' },
+  { id: 'bear', emoji: '🐻', name: '蜂蜜小熊', rarity: '普通' },
   { id: 'panda', emoji: '🐼', name: '竹林熊貓', rarity: '稀有' },
   { id: 'fox', emoji: '🦊', name: '聰明赤狐', rarity: '稀有' },
   { id: 'lion', emoji: '🦁', name: '勇氣小獅', rarity: '稀有' },
+  { id: 'koala', emoji: '🐨', name: '抱抱無尾熊', rarity: '稀有' },
+  { id: 'penguin', emoji: '🐧', name: '滑冰企鵝', rarity: '稀有' },
+  { id: 'owl', emoji: '🦉', name: '博士貓頭鷹', rarity: '稀有' },
+  { id: 'dolphin', emoji: '🐬', name: '衝浪海豚', rarity: '史詩' },
+  { id: 'deer', emoji: '🦌', name: '森林小鹿', rarity: '史詩' },
+  { id: 'swan', emoji: '🦢', name: '優雅白天鵝', rarity: '史詩' },
+  { id: 'butterfly', emoji: '🦋', name: '星光彩蝶', rarity: '史詩' },
+  { id: 'dino', emoji: '🦕', name: '溫柔雷龍', rarity: '史詩' },
   { id: 'unicorn', emoji: '🦄', name: '彩虹獨角獸', rarity: '傳說' },
-  { id: 'dragon', emoji: '🐉', name: '智慧神龍', rarity: '傳說' }
+  { id: 'dragon', emoji: '🐉', name: '智慧神龍', rarity: '傳說' },
+  { id: 'phoenix', emoji: '🐦‍🔥', name: '烈焰鳳凰', rarity: '神話' },
+  { id: 'mermaid', emoji: '🧜‍♀️', name: '海洋人魚公主', rarity: '神話' },
+  { id: 'pegasus', emoji: '🪽', name: '銀河天馬王', rarity: '神話' }
 ];
 
 function getTodayStr() {
@@ -3166,8 +4154,14 @@ function loginCloudAccount() {
   if (!accountId || !pin) { alert("請輸入「玩家代號」與「4 位數密碼」！"); return; }
 
   const finishLoginWithProfile = (prof, message) => {
+    const localBefore = getProfile();
+    const mergedDailyLog = { ...(localBefore && localBefore.dailyLog ? localBefore.dailyLog : {}), ...(prof && prof.dailyLog ? prof.dailyLog : {}) };
     appState.cloudAuth = { accountId, pin };
-    appState.cloudProfileData = { ...createDefaultProfile(accountId, accountId, '👧', 'low'), ...prof };
+    appState.cloudProfileData = {
+      ...createDefaultProfile(accountId, accountId, '👧', 'low'),
+      ...prof,
+      dailyLog: mergedDailyLog
+    };
     saveState();
     updateHeaderUI();
     renderAccountModalUI();
@@ -3318,6 +4312,34 @@ function buildSingleQuestionRaw() {
   const p = getProfile();
   const subj = currentSession.subject;
 
+  // 若雲端共享題庫有對應年級與科目的課本題目，以 35% 機率優先納入練習
+  if (Array.isArray(cloudDynamicBank) && cloudDynamicBank.length > 0 && ['zh','math','en'].includes(subj)) {
+    const matched = cloudDynamicBank.filter(q => (!q.grade || q.grade === p.grade) && (!q.subject || q.subject === subj) && Array.isArray(q.options) && q.options.length >= 2);
+    if (matched.length > 0 && Math.random() < 0.35) {
+      const picked = pickNoRepeat('cloud_dyn_' + p.grade + '_' + subj, matched, x => x.prompt);
+      if (picked) {
+        return {
+          type: 'mcq',
+          subjectTag: subj,
+          source: picked.source || '【雲端課本大綱擴充題庫】',
+          note: picked.note || '',
+          prompt: picked.prompt,
+          speak: picked.speak || (subj === 'zh' ? picked.prompt : ''),
+          speakEn: picked.speakEn || '',
+          tip: picked.tip || '',
+          options: shuffle(picked.options),
+          ans: picked.ans
+        };
+      }
+    }
+  }
+
+  if (subj === 'zh_box4') {
+    return generateG1Box4ChineseQuestion();
+  }
+  if (subj === 'zh_poetry') {
+    return generateG1PoetryQuestion();
+  }
   if (subj === 'custom' && p.customWords.length > 0) {
     const item = pickNoRepeat('en_custom', p.customWords, x => x.word);
     return makeEnglishBlankQuestion(item);
@@ -4041,19 +5063,28 @@ function flyStarsToBadge(sourceEl, count) {
 function openGachaModal() { renderPetGrid(); openModal('gacha-modal'); }
 function renderPetGrid() {
   const p = getProfile();
+  if (!p.petLevels) p.petLevels = {};
+  const ownedCount = p.pets.length;
+  const headerP = document.querySelector('#gacha-modal p');
+  if (headerP) {
+    headerP.innerHTML = `已收集 <b>${ownedCount} / ${PETS.length}</b> 隻萌寵！花費 <b>50 🪙</b> 抽新夥伴（抽到已擁有可升星進化 Lv.+1）`;
+  }
   document.getElementById('pet-grid').innerHTML = PETS.map(pet => {
     const owned = p.pets.includes(pet.id), selected = p.activePet === pet.id;
+    const lv = p.petLevels[pet.id] || 1;
+    const rarityColor = pet.rarity === '神話' ? '#D53F8C' : (pet.rarity === '傳說' ? '#DD6B20' : (pet.rarity === '史詩' ? '#805AD5' : '#B7791F'));
     return `
       <div class="pet-card ${owned ? 'owned' : ''} ${selected ? 'selected' : ''}" onclick="selectPet('${pet.id}')">
-        <div style="font-size:2.4rem;">${owned ? pet.emoji : '❓'}</div>
-        <div style="font-size:0.85rem;font-weight:800;">${owned ? pet.name : '未解鎖'}</div>
-        <div style="font-size:0.72rem;color:#B7791F;">${pet.rarity}</div>
+        <div style="font-size:2.3rem;">${owned ? pet.emoji : '❓'}</div>
+        <div style="font-size:0.82rem;font-weight:800;">${owned ? pet.name : '未解鎖'}</div>
+        <div style="font-size:0.7rem;font-weight:800;color:${rarityColor};">${pet.rarity}${owned ? ` · Lv.${lv}` : ''}</div>
       </div>
     `;
   }).join('');
 }
 function pullGacha() {
   const p = getProfile();
+  if (!p.petLevels) p.petLevels = {};
   if (p.coins < 50) { alert("金幣還不夠 50 枚喔！再去闖關賺金幣吧！"); return; }
   p.coins -= 50;
   const mach = document.getElementById('gacha-machine');
@@ -4061,14 +5092,22 @@ function pullGacha() {
   SFX.tick();
   setTimeout(() => {
     mach.style.animation = '';
-    const won = PETS[randInt(0, PETS.length - 1)];
+    const unowned = PETS.filter(x => !p.pets.includes(x.id));
+    // 75% 優先抽出尚未解鎖的新寵物，讓收集過程更有成就感
+    const pool = (unowned.length > 0 && Math.random() < 0.75) ? unowned : PETS;
+    const won = pool[randInt(0, pool.length - 1)];
     if (!p.pets.includes(won.id)) {
-      p.pets.push(won.id); p.activePet = won.id;
+      p.pets.push(won.id);
+      p.petLevels[won.id] = 1;
+      p.activePet = won.id;
       mach.textContent = won.emoji; SFX.fanfare(); launchConfetti();
-      speakText(`恭喜抽中超可愛的${won.name}！`, 'zh-TW');
+      speakText(`恭喜抽中${won.rarity}夥伴，${won.name}！`, 'zh-TW');
     } else {
-      p.coins += 20; mach.textContent = won.emoji; SFX.correct();
-      alert(`抽到重複的「${won.name}」，自動轉換為 20 枚金幣退還給你！`);
+      p.petLevels[won.id] = (p.petLevels[won.id] || 1) + 1;
+      p.coins += 15;
+      mach.textContent = won.emoji; SFX.correct();
+      speakText(`${won.name}升到第${p.petLevels[won.id]}級囉！`, 'zh-TW');
+      alert(`✨ 「${won.name}」進化升級為 Lv.${p.petLevels[won.id]}！並退還 15 枚金幣！`);
     }
     saveState(); if (isCloudLoggedIn()) syncToGoogleCloud(true);
     updateHeaderUI(); renderPetGrid();
@@ -4316,9 +5355,165 @@ function checkDailyFirstOpenGreeting() {
   }
 }
 
+
+// ==================== v4.4.0 課本大綱自動上傳（照片／文字）＋雲端題庫自動載入 ====================
+let cloudDynamicBank = [];
+let pendingSyllabusImageBase64 = "";
+let pendingSyllabusImageMime = "";
+
+function openTextbookUploadModal() {
+  const gEl = document.getElementById('syllabus-grade');
+  if (gEl) gEl.value = getProfile().grade || 'low';
+  updateCloudBankStatusText();
+  openModal('syllabus-modal');
+}
+
+function updateCloudBankStatusText() {
+  const el = document.getElementById('cloud-bank-status');
+  if (!el) return;
+  el.textContent = cloudDynamicBank.length > 0
+    ? `已載入 ${cloudDynamicBank.length} 題雲端共享課本題庫（出題時會自動納入！）`
+    : `目前尚無雲端新增題目（上傳課本大綱後會自動加入）`;
+}
+
+function previewSyllabusImage(input) {
+  const file = input && input.files && input.files[0];
+  const prevBox = document.getElementById('syllabus-img-preview');
+  pendingSyllabusImageBase64 = "";
+  pendingSyllabusImageMime = "";
+  if (!file) { if (prevBox) prevBox.innerHTML = ""; return; }
+
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const img = new Image();
+    img.onload = function() {
+      // 壓縮圖片至最大寬度 1024px，確保 GAS 接收快速且不超載
+      const maxW = 1024;
+      let w = img.width, h = img.height;
+      if (w > maxW) { h = Math.round(h * maxW / w); w = maxW; }
+      const canvas = document.createElement('canvas');
+      canvas.width = w; canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, w, h);
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.8);
+      pendingSyllabusImageBase64 = dataUrl.split(',')[1];
+      pendingSyllabusImageMime = 'image/jpeg';
+      if (prevBox) {
+        prevBox.innerHTML = `<img src="${dataUrl}" style="max-width:100%;max-height:150px;border-radius:10px;border:2px solid #CBD5E0;"><div style="font-size:0.78rem;color:#2F855A;font-weight:700;">✅ 圖片已準備完成（已自動最佳化壓縮）</div>`;
+      }
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function submitTextbookSyllabus() {
+  const syncUrl = appState.cloudSyncUrl || DEFAULT_CLOUD_SYNC_URL;
+  const grade = document.getElementById('syllabus-grade').value;
+  const subject = document.getElementById('syllabus-subject').value;
+  const text = document.getElementById('syllabus-text-input').value.trim();
+  const msgBox = document.getElementById('syllabus-upload-msg');
+  const btn = document.getElementById('btn-submit-syllabus');
+
+  if (!text && !pendingSyllabusImageBase64) {
+    alert("請先「拍照選擇課本目錄圖片」或「輸入課本單元大綱文字」喔！");
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = "⏳ 正在傳送給雲端 AI 出題並寄信通知...";
+  msgBox.style.display = "block";
+  msgBox.style.background = "#EBF8FF";
+  msgBox.style.color = "#2B6CB0";
+  msgBox.textContent = "⏳ 正在上傳課本大綱至 Google Apps Script，請稍候約 5～15 秒...";
+
+  const payload = {
+    action: "upload_syllabus",
+    grade,
+    subject,
+    syllabusText: text,
+    imageBase64: pendingSyllabusImageBase64,
+    imageMime: pendingSyllabusImageMime,
+    uploader: isCloudLoggedIn() ? appState.cloudAuth.accountId : (getProfile().name || "訪客使用者"),
+    timestamp: new Date().toLocaleString('zh-TW')
+  };
+
+  fetch(syncUrl, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify(payload)
+  })
+  .then(res => res.text())
+  .then(raw => {
+    let data = null;
+    try { data = JSON.parse(raw); } catch (e) {}
+    btn.disabled = false;
+    btn.textContent = "🚀 上傳大綱並自動產生題庫";
+    if (data && data.status === "ok") {
+      msgBox.style.background = "#C6F6D5";
+      msgBox.style.color = "#22543D";
+      msgBox.innerHTML = `✅ 成功產生 <b>${data.addedCount || 0}</b> 題並存入雲端試算表！系統已寄 Email 通知管理員。`;
+      document.getElementById('syllabus-text-input').value = "";
+      document.getElementById('syllabus-image-input').value = "";
+      document.getElementById('syllabus-img-preview').innerHTML = "";
+      pendingSyllabusImageBase64 = "";
+      fetchCloudQuestionBank(false);
+    } else {
+      // 若瀏覽器跨域限制無法讀取回傳內容，仍提示已送出並於幾秒後同步
+      msgBox.style.background = "#C6F6D5";
+      msgBox.style.color = "#22543D";
+      msgBox.textContent = "✅ 已將課本大綱送出給雲端後端處理！約 10 秒後可點上方「立即同步最新雲端題庫」確認新題目。";
+      setTimeout(() => fetchCloudQuestionBank(false), 6000);
+    }
+  })
+  .catch(() => {
+    // 備援 no-cors 送出
+    fetch(syncUrl, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    }).catch(() => {});
+    btn.disabled = false;
+    btn.textContent = "🚀 上傳大綱並自動產生題庫";
+    msgBox.style.background = "#FEFCBF";
+    msgBox.style.color = "#975A16";
+    msgBox.textContent = "✅ 已送出大綱至雲端！後端 AI 轉題完成後會自動寄信通知您。";
+    setTimeout(() => fetchCloudQuestionBank(false), 6000);
+  });
+}
+
+function fetchCloudQuestionBank(showAlert = false) {
+  const syncUrl = appState.cloudSyncUrl || DEFAULT_CLOUD_SYNC_URL;
+  if (!syncUrl) return;
+  fetch(`${syncUrl}?action=get_bank&_t=${Date.now()}`, { cache: 'no-store' })
+    .then(res => res.text())
+    .then(raw => {
+      try {
+        const data = JSON.parse(raw);
+        if (data && Array.isArray(data.questions)) {
+          cloudDynamicBank = data.questions;
+          try { localStorage.setItem('kids_learning_cloud_bank_cache', JSON.stringify(cloudDynamicBank)); } catch (e) {}
+          updateCloudBankStatusText();
+          if (showAlert) alert(`✅ 雲端題庫同步完成！目前共有 ${cloudDynamicBank.length} 題課本擴充題。`);
+        }
+      } catch (e) {
+        if (showAlert) alert("⚠️ 尚未偵測到雲端題庫資料，請確認 Google Apps Script 已更新為支援題庫版。");
+      }
+    })
+    .catch(() => {
+      if (showAlert) alert("⚠️ 目前網路或權限無法讀取雲端題庫，已使用本機快取題庫。");
+    });
+}
+
 // Boot
 loadState();
+try {
+  const cachedBank = localStorage.getItem('kids_learning_cloud_bank_cache');
+  if (cachedBank) cloudDynamicBank = JSON.parse(cachedBank) || [];
+} catch (e) {}
 if (appState.cloudSyncUrl) {
+  fetchCloudQuestionBank(false);
   setTimeout(() => {
     const el = document.getElementById("google-sync-url");
     if (el) el.value = appState.cloudSyncUrl;
