@@ -2,13 +2,13 @@
 <html lang="zh-TW">
 <head>
 <meta charset="UTF-8">
-<!-- 學習小幫手主程式版本：v4.6.2 全面除錯與防誤導版（修正多選題雙正解＋位值積木視覺化＋方向箭頭修正＋防當機） -->
-<meta name="app-version" content="v4.6.2">
+<!-- 學習小幫手主程式版本：v4.8.0 納入小一數學段考高頻考題（夠不夠／比多少／先後順序／時鐘走半圈） -->
+<meta name="app-version" content="v4.8.0">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>國小全科學習大冒險 v4.6.2 全面除錯與防誤導版（修正多選題雙正解＋位值積木視覺化＋方向箭頭修正＋防當機）</title>
+<title>國小全科學習大冒險 v4.8.0 納入小一數學段考高頻考題（夠不夠／比多少／先後順序／時鐘走半圈）</title>
 <style>
   :root {
     --primary: #FF6B6B;
@@ -957,7 +957,7 @@
   }
 
 
-  /* ==================== v4.6.2 詩詞朗讀館樣式 ==================== */
+  /* ==================== v4.8.0 詩詞朗讀館樣式 ==================== */
   .subject-card.poetry {
     border-color: #FBD38D;
     background: linear-gradient(180deg, #FFFBEB 0%, #FFFFFF 100%);
@@ -1028,7 +1028,7 @@
   }
 
 
-  /* ==================== v4.6.2 Hang Out 1 單字卡與單元題型樣式 ==================== */
+  /* ==================== v4.8.0 Hang Out 1 單字卡與單元題型樣式 ==================== */
   .ho1-unit-bar {
     display: flex;
     flex-wrap: wrap;
@@ -1074,7 +1074,7 @@
   .ho1-word-u { font-size: 0.72rem; color: #718096; font-weight: 700; }
 
 
-  /* ==================== v4.6.2 手機直覺版面與防遮擋優化 ==================== */
+  /* ==================== v4.8.0 手機直覺版面與防遮擋優化 ==================== */
   body.playing-mode .buddy-widget {
     display: none !important;
   }
@@ -1116,6 +1116,85 @@
     }
   }
 
+
+  /* ==================== v4.8.0 20以內直式／橫式加法專攻樣式 ==================== */
+  .vcalc-card {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-end;
+    background: #FFFFFF;
+    border: 3px solid #90CDF4;
+    border-radius: 18px;
+    padding: 12px 24px 14px;
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    box-shadow: 0 4px 10px rgba(66, 153, 225, 0.14);
+    min-width: 156px;
+  }
+  .vcalc-header {
+    display: grid;
+    grid-template-columns: 32px 38px 38px;
+    text-align: center;
+    font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
+    font-size: 0.72rem;
+    font-weight: 900;
+    color: #718096;
+    margin-bottom: 4px;
+  }
+  .vcalc-row {
+    display: grid;
+    grid-template-columns: 32px 38px 38px;
+    text-align: center;
+    font-size: 2.15rem;
+    font-weight: 900;
+    line-height: 1.25;
+    color: #2D3748;
+  }
+  .vcalc-op {
+    color: #E53E3E;
+  }
+  .vcalc-line {
+    width: 100%;
+    height: 4px;
+    background: #2D3748;
+    border-radius: 4px;
+    margin: 6px 0;
+  }
+  .vcalc-qmark {
+    color: #3182CE;
+  }
+  .hcalc-pill {
+    font-size: 2.1rem;
+    font-weight: 900;
+    color: #2B6CB0;
+    background: #EBF8FF;
+    border: 3px solid #90CDF4;
+    border-radius: 18px;
+    padding: 12px 22px;
+    letter-spacing: 2px;
+  }
+  .add20-chip-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin: 10px 0 14px;
+  }
+  .add20-chip {
+    background: #FFFFFF;
+    border: 2.5px solid #90CDF4;
+    color: #2B6CB0;
+    border-radius: 999px;
+    padding: 7px 14px;
+    font-size: 0.95rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .add20-chip.active {
+    background: #3182CE;
+    color: #FFFFFF;
+    border-color: #2B6CB0;
+  }
+
 </style>
 </head>
 <body>
@@ -1137,7 +1216,7 @@
   </div>
 
   <div style="display:flex;gap:6px;align-items:center;">
-    <span class="version-tag" id="app-version-badge">v4.6.2</span>
+    <span class="version-tag" id="app-version-badge">v4.8.0</span>
     <button class="icon-btn active" id="btn-sound" onclick="toggleSound()">🔊 聲音開</button>
     <button class="icon-btn active" id="btn-bopomofo" onclick="toggleBopomofo()">ㄅㄆㄇ</button>
     <button class="icon-btn" id="btn-timer-mode" onclick="toggleTimerMode()">🌿 無壓力計時</button>
@@ -1377,6 +1456,8 @@
     <h2 style="text-align:center;">🎯 <ruby>考前<rt>ㄎㄠˇ ㄑㄧㄢˊ</rt></ruby><ruby>特訓營<rt>ㄊㄜˋ ㄒㄩㄣˋ ㄧㄥˊ</rt></ruby></h2>
     <div style="display:flex;flex-direction:column;gap:10px;margin-top:12px;">
       <button class="option-btn" style="font-size:1.1rem;background:#FFF5F5;border-color:#FEB2B2;color:#C53030;" onclick="closeModal('focus-modal');startSubject('zh_box4')">🏮 小一國語《語文百寶箱四》部首／國字／注音考前特訓</button>
+      <button class="option-btn" style="font-size:1.1rem;background:#EBF8FF;border-color:#63B3ED;color:#2B6CB0;" onclick="closeModal('focus-modal');openAdd20DrillModal()">🔢 小一 20 以內直式／橫式加法專攻（可選＋1～＋10）</button>
+      <button class="option-btn" style="font-size:1.1rem;background:#F0FFF4;border-color:#68D391;color:#22543D;" onclick="closeModal('focus-modal');startSubject('g1_kang_math_exam')">📝 小一數學段考高頻特訓（夠不夠／比多少／先後順序／時鐘）</button>
       <button class="option-btn" style="font-size:1.1rem;background:#EBF8FF;border-color:#90CDF4;color:#2B6CB0;" onclick="closeModal('focus-modal');openHangOut1Modal()">🔤 Hang Out 1 學校單字卡（1a～5b 聽讀＋多題型）</button>
       <button class="option-btn" style="font-size:1.1rem;background:#FFFBEB;border-color:#F6E05E;color:#975A16;" onclick="closeModal('focus-modal');openPoetryModal()">📜 國小一年級上學期詩詞選（24首五言絕句朗讀＋測驗）</button>
       <button class="option-btn" style="font-size:1.1rem;" onclick="closeModal('focus-modal');startSubject('custom')">⭐ 家長匯入的本週新題庫 (<span id="custom-count">0</span> 題)</button>
@@ -1543,6 +1624,35 @@
   </div>
 </div>
 
+
+<!-- MODAL: Grade 1 Addition within 20 Drill (直式/橫式 +1~+10 專攻) -->
+<div class="modal-backdrop" id="add20-modal">
+  <div class="modal-card">
+    <button class="close-modal" onclick="closeModal('add20-modal')">✕</button>
+    <h2 style="text-align:center;margin-top:0;">🔢 <ruby>20以內<rt>ㄦˋ ㄕˊ ㄧˇ ㄋㄟˋ</rt></ruby><ruby>直式<rt>ㄓˊ ㄕˋ</rt></ruby>／<ruby>橫式<rt>ㄏㄥˊ ㄕˋ</rt></ruby><ruby>加法<rt>ㄐㄧㄚ ㄈㄚˇ</rt></ruby><ruby>專攻<rt>ㄓㄨㄢ ㄍㄨㄥ</rt></ruby></h2>
+    <p style="text-align:center;font-size:0.9rem;color:#4A5568;margin:0 0 10px;">
+      選擇「直式」或「橫式」，並可指定「加 1 ～ 加 10」分階特訓！
+    </p>
+
+    <div style="font-weight:900;font-size:0.92rem;color:#2D3748;text-align:center;">1️⃣ 選擇算式形式</div>
+    <div class="add20-chip-bar" id="add20-style-bar">
+      <button class="add20-chip active" data-style="mixed" onclick="selectAdd20Style('mixed')">🎲 直式＋橫式混合</button>
+      <button class="add20-chip" data-style="vertical" onclick="selectAdd20Style('vertical')">⬇️ 20以內直式加法</button>
+      <button class="add20-chip" data-style="horizontal" onclick="selectAdd20Style('horizontal')">➡️ 20以內橫式加法</button>
+      <button class="add20-chip" data-style="vertical_sub" onclick="selectAdd20Style('vertical_sub')">➖ 20以內直式減法</button>
+    </div>
+
+    <div style="font-weight:900;font-size:0.92rem;color:#2D3748;text-align:center;">2️⃣ 選擇加數（或減數）範圍</div>
+    <div class="add20-chip-bar" id="add20-num-bar"></div>
+
+    <div style="text-align:center;margin-top:14px;">
+      <button class="btn-primary" style="width:100%;font-size:1.12rem;" onclick="startAdd20Drill()">🚀 開始 5 題闖關練習</button>
+    </div>
+
+    <button class="btn-back-fun btn-back-modal" onclick="closeModal('add20-modal')"><span class="back-icon">⬅️</span><span><ruby>返回<rt>ㄈㄢˇ ㄏㄨㄟˊ</rt></ruby><ruby>首頁<rt>ㄕㄡˇ ㄧㄝˋ</rt></ruby></span></button>
+  </div>
+</div>
+
 <!-- MODAL: Parent Dashboard -->
 <div class="modal-backdrop" id="parent-modal">
   <div class="modal-card">
@@ -1581,7 +1691,7 @@
 </div>
 
 <script>
-const APP_VERSION = "v4.6.2";
+const APP_VERSION = "v4.8.0";
 const DEFAULT_CLOUD_SYNC_URL = "https://script.google.com/macros/s/AKfycbwl8YbNAndlO-nYaosGZ-kvWZNAKYkr7XcQHwqj2LkpJkkSbWUuxtaahi9j9p4ycIS7sA/exec";
 
 // ==================== 0. 國字直式注音引擎 ====================
@@ -1676,6 +1786,8 @@ const ZY_DICT = {
   "概":"ㄍㄞˋ","標":"ㄅㄧㄠ","樣":"ㄧㄤˋ","添":"ㄊㄧㄢ","照":"ㄓㄠˋ","管":"ㄍㄨㄢˇ","艸":"ㄘㄠˇ","被":"ㄅㄟˋ","規":"ㄍㄨㄟ","觀":"ㄍㄨㄢ",
   "話":"ㄏㄨㄚˋ","靜":"ㄐㄧㄥˋ","頭":"ㄊㄡˊ","館":"ㄍㄨㄢˇ","鬧":"ㄋㄠˋ",
   "伯":"ㄅㄛˊ", "佔":"ㄓㄢˋ", "併":"ㄅㄧㄥˋ", "倉":"ㄘㄤ", "側":"ㄘㄜˋ", "優":"ㄧㄡ", "凰":"ㄏㄨㄤˊ", "博":"ㄅㄛˊ", "史":"ㄕˇ", "墊":"ㄉㄧㄢˋ", "寵":"ㄔㄨㄥˇ", "彎":"ㄨㄢ", "抱":"ㄅㄠˋ", "拉":"ㄌㄚ", "擁":"ㄩㄥˇ", "柔":"ㄖㄡˊ", "柱":"ㄓㄨˋ", "浪":"ㄌㄤˋ", "滾":"ㄍㄨㄣˇ", "烈":"ㄌㄧㄝˋ", "熟":"ㄕㄡˊ", "猜":"ㄘㄞ", "礎":"ㄔㄨˇ", "籃":"ㄌㄢˊ", "粉":"ㄈㄣˇ", "緞":"ㄉㄨㄢˋ", "繩":"ㄕㄥˊ", "罐":"ㄍㄨㄢˋ", "膏":"ㄍㄠ", "膠":"ㄐㄧㄠ", "萌":"ㄇㄥˊ",
+  "攻":"ㄍㄨㄥ",
+  "伍":"ㄨˇ", "嘉":"ㄐㄧㄚ", "廊":"ㄌㄤˊ", "芭":"ㄅㄚ", "雯":"ㄨㄣˊ",
   "終":"ㄓㄨㄥ", "輔":"ㄈㄨˇ",
   "丨":"ㄍㄨㄣˇ", "克":"ㄎㄜˋ", "叔":"ㄕㄨˊ", "啦":"˙ㄌㄚ", "圾":"ㄐㄧ", "垃":"ㄌㄚ", "娃":"ㄨㄚˊ", "嬤":"ㄇㄚ", "孩":"ㄏㄞˊ", "屜":"ㄊㄧˋ", "幅":"ㄈㄨˊ", "捺":"ㄋㄚˋ", "攀":"ㄆㄢ", "桶":"ㄊㄨㄥˇ", "楚":"ㄔㄨˇ", "沿":"ㄧㄢˊ", "灰":"ㄏㄨㄟ", "爺":"ㄧㄝˊ", "翅":"ㄔˋ", "翻":"ㄈㄢ", "膀":"ㄅㄤˇ", "舅":"ㄐㄧㄡˋ", "芹":"ㄑㄧㄣˊ", "蠟":"ㄌㄚˋ", "釘":"ㄉㄧㄥ", "靴":"ㄒㄩㄝ", "預":"ㄩˋ", "騎":"ㄑㄧˊ", "麥":"ㄇㄞˋ",
   "丈":"ㄓㄤˋ", "些":"ㄒㄧㄝ", "仙":"ㄒㄧㄢ", "似":"ㄙˋ", "佩":"ㄆㄟˋ", "偷":"ㄊㄡ", "傍":"ㄅㄤˋ", "初":"ㄔㄨ", "劉":"ㄌㄧㄡˊ", "匹":"ㄆㄧˇ", "印":"ㄧㄣˋ", "危":"ㄨㄟˊ", "厭":"ㄧㄢˋ", "君":"ㄐㄩㄣ", "吳":"ㄨˊ", "唐":"ㄊㄤˊ", "啼":"ㄊㄧˊ", "嘯":"ㄒㄧㄠˋ", "嚐":"ㄔㄤˊ", "失":"ㄕ", "娘":"ㄋㄧㄤˊ", "婆":"ㄆㄛˊ", "嫁":"ㄐㄧㄚˋ", "孤":"ㄍㄨ", "孫":"ㄙㄨㄣ", "宗":"ㄗㄨㄥ", "宿":"ㄙㄨˋ", "寂":"ㄐㄧˋ", "寺":"ㄙˋ", "尋":"ㄒㄩㄣˊ", "居":"ㄐㄩ", "嶺":"ㄌㄧㄥˇ", "巡":"ㄒㄩㄣˊ", "幽":"ㄧㄡ", "彷":"ㄈㄤˇ", "彼":"ㄅㄧˇ", "彿":"ㄈㄛˊ", "徑":"ㄐㄧㄥˋ", "復":"ㄈㄨˋ", "微":"ㄨㄟˊ", "德":"ㄉㄜˊ", "忙":"ㄇㄤˊ", "怕":"ㄆㄚˋ", "怯":"ㄑㄧㄝˋ", "恨":"ㄏㄣˋ", "悉":"ㄒㄧ", "悠":"ㄧㄡ", "悶":"ㄇㄣ", "惱":"ㄋㄠˇ", "愁":"ㄔㄡˊ", "憫":"ㄇㄧㄣˇ", "憾":"ㄏㄢˋ", "懷":"ㄏㄨㄞˊ", "扉":"ㄈㄟ", "抬":"ㄊㄞˊ", "挺":"ㄊㄧㄥˇ", "掛":"ㄍㄨㄚˋ", "掩":"ㄧㄢˇ", "擷":"ㄒㄧㄝˊ", "敬":"ㄐㄧㄥˋ", "斗":"ㄉㄡˇ", "昏":"ㄏㄨㄣ", "易":"ㄧˋ", "映":"ㄧㄥˋ", "暮":"ㄇㄨˋ", "曉":"ㄒㄧㄠˇ", "曠":"ㄎㄨㄤˋ", "李":"ㄌㄧˇ", "杜":"ㄉㄨˋ", "東":"ㄉㄨㄥ", "枕":"ㄓㄣˇ", "染":"ㄖㄢˇ", "柳":"ㄌㄧㄡˇ", "柴":"ㄔㄞˊ", "歸":"ㄍㄨㄟ", "汗":"ㄏㄢˋ", "沖":"ㄔㄨㄥ", "泊":"ㄅㄛˊ", "泥":"ㄋㄧˊ", "洮":"ㄊㄠˊ", "洲":"ㄓㄡ", "浦":"ㄆㄨˇ", "浩":"ㄏㄠˋ", "消":"ㄒㄧㄠ", "涼":"ㄌㄧㄤˊ", "渚":"ㄓㄨˇ", "渡":"ㄉㄨˋ", "湧":"ㄩㄥˇ", "滅":"ㄇㄧㄝˋ", "漁":"ㄩˊ", "演":"ㄧㄢˇ", "濛":"ㄇㄥˊ", "煙":"ㄧㄢ", "煩":"ㄈㄢˊ", "爐":"ㄌㄨˊ", "牧":"ㄇㄨˋ", "琴":"ㄑㄧㄣˊ", "甫":"ㄈㄨˇ", "疆":"ㄐㄧㄤ", "疑":"ㄧˊ", "皆":"ㄐㄧㄝ", "盡":"ㄐㄧㄣˋ", "盯":"ㄉㄧㄥ", "眾":"ㄓㄨㄥˋ", "禁":"ㄐㄧㄣˋ", "秋":"ㄑㄧㄡ", "移":"ㄧˊ", "穩":"ㄨㄣˇ", "窺":"ㄎㄨㄟ", "童":"ㄊㄨㄥˊ", "笠":"ㄌㄧˋ", "篁":"ㄏㄨㄤˊ", "米":"ㄇㄧˇ", "粒":"ㄌㄧˋ", "紳":"ㄕㄣ", "絕":"ㄐㄩㄝˊ", "維":"ㄨㄟˊ", "綺":"ㄑㄧˇ", "緣":"ㄩㄢˊ", "罷":"ㄅㄚˋ", "群":"ㄑㄩㄣˊ", "羹":"ㄍㄥ", "翁":"ㄨㄥ", "翰":"ㄏㄢˋ", "脆":"ㄘㄨㄟˋ", "膩":"ㄋㄧˋ", "膽":"ㄉㄢˇ", "臨":"ㄌㄧㄣˊ", "舒":"ㄕㄨ", "舟":"ㄓㄡ", "艘":"ㄙㄠ", "芽":"ㄧㄚˊ", "苔":"ㄊㄞˊ", "萬":"ㄨㄢˋ", "葛":"ㄍㄜˇ", "蓋":"ㄍㄞˋ", "蓑":"ㄙㄨㄛ", "蜀":"ㄕㄨˇ", "螘":"ㄧˇ", "詠":"ㄩㄥˇ", "諳":"ㄢ", "諸":"ㄓㄨ", "豆":"ㄉㄡˋ", "賈":"ㄐㄧㄚˇ", "蹤":"ㄗㄨㄥ", "軍":"ㄐㄩㄣ", "辰":"ㄔㄣˊ", "迷":"ㄇㄧˊ", "遣":"ㄑㄧㄢˇ", "遺":"ㄧˊ", "邱":"ㄑㄧㄡ", "鄉":"ㄒㄧㄤ", "鄙":"ㄅㄧˇ", "酒":"ㄐㄧㄡˇ", "醅":"ㄆㄟ", "醇":"ㄔㄨㄣˊ", "釀":"ㄋㄧㄤˋ", "采":"ㄘㄞˇ", "釣":"ㄉㄧㄠˋ", "鋤":"ㄔㄨˊ", "鍋":"ㄍㄨㄛ", "閒":"ㄒㄧㄢˊ", "院":"ㄩㄢˋ", "陣":"ㄓㄣˋ", "隱":"ㄧㄣˇ", "雕":"ㄉㄧㄠ", "雜":"ㄗㄚˊ", "霜":"ㄕㄨㄤ", "霧":"ㄨˋ", "韋":"ㄨㄟˊ", "頓":"ㄉㄨㄣˋ", "願":"ㄩㄢˋ", "飄":"ㄆㄧㄠ", "飧":"ㄙㄨㄣ", "飲":"ㄧㄣˇ", "駕":"ㄐㄧㄚˋ", "驅":"ㄑㄩ", "驚":"ㄐㄧㄥ", "魏":"ㄨㄟˋ", "鮮":"ㄒㄧㄢ",
@@ -2738,7 +2850,7 @@ function generateRichMathWordProblem(grade) {
 }
 
 
-// ==================== v4.6.2 小一上國語《語文百寶箱四》13字專屬題庫（注音／部首／外筆畫／總筆畫／看注音選國字） ====================
+// ==================== v4.8.0 小一上國語《語文百寶箱四》13字專屬題庫（注音／部首／外筆畫／總筆畫／看注音選國字） ====================
 const ZH_G1_BOX4_CHARS = [
   { char:"請", zy:"ㄑㄧㄥˇ", rad:"言部", ext:8, tot:15, word:"請問", emoji:"🙋",
     zyOpts:["ㄑㄧㄥˇ","ㄑㄧㄥˊ","ㄑㄧㄥˋ","ㄑㄧㄣˇ"],
@@ -2808,7 +2920,7 @@ const ZH_G1_BOX4_CHARS = [
 ];
 
 
-// ==================== v4.6.2 國小一年級上學期詩詞選（五言絕句全 24 首：逐句朗讀＋白話賞析＋詩句接龍測驗） ====================
+// ==================== v4.8.0 國小一年級上學期詩詞選（五言絕句全 24 首：逐句朗讀＋白話賞析＋詩句接龍測驗） ====================
 const G1_SEM1_POEMS = [
   { no: 1, page: 1, title: "答人", dynasty: "唐", author: "太上隱者",
     lines: ["偶來松樹下，", "高枕石頭眠。", "山中無曆日，", "寒盡不知年。"],
@@ -3020,7 +3132,7 @@ function completePoemRecitation() {
 }
 
 
-// ==================== v4.6.2 Hang Out 1 學校單字庫（1a～5b 全100筆）＋單字卡＆多題型出題引擎 ====================
+// ==================== v4.8.0 Hang Out 1 學校單字庫（1a～5b 全100筆）＋單字卡＆多題型出題引擎 ====================
 const HANGOUT1_WORDS = [
   { u:"1a", en:"backpack", zh:"後背包", emoji:"🎒" },
   { u:"1a", en:"stapler", zh:"釘書機", emoji:"📎" },
@@ -3571,7 +3683,7 @@ function makeClockSvg(hour, isHalf) {
 }
 
 
-// ==================== v4.6.2 小一上數學作業簿全 9 單元專屬題庫引擎 ====================
+// ==================== v4.8.0 小一上數學作業簿全 9 單元專屬題庫引擎 ====================
 function generateG1Sem1TextbookMath() {
   const unit = pickNoRepeat('g1_sem1_math_units', [
     'u1_count10', 'u2_length', 'u3_split_merge', 'u4_order_qty',
@@ -3961,6 +4073,137 @@ function generateG1Sem1TextbookMath() {
   };
 }
 
+
+// ==================== v4.8.0 國小一年級 20 以內直式／橫式加減法專攻引擎 ====================
+let selectedAdd20Style = 'mixed';
+let selectedAdd20Num = 'ALL';
+
+function openAdd20DrillModal() {
+  renderAdd20DrillSelectors();
+  openModal('add20-modal');
+}
+
+function selectAdd20Style(style) {
+  SFX.click();
+  selectedAdd20Style = style;
+  renderAdd20DrillSelectors();
+}
+
+function selectAdd20Num(numKey) {
+  SFX.click();
+  selectedAdd20Num = numKey;
+  renderAdd20DrillSelectors();
+}
+
+function renderAdd20DrillSelectors() {
+  document.querySelectorAll('#add20-style-bar .add20-chip').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.style === selectedAdd20Style);
+  });
+  const numBar = document.getElementById('add20-num-bar');
+  if (!numBar) return;
+  const opSign = selectedAdd20Style === 'vertical_sub' ? '減' : '加';
+  const keys = ['ALL', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10'];
+  numBar.innerHTML = keys.map(k => `
+    <button class="add20-chip ${selectedAdd20Num === k ? 'active' : ''}" onclick="selectAdd20Num('${k}')">
+      ${k === 'ALL' ? '全部隨機' : `${opSign} ${k}`}
+    </button>
+  `).join('');
+}
+
+function startAdd20Drill() {
+  closeModal('add20-modal');
+  startSubject('math_add20_drill');
+}
+
+function makeVerticalCalcHTML(a, b, op = '＋') {
+  const aStr = String(a);
+  const bStr = String(b);
+  const aTens = a >= 10 ? aStr[0] : '';
+  const aOnes = a >= 10 ? aStr[1] : aStr[0];
+  const bTens = b >= 10 ? bStr[0] : '';
+  const bOnes = b >= 10 ? bStr[1] : bStr[0];
+  return `
+    <div class="vcalc-card">
+      <div class="vcalc-header"><span></span><span>十位</span><span>個位</span></div>
+      <div class="vcalc-row"><span></span><span>${aTens}</span><span>${aOnes}</span></div>
+      <div class="vcalc-row"><span class="vcalc-op">${op}</span><span>${bTens}</span><span>${bOnes}</span></div>
+      <div class="vcalc-line"></div>
+      <div class="vcalc-row"><span></span><span></span><span class="vcalc-qmark">?</span></div>
+    </div>
+  `;
+}
+
+function buildAdd20Tip(a, b, ans, isVertical) {
+  if (a < 10 && b < 10 && ans > 10) {
+    const need = 10 - a;
+    const rem = b - need;
+    return `湊十法：把 ${b} 分成 ${need} 和 ${rem}，先算 ${a} ＋ ${need} ＝ 10，再算 10 ＋ ${rem} ＝ ${ans}。`;
+  }
+  if (isVertical) {
+    const onesSum = (a % 10) + (b % 10);
+    if (onesSum >= 10) {
+      return `直式計算：個位先相加 ${a % 10} ＋ ${b % 10} ＝ ${onesSum}（進 1 到十位），合起來是 ${ans}。`;
+    }
+    return `直式計算：個位對齊個位相加（${a % 10} ＋ ${b % 10} ＝ ${onesSum}），十位保持不變，答案是 ${ans}。`;
+  }
+  return `把 ${a} 記在心裡，往後數 ${b} 步就是 ${ans}。`;
+}
+
+function generateAdd20Question(styleOverride = null, fixedAddend = 'ALL') {
+  let style = styleOverride || selectedAdd20Style;
+  if (style === 'mixed') style = Math.random() > 0.45 ? 'vertical' : 'horizontal';
+
+  if (style === 'vertical_sub') {
+    const b = fixedAddend !== 'ALL' ? parseInt(fixedAddend, 10) : randInt(1, 10);
+    const a = randInt(Math.max(b + 1, 10), 20);
+    const ans = a - b;
+    const opts = new Set([ans, ans + 1, Math.max(0, ans - 1), ans + 2]);
+    while (opts.size < 4) opts.add(ans + opts.size + 1);
+    return {
+      type: 'mcq', subjectTag: 'math',
+      source: fixedAddend !== 'ALL' ? `【小一數學｜20 以內直式減法（減 ${b}）】` : "【小一數學｜20 以內直式減法】",
+      note: "考點註解：直式減法要個位對齊個位、十位對齊十位，從個位開始相減。",
+      prompt: `看直式算一算： ${a} － ${b} ＝ ？`,
+      speak: `${a}減${b}等於多少？`,
+      tip: `從 ${a} 往前數 ${b} 步，答案是 ${ans}。`,
+      visualHTML: makeVerticalCalcHTML(a, b, '－'),
+      options: shuffle(Array.from(opts).map(String)), ans: String(ans)
+    };
+  }
+
+  let b = fixedAddend !== 'ALL' ? parseInt(fixedAddend, 10) : randInt(1, 10);
+  const maxA = Math.max(1, 20 - b);
+  const minA = Math.min(maxA, b <= 5 ? 3 : 2);
+  const a = randInt(minA, maxA);
+  const ans = a + b;
+  const opts = new Set([ans, ans + 1, Math.max(1, ans - 1), ans + 2]);
+  while (opts.size < 4) opts.add(ans + opts.size + 1);
+
+  if (style === 'vertical') {
+    return {
+      type: 'mcq', subjectTag: 'math',
+      source: fixedAddend !== 'ALL' ? `【小一數學｜20 以內直式加法（加 ${b}）】` : "【小一數學｜20 以內直式加法】",
+      note: "考點註解：直式加法要個位對齊個位、十位對齊十位；個位滿 10 要進 1 到十位。",
+      prompt: `看直式算一算： ${a} ＋ ${b} ＝ ？`,
+      speak: `${a}加${b}等於多少？`,
+      tip: buildAdd20Tip(a, b, ans, true),
+      visualHTML: makeVerticalCalcHTML(a, b, '＋'),
+      options: shuffle(Array.from(opts).map(String)), ans: String(ans)
+    };
+  }
+
+  return {
+    type: 'mcq', subjectTag: 'math',
+    source: fixedAddend !== 'ALL' ? `【小一數學｜20 以內橫式加法（加 ${b}）】` : "【小一數學｜20 以內橫式加法】",
+    note: "考點註解：熟練 20 以內橫式加法，進位時可用「湊十法」快速心算。",
+    prompt: `算一算： ${a} ＋ ${b} ＝ ？`,
+    speak: `${a}加${b}等於多少？`,
+    tip: buildAdd20Tip(a, b, ans, false),
+    visualHTML: `<div class="hcalc-pill">${a} ＋ ${b} ＝ ❓</div>`,
+    options: shuffle(Array.from(opts).map(String)), ans: String(ans)
+  };
+}
+
 function generateMathQuestion(grade, forcedMode = null) {
   if (!forcedMode && grade === 'low' && Math.random() < 0.6) {
     return generateG1Sem1TextbookMath();
@@ -3969,9 +4212,19 @@ function generateMathQuestion(grade, forcedMode = null) {
     return generateRichMathWordProblem(grade);
   }
   if (grade === 'low' || forcedMode) {
-    const modes = forcedMode ? [forcedMode] : ['math_lineup','math_shape','math_coins','math_add','math_compare','math_clock','math_missing','math_story','math_split10','math_pattern','math_placevalue','math_chain','math_step1','math_inverse','math_count_dots','math_ten_plus','math_exam_pack'];
+    const modes = forcedMode ? [forcedMode] : ['math_lineup','math_shape','math_coins','math_add','math_vertical_add20','math_horizontal_add20','math_vertical_sub20','math_compare','math_clock','math_missing','math_story','math_split10','math_pattern','math_placevalue','math_chain','math_step1','math_inverse','math_count_dots','math_ten_plus','math_exam_pack'];
     const mode = forcedMode ? forcedMode : pickNoRepeat('math_low_modes', modes, m => m);
 
+
+    if (mode === 'math_vertical_add20') {
+      return generateAdd20Question('vertical', 'ALL');
+    }
+    if (mode === 'math_horizontal_add20') {
+      return generateAdd20Question('horizontal', 'ALL');
+    }
+    if (mode === 'math_vertical_sub20') {
+      return generateAdd20Question('vertical_sub', 'ALL');
+    }
 
     if (mode === 'math_split10') {
       const total = [8, 9, 10][randInt(0, 2)];
@@ -4695,6 +4948,107 @@ function goHome() {
 }
 function playAgain() { startSubject(currentSession.subject); }
 
+
+// ==================== v4.8.0 小一數學段考高頻考點題庫 ====================
+const G1_KANG_MATH_BANK = [
+  {
+    source: "【小一數學段考｜夠不夠與差幾份】",
+    note: "考點註解：比較「物品數量」與「人數」，物品比人數少就是「不夠」，相差數量用大數減小數。",
+    prompt: "桌上有 6 份禮物，要分給 10 個小朋友，一人分 1 份，禮物夠不夠？相差幾份？",
+    speak: "桌上有6份禮物，要分給10個小朋友，一人分1份，禮物夠不夠？",
+    tip: "6 份少於 10 個人，所以「不夠」；10 － 6 ＝ 少 4 份。",
+    visualHTML: `<div style="font-size:3rem;">🎁 6　vs　🧒 10</div>`,
+    options: shuffle(["不夠，少 4 份", "夠，多 4 份", "不夠，少 6 份", "剛好夠"]),
+    ans: "不夠，少 4 份"
+  },
+  {
+    source: "【小一數學段考｜夠不夠與差幾份】",
+    note: "考點註解：物品數量比人數多就是「夠」，多出來的數量用大數減小數。",
+    prompt: "老師有 15 張色紙，分給 13 個小朋友，一人拿 1 張，色紙夠不夠？",
+    speak: "老師有15張色紙，分給13個小朋友，一人拿1張，色紙夠不夠？",
+    tip: "15 張大於 13 個人，所以「夠」，還多 2 張。",
+    visualHTML: `<div style="font-size:3rem;">📄 15　vs　🧒 13</div>`,
+    options: shuffle(["夠，多 2 張", "不夠，少 2 張", "夠，多 13 張", "不夠，少 3 張"]),
+    ans: "夠，多 2 張"
+  },
+  {
+    source: "【小一數學段考｜排隊前後與位置】",
+    note: "考點註解：排在第 N 個代表前面有 N－1 個人；排在隊伍最後面代表後面沒有人。",
+    prompt: "走廊有 10 個人在排隊，嘉雯排在第 8 個，她的後面還有幾個人？",
+    speak: "走廊有10個人在排隊，嘉雯排在第8個，她的後面還有幾個人？",
+    tip: "總共 10 個人，嘉雯排在第 8 個，後面還有 10 － 8 ＝ 2 個人。",
+    visualHTML: `<div style="font-size:2.4rem;">🚶‍♂️×7 ➔ [👩第8] ➔ ❓</div>`,
+    options: shuffle(["2 個人", "7 個人", "9 個人", "3 個人"]),
+    ans: "2 個人"
+  },
+  {
+    source: "【小一數學段考｜看書頁數連續推算】",
+    note: "考點註解：準備開始看第 25 頁，表示前 24 頁已經看完了。",
+    prompt: "小宇看故事書，今天準備開始看第 25 頁，請問他已經看完了幾頁？",
+    speak: "今天準備開始看第25頁，請問已經看完了幾頁？",
+    tip: "要開始看第 25 頁，表示第 1 頁到第 24 頁都看完了，共 24 頁。",
+    visualHTML: `<div style="font-size:3rem;">📖 p.25</div>`,
+    options: shuffle(["24 頁", "25 頁", "26 頁", "23 頁"]),
+    ans: "24 頁"
+  },
+  {
+    source: "【小一數學段考｜長針走半圈與時刻】",
+    note: "考點註解：時鐘長針走一整圈是 1 小時，走「半圈」是經過 30 分鐘（半點）。",
+    prompt: "現在是 3 點鐘，時鐘的長針再走「半圈」後，會變成什麼時候？",
+    speak: "現在是3點鐘，時鐘的長針再走半圈後，會變成什麼時候？",
+    tip: "3 點鐘再過半小時（長針走半圈到 6），就是 3 點半。",
+    visualHTML: makeClockSvg(3, false),
+    options: shuffle(["3 點半", "3 點鐘", "4 點鐘", "2 點半"]),
+    ans: "3 點半"
+  },
+  {
+    source: "【小一數學段考｜事情發生的先後順序】",
+    note: "考點註解：上學日常流程通常先起床、吃早餐、出門上學，再到教室上課。",
+    prompt: "上學的一天中，「起床、吃早餐、出門上學、上課」，哪一件事情最先發生？",
+    speak: "起床、吃早餐、出門上學、上課，哪一件事情最先發生？",
+    tip: "每天早上先「起床」，接著刷牙吃早餐，再出門去上學。",
+    visualHTML: `<div style="font-size:3rem;">⏰🌅🎒</div>`,
+    options: shuffle(["起床", "吃早餐", "出門上學", "上課"]),
+    ans: "起床"
+  },
+  {
+    source: "【小一數學段考｜立體形體面的特徵】",
+    note: "考點註解：只有平平的面（像正方體、長方體），只有彎彎的面（像球），兩者都有（像圓柱）。",
+    prompt: "下面哪一種形體「有平平的面，也有彎彎的面」？",
+    speak: "哪一種形體有平平的面，也有彎彎的面？",
+    tip: "圓柱上下有平平的圓面，側面是彎彎的曲面。",
+    visualHTML: `<div style="font-size:3rem;">🥫📦⚽</div>`,
+    options: shuffle(["圓柱", "球", "正方體", "三角形"]),
+    ans: "圓柱"
+  },
+  {
+    source: "【小一數學段考｜比多少與相差】",
+    note: "考點註解：比較兩種物品相差多少，用較多的數量減去較少的數量。",
+    prompt: "媽媽買了 5 個蘋果和 8 顆芭樂，蘋果比芭樂少幾個？",
+    speak: "媽媽買了5個蘋果和8顆芭樂，蘋果比芭樂少幾個？",
+    tip: "芭樂 8 顆、蘋果 5 個，8 － 5 ＝ 少 3 個。",
+    visualHTML: `<div style="font-size:3rem;">🍎 5　vs　🍐 8</div>`,
+    options: shuffle(["3 個", "13 個", "2 個", "4 個"]),
+    ans: "3 個"
+  }
+];
+
+function generateG1KangMathExamQuestion() {
+  const item = pickNoRepeat('g1_kang_math_exam_pool', G1_KANG_MATH_BANK, x => x.prompt);
+  return {
+    type: 'mcq',
+    subjectTag: 'math',
+    source: item.source,
+    note: item.note,
+    prompt: item.prompt,
+    speak: item.speak,
+    tip: item.tip,
+    visualHTML: item.visualHTML,
+    options: shuffle(item.options),
+    ans: item.ans
+  };
+}
+
 function buildSingleQuestionRaw() {
   const p = getProfile();
   const subj = currentSession.subject;
@@ -4721,6 +5075,9 @@ function buildSingleQuestionRaw() {
     }
   }
 
+  if (subj === 'g1_kang_math_exam') {
+    return generateG1KangMathExamQuestion();
+  }
   if (subj === 'zh_box4') {
     return generateG1Box4ChineseQuestion();
   }
@@ -4743,6 +5100,7 @@ function buildSingleQuestionRaw() {
     return makeEnglishBlankQuestion(item);
   }
   if (subj === 'zh') return generateChineseQuestion(p.grade);
+  if (subj === 'math_add20_drill') return generateAdd20Question(selectedAdd20Style, selectedAdd20Num);
   if (subj === 'math') return generateMathQuestion(p.grade);
 
   if (subj === 'en_ho1_quiz') {
@@ -5754,7 +6112,7 @@ function checkDailyFirstOpenGreeting() {
 }
 
 
-// ==================== v4.6.2 課本大綱自動上傳（照片／文字）＋雲端題庫自動載入 ====================
+// ==================== v4.8.0 課本大綱自動上傳（照片／文字）＋雲端題庫自動載入 ====================
 let cloudDynamicBank = [];
 let pendingSyllabusImageBase64 = "";
 let pendingSyllabusImageMime = "";
