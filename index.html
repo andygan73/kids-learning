@@ -2,13 +2,13 @@
 <html lang="zh-TW">
 <head>
 <meta charset="UTF-8">
-<!-- 學習小幫手主程式版本：v4.8.11 每輪題目增加到 10 題 -->
-<meta name="app-version" content="v4.8.11">
+<!-- 學習小幫手主程式版本：v4.8.12 每輪題目增加到 10 題 -->
+<meta name="app-version" content="v4.8.12">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>國小全科學習大冒險 v4.8.11 每輪題目增加到 10 題（含直式／橫式加減法與小一數學段考特訓）</title>
+<title>國小全科學習大冒險 v4.8.12 每輪題目增加到 10 題（含直式／橫式加減法與小一數學段考特訓）</title>
 <style>
  :root {
  --primary: #FF6B6B;
@@ -957,7 +957,7 @@
  }
 
 
- /* ==================== v4.8.11 詩詞朗讀館樣式 ==================== */
+ /* ==================== v4.8.12 詩詞朗讀館樣式 ==================== */
  .subject-card.poetry {
  border-color: #FBD38D;
  background: linear-gradient(180deg, #FFFBEB 0%, #FFFFFF 100%);
@@ -1028,7 +1028,7 @@
  }
 
 
- /* ==================== v4.8.11 Hang Out 1 單字卡與單元題型樣式 ==================== */
+ /* ==================== v4.8.12 Hang Out 1 單字卡與單元題型樣式 ==================== */
  .ho1-unit-bar {
  display: flex;
  flex-wrap: wrap;
@@ -1074,7 +1074,7 @@
  .ho1-word-u { font-size: 0.72rem; color: #718096; font-weight: 700; }
 
 
- /* ==================== v4.8.11 手機直覺版面與防遮擋優化 ==================== */
+ /* ==================== v4.8.12 手機直覺版面與防遮擋優化 ==================== */
  body.playing-mode .buddy-widget {
  display: none !important;
  }
@@ -1117,7 +1117,7 @@
  }
 
 
- /* ==================== v4.8.11 20以內直式／橫式加法專攻樣式 ==================== */
+ /* ==================== v4.8.12 20以內直式／橫式加法專攻樣式 ==================== */
  .vcalc-card {
  display: inline-flex;
  flex-direction: column;
@@ -1196,62 +1196,15 @@
  }
 
 
- /* ==================== v4.8.11 依日期自動切換節日氣氛背景 ==================== */
+ 
+
+
+ /* v4.8.12 輕量節日背景與彩燈（不影響觸控點擊） */
  #festival-bg-canvas {
  position: fixed;
  inset: 0;
  pointer-events: none;
  z-index: 1;
- }
- .top-bar, .container, .buddy-widget {
- position: relative;
- }
- .top-bar { z-index: 100; }
- .container { z-index: 10; }
- .buddy-widget { z-index: 90; }
-
- body.fest-xmas {
- background: linear-gradient(135deg, #F0FFF4 0%, #FFF5F5 50%, #EBF8FF 100%);
- }
- body.fest-cny {
- background: linear-gradient(135deg, #FFF5F5 0%, #FEFCBF 52%, #FFFBEB 100%);
- }
- body.fest-children {
- background: linear-gradient(135deg, #EBF8FF 0%, #FEFCBF 50%, #F0FFF4 100%);
- }
- body.fest-dragonboat {
- background: linear-gradient(135deg, #E6FFFA 0%, #F0FFF4 55%, #EBF8FF 100%);
- }
- body.fest-midautumn {
- background: linear-gradient(135deg, #FAF5FF 0%, #FEFCBF 55%, #FFFBEB 100%);
- }
- body.fest-halloween {
- background: linear-gradient(135deg, #FAF5FF 0%, #FEEBC8 55%, #FFF5F7 100%);
- }
-
- .festival-pill {
- display: inline-flex;
- align-items: center;
- gap: 4px;
- font-size: 0.78rem;
- font-weight: 800;
- padding: 4px 10px;
- border-radius: 999px;
- background: #FFFBEB;
- border: 1.5px solid #F6E05E;
- color: #744210;
- cursor: pointer;
- transition: transform 0.12s;
- }
- .festival-pill:active { transform: scale(0.94); }
-
-
- /* ==================== v4.8.11 濃厚節日氣氛背景與彩燈層 ==================== */
- #festival-bg-canvas {
- position: fixed;
- inset: 0;
- pointer-events: none;
- z-index: 2;
  }
  .festival-garland {
  position: fixed;
@@ -1260,231 +1213,24 @@
  right: 0;
  height: 24px;
  pointer-events: none;
- z-index: 95;
- display: none;
- justify-content: space-around;
- align-items: flex-start;
- padding: 0 12px;
- opacity: 0.95;
- }
- body.festival-active .festival-garland {
- display: flex;
- }
- body.playing-mode .festival-garland {
- opacity: 0.35;
- }
- .garland-bulb {
- font-size: 1.05rem;
- line-height: 1;
- animation: bulbTwinkle 1.8s ease-in-out infinite;
- filter: drop-shadow(0 2px 6px rgba(255, 200, 60, 0.6));
- }
- .garland-bulb:nth-child(2n) { animation-delay: 0.35s; }
- .garland-bulb:nth-child(3n) { animation-delay: 0.7s; }
- @keyframes bulbTwinkle {
- 0%, 100% { transform: translateY(0) scale(1); opacity: 0.85; }
- 50% { transform: translateY(3px) scale(1.18); opacity: 1; }
- }
-
- body.fest-xmas {
- background:
- radial-gradient(circle at 15% 15%, rgba(255, 99, 132, 0.24) 0%, transparent 42%),
- radial-gradient(circle at 85% 20%, rgba(46, 196, 182, 0.26) 0%, transparent 45%),
- radial-gradient(circle at 50% 85%, rgba(255, 215, 0, 0.26) 0%, transparent 50%),
- linear-gradient(135deg, #E3F9EC 0%, #FFF0F3 48%, #E6F4FF 100%);
- }
- body.fest-cny {
- background:
- radial-gradient(circle at 18% 16%, rgba(229, 62, 62, 0.28) 0%, transparent 44%),
- radial-gradient(circle at 84% 22%, rgba(246, 224, 94, 0.36) 0%, transparent 46%),
- linear-gradient(135deg, #FFE8E8 0%, #FFF6C7 52%, #FFEDD5 100%);
- }
- body.fest-children {
- background:
- radial-gradient(circle at 15% 18%, rgba(255, 107, 107, 0.24) 0%, transparent 42%),
- radial-gradient(circle at 85% 18%, rgba(78, 205, 196, 0.26) 0%, transparent 42%),
- linear-gradient(135deg, #E0F4FF 0%, #FFF9DB 50%, #E6FCF5 100%);
- }
- body.fest-dragonboat {
- background:
- radial-gradient(circle at 20% 20%, rgba(56, 178, 172, 0.26) 0%, transparent 45%),
- radial-gradient(circle at 80% 20%, rgba(104, 211, 145, 0.26) 0%, transparent 45%),
- linear-gradient(135deg, #D9FFF8 0%, #E8FCEF 55%, #E3F2FD 100%);
- }
- body.fest-midautumn {
- background:
- radial-gradient(circle at 50% 14%, rgba(255, 230, 109, 0.48) 0%, transparent 42%),
- radial-gradient(circle at 85% 75%, rgba(159, 122, 234, 0.24) 0%, transparent 48%),
- linear-gradient(135deg, #F3E8FF 0%, #FEF3C7 55%, #FFFBEB 100%);
- }
- body.fest-halloween {
- background:
- radial-gradient(circle at 20% 20%, rgba(237, 137, 54, 0.30) 0%, transparent 45%),
- radial-gradient(circle at 80% 20%, rgba(128, 90, 213, 0.26) 0%, transparent 45%),
- linear-gradient(135deg, #EDE9FE 0%, #FFEDD5 55%, #FCE7F3 100%);
- }
-
- body.festival-active .daily-banner {
- box-shadow: 0 10px 26px rgba(229, 62, 62, 0.24), 0 0 0 2px rgba(255, 230, 109, 0.65);
- }
- body.festival-active .subject-card {
- background: rgba(255, 255, 255, 0.96);
- box-shadow: 0 12px 26px rgba(45, 55, 72, 0.12);
- }
-
- .festival-pill {
- display: inline-flex;
- align-items: center;
- gap: 4px;
- font-size: 0.78rem;
- font-weight: 900;
- padding: 4px 11px;
- border-radius: 999px;
- background: linear-gradient(135deg, #FFFBEB 0%, #FEFCBF 100%);
- border: 2px solid #ECC94B;
- color: #744210;
- cursor: pointer;
- box-shadow: 0 2px 8px rgba(214, 158, 46, 0.22);
- transition: transform 0.12s;
- }
- .festival-pill:active { transform: scale(0.94); }
-
-
- /* ==================== v4.8.11 顯著可見的節日氣氛背景與彩燈層 ==================== */
- #festival-bg-canvas {
- position: fixed;
- inset: 0;
- pointer-events: none;
- z-index: 50;
- }
- .festival-garland {
- position: fixed;
- top: 56px;
- left: 0;
- right: 0;
- height: 28px;
- pointer-events: none;
- z-index: 98;
+ z-index: 90;
  display: none;
  justify-content: space-around;
  align-items: center;
  padding: 0 12px;
- background: rgba(255, 255, 255, 0.55);
- backdrop-filter: blur(4px);
- border-bottom: 1.5px solid rgba(236, 201, 75, 0.45);
  }
  body.festival-active .festival-garland {
  display: flex;
  }
- body.festival-active .container {
- padding-top: 34px;
- }
- body.playing-mode .festival-garland {
- opacity: 0.35;
- }
- .garland-bulb {
- font-size: 1.15rem;
- line-height: 1;
- animation: bulbTwinkle 1.8s ease-in-out infinite;
- filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.18));
- }
- .garland-bulb:nth-child(2n) { animation-delay: 0.35s; }
- .garland-bulb:nth-child(3n) { animation-delay: 0.7s; }
- @keyframes bulbTwinkle {
- 0%, 100% { transform: translateY(0) scale(1); }
- 50% { transform: translateY(3px) scale(1.18); }
- }
-
  body.fest-xmas {
- background:
- radial-gradient(circle at 12% 18%, rgba(229, 62, 62, 0.28) 0%, transparent 45%),
- radial-gradient(circle at 88% 22%, rgba(46, 196, 182, 0.30) 0%, transparent 45%),
- radial-gradient(circle at 50% 88%, rgba(255, 215, 0, 0.28) 0%, transparent 52%),
- linear-gradient(135deg, #D8F5E3 0%, #FFE5EC 50%, #DCF0FF 100%) !important;
+ background: linear-gradient(135deg, #E3F9EC 0%, #FFF0F3 50%, #E6F4FF 100%);
  }
  body.fest-cny {
- background:
- radial-gradient(circle at 15% 18%, rgba(229, 62, 62, 0.30) 0%, transparent 45%),
- radial-gradient(circle at 85% 22%, rgba(246, 224, 94, 0.38) 0%, transparent 45%),
- linear-gradient(135deg, #FFD6D6 0%, #FFF3B0 52%, #FFE4C4 100%) !important;
+ background: linear-gradient(135deg, #FFE8E8 0%, #FFF6C7 52%, #FFEDD5 100%);
  }
  body.fest-children {
- background:
- radial-gradient(circle at 15% 18%, rgba(255, 107, 107, 0.25) 0%, transparent 42%),
- radial-gradient(circle at 85% 18%, rgba(78, 205, 196, 0.28) 0%, transparent 42%),
- linear-gradient(135deg, #D6F0FF 0%, #FFF6C2 50%, #DDFBF0 100%) !important;
+ background: linear-gradient(135deg, #E0F4FF 0%, #FFF9DB 50%, #E6FCF5 100%);
  }
- body.fest-dragonboat {
- background:
- radial-gradient(circle at 20% 20%, rgba(49, 151, 149, 0.28) 0%, transparent 45%),
- radial-gradient(circle at 80% 20%, rgba(104, 211, 145, 0.28) 0%, transparent 45%),
- linear-gradient(135deg, #CFFAF2 0%, #E2F9EB 55%, #DCEEFF 100%) !important;
- }
- body.fest-midautumn {
- background:
- radial-gradient(circle at 50% 14%, rgba(255, 230, 109, 0.50) 0%, transparent 42%),
- radial-gradient(circle at 85% 75%, rgba(159, 122, 234, 0.26) 0%, transparent 48%),
- linear-gradient(135deg, #ECE0FF 0%, #FDE68A 55%, #FEF3C7 100%) !important;
- }
- body.fest-halloween {
- background:
- radial-gradient(circle at 20% 20%, rgba(237, 137, 54, 0.32) 0%, transparent 45%),
- radial-gradient(circle at 80% 20%, rgba(128, 90, 213, 0.28) 0%, transparent 45%),
- linear-gradient(135deg, #E6DCFF 0%, #FFE2C2 55%, #FAD7E8 100%) !important;
- }
-
- .fest-ribbon-banner {
- display: none;
- align-items: center;
- justify-content: center;
- gap: 8px;
- margin-bottom: 12px;
- padding: 8px 14px;
- border-radius: 16px;
- font-weight: 900;
- font-size: 0.98rem;
- background: linear-gradient(90deg, rgba(255,245,247,0.95) 0%, rgba(255,251,235,0.95) 50%, rgba(235,248,255,0.95) 100%);
- border: 2.5px solid #F6E05E;
- color: #744210;
- box-shadow: 0 4px 12px rgba(214, 158, 46, 0.16);
- }
- body.festival-active .fest-ribbon-banner {
- display: flex;
- }
-
-
-  /* v4.8.11 輕量節日背景與彩燈（不影響觸控點擊） */
-  #festival-bg-canvas {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 1;
-  }
-  .festival-garland {
-    position: fixed;
-    top: 54px;
-    left: 0;
-    right: 0;
-    height: 24px;
-    pointer-events: none;
-    z-index: 90;
-    display: none;
-    justify-content: space-around;
-    align-items: center;
-    padding: 0 12px;
-  }
-  body.festival-active .festival-garland {
-    display: flex;
-  }
-  body.fest-xmas {
-    background: linear-gradient(135deg, #E3F9EC 0%, #FFF0F3 50%, #E6F4FF 100%);
-  }
-  body.fest-cny {
-    background: linear-gradient(135deg, #FFE8E8 0%, #FFF6C7 52%, #FFEDD5 100%);
-  }
-  body.fest-children {
-    background: linear-gradient(135deg, #E0F4FF 0%, #FFF9DB 50%, #E6FCF5 100%);
-  }
 
 </style>
 </head>
@@ -1509,7 +1255,7 @@
  </div>
 
  <div style="display:flex;gap:6px;align-items:center;">
- <span class="version-tag" id="app-version-badge">v4.8.11</span>
+ <span class="version-tag" id="app-version-badge">v4.8.12</span>
  <button class="icon-btn active" id="btn-sound" onclick="toggleSound()">🔊 聲音開</button>
  <button class="icon-btn active" id="btn-bopomofo" onclick="toggleBopomofo()">ㄅㄆㄇ</button>
  <button class="icon-btn" id="btn-timer-mode" onclick="toggleTimerMode()">🌿 無壓力計時</button>
@@ -1523,8 +1269,8 @@
  <div class="fest-ribbon-banner" id="fest-ribbon-banner"></div>
  <div class="daily-greet-card" id="daily-greet-card" style="display:flex;">
  <div>
- <div class="daily-greet-title" id="daily-greet-title"></div>
- <div class="daily-greet-sub" id="daily-greet-sub"></div>
+ <div class="daily-greet-title" id="daily-greet-title">🌟 今日歡迎小勇士</div>
+ <div class="daily-greet-sub" id="daily-greet-sub">早安／你好呀！今天新的一天開始了，我們一起慢慢闖關、開心學國文、英文和數學吧！</div>
  </div>
  <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
  <button class="speak-btn" style="margin-bottom:0;white-space:nowrap;" onclick="replayDailyWelcomeVoice()">🔊 再聽一次</button>
@@ -1988,7 +1734,7 @@
 </div>
 
 <script>
-const APP_VERSION = "v4.8.11";
+const APP_VERSION = "v4.8.12";
 const DEFAULT_CLOUD_SYNC_URL = "https://script.google.com/macros/s/AKfycbwl8YbNAndlO-nYaosGZ-kvWZNAKYkr7XcQHwqj2LkpJkkSbWUuxtaahi9j9p4ycIS7sA/exec";
 
 // ==================== 0. 國字直式注音引擎 ====================
@@ -3147,7 +2893,7 @@ function generateRichMathWordProblem(grade) {
 }
 
 
-// ==================== v4.8.11 小一上國語《語文百寶箱四》13字專屬題庫（注音／部首／外筆畫／總筆畫／看注音選國字） ====================
+// ==================== v4.8.12 小一上國語《語文百寶箱四》13字專屬題庫（注音／部首／外筆畫／總筆畫／看注音選國字） ====================
 const ZH_G1_BOX4_CHARS = [
  { char:"請", zy:"ㄑㄧㄥˇ", rad:"言部", ext:8, tot:15, word:"請問", emoji:"🙋",
  zyOpts:["ㄑㄧㄥˇ","ㄑㄧㄥˊ","ㄑㄧㄥˋ","ㄑㄧㄣˇ"],
@@ -3217,7 +2963,7 @@ const ZH_G1_BOX4_CHARS = [
 ];
 
 
-// ==================== v4.8.11 國小一年級上學期詩詞選（五言絕句全 24 首：逐句朗讀＋白話賞析＋詩句接龍測驗） ====================
+// ==================== v4.8.12 國小一年級上學期詩詞選（五言絕句全 24 首：逐句朗讀＋白話賞析＋詩句接龍測驗） ====================
 const G1_SEM1_POEMS = [
  { no: 1, page: 1, title: "答人", dynasty: "唐", author: "太上隱者",
  lines: ["偶來松樹下，", "高枕石頭眠。", "山中無曆日，", "寒盡不知年。"],
@@ -3429,7 +3175,7 @@ function completePoemRecitation() {
 }
 
 
-// ==================== v4.8.11 Hang Out 1 學校單字庫（1a～5b 全100筆）＋單字卡＆多題型出題引擎 ====================
+// ==================== v4.8.12 Hang Out 1 學校單字庫（1a～5b 全100筆）＋單字卡＆多題型出題引擎 ====================
 const HANGOUT1_WORDS = [
  { u:"1a", en:"backpack", zh:"後背包", emoji:"🎒" },
  { u:"1a", en:"stapler", zh:"釘書機", emoji:"📎" },
@@ -3980,7 +3726,7 @@ function makeClockSvg(hour, isHalf) {
 }
 
 
-// ==================== v4.8.11 小一上數學作業簿全 9 單元專屬題庫引擎 ====================
+// ==================== v4.8.12 小一上數學作業簿全 9 單元專屬題庫引擎 ====================
 function generateG1Sem1TextbookMath() {
  const unit = pickNoRepeat('g1_sem1_math_units', [
  'u1_count10', 'u2_length', 'u3_split_merge', 'u4_order_qty',
@@ -4371,7 +4117,7 @@ function generateG1Sem1TextbookMath() {
 }
 
 
-// ==================== v4.8.11 國小一年級 20 以內直式／橫式加減法專攻引擎 ====================
+// ==================== v4.8.12 國小一年級 20 以內直式／橫式加減法專攻引擎 ====================
 let selectedAdd20Style = 'mixed';
 let selectedAdd20Num = 'ALL';
 
@@ -5246,7 +4992,7 @@ function goHome() {
 function playAgain() { startSubject(currentSession.subject); }
 
 
-// ==================== v4.8.11 小一數學段考高頻考點題庫 ====================
+// ==================== v4.8.12 小一數學段考高頻考點題庫 ====================
 const G1_KANG_MATH_BANK = [
  {
  source: "【小一數學段考｜夠不夠與差幾份】",
@@ -6359,7 +6105,7 @@ function dismissWelcomeModal() {
 }
 
 
-// ==================== v3.8.2 每日首次打開歡迎與鼓勵語音（一二年級友善） ====================
+// ==================== v4.8.12 每日歡迎小勇士卡片與一鍵關閉 ====================
 const DAILY_WELCOME_LINES_LOW = [
  "早安／你好呀！今天新的一天開始了，我們一起慢慢闖關、開心學國文、英文和數學吧！",
  "歡迎回來！今天只要一步一步來，答對答錯都沒關係，我們一起加油喔！",
@@ -6381,66 +6127,68 @@ function getDailyWelcomeLine(grade) {
 }
 
 function replayDailyWelcomeVoice() {
- SFX.click();
- const line = lastDailyWelcomeVoice || getDailyWelcomeLine(getProfile().grade);
- speakText(line, 'zh-TW', 0.95);
+ try { if (typeof SFX !== 'undefined' && SFX.click) SFX.click(); } catch (e) {}
+ const g = (typeof getProfile === 'function' && getProfile()) ? getProfile().grade : 'low';
+ const line = lastDailyWelcomeVoice || getDailyWelcomeLine(g);
+ try { speakText(line, 'zh-TW', 0.95); } catch (e) {}
 }
 
 function applyLightFestivalByDate() {
-  const garland = document.getElementById('festival-garland');
-  const m = new Date().getMonth() + 1;
-  document.body.classList.remove('festival-active', 'fest-xmas', 'fest-cny', 'fest-children');
-  if (m === 12) {
-    document.body.classList.add('festival-active', 'fest-xmas');
-    if (garland) {
-      garland.innerHTML = ['🎄','❄️','⭐','🎁','🔔','🎄','❄️'].map(ic => `<span style="font-size:1.05rem;">${ic}</span>`).join('');
-    }
-  } else if (m === 1 || m === 2) {
-    document.body.classList.add('festival-active', 'fest-cny');
-    if (garland) {
-      garland.innerHTML = ['🏮','🧧','✨','🌸','🪙','🏮','🧧'].map(ic => `<span style="font-size:1.05rem;">${ic}</span>`).join('');
-    }
-  } else if (m === 4) {
-    document.body.classList.add('festival-active', 'fest-children');
-    if (garland) {
-      garland.innerHTML = ['🎈','🪁','🌈','⭐','🫧','🎈','🪁'].map(ic => `<span style="font-size:1.05rem;">${ic}</span>`).join('');
-    }
+ const garland = document.getElementById('festival-garland');
+ const m = new Date().getMonth() + 1;
+ document.body.classList.remove('festival-active', 'fest-xmas', 'fest-cny', 'fest-children');
+ if (m === 12) {
+  document.body.classList.add('festival-active', 'fest-xmas');
+  if (garland) {
+   garland.innerHTML = ['🎄','❄️','⭐','🎁','🔔','🎄','❄️'].map(ic => `<span style="font-size:1.05rem;">${ic}</span>`).join('');
   }
+ } else if (m === 1 || m === 2) {
+  document.body.classList.add('festival-active', 'fest-cny');
+  if (garland) {
+   garland.innerHTML = ['🏮','🧧','✨','🌸','🪙','🏮','🧧'].map(ic => `<span style="font-size:1.05rem;">${ic}</span>`).join('');
+  }
+ } else if (m === 4) {
+  document.body.classList.add('festival-active', 'fest-children');
+  if (garland) {
+   garland.innerHTML = ['🎈','🪁','🌈','⭐','🫧','🎈','🪁'].map(ic => `<span style="font-size:1.05rem;">${ic}</span>`).join('');
+  }
+ }
 }
 
 function dismissDailyGreetCard() {
-  if (typeof SFX !== 'undefined' && SFX.click) {
-    try { SFX.click(); } catch (e) {}
-  }
-  if ('speechSynthesis' in window) {
-    try { window.speechSynthesis.cancel(); } catch (e) {}
-  }
-  const card = document.getElementById('daily-greet-card');
-  if (card) card.style.display = 'none';
+ try { if (typeof SFX !== 'undefined' && SFX.click) SFX.click(); } catch (e) {}
+ if ('speechSynthesis' in window) {
+  try { window.speechSynthesis.cancel(); } catch (e) {}
+ }
+ const card = document.getElementById('daily-greet-card');
+ if (card) card.style.display = 'none';
 }
 
 function checkDailyFirstOpenGreeting() {
-  const p = getProfile();
-  const card = document.getElementById('daily-greet-card');
-  const titleEl = document.getElementById('daily-greet-title');
-  const subEl = document.getElementById('daily-greet-sub');
-  if (!card || !titleEl || !subEl) return;
+ const p = (typeof getProfile === 'function' && getProfile()) ? getProfile() : { grade: 'low' };
+ const card = document.getElementById('daily-greet-card');
+ const titleEl = document.getElementById('daily-greet-title');
+ const subEl = document.getElementById('daily-greet-sub');
+ if (!card || !titleEl || !subEl) return;
 
-  const line = getDailyWelcomeLine(p.grade);
-  lastDailyWelcomeVoice = line;
+ const line = getDailyWelcomeLine(p.grade || 'low');
+ lastDailyWelcomeVoice = line;
 
+ titleEl.textContent = '🌟 今日歡迎小勇士';
+ subEl.textContent = line;
+ try {
   titleEl.innerHTML = `🌟 ${renderVerticalZhuyin('今日歡迎小勇士')}`;
   subEl.innerHTML = renderVerticalZhuyin(line);
-  card.style.display = 'flex';
-  if (document.getElementById('buddy-msg')) {
-    document.getElementById('buddy-msg').textContent = '今天也要開心學喔！';
-  }
+ } catch (e) {}
+ card.style.display = 'flex';
+ const buddyMsg = document.getElementById('buddy-msg');
+ if (buddyMsg) buddyMsg.textContent = '今天也要開心學喔！';
 }
 
 
 
 
-// ==================== v4.8.11 課本大綱自動上傳（照片／文字）＋雲端題庫自動載入 ====================
+// ==================== v4.8.12 課本大綱自動上傳（照片／文字）＋雲端題庫自動載入 ====================
 let cloudDynamicBank = [];
 let pendingSyllabusImageBase64 = "";
 let pendingSyllabusImageMime = "";
@@ -6594,21 +6342,20 @@ function fetchCloudQuestionBank(showAlert = false) {
 
 
 
- festivalAnimId = requestAnimationFrame(step);
-}
+ 
 
 // Boot
 try {
-  loadState();
-  const cachedBank = localStorage.getItem('kids_learning_cloud_bank_cache');
-  if (cachedBank) cloudDynamicBank = JSON.parse(cachedBank) || [];
+ loadState();
+ const cachedBank = localStorage.getItem('kids_learning_cloud_bank_cache');
+ if (cachedBank) cloudDynamicBank = JSON.parse(cachedBank) || [];
 } catch (e) {}
 if (appState && appState.cloudSyncUrl) {
-  try { fetchCloudQuestionBank(false); } catch (e) {}
-  setTimeout(() => {
-    const el = document.getElementById("google-sync-url");
-    if (el) el.value = appState.cloudSyncUrl;
-  }, 300);
+ try { fetchCloudQuestionBank(false); } catch (e) {}
+ setTimeout(() => {
+ const el = document.getElementById("google-sync-url");
+ if (el) el.value = appState.cloudSyncUrl;
+ }, 300);
 }
 try { updateHeaderUI(); } catch (e) {}
 try { checkFirstLaunchReminder(); } catch (e) {}
