@@ -2,13 +2,13 @@
 <html lang="zh-TW">
 <head>
 <meta charset="UTF-8">
-<!-- 學習小幫手主程式版本：v4.6.0 視覺圖解升級（高度階梯圖＋真實顏色氣球＋單排動物不折行＋手機防遮擋版面） -->
-<meta name="app-version" content="v4.6.0">
+<!-- 學習小幫手主程式版本：v4.6.2 全面除錯與防誤導版（修正多選題雙正解＋位值積木視覺化＋方向箭頭修正＋防當機） -->
+<meta name="app-version" content="v4.6.2">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>國小全科學習大冒險 v4.6.0 視覺圖解升級（高度階梯圖＋真實顏色氣球＋單排動物不折行＋手機防遮擋版面）</title>
+<title>國小全科學習大冒險 v4.6.2 全面除錯與防誤導版（修正多選題雙正解＋位值積木視覺化＋方向箭頭修正＋防當機）</title>
 <style>
   :root {
     --primary: #FF6B6B;
@@ -957,7 +957,7 @@
   }
 
 
-  /* ==================== v4.6.0 詩詞朗讀館樣式 ==================== */
+  /* ==================== v4.6.2 詩詞朗讀館樣式 ==================== */
   .subject-card.poetry {
     border-color: #FBD38D;
     background: linear-gradient(180deg, #FFFBEB 0%, #FFFFFF 100%);
@@ -1028,7 +1028,7 @@
   }
 
 
-  /* ==================== v4.6.0 Hang Out 1 單字卡與單元題型樣式 ==================== */
+  /* ==================== v4.6.2 Hang Out 1 單字卡與單元題型樣式 ==================== */
   .ho1-unit-bar {
     display: flex;
     flex-wrap: wrap;
@@ -1074,7 +1074,7 @@
   .ho1-word-u { font-size: 0.72rem; color: #718096; font-weight: 700; }
 
 
-  /* ==================== v4.6.0 手機直覺版面與防遮擋優化 ==================== */
+  /* ==================== v4.6.2 手機直覺版面與防遮擋優化 ==================== */
   body.playing-mode .buddy-widget {
     display: none !important;
   }
@@ -1137,7 +1137,7 @@
   </div>
 
   <div style="display:flex;gap:6px;align-items:center;">
-    <span class="version-tag" id="app-version-badge">v4.6.0</span>
+    <span class="version-tag" id="app-version-badge">v4.6.2</span>
     <button class="icon-btn active" id="btn-sound" onclick="toggleSound()">🔊 聲音開</button>
     <button class="icon-btn active" id="btn-bopomofo" onclick="toggleBopomofo()">ㄅㄆㄇ</button>
     <button class="icon-btn" id="btn-timer-mode" onclick="toggleTimerMode()">🌿 無壓力計時</button>
@@ -1581,7 +1581,7 @@
 </div>
 
 <script>
-const APP_VERSION = "v4.6.0";
+const APP_VERSION = "v4.6.2";
 const DEFAULT_CLOUD_SYNC_URL = "https://script.google.com/macros/s/AKfycbwl8YbNAndlO-nYaosGZ-kvWZNAKYkr7XcQHwqj2LkpJkkSbWUuxtaahi9j9p4ycIS7sA/exec";
 
 // ==================== 0. 國字直式注音引擎 ====================
@@ -1676,6 +1676,7 @@ const ZY_DICT = {
   "概":"ㄍㄞˋ","標":"ㄅㄧㄠ","樣":"ㄧㄤˋ","添":"ㄊㄧㄢ","照":"ㄓㄠˋ","管":"ㄍㄨㄢˇ","艸":"ㄘㄠˇ","被":"ㄅㄟˋ","規":"ㄍㄨㄟ","觀":"ㄍㄨㄢ",
   "話":"ㄏㄨㄚˋ","靜":"ㄐㄧㄥˋ","頭":"ㄊㄡˊ","館":"ㄍㄨㄢˇ","鬧":"ㄋㄠˋ",
   "伯":"ㄅㄛˊ", "佔":"ㄓㄢˋ", "併":"ㄅㄧㄥˋ", "倉":"ㄘㄤ", "側":"ㄘㄜˋ", "優":"ㄧㄡ", "凰":"ㄏㄨㄤˊ", "博":"ㄅㄛˊ", "史":"ㄕˇ", "墊":"ㄉㄧㄢˋ", "寵":"ㄔㄨㄥˇ", "彎":"ㄨㄢ", "抱":"ㄅㄠˋ", "拉":"ㄌㄚ", "擁":"ㄩㄥˇ", "柔":"ㄖㄡˊ", "柱":"ㄓㄨˋ", "浪":"ㄌㄤˋ", "滾":"ㄍㄨㄣˇ", "烈":"ㄌㄧㄝˋ", "熟":"ㄕㄡˊ", "猜":"ㄘㄞ", "礎":"ㄔㄨˇ", "籃":"ㄌㄢˊ", "粉":"ㄈㄣˇ", "緞":"ㄉㄨㄢˋ", "繩":"ㄕㄥˊ", "罐":"ㄍㄨㄢˋ", "膏":"ㄍㄠ", "膠":"ㄐㄧㄠ", "萌":"ㄇㄥˊ",
+  "終":"ㄓㄨㄥ", "輔":"ㄈㄨˇ",
   "丨":"ㄍㄨㄣˇ", "克":"ㄎㄜˋ", "叔":"ㄕㄨˊ", "啦":"˙ㄌㄚ", "圾":"ㄐㄧ", "垃":"ㄌㄚ", "娃":"ㄨㄚˊ", "嬤":"ㄇㄚ", "孩":"ㄏㄞˊ", "屜":"ㄊㄧˋ", "幅":"ㄈㄨˊ", "捺":"ㄋㄚˋ", "攀":"ㄆㄢ", "桶":"ㄊㄨㄥˇ", "楚":"ㄔㄨˇ", "沿":"ㄧㄢˊ", "灰":"ㄏㄨㄟ", "爺":"ㄧㄝˊ", "翅":"ㄔˋ", "翻":"ㄈㄢ", "膀":"ㄅㄤˇ", "舅":"ㄐㄧㄡˋ", "芹":"ㄑㄧㄣˊ", "蠟":"ㄌㄚˋ", "釘":"ㄉㄧㄥ", "靴":"ㄒㄩㄝ", "預":"ㄩˋ", "騎":"ㄑㄧˊ", "麥":"ㄇㄞˋ",
   "丈":"ㄓㄤˋ", "些":"ㄒㄧㄝ", "仙":"ㄒㄧㄢ", "似":"ㄙˋ", "佩":"ㄆㄟˋ", "偷":"ㄊㄡ", "傍":"ㄅㄤˋ", "初":"ㄔㄨ", "劉":"ㄌㄧㄡˊ", "匹":"ㄆㄧˇ", "印":"ㄧㄣˋ", "危":"ㄨㄟˊ", "厭":"ㄧㄢˋ", "君":"ㄐㄩㄣ", "吳":"ㄨˊ", "唐":"ㄊㄤˊ", "啼":"ㄊㄧˊ", "嘯":"ㄒㄧㄠˋ", "嚐":"ㄔㄤˊ", "失":"ㄕ", "娘":"ㄋㄧㄤˊ", "婆":"ㄆㄛˊ", "嫁":"ㄐㄧㄚˋ", "孤":"ㄍㄨ", "孫":"ㄙㄨㄣ", "宗":"ㄗㄨㄥ", "宿":"ㄙㄨˋ", "寂":"ㄐㄧˋ", "寺":"ㄙˋ", "尋":"ㄒㄩㄣˊ", "居":"ㄐㄩ", "嶺":"ㄌㄧㄥˇ", "巡":"ㄒㄩㄣˊ", "幽":"ㄧㄡ", "彷":"ㄈㄤˇ", "彼":"ㄅㄧˇ", "彿":"ㄈㄛˊ", "徑":"ㄐㄧㄥˋ", "復":"ㄈㄨˋ", "微":"ㄨㄟˊ", "德":"ㄉㄜˊ", "忙":"ㄇㄤˊ", "怕":"ㄆㄚˋ", "怯":"ㄑㄧㄝˋ", "恨":"ㄏㄣˋ", "悉":"ㄒㄧ", "悠":"ㄧㄡ", "悶":"ㄇㄣ", "惱":"ㄋㄠˇ", "愁":"ㄔㄡˊ", "憫":"ㄇㄧㄣˇ", "憾":"ㄏㄢˋ", "懷":"ㄏㄨㄞˊ", "扉":"ㄈㄟ", "抬":"ㄊㄞˊ", "挺":"ㄊㄧㄥˇ", "掛":"ㄍㄨㄚˋ", "掩":"ㄧㄢˇ", "擷":"ㄒㄧㄝˊ", "敬":"ㄐㄧㄥˋ", "斗":"ㄉㄡˇ", "昏":"ㄏㄨㄣ", "易":"ㄧˋ", "映":"ㄧㄥˋ", "暮":"ㄇㄨˋ", "曉":"ㄒㄧㄠˇ", "曠":"ㄎㄨㄤˋ", "李":"ㄌㄧˇ", "杜":"ㄉㄨˋ", "東":"ㄉㄨㄥ", "枕":"ㄓㄣˇ", "染":"ㄖㄢˇ", "柳":"ㄌㄧㄡˇ", "柴":"ㄔㄞˊ", "歸":"ㄍㄨㄟ", "汗":"ㄏㄢˋ", "沖":"ㄔㄨㄥ", "泊":"ㄅㄛˊ", "泥":"ㄋㄧˊ", "洮":"ㄊㄠˊ", "洲":"ㄓㄡ", "浦":"ㄆㄨˇ", "浩":"ㄏㄠˋ", "消":"ㄒㄧㄠ", "涼":"ㄌㄧㄤˊ", "渚":"ㄓㄨˇ", "渡":"ㄉㄨˋ", "湧":"ㄩㄥˇ", "滅":"ㄇㄧㄝˋ", "漁":"ㄩˊ", "演":"ㄧㄢˇ", "濛":"ㄇㄥˊ", "煙":"ㄧㄢ", "煩":"ㄈㄢˊ", "爐":"ㄌㄨˊ", "牧":"ㄇㄨˋ", "琴":"ㄑㄧㄣˊ", "甫":"ㄈㄨˇ", "疆":"ㄐㄧㄤ", "疑":"ㄧˊ", "皆":"ㄐㄧㄝ", "盡":"ㄐㄧㄣˋ", "盯":"ㄉㄧㄥ", "眾":"ㄓㄨㄥˋ", "禁":"ㄐㄧㄣˋ", "秋":"ㄑㄧㄡ", "移":"ㄧˊ", "穩":"ㄨㄣˇ", "窺":"ㄎㄨㄟ", "童":"ㄊㄨㄥˊ", "笠":"ㄌㄧˋ", "篁":"ㄏㄨㄤˊ", "米":"ㄇㄧˇ", "粒":"ㄌㄧˋ", "紳":"ㄕㄣ", "絕":"ㄐㄩㄝˊ", "維":"ㄨㄟˊ", "綺":"ㄑㄧˇ", "緣":"ㄩㄢˊ", "罷":"ㄅㄚˋ", "群":"ㄑㄩㄣˊ", "羹":"ㄍㄥ", "翁":"ㄨㄥ", "翰":"ㄏㄢˋ", "脆":"ㄘㄨㄟˋ", "膩":"ㄋㄧˋ", "膽":"ㄉㄢˇ", "臨":"ㄌㄧㄣˊ", "舒":"ㄕㄨ", "舟":"ㄓㄡ", "艘":"ㄙㄠ", "芽":"ㄧㄚˊ", "苔":"ㄊㄞˊ", "萬":"ㄨㄢˋ", "葛":"ㄍㄜˇ", "蓋":"ㄍㄞˋ", "蓑":"ㄙㄨㄛ", "蜀":"ㄕㄨˇ", "螘":"ㄧˇ", "詠":"ㄩㄥˇ", "諳":"ㄢ", "諸":"ㄓㄨ", "豆":"ㄉㄡˋ", "賈":"ㄐㄧㄚˇ", "蹤":"ㄗㄨㄥ", "軍":"ㄐㄩㄣ", "辰":"ㄔㄣˊ", "迷":"ㄇㄧˊ", "遣":"ㄑㄧㄢˇ", "遺":"ㄧˊ", "邱":"ㄑㄧㄡ", "鄉":"ㄒㄧㄤ", "鄙":"ㄅㄧˇ", "酒":"ㄐㄧㄡˇ", "醅":"ㄆㄟ", "醇":"ㄔㄨㄣˊ", "釀":"ㄋㄧㄤˋ", "采":"ㄘㄞˇ", "釣":"ㄉㄧㄠˋ", "鋤":"ㄔㄨˊ", "鍋":"ㄍㄨㄛ", "閒":"ㄒㄧㄢˊ", "院":"ㄩㄢˋ", "陣":"ㄓㄣˋ", "隱":"ㄧㄣˇ", "雕":"ㄉㄧㄠ", "雜":"ㄗㄚˊ", "霜":"ㄕㄨㄤ", "霧":"ㄨˋ", "韋":"ㄨㄟˊ", "頓":"ㄉㄨㄣˋ", "願":"ㄩㄢˋ", "飄":"ㄆㄧㄠ", "飧":"ㄙㄨㄣ", "飲":"ㄧㄣˇ", "駕":"ㄐㄧㄚˋ", "驅":"ㄑㄩ", "驚":"ㄐㄧㄥ", "魏":"ㄨㄟˋ", "鮮":"ㄒㄧㄢ",
   "丟":"ㄉㄧㄡ", "丶":"ㄉㄧㄢˇ", "丿":"ㄆㄧㄝˇ", "乙":"ㄧˇ", "亅":"ㄐㄩㄝˊ", "亠":"ㄊㄡˊ", "京":"ㄐㄧㄥ", "亭":"ㄊㄧㄥˊ", "冂":"ㄐㄩㄥ", "厶":"ㄙ", "土":"ㄊㄨˇ", "夕":"ㄒㄧˋ", "察":"ㄔㄚˊ", "寶":"ㄅㄠˇ", "撇":"ㄆㄧㄝˇ", "框":"ㄎㄨㄤ", "橫":"ㄏㄥˊ", "沙":"ㄕㄚ", "犬":"ㄑㄩㄢˇ", "聞":"ㄨㄣˊ", "鉤":"ㄍㄡ", "葵":"ㄎㄨㄟˊ", "術":"ㄕㄨˋ", "衝":"ㄔㄨㄥ", "銀":"ㄧㄣˊ", "錶":"ㄅㄧㄠˇ", "雅":"ㄧㄚˇ", "雷":"ㄌㄟˊ", "骰":"ㄕㄞˇ", "鳳":"ㄈㄥˋ",
@@ -2045,10 +2046,10 @@ const ZH_SCHOOL_EXT_LOW = [
 ];
 
 const ZH_PHRASE_MATCH_LOW = [
-  { q:"【國小段考練習】「開開心心」是 AABB 疊字，下面哪一個也是？", ans:"快快樂樂", opts:["快快樂樂","紅通通","亮晶晶","高高興興"], v:"😄" },
+  { q:"【國小段考練習】「開開心心」是 AABB 疊字，下面哪一個也是？", ans:"快快樂樂", opts:["快快樂樂","紅通通","亮晶晶","笑哈哈"], v:"😄" },
   { q:"【國小段考練習】「乾乾淨淨」是 AABB 疊字，下面哪一個也是？", ans:"平平安安", opts:["平平安安","靜悄悄","胖嘟嘟","暖呼呼"], v:"✨" },
   { q:"【國小段考練習】「走來走去」是 ABAC 句型，下面哪一個也是？", ans:"飛來飛去", opts:["飛來飛去","大大小小","亮晶晶","白花花"], v:"🕊️" },
-  { q:"【國小段考練習】「又甜又香」是又Ａ又Ｂ句型，下面哪一個也是？", ans:"又大又圓", opts:["又大又圓","又唱又跳","紅通通","快快樂樂"], v:"🍉" },
+  { q:"【國小段考練習】「又甜又香」是又Ａ又Ｂ句型，下面哪一個也是？", ans:"又大又圓", opts:["又大又圓","亮晶晶","紅通通","快快樂樂"], v:"🍉" },
   { q:"【國小段考練習】「一隻小狗」改成「兩隻小狗」時，量詞用哪個？", ans:"隻", opts:["隻","把","本","顆"], v:"🐶" },
   { q:"【國小段考練習】「三把雨傘」中的「把」是什麼意思？", ans:"拿取或有柄器具的量詞", opts:["拿取或有柄器具的量詞","動物的量詞","書本的量詞","花朵的量詞"], v:"☂️" }
 ];
@@ -2100,7 +2101,7 @@ const ZH_DEEP_HIGH = [
 ];
 
 const EN_DEEP_LOW = [
-  { q:"【深度素養題】It's raining outside. What should you take?", ans:"An umbrella.", opts:["An umbrella.","A sunglasses.","A swimsuit.","An ice cream."], v:"🌧️", tip:"外面下雨（raining outside），出門最適合帶雨傘（An umbrella）。" },
+  { q:"【深度素養題】It's raining outside. What should you take?", ans:"An umbrella.", opts:["An umbrella.","Sunglasses.","A swimsuit.","An ice cream."], v:"🌧️", tip:"外面下雨（raining outside），出門最適合帶雨傘（An umbrella）。" },
   { q:"【國小段考練習】A: What is this? B: ____ an eraser.", ans:"It's", opts:["It's","I'm","They're","We're"], v:"🧽", tip:"問單數物品是什麼（What is this?），回答用 It's...。" },
   { q:"【深度素養題】You see your teacher in the morning. You say:", ans:"Good morning, Teacher.", opts:["Good morning, Teacher.","Good night, Mom.","Thank you very much.","I'm seven."], v:"🌅", tip:"早上遇到老師打招呼，說 Good morning。" }
 ];
@@ -2236,7 +2237,7 @@ const EN_MID_GRAMMAR_BANK = [
 
 const EN_HIGH_GRAMMAR_BANK = [
   { q:"【國小段考練習】My brother ____ basketball with his friends yesterday afternoon.", ans:"played", opts:["played","plays","is playing","will play"], v:"🏀", tip:"yesterday afternoon 是過去時間，動詞用過去式 played。" },
-  { q:"【國小段考練習】Look! The children ____ happily in the playground.", ans:"are running", opts:["are running","run","ran","runs"], v:"🏃", tip:"句首有 Look! 提示動作正在進行，主詞 children 为複數，用 are running。" },
+  { q:"【國小段考練習】Look! The children ____ happily in the playground.", ans:"are running", opts:["are running","run","ran","runs"], v:"🏃", tip:"句首有 Look! 提示動作正在進行，主詞 children 為複數，用 are running。" },
   { q:"【國小段考練習】Mount Jade (玉山) is the ____ mountain in Taiwan.", ans:"highest", opts:["highest","higher","high","more high"], v:"⛰️", tip:"在台灣範圍內比較（in Taiwan）且前面有 the，用最高級 highest。" },
   { q:"【國小段考練習】How ____ milk do we need for the cake?", ans:"much", opts:["much","many","old","often"], v:"🥛", tip:"milk（牛奶）是不可數名詞，詢問數量多少用 How much。" },
   { q:"【國小段考練習】How ____ apples are there in the basket?", ans:"many", opts:["many","much","long","tall"], v:"🍎", tip:"apples 是可數名詞複數，詢問數量用 How many。" },
@@ -2244,10 +2245,6 @@ const EN_HIGH_GRAMMAR_BANK = [
 ];
 
 function generateMidHighMathRich(grade) {
-  if (grade === 'mid' || grade === 'high') {
-    const richMath = generateMidHighMathRich(grade);
-    if (richMath) return richMath;
-  }
   if (grade === 'mid') {
     const mode = pickNoRepeat('math_mid_modes', ['mul','div','perim','area','time_add','money_change','decimal_add','two_step'], m => m);
     if (mode === 'area') {
@@ -2741,7 +2738,7 @@ function generateRichMathWordProblem(grade) {
 }
 
 
-// ==================== v4.6.0 小一上國語《語文百寶箱四》13字專屬題庫（注音／部首／外筆畫／總筆畫／看注音選國字） ====================
+// ==================== v4.6.2 小一上國語《語文百寶箱四》13字專屬題庫（注音／部首／外筆畫／總筆畫／看注音選國字） ====================
 const ZH_G1_BOX4_CHARS = [
   { char:"請", zy:"ㄑㄧㄥˇ", rad:"言部", ext:8, tot:15, word:"請問", emoji:"🙋",
     zyOpts:["ㄑㄧㄥˇ","ㄑㄧㄥˊ","ㄑㄧㄥˋ","ㄑㄧㄣˇ"],
@@ -2811,7 +2808,7 @@ const ZH_G1_BOX4_CHARS = [
 ];
 
 
-// ==================== v4.6.0 國小一年級上學期詩詞選（五言絕句全 24 首：逐句朗讀＋白話賞析＋詩句接龍測驗） ====================
+// ==================== v4.6.2 國小一年級上學期詩詞選（五言絕句全 24 首：逐句朗讀＋白話賞析＋詩句接龍測驗） ====================
 const G1_SEM1_POEMS = [
   { no: 1, page: 1, title: "答人", dynasty: "唐", author: "太上隱者",
     lines: ["偶來松樹下，", "高枕石頭眠。", "山中無曆日，", "寒盡不知年。"],
@@ -3023,7 +3020,7 @@ function completePoemRecitation() {
 }
 
 
-// ==================== v4.6.0 Hang Out 1 學校單字庫（1a～5b 全100筆）＋單字卡＆多題型出題引擎 ====================
+// ==================== v4.6.2 Hang Out 1 學校單字庫（1a～5b 全100筆）＋單字卡＆多題型出題引擎 ====================
 const HANGOUT1_WORDS = [
   { u:"1a", en:"backpack", zh:"後背包", emoji:"🎒" },
   { u:"1a", en:"stapler", zh:"釘書機", emoji:"📎" },
@@ -3574,7 +3571,7 @@ function makeClockSvg(hour, isHalf) {
 }
 
 
-// ==================== v4.6.0 小一上數學作業簿全 9 單元專屬題庫引擎 ====================
+// ==================== v4.6.2 小一上數學作業簿全 9 單元專屬題庫引擎 ====================
 function generateG1Sem1TextbookMath() {
   const unit = pickNoRepeat('g1_sem1_math_units', [
     'u1_count10', 'u2_length', 'u3_split_merge', 'u4_order_qty',
@@ -3642,11 +3639,18 @@ function generateG1Sem1TextbookMath() {
         prompt: askLongest ? "三枝鉛筆左邊都對齊了，哪一枝「最長」？" : "三枝鉛筆左邊都對齊了，哪一枝「最短」？",
         speak: askLongest ? "三枝鉛筆左邊都對齊了，哪一枝最長？" : "三枝鉛筆左邊都對齊了，哪一枝最短？",
         tip: "三枝鉛筆左邊起點有對齊，藍色最長、綠色最短。",
-        visualHTML: `<div style="text-align:left;width:100%;font-weight:800;line-height:1.9;">
-          <div>🔴 紅色鉛筆：<span style="display:inline-block;height:14px;width:${lenA * 22}px;background:#FC8181;border-radius:6px;"></span></div>
-          <div>🔵 藍色鉛筆：<span style="display:inline-block;height:14px;width:${lenB * 22}px;background:#63B3ED;border-radius:6px;"></span></div>
-          <div>🟢 綠色鉛筆：<span style="display:inline-block;height:14px;width:${lenC * 22}px;background:#68D391;border-radius:6px;"></span></div>
-        </div>`,
+        visualHTML: `
+          <svg width="286" height="122" viewBox="0 0 286 122" style="max-width:100%;height:auto;">
+            <line x1="74" y1="18" x2="74" y2="112" stroke="#E53E3E" stroke-width="2" stroke-dasharray="4,3"/>
+            <text x="74" y="12" text-anchor="middle" font-size="11" font-weight="bold" fill="#C53030">起點對齊</text>
+            <text x="38" y="38" text-anchor="middle" font-size="13" font-weight="bold" fill="#C53030">🔴 紅筆</text>
+            <rect x="74" y="25" width="${lenA * 18}" height="18" rx="6" fill="#FC8181" stroke="#C53030" stroke-width="2"/>
+            <text x="38" y="69" text-anchor="middle" font-size="13" font-weight="bold" fill="#2B6CB0">🔵 藍筆</text>
+            <rect x="74" y="56" width="${lenB * 18}" height="18" rx="6" fill="#63B3ED" stroke="#2B6CB0" stroke-width="2"/>
+            <text x="38" y="100" text-anchor="middle" font-size="13" font-weight="bold" fill="#2F855A">🟢 綠筆</text>
+            <rect x="74" y="87" width="${lenC * 18}" height="18" rx="6" fill="#68D391" stroke="#2F855A" stroke-width="2"/>
+          </svg>
+        `,
         options: shuffle(["紅色鉛筆", "藍色鉛筆", "綠色鉛筆"]), ans
       };
     }
@@ -3674,7 +3678,26 @@ function generateG1Sem1TextbookMath() {
         prompt: "兩條繩子的頭和尾都對齊，一條拉得直直的，另一條彎彎曲曲的，哪一條拉直後比較長？",
         speak: "兩條繩子的頭和尾都對齊，一條直直的，另一條彎彎曲曲的，哪一條比較長？",
         tip: "頭尾對齊時，彎彎曲曲的路線走比較遠，所以拉直後比較長！",
-        visualHTML: `<div style="font-size:1.8rem;">直繩：━━━━━━━━<br>彎繩：〰️〰️〰️〰️</div>`,
+        visualHTML: `
+          <svg width="286" height="134" viewBox="0 0 286 134" style="max-width:100%;height:auto;">
+            <!-- 頭尾對齊輔助虛線 -->
+            <line x1="76" y1="22" x2="76" y2="116" stroke="#E53E3E" stroke-width="2" stroke-dasharray="5,4"/>
+            <line x1="256" y1="22" x2="256" y2="116" stroke="#E53E3E" stroke-width="2" stroke-dasharray="5,4"/>
+            <text x="76" y="14" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#C53030">頭對齊</text>
+            <text x="256" y="14" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#C53030">尾對齊</text>
+            <!-- 上方：直繩（完全從 x=76 到 x=256） -->
+            <text x="40" y="51" text-anchor="middle" font-size="14" font-weight="bold" fill="#2B6CB0">直繩</text>
+            <line x1="76" y1="46" x2="256" y2="46" stroke="#3182CE" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="76" cy="46" r="5" fill="#2B6CB0"/>
+            <circle cx="256" cy="46" r="5" fill="#2B6CB0"/>
+            <!-- 下方：彎繩（起點與終點精準落在 x=76 與 x=256，中間大波浪） -->
+            <text x="40" y="99" text-anchor="middle" font-size="14" font-weight="bold" fill="#C05621">彎繩</text>
+            <path d="M 76 94 Q 91 66 106 94 T 136 94 T 166 94 T 196 94 T 226 94 T 256 94"
+                  fill="none" stroke="#DD6B20" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="76" cy="94" r="5" fill="#C05621"/>
+            <circle cx="256" cy="94" r="5" fill="#C05621"/>
+          </svg>
+        `,
         options: shuffle(["彎彎曲曲的那一條", "直直的那一條", "兩條一樣長"]), ans: "彎彎曲曲的那一條"
       };
     }
@@ -3758,7 +3781,7 @@ function generateG1Sem1TextbookMath() {
         prompt: `從左邊數起，把前 ${nth} 隻動物圈起來，圈起來的一共有「幾隻」動物？`,
         speak: `從左邊數起，把前${nth}隻動物圈起來，圈起來的一共有幾隻動物？`,
         tip: `前 ${nth} 隻就是從第 1 隻數到第 ${nth} 隻，一共有 ${nth} 隻。`,
-        visualHTML: `<div style="width:100%;"><div style="font-size:0.82rem;font-weight:800;color:#2B6CB0;margin-bottom:6px;">⬅️ 從左邊開始數（第 1 隻 ➔ 第 ${row.length} 隻）</div><div style="display:flex;flex-wrap:nowrap;justify-content:space-between;align-items:center;gap:4px;width:100%;">${row.map((x, idx) => `<div style="flex:1;min-width:0;background:#FFF;border:2px solid #CBD5E0;border-radius:12px;padding:6px 2px;text-align:center;"><div style="font-size:0.72rem;font-weight:900;color:#718096;">${idx+1}</div><div style="font-size:1.7rem;line-height:1.2;">${x.e}</div></div>`).join('')}</div></div>`,
+        visualHTML: `<div style="width:100%;"><div style="font-size:0.82rem;font-weight:800;color:#2B6CB0;margin-bottom:6px;">👉 從左邊開始數（第 1 隻 ➔ 第 ${row.length} 隻）</div><div style="display:flex;flex-wrap:nowrap;justify-content:space-between;align-items:center;gap:4px;width:100%;">${row.map((x, idx) => `<div style="flex:1;min-width:0;background:#FFF;border:2px solid #CBD5E0;border-radius:12px;padding:6px 2px;text-align:center;"><div style="font-size:0.72rem;font-weight:900;color:#718096;">${idx+1}</div><div style="font-size:1.7rem;line-height:1.2;">${x.e}</div></div>`).join('')}</div></div>`,
         options: shuffle([`${nth} 隻`, `${nth + 1} 隻`, `${nth - 1} 隻`, "6 隻"]), ans: `${nth} 隻`
       };
     }
@@ -3770,7 +3793,7 @@ function generateG1Sem1TextbookMath() {
       prompt: `從左邊數起，排在「第 ${nth} 個」的是哪一隻動物？`,
       speak: `從左邊數起，排在第${nth}個的是哪一隻動物？`,
       tip: `從左邊開始數：第 1 個是 ${row[0].n}，數到第 ${nth} 個是 ${target.n}。`,
-      visualHTML: `<div style="width:100%;"><div style="font-size:0.82rem;font-weight:800;color:#2B6CB0;margin-bottom:6px;">⬅️ 從左邊開始數（第 1 隻 ➔ 第 ${row.length} 隻）</div><div style="display:flex;flex-wrap:nowrap;justify-content:space-between;align-items:center;gap:4px;width:100%;">${row.map((x, idx) => `<div style="flex:1;min-width:0;background:#FFF;border:2px solid #CBD5E0;border-radius:12px;padding:6px 2px;text-align:center;"><div style="font-size:0.72rem;font-weight:900;color:#718096;">${idx+1}</div><div style="font-size:1.7rem;line-height:1.2;">${x.e}</div></div>`).join('')}</div></div>`,
+      visualHTML: `<div style="width:100%;"><div style="font-size:0.82rem;font-weight:800;color:#2B6CB0;margin-bottom:6px;">👉 從左邊開始數（第 1 隻 ➔ 第 ${row.length} 隻）</div><div style="display:flex;flex-wrap:nowrap;justify-content:space-between;align-items:center;gap:4px;width:100%;">${row.map((x, idx) => `<div style="flex:1;min-width:0;background:#FFF;border:2px solid #CBD5E0;border-radius:12px;padding:6px 2px;text-align:center;"><div style="font-size:0.72rem;font-weight:900;color:#718096;">${idx+1}</div><div style="font-size:1.7rem;line-height:1.2;">${x.e}</div></div>`).join('')}</div></div>`,
       options: shuffle(row.slice(0, 4).some(x => x.n === target.n) ? row.slice(0, 4).map(x => `${x.e} ${x.n}`) : [target, ...row.slice(0, 3)].map(x => `${x.e} ${x.n}`)),
       ans: `${target.e} ${target.n}`
     };
@@ -3789,7 +3812,10 @@ function generateG1Sem1TextbookMath() {
         prompt: `${tens} 個十和 ${ones} 個一合起來是多少？`,
         speak: `${tens}個十和${ones}個一合起來是多少？`,
         tip: `${tens} 個十是 ${tens * 10}，再加上 ${ones} 個一，就是 ${ans}。`,
-        visualHTML: `<div style="font-size:1.5rem;font-weight:900;">🟧十位：${tens}　🟦個位：${ones}</div>`,
+        visualHTML: `<div style="display:flex;flex-direction:column;gap:8px;align-items:center;width:100%;font-size:0.95rem;font-weight:900;">
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;"><span style="color:#C05621;">十位（${tens}個十）：</span>${`<span style="display:inline-block;background:#ED8936;color:#FFF;border:2px solid #9C4221;border-radius:6px;padding:2px 10px;font-size:0.9rem;">10</span>`.repeat(tens)}</div>
+          <div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;justify-content:center;"><span style="color:#2B6CB0;">個位（${ones}個一）：</span>${`<span style="display:inline-block;background:#4299E1;color:#FFF;border:2px solid #2B6CB0;border-radius:5px;width:22px;height:22px;line-height:18px;text-align:center;font-size:0.8rem;">1</span>`.repeat(ones)}</div>
+        </div>`,
         options: opts, ans: String(ans)
       };
     }
@@ -4202,7 +4228,7 @@ function generateMathQuestion(grade, forcedMode = null) {
           type: 'mcq', subjectTag: 'math',
           prompt: `排在「${shuffled[targetIdx].n}」前面（左邊）的一共有幾隻動物？`,
           speak: `排在${shuffled[targetIdx].n}前面的一共有幾隻動物？`,
-          visualHTML: `<div style="font-size:2rem;letter-spacing:6px;">⬅️ 前面 | ${shuffled.map(x => x.e).join(' ')}</div>`,
+          visualHTML: `<div style="width:100%;"><div style="font-size:0.82rem;font-weight:800;color:#2B6CB0;margin-bottom:6px;">⬅️ 前面（左邊） ➔ 後面（右邊）</div><div style="display:flex;flex-wrap:nowrap;justify-content:space-between;align-items:center;gap:4px;width:100%;">${shuffled.map((x, idx) => `<div style="flex:1;min-width:0;background:#FFF;border:2px solid #CBD5E0;border-radius:12px;padding:6px 2px;text-align:center;"><div style="font-size:0.72rem;font-weight:900;color:#718096;">${idx+1}</div><div style="font-size:1.7rem;line-height:1.2;">${x.e}</div></div>`).join('')}</div></div>`,
           options: shuffle([String(targetIdx), String(targetIdx + 1), String(Math.max(0, targetIdx - 1)), String(6 - targetIdx)]),
           ans: String(targetIdx)
         };
@@ -4966,7 +4992,7 @@ function loadNextQuestion() {
     area.appendChild(grid);
   } else if (q.type === 'lineup') {
     vStage.style.display = 'flex';
-    vStage.innerHTML = `<div style="width:100%;font-size:0.9rem;color:#718096;font-weight:700;">⬅️ 左邊（前面） ━━━━━━━━━━ 右邊（後面） ➡️</div>`;
+    vStage.innerHTML = `<div style="width:100%;display:flex;justify-content:space-between;align-items:center;font-size:0.86rem;color:#2B6CB0;font-weight:800;padding:0 4px;"><span>⬅️ 左邊（前面）</span><span>右邊（後面） ➡️</span></div>`;
     q.lineup.forEach((animal, idx) => {
       const card = document.createElement('div');
       card.className = 'lineup-item';
@@ -5670,7 +5696,7 @@ function dismissWelcomeModal() {
 const DAILY_WELCOME_LINES_LOW = [
   "早安／你好呀！今天新的一天開始了，我們一起慢慢闖關、開心學國文、英文和數學吧！",
   "歡迎回來！今天只要一步一步來，答對答錯都沒關係，我們一起加油喔！",
-  "嗨！新的一天到囉！准备好和夥伴一起探險了嗎？你一定可以的！"
+  "嗨！新的一天到囉！準備好和夥伴一起探險了嗎？你一定可以的！"
 ];
 
 const DAILY_WELCOME_LINES_GENERAL = [
@@ -5728,7 +5754,7 @@ function checkDailyFirstOpenGreeting() {
 }
 
 
-// ==================== v4.6.0 課本大綱自動上傳（照片／文字）＋雲端題庫自動載入 ====================
+// ==================== v4.6.2 課本大綱自動上傳（照片／文字）＋雲端題庫自動載入 ====================
 let cloudDynamicBank = [];
 let pendingSyllabusImageBase64 = "";
 let pendingSyllabusImageMime = "";
