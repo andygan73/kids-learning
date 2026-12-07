@@ -2,13 +2,13 @@
 <html lang="zh-TW">
 <head>
 <meta charset="UTF-8">
-<!-- 學習小幫手主程式版本：v4.8.3 每輪題目增加到 10 題 -->
-<meta name="app-version" content="v4.8.3">
+<!-- 學習小幫手主程式版本：v4.8.5 每輪題目增加到 10 題 -->
+<meta name="app-version" content="v4.8.5">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>國小全科學習大冒險 v4.8.3 每輪題目增加到 10 題（含直式／橫式加減法與小一數學段考特訓）</title>
+<title>國小全科學習大冒險 v4.8.5 每輪題目增加到 10 題（含直式／橫式加減法與小一數學段考特訓）</title>
 <style>
   :root {
     --primary: #FF6B6B;
@@ -957,7 +957,7 @@
   }
 
 
-  /* ==================== v4.8.3 詩詞朗讀館樣式 ==================== */
+  /* ==================== v4.8.5 詩詞朗讀館樣式 ==================== */
   .subject-card.poetry {
     border-color: #FBD38D;
     background: linear-gradient(180deg, #FFFBEB 0%, #FFFFFF 100%);
@@ -1028,7 +1028,7 @@
   }
 
 
-  /* ==================== v4.8.3 Hang Out 1 單字卡與單元題型樣式 ==================== */
+  /* ==================== v4.8.5 Hang Out 1 單字卡與單元題型樣式 ==================== */
   .ho1-unit-bar {
     display: flex;
     flex-wrap: wrap;
@@ -1074,7 +1074,7 @@
   .ho1-word-u { font-size: 0.72rem; color: #718096; font-weight: 700; }
 
 
-  /* ==================== v4.8.3 手機直覺版面與防遮擋優化 ==================== */
+  /* ==================== v4.8.5 手機直覺版面與防遮擋優化 ==================== */
   body.playing-mode .buddy-widget {
     display: none !important;
   }
@@ -1117,7 +1117,7 @@
   }
 
 
-  /* ==================== v4.8.3 20以內直式／橫式加法專攻樣式 ==================== */
+  /* ==================== v4.8.5 20以內直式／橫式加法專攻樣式 ==================== */
   .vcalc-card {
     display: inline-flex;
     flex-direction: column;
@@ -1196,87 +1196,43 @@
   }
 
 
-  /* ==================== v4.8.3 五顆星結算、全對撒花掌聲、連勝特效與錯題雪恥 ==================== */
-  .stars-5-row {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 8px;
-    font-size: 2.2rem;
-    margin: 8px 0 6px;
+  /* ==================== v4.8.5 答題不佳神特效（暖心復活雨／加油氣泡／打氣神光） ==================== */
+  #encouragement-canvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 295;
   }
-  .star-slot.earned {
-    display: inline-block;
-    filter: drop-shadow(0 3px 6px rgba(214, 158, 46, 0.45));
-    animation: starPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
-  }
-  .star-slot.empty {
-    opacity: 0.25;
-    filter: grayscale(1);
-  }
-  @keyframes starPop {
-    0% { transform: scale(0.2) rotate(-25deg); opacity: 0; }
-    100% { transform: scale(1) rotate(0deg); opacity: 1; }
-  }
-  .perfect-applause-banner {
-    background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 50%, #FCE7F3 100%);
-    border: 3px solid #F59E0B;
+  .comeback-banner {
+    background: linear-gradient(135deg, #EBF8FF 0%, #E6FFFA 55%, #FAF5FF 100%);
+    border: 3px solid #63B3ED;
     border-radius: 20px;
     padding: 12px 14px;
     margin: 10px 0;
-    box-shadow: 0 8px 20px rgba(245, 158, 11, 0.22);
+    box-shadow: 0 8px 20px rgba(66, 153, 225, 0.22);
+    animation: gentleFloatIn 0.45s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .applause-hands {
-    font-size: 2.3rem;
+  .comeback-icon {
+    font-size: 2.2rem;
     display: inline-block;
-    animation: clapPulse 0.42s ease-in-out infinite alternate;
+    animation: heartBeatSoft 1.1s ease-in-out infinite;
   }
-  @keyframes clapPulse {
-    0% { transform: scale(0.92) rotate(-8deg); }
-    100% { transform: scale(1.12) rotate(8deg); }
+  @keyframes heartBeatSoft {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.12); }
   }
-  .pill-streak.streak-hot {
-    background: linear-gradient(135deg, #FEB2B2 0%, #F6AD55 100%);
-    border-color: #DD6B20;
-    color: #7B341E;
-    box-shadow: 0 0 12px rgba(237, 137, 54, 0.55);
-    animation: streakGlow 1.1s ease-in-out infinite alternate;
+  @keyframes gentleFloatIn {
+    0% { opacity: 0; transform: translateY(10px) scale(0.96); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
   }
-  .pill-streak.streak-super {
-    background: linear-gradient(135deg, #F6E05E 0%, #FC8181 60%, #D53F8C 100%);
-    border-color: #C53030;
-    color: #FFFFFF;
-    text-shadow: 0 1px 2px rgba(0,0,0,0.35);
-    box-shadow: 0 0 16px rgba(245, 101, 101, 0.75);
-    animation: streakGlow 0.75s ease-in-out infinite alternate;
+  .question-box.comeback-aura {
+    border-color: #63B3ED;
+    box-shadow: 0 0 24px rgba(99, 179, 237, 0.45);
+    animation: auraPulse 1.2s ease-in-out 2;
   }
-  @keyframes streakGlow {
-    0% { transform: scale(1); }
-    100% { transform: scale(1.06); }
-  }
-  .redemption-banner {
-    background: linear-gradient(135deg, #E9D8FD 0%, #FEFCBF 100%);
-    border: 2.5px solid #9F7AEA;
-    border-radius: 14px;
-    padding: 8px 12px;
-    margin-bottom: 10px;
-    font-size: 0.92rem;
-    font-weight: 900;
-    color: #44337A;
-    text-align: center;
-    box-shadow: 0 4px 10px rgba(159, 122, 234, 0.2);
-  }
-  .perfect-badge-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    background: #FEF3C7;
-    border: 2px solid #F59E0B;
-    color: #92400E;
-    border-radius: 999px;
-    padding: 4px 10px;
-    font-size: 0.88rem;
-    font-weight: 900;
+  @keyframes auraPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.015); }
   }
 
 </style>
@@ -1284,6 +1240,7 @@
 <body>
 
 <canvas id="confetti-canvas"></canvas>
+<canvas id="encouragement-canvas"></canvas>
 
 <!-- Top Bar -->
 <header class="top-bar">
@@ -1300,7 +1257,7 @@
   </div>
 
   <div style="display:flex;gap:6px;align-items:center;">
-    <span class="version-tag" id="app-version-badge">v4.8.3</span>
+    <span class="version-tag" id="app-version-badge">v4.8.5</span>
     <button class="icon-btn active" id="btn-sound" onclick="toggleSound()">🔊 聲音開</button>
     <button class="icon-btn active" id="btn-bopomofo" onclick="toggleBopomofo()">ㄅㄆㄇ</button>
     <button class="icon-btn" id="btn-timer-mode" onclick="toggleTimerMode()">🌿 無壓力計時</button>
@@ -1417,7 +1374,6 @@
       </div>
 
       <div id="q-source-badge" style="display:none;background:#EDF2F7;color:#2D3748;border:1.5px solid #CBD5E0;border-radius:12px;padding:5px 10px;font-size:0.82rem;font-weight:800;margin-bottom:8px;text-align:left;line-height:1.45;"></div>
-      <div id="redemption-banner" class="redemption-banner" style="display:none;"></div>
       <div class="q-prompt" id="q-prompt">題目載入中...</div>
       <div class="visual-stage" id="visual-stage" style="display:none;"></div>
       <div id="answer-area"></div>
@@ -1480,12 +1436,12 @@
   <div class="modal-card" style="text-align:center;">
     <div style="font-size:3.8rem;" id="summary-trophy">🏆</div>
     <h2 style="margin:6px 0;"><ruby>闖關<rt>ㄔㄨㄤˇ ㄍㄨㄢ</rt></ruby><ruby>表現<rt>ㄅㄧㄠˇ ㄒㄧㄢˋ</rt></ruby><ruby>結算<rt>ㄐㄧㄝˊ ㄙㄨㄢˋ</rt></ruby>！</h2>
-    <div id="summary-stars-banner" style="font-size:1.25rem;font-weight:900;color:#D69E2E;margin:6px 0;"></div>
-    <div id="perfect-score-celebration" class="perfect-applause-banner" style="display:none;">
-      <div><span class="applause-hands">👏🎉👏</span></div>
-      <div style="font-size:1.22rem;font-weight:900;color:#B45309;margin-top:4px;">🌟 全對滿分大挑戰成功！全場熱烈鼓掌！🌟</div>
-      <div style="font-size:0.9rem;color:#78350F;margin-top:2px;">10 題全部答對，獲得最高 <b>5 顆星星</b> 與滿天彩花祝福！</div>
+    <div id="comeback-encouragement-banner" class="comeback-banner" style="display:none;">
+      <div><span class="comeback-icon">🌈💪✨</span></div>
+      <div style="font-size:1.15rem;font-weight:900;color:#2B6CB0;margin-top:4px;">這輪有點難度沒關係，你已經很努力完賽了！</div>
+      <div style="font-size:0.9rem;color:#2C5282;margin-top:2px;">送你 <b>+15 🪙 勇氣加油金幣</b> 與暖心打氣光雨，休息一下再出發一定更棒！</div>
     </div>
+    <div id="summary-stars-banner" style="font-size:1.5rem;font-weight:900;color:#D69E2E;margin:6px 0;"></div>
     <p id="summary-stats" style="font-size:1.05rem;font-weight:700;color:#4A5568;margin:6px 0;"></p>
     <div id="sync-save-hint" style="font-size:0.85rem;font-weight:800;margin:6px 0;"></div>
     <div id="daily-trophy-unlocked" style="display:none;background:#FEFCBF;border:3px solid #ECC94B;border-radius:16px;padding:10px;margin:10px 0;font-weight:900;color:#975A16;">
@@ -1781,7 +1737,7 @@
 </div>
 
 <script>
-const APP_VERSION = "v4.8.3";
+const APP_VERSION = "v4.8.5";
 const DEFAULT_CLOUD_SYNC_URL = "https://script.google.com/macros/s/AKfycbwl8YbNAndlO-nYaosGZ-kvWZNAKYkr7XcQHwqj2LkpJkkSbWUuxtaahi9j9p4ycIS7sA/exec";
 
 // ==================== 0. 國字直式注音引擎 ====================
@@ -1937,33 +1893,8 @@ const SFX = {
   fanfare: () => {
     [523, 659, 784, 1046, 784, 1046].forEach((f, i) => playTone(f, 'triangle', 0.2, i * 0.12));
   },
-  applause: () => {
-    [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => playTone(f, 'triangle', 0.16, i * 0.08, 0.22));
-    for (let k = 0; k < 10; k++) {
-      const t = 0.05 + k * 0.11;
-      if (typeof appState !== 'undefined' && appState.soundEnabled === false) break;
-      try {
-        initAudio();
-        const len = Math.floor(audioCtx.sampleRate * 0.07);
-        const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
-        const ch = buf.getChannelData(0);
-        for (let i = 0; i < len; i++) {
-          ch[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.35));
-        }
-        const src = audioCtx.createBufferSource();
-        src.buffer = buf;
-        const filter = audioCtx.createBiquadFilter();
-        filter.type = 'bandpass';
-        filter.frequency.value = 1600 + (k % 3) * 250;
-        const g = audioCtx.createGain();
-        g.gain.setValueAtTime(0.28, audioCtx.currentTime + t);
-        g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + t + 0.07);
-        src.connect(filter);
-        filter.connect(g);
-        g.connect(audioCtx.destination);
-        src.start(audioCtx.currentTime + t);
-      } catch (e) {}
-    }
+  gentleCheer: () => {
+    [392.0, 440.0, 523.25, 659.25].forEach((f, i) => playTone(f, 'sine', 0.26, i * 0.14, 0.22));
   }
 };
 
@@ -2968,7 +2899,7 @@ function generateRichMathWordProblem(grade) {
 }
 
 
-// ==================== v4.8.3 小一上國語《語文百寶箱四》13字專屬題庫（注音／部首／外筆畫／總筆畫／看注音選國字） ====================
+// ==================== v4.8.5 小一上國語《語文百寶箱四》13字專屬題庫（注音／部首／外筆畫／總筆畫／看注音選國字） ====================
 const ZH_G1_BOX4_CHARS = [
   { char:"請", zy:"ㄑㄧㄥˇ", rad:"言部", ext:8, tot:15, word:"請問", emoji:"🙋",
     zyOpts:["ㄑㄧㄥˇ","ㄑㄧㄥˊ","ㄑㄧㄥˋ","ㄑㄧㄣˇ"],
@@ -3038,7 +2969,7 @@ const ZH_G1_BOX4_CHARS = [
 ];
 
 
-// ==================== v4.8.3 國小一年級上學期詩詞選（五言絕句全 24 首：逐句朗讀＋白話賞析＋詩句接龍測驗） ====================
+// ==================== v4.8.5 國小一年級上學期詩詞選（五言絕句全 24 首：逐句朗讀＋白話賞析＋詩句接龍測驗） ====================
 const G1_SEM1_POEMS = [
   { no: 1, page: 1, title: "答人", dynasty: "唐", author: "太上隱者",
     lines: ["偶來松樹下，", "高枕石頭眠。", "山中無曆日，", "寒盡不知年。"],
@@ -3250,7 +3181,7 @@ function completePoemRecitation() {
 }
 
 
-// ==================== v4.8.3 Hang Out 1 學校單字庫（1a～5b 全100筆）＋單字卡＆多題型出題引擎 ====================
+// ==================== v4.8.5 Hang Out 1 學校單字庫（1a～5b 全100筆）＋單字卡＆多題型出題引擎 ====================
 const HANGOUT1_WORDS = [
   { u:"1a", en:"backpack", zh:"後背包", emoji:"🎒" },
   { u:"1a", en:"stapler", zh:"釘書機", emoji:"📎" },
@@ -3801,7 +3732,7 @@ function makeClockSvg(hour, isHalf) {
 }
 
 
-// ==================== v4.8.3 小一上數學作業簿全 9 單元專屬題庫引擎 ====================
+// ==================== v4.8.5 小一上數學作業簿全 9 單元專屬題庫引擎 ====================
 function generateG1Sem1TextbookMath() {
   const unit = pickNoRepeat('g1_sem1_math_units', [
     'u1_count10', 'u2_length', 'u3_split_merge', 'u4_order_qty',
@@ -4192,7 +4123,7 @@ function generateG1Sem1TextbookMath() {
 }
 
 
-// ==================== v4.8.3 國小一年級 20 以內直式／橫式加減法專攻引擎 ====================
+// ==================== v4.8.5 國小一年級 20 以內直式／橫式加減法專攻引擎 ====================
 let selectedAdd20Style = 'mixed';
 let selectedAdd20Num = 'ALL';
 
@@ -4852,12 +4783,6 @@ function updateHeaderUI() {
   document.getElementById('stat-coins').textContent = p.coins;
   document.getElementById('stat-stars').textContent = p.stars;
   document.getElementById('stat-streak').textContent = p.streak;
-  const streakPill = document.querySelector('.pill-streak');
-  if (streakPill) {
-    streakPill.classList.remove('streak-hot', 'streak-super');
-    if (p.streak >= 6) streakPill.classList.add('streak-super');
-    else if (p.streak >= 3) streakPill.classList.add('streak-hot');
-  }
 
   const count = Math.min(15, todayStats.total);
   document.getElementById('daily-count').textContent = todayStats.total;
@@ -5073,7 +4998,7 @@ function goHome() {
 function playAgain() { startSubject(currentSession.subject); }
 
 
-// ==================== v4.8.3 小一數學段考高頻考點題庫 ====================
+// ==================== v4.8.5 小一數學段考高頻考點題庫 ====================
 const G1_KANG_MATH_BANK = [
   {
     source: "【小一數學段考｜夠不夠與差幾份】",
@@ -5437,21 +5362,7 @@ function loadNextQuestion() {
   document.getElementById('feedback-bar').className = 'feedback-bar';
 
   const q = buildQuestionForSession();
-  const profNow = getProfile();
-  const isRedemptionQ = !!(q && (q.fromMistake || (Array.isArray(profNow.mistakes) && profNow.mistakes.some(m => m.prompt === q.prompt))));
-  if (q) q.isRedemption = isRedemptionQ;
   currentSession.currentQ = q;
-
-  const redempEl = document.getElementById('redemption-banner');
-  if (redempEl) {
-    if (isRedemptionQ) {
-      redempEl.style.display = 'block';
-      redempEl.innerHTML = '⚔️ <b>錯題雪恥挑戰題！</b> 這題之前曾答錯，這次答對可額外獲得 <b>+8 🪙 雪恥獎金</b>！';
-    } else {
-      redempEl.style.display = 'none';
-      redempEl.innerHTML = '';
-    }
-  }
 
   const srcBadge = document.getElementById('q-source-badge');
   if (srcBadge) {
@@ -5777,10 +5688,7 @@ function handleCorrectAnswer(sourceEl, chosen) {
 
   const p = getProfile();
   const todayStats = getTodayStats();
-  const wasRedemption = !!(currentSession.currentQ && (currentSession.currentQ.isRedemption || currentSession.currentQ.fromMistake));
-  const streakBonus = p.streak >= 6 ? 6 : (p.streak >= 3 ? 3 : 0);
-  const redemptionBonus = wasRedemption ? 8 : 0;
-  const earnedCoins = 12 + streakBonus + redemptionBonus;
+  const earnedCoins = 12;
 
   p.coins += earnedCoins;
   p.streak += 1;
@@ -5810,17 +5718,9 @@ function handleCorrectAnswer(sourceEl, chosen) {
   const fb = document.getElementById('feedback-bar');
   fb.className = 'feedback-bar ok';
   const hasPauseDetail = !!(strokeOrderHtml || tipBox);
-  const specialTags = [];
-  if (wasRedemption) specialTags.push(`⚔️ 錯題雪恥成功 +${redemptionBonus}🪙`);
-  if (streakBonus > 0) specialTags.push(`🔥 連勝加碼 +${streakBonus}🪙`);
-  const specialLine = specialTags.length > 0 ? `<div style="margin-top:4px;color:#553C9A;font-size:0.96rem;">${specialTags.join('　｜　')}</div>` : '';
-  const streakEffectHtml = p.streak >= 3
-    ? `<div style="margin-top:4px;font-size:0.95rem;">${p.streak >= 6 ? '🌟🔥⚡ 超級無敵連勝王！' : '🔥✨ 連勝火焰燃燒中！'} 連續答對 <b>${p.streak}</b> 題！</div>`
-    : '';
-  const bodyHtml = `<div>🎉 太厲害了！獲得 <b>+${earnedCoins} 🪙</b>（連勝 ${p.streak} 題）</div>${specialLine}${streakEffectHtml}${tipBox}${strokeOrderHtml}`;
   fb.innerHTML = hasPauseDetail
-    ? `${bodyHtml}<button class="btn-primary" style="margin-top:12px;width:100%;" onclick="advanceRound()">看懂解析了，下一題 ➡️</button>`
-    : bodyHtml;
+    ? `<div>🎉 太厲害了！獲得 <b>+${earnedCoins} 🪙</b>（連勝 ${p.streak} 題）</div>${tipBox}${strokeOrderHtml}<button class="btn-primary" style="margin-top:12px;width:100%;" onclick="advanceRound()">看懂解析了，下一題 ➡️</button>`
+    : `🎉 太厲害了！獲得 <b>+${earnedCoins} 🪙</b>（連勝 ${p.streak} 題）`;
 
   const praiseLine = pickPraiseVoice(p.streak);
   document.getElementById('buddy-msg').textContent = praiseLine;
@@ -5873,8 +5773,16 @@ function handleWrongAnswer(msg, chosen) {
     ${strokeOrderErrHtml}
     <button class="btn-primary" style="margin-top:12px;width:100%;" onclick="advanceRound()">我知道了，下一題 ➡️</button>
   `;
+  launchEncouragementEffect('single');
+  const qBox = document.querySelector('.question-box');
+  if (qBox) {
+    qBox.classList.remove('comeback-aura');
+    void qBox.offsetWidth;
+    qBox.classList.add('comeback-aura');
+    setTimeout(() => qBox.classList.remove('comeback-aura'), 2500);
+  }
   const coachLine = pickGentleCoachVoice(msg);
-  document.getElementById('buddy-msg').textContent = GENTLE_COACH_VOICES[0];
+  document.getElementById('buddy-msg').textContent = '沒關係，再看一次就懂囉！';
   speakText(coachLine, 'zh-TW', 0.95);
   setTimeout(() => { fb.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, 120);
 }
@@ -5886,77 +5794,93 @@ function advanceRound() {
 
 function calculateRoundStars(correct, total, elapsedSec, grade) {
   if (correct <= 0) return 0;
-  if (correct >= total) return 5;
-  const ratio = correct / total;
-  if (ratio >= 0.8) return 4;
-  if (ratio >= 0.6) return 3;
-  if (ratio >= 0.4) return 2;
+  const acc = correct / total;
+  const targetSec = grade === 'low' ? 100 : (grade === 'mid' ? 75 : 60);
+  if (acc >= 0.8 && elapsedSec <= targetSec) return 3;
+  if (acc === 1) return 3;
+  if (acc >= 0.6) return 2;
   return 1;
 }
 
-function renderFiveStarSlotsHTML(earnedCount) {
-  let out = '<div class="stars-5-row">';
-  for (let i = 1; i <= 5; i++) {
-    if (i <= earnedCount) {
-      out += `<span class="star-slot earned" style="animation-delay:${(i - 1) * 0.08}s;">⭐</span>`;
-    } else {
-      out += `<span class="star-slot empty">☆</span>`;
-    }
+function launchEncouragementEffect(mode = 'round') {
+  const canvas = document.getElementById('encouragement-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const icons = mode === 'round' ? ['🌈','💪','✨','🍀','🫧','💙'] : ['🫧','✨','💪','🍀'];
+  const count = mode === 'round' ? 65 : 28;
+  const particles = Array.from({ length: count }, () => ({
+    x: Math.random() * canvas.width,
+    y: canvas.height + Math.random() * 140,
+    vy: -(Math.random() * 2.4 + 1.5),
+    vx: Math.sin(Math.random() * Math.PI * 2) * 1.3,
+    size: Math.random() * 14 + 18,
+    alpha: 0.95,
+    icon: icons[randInt(0, icons.length - 1)],
+    phase: Math.random() * Math.PI * 2
+  }));
+  let frame = 0;
+  const maxFrames = mode === 'round' ? 120 : 65;
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles.forEach(pt => {
+      pt.phase += 0.08;
+      pt.y += pt.vy;
+      pt.x += pt.vx + Math.sin(pt.phase) * 0.7;
+      pt.alpha = Math.max(0, 1 - frame / maxFrames);
+      ctx.save();
+      ctx.globalAlpha = pt.alpha;
+      ctx.font = `${pt.size}px sans-serif`;
+      ctx.fillText(pt.icon, pt.x, pt.y);
+      ctx.restore();
+    });
+    if (++frame < maxFrames) requestAnimationFrame(draw);
+    else ctx.clearRect(0, 0, canvas.width, canvas.height);
   }
-  out += '</div>';
-  return out;
+  draw();
 }
 
 function showRoundSummary() {
   clearInterval(currentSession.roundTimerInterval);
   const totalSec = Math.max(1, Math.floor((Date.now() - currentSession.roundStartMs) / 1000));
-  const isPerfect = currentSession.correctCount >= currentSession.maxRounds;
+  const p = getProfile();
+  const todayStats = getTodayStats();
+  const ratio = currentSession.correctCount / Math.max(1, currentSession.maxRounds);
+  const isLowScoreRound = ratio < 0.5;
 
-  if (isPerfect) {
-    SFX.applause();
-    launchConfetti();
-    setTimeout(() => launchConfetti(), 380);
-    setTimeout(() => launchConfetti(), 780);
+  let encouragementBonus = 0;
+  if (isLowScoreRound) {
+    SFX.gentleCheer();
+    launchEncouragementEffect('round');
+    encouragementBonus = 15;
+    p.coins += encouragementBonus;
   } else {
     SFX.fanfare();
     launchConfetti();
   }
 
-  const p = getProfile();
-  const todayStats = getTodayStats();
-  if (typeof p.perfectCount !== 'number') p.perfectCount = 0;
-  if (typeof todayStats.perfect !== 'number') todayStats.perfect = 0;
-
   const earnedStars = calculateRoundStars(currentSession.correctCount, currentSession.maxRounds, totalSec, p.grade);
   p.stars += earnedStars;
-  if (isPerfect) {
-    p.coins += 20;
-    p.perfectCount += 1;
-    todayStats.perfect += 1;
-  }
   saveState(); updateHeaderUI();
 
   if (earnedStars > 0) flyStarsToBadge(document.getElementById('summary-trophy'), earnedStars);
 
-  const perfectBox = document.getElementById('perfect-score-celebration');
-  const trophyIcon = document.getElementById('summary-trophy');
-  if (perfectBox) perfectBox.style.display = isPerfect ? 'block' : 'none';
-  if (trophyIcon) trophyIcon.textContent = isPerfect ? '👑' : '🏆';
+  const comebackBanner = document.getElementById('comeback-encouragement-banner');
+  const trophyEl = document.getElementById('summary-trophy');
+  if (comebackBanner) comebackBanner.style.display = isLowScoreRound ? 'block' : 'none';
+  if (trophyEl) trophyEl.textContent = isLowScoreRound ? '🌈' : '🏆';
 
-  const bonusText = isPerfect ? '（含全對滿分加碼 +20 🪙！）' : '';
-  document.getElementById('summary-stars-banner').innerHTML =
-    renderFiveStarSlotsHTML(earnedStars) +
-    (earnedStars > 0
-      ? `<div>本輪獲得 <b>${earnedStars} / 5</b> 顆星星（+${earnedStars} ⭐）${bonusText}</div>`
-      : '<div>再接再厲，下次一定能拿到星星！</div>');
+  const bonusNote = encouragementBonus > 0 ? `（含暖心加油獎金 +${encouragementBonus} 🪙）` : '';
+  document.getElementById('summary-stars-banner').textContent =
+    earnedStars > 0 ? `獲得星星：${'⭐'.repeat(earnedStars)}（+${earnedStars} 顆）${bonusNote}` : `再接再厲，下次一定拿到星星！${bonusNote}`;
 
-  if (isPerfect) {
-    speakText("哇！全對滿分太厲害了！恭喜獲得五顆星，大家一起拍拍手！", "zh-TW", 1.02);
+  if (isLowScoreRound) {
+    speakText("這輪題目比較有挑戰性，你已經很努力完成囉！送你十五枚勇氣金幣，休息一下再來一定更棒！", "zh-TW", 0.96);
   }
 
-  const totalPerfect = p.perfectCount || 0;
   document.getElementById('summary-stats').innerHTML =
-    `本輪答對 <b>${currentSession.correctCount} / ${currentSession.maxRounds}</b> 題 ｜ 總耗時 <b>${totalSec} 秒</b><br>今日累計完成 <b>${todayStats.total}</b> 題 ｜ <span class="perfect-badge-pill">👑 累計全對滿分：<b>${totalPerfect}</b> 次</span>`;
+    `本輪答對 <b>${currentSession.correctCount} / ${currentSession.maxRounds}</b> 題 ｜ 總耗時 <b>${totalSec} 秒</b><br>今日累計完成 <b>${todayStats.total}</b> 題`;
 
   const reviewBox = document.getElementById('summary-review-list');
   reviewBox.innerHTML = currentSession.records.map((r, i) => {
@@ -6120,7 +6044,6 @@ function switchStatsTab(tab) {
         <div style="font-size:3rem;">${todayStats.trophyClaimed ? '🏆' : '🌟'}</div>
         <h3>今日戰果摘要 (${getTodayStr()})</h3>
         <p style="font-size:1.1rem;">總答題數：<b>${todayStats.total} 題</b> ｜ 正確率：<b>${acc}%</b></p>
-        <p style="margin:6px 0 0;"><span class="perfect-badge-pill">👑 今日全對：<b>${todayStats.perfect || 0}</b> 次</span>　<span class="perfect-badge-pill">🏆 累計全對滿分：<b>${p.perfectCount || 0}</b> 次</span></p>
         <div style="display:flex;justify-content:space-around;margin-top:12px;font-weight:800;">
           <span>🏮 國文：${todayStats.zh || 0} 題</span>
           <span>🚀 數學：${todayStats.math || 0} 題</span>
@@ -6318,7 +6241,7 @@ function checkDailyFirstOpenGreeting() {
 }
 
 
-// ==================== v4.8.3 課本大綱自動上傳（照片／文字）＋雲端題庫自動載入 ====================
+// ==================== v4.8.5 課本大綱自動上傳（照片／文字）＋雲端題庫自動載入 ====================
 let cloudDynamicBank = [];
 let pendingSyllabusImageBase64 = "";
 let pendingSyllabusImageMime = "";
