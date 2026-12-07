@@ -2,13 +2,13 @@
 <html lang="zh-TW">
 <head>
 <meta charset="UTF-8">
-<!-- 學習小幫手主程式版本：v4.8.0 納入小一數學段考高頻考題（夠不夠／比多少／先後順序／時鐘走半圈） -->
-<meta name="app-version" content="v4.8.0">
+<!-- 學習小幫手主程式版本：v4.8.1 每輪題目增加到 10 題 -->
+<meta name="app-version" content="v4.8.1">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>國小全科學習大冒險 v4.8.0 納入小一數學段考高頻考題（夠不夠／比多少／先後順序／時鐘走半圈）</title>
+<title>國小全科學習大冒險 v4.8.1 每輪題目增加到 10 題（含直式／橫式加減法與小一數學段考特訓）</title>
 <style>
   :root {
     --primary: #FF6B6B;
@@ -957,7 +957,7 @@
   }
 
 
-  /* ==================== v4.8.0 詩詞朗讀館樣式 ==================== */
+  /* ==================== v4.8.1 詩詞朗讀館樣式 ==================== */
   .subject-card.poetry {
     border-color: #FBD38D;
     background: linear-gradient(180deg, #FFFBEB 0%, #FFFFFF 100%);
@@ -1028,7 +1028,7 @@
   }
 
 
-  /* ==================== v4.8.0 Hang Out 1 單字卡與單元題型樣式 ==================== */
+  /* ==================== v4.8.1 Hang Out 1 單字卡與單元題型樣式 ==================== */
   .ho1-unit-bar {
     display: flex;
     flex-wrap: wrap;
@@ -1074,7 +1074,7 @@
   .ho1-word-u { font-size: 0.72rem; color: #718096; font-weight: 700; }
 
 
-  /* ==================== v4.8.0 手機直覺版面與防遮擋優化 ==================== */
+  /* ==================== v4.8.1 手機直覺版面與防遮擋優化 ==================== */
   body.playing-mode .buddy-widget {
     display: none !important;
   }
@@ -1117,7 +1117,7 @@
   }
 
 
-  /* ==================== v4.8.0 20以內直式／橫式加法專攻樣式 ==================== */
+  /* ==================== v4.8.1 20以內直式／橫式加法專攻樣式 ==================== */
   .vcalc-card {
     display: inline-flex;
     flex-direction: column;
@@ -1216,7 +1216,7 @@
   </div>
 
   <div style="display:flex;gap:6px;align-items:center;">
-    <span class="version-tag" id="app-version-badge">v4.8.0</span>
+    <span class="version-tag" id="app-version-badge">v4.8.1</span>
     <button class="icon-btn active" id="btn-sound" onclick="toggleSound()">🔊 聲音開</button>
     <button class="icon-btn active" id="btn-bopomofo" onclick="toggleBopomofo()">ㄅㄆㄇ</button>
     <button class="icon-btn" id="btn-timer-mode" onclick="toggleTimerMode()">🌿 無壓力計時</button>
@@ -1318,7 +1318,7 @@
       <button class="btn-back-fun" onclick="exitGame()"><span class="back-icon">🏠</span><span><ruby>返回<rt>ㄈㄢˇ ㄏㄨㄟˊ</rt></ruby><ruby>首頁<rt>ㄕㄡˇ ㄧㄝˋ</rt></ruby></span></button>
       <div class="round-timer-pill" id="round-timer-display">⏱️ 整輪已用 0 秒</div>
       <div style="font-weight:900;font-size:1rem;background:white;padding:8px 14px;border-radius:14px;border:2px solid #CBD5E0;">
-        <ruby>第<rt>ㄉㄧˋ</rt></ruby> <span id="round-num">1</span>/5 <ruby>題<rt>ㄊㄧˊ</rt></ruby>
+        <ruby>第<rt>ㄉㄧˋ</rt></ruby> <span id="round-num">1</span>/10 <ruby>題<rt>ㄊㄧˊ</rt></ruby>
       </div>
     </div>
 
@@ -1646,7 +1646,7 @@
     <div class="add20-chip-bar" id="add20-num-bar"></div>
 
     <div style="text-align:center;margin-top:14px;">
-      <button class="btn-primary" style="width:100%;font-size:1.12rem;" onclick="startAdd20Drill()">🚀 開始 5 題闖關練習</button>
+      <button class="btn-primary" style="width:100%;font-size:1.12rem;" onclick="startAdd20Drill()">🚀 開始 10 題闖關練習</button>
     </div>
 
     <button class="btn-back-fun btn-back-modal" onclick="closeModal('add20-modal')"><span class="back-icon">⬅️</span><span><ruby>返回<rt>ㄈㄢˇ ㄏㄨㄟˊ</rt></ruby><ruby>首頁<rt>ㄕㄡˇ ㄧㄝˋ</rt></ruby></span></button>
@@ -1691,7 +1691,7 @@
 </div>
 
 <script>
-const APP_VERSION = "v4.8.0";
+const APP_VERSION = "v4.8.1";
 const DEFAULT_CLOUD_SYNC_URL = "https://script.google.com/macros/s/AKfycbwl8YbNAndlO-nYaosGZ-kvWZNAKYkr7XcQHwqj2LkpJkkSbWUuxtaahi9j9p4ycIS7sA/exec";
 
 // ==================== 0. 國字直式注音引擎 ====================
@@ -2850,7 +2850,7 @@ function generateRichMathWordProblem(grade) {
 }
 
 
-// ==================== v4.8.0 小一上國語《語文百寶箱四》13字專屬題庫（注音／部首／外筆畫／總筆畫／看注音選國字） ====================
+// ==================== v4.8.1 小一上國語《語文百寶箱四》13字專屬題庫（注音／部首／外筆畫／總筆畫／看注音選國字） ====================
 const ZH_G1_BOX4_CHARS = [
   { char:"請", zy:"ㄑㄧㄥˇ", rad:"言部", ext:8, tot:15, word:"請問", emoji:"🙋",
     zyOpts:["ㄑㄧㄥˇ","ㄑㄧㄥˊ","ㄑㄧㄥˋ","ㄑㄧㄣˇ"],
@@ -2920,7 +2920,7 @@ const ZH_G1_BOX4_CHARS = [
 ];
 
 
-// ==================== v4.8.0 國小一年級上學期詩詞選（五言絕句全 24 首：逐句朗讀＋白話賞析＋詩句接龍測驗） ====================
+// ==================== v4.8.1 國小一年級上學期詩詞選（五言絕句全 24 首：逐句朗讀＋白話賞析＋詩句接龍測驗） ====================
 const G1_SEM1_POEMS = [
   { no: 1, page: 1, title: "答人", dynasty: "唐", author: "太上隱者",
     lines: ["偶來松樹下，", "高枕石頭眠。", "山中無曆日，", "寒盡不知年。"],
@@ -3132,7 +3132,7 @@ function completePoemRecitation() {
 }
 
 
-// ==================== v4.8.0 Hang Out 1 學校單字庫（1a～5b 全100筆）＋單字卡＆多題型出題引擎 ====================
+// ==================== v4.8.1 Hang Out 1 學校單字庫（1a～5b 全100筆）＋單字卡＆多題型出題引擎 ====================
 const HANGOUT1_WORDS = [
   { u:"1a", en:"backpack", zh:"後背包", emoji:"🎒" },
   { u:"1a", en:"stapler", zh:"釘書機", emoji:"📎" },
@@ -3683,7 +3683,7 @@ function makeClockSvg(hour, isHalf) {
 }
 
 
-// ==================== v4.8.0 小一上數學作業簿全 9 單元專屬題庫引擎 ====================
+// ==================== v4.8.1 小一上數學作業簿全 9 單元專屬題庫引擎 ====================
 function generateG1Sem1TextbookMath() {
   const unit = pickNoRepeat('g1_sem1_math_units', [
     'u1_count10', 'u2_length', 'u3_split_merge', 'u4_order_qty',
@@ -4074,7 +4074,7 @@ function generateG1Sem1TextbookMath() {
 }
 
 
-// ==================== v4.8.0 國小一年級 20 以內直式／橫式加減法專攻引擎 ====================
+// ==================== v4.8.1 國小一年級 20 以內直式／橫式加減法專攻引擎 ====================
 let selectedAdd20Style = 'mixed';
 let selectedAdd20Num = 'ALL';
 
@@ -4889,7 +4889,7 @@ function buddyCheer() {
 
 // ==================== 5. GAMEPLAY LOOP (整輪總時間 + 防重複洗牌) ====================
 let currentSession = {
-  subject: 'zh', round: 1, maxRounds: 5, correctCount: 0,
+  subject: 'zh', round: 1, maxRounds: 10, correctCount: 0,
   currentQ: null, roundTimerInterval: null, roundStartMs: 0,
   roundElapsedSec: 0, roundMaxSec: 120, usedPrompts: new Set(),
   records: [], locked: false, coinSum: 0, filledLetters: []
@@ -4949,7 +4949,7 @@ function goHome() {
 function playAgain() { startSubject(currentSession.subject); }
 
 
-// ==================== v4.8.0 小一數學段考高頻考點題庫 ====================
+// ==================== v4.8.1 小一數學段考高頻考點題庫 ====================
 const G1_KANG_MATH_BANK = [
   {
     source: "【小一數學段考｜夠不夠與差幾份】",
@@ -5350,14 +5350,26 @@ function loadNextQuestion() {
     area.appendChild(grid);
   } else if (q.type === 'lineup') {
     vStage.style.display = 'flex';
-    vStage.innerHTML = `<div style="width:100%;display:flex;justify-content:space-between;align-items:center;font-size:0.86rem;color:#2B6CB0;font-weight:800;padding:0 4px;"><span>⬅️ 左邊（前面）</span><span>右邊（後面） ➡️</span></div>`;
+    vStage.style.flexDirection = 'column';
+    vStage.style.alignItems = 'stretch';
+    vStage.innerHTML = `
+      <div style="width:100%;display:flex;justify-content:space-between;align-items:center;font-size:0.82rem;color:#2B6CB0;font-weight:800;padding:0 2px;margin-bottom:6px;">
+        <span>⬅️ 左邊（前面）</span>
+        <span>右邊（後面） ➡️</span>
+      </div>
+      <div id="lineup-row-strip" style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;width:100%;"></div>
+    `;
+    const strip = vStage.querySelector('#lineup-row-strip');
     q.lineup.forEach((animal, idx) => {
       const card = document.createElement('div');
       card.className = 'lineup-item';
+      card.style.minWidth = '0';
+      card.style.padding = '6px 2px';
+      card.style.borderRadius = '12px';
       card.dataset.idx = idx;
-      card.innerHTML = `<span class="lineup-emoji">${animal.e}</span><span style="font-size:0.85rem;font-weight:800;">${renderVerticalZhuyin(animal.n)}</span>`;
+      card.innerHTML = `<span class="lineup-emoji" style="font-size:1.55rem;line-height:1.25;">${animal.e}</span><span style="font-size:0.76rem;font-weight:800;line-height:1.45;margin-top:2px;">${renderVerticalZhuyin(animal.n)}</span>`;
       card.onclick = () => checkLineup(card, idx);
-      vStage.appendChild(card);
+      strip.appendChild(card);
     });
   } else if (q.type === 'coins') {
     currentSession.coinSum = 0;
@@ -6031,7 +6043,7 @@ function syncToGoogleCloud(isSilentBackup = false) {
     grade: p.grade === 'low' ? '低年級' : (p.grade === 'mid' ? '中年級' : '高年級'),
     subject: currentSession.subject,
     correct: currentSession.correctCount || 0,
-    total: currentSession.maxRounds || 5,
+    total: currentSession.maxRounds || 10,
     coins: p.coins, stars: p.stars, streak: p.streak,
     saveData: JSON.stringify(p)
   };
@@ -6112,7 +6124,7 @@ function checkDailyFirstOpenGreeting() {
 }
 
 
-// ==================== v4.8.0 課本大綱自動上傳（照片／文字）＋雲端題庫自動載入 ====================
+// ==================== v4.8.1 課本大綱自動上傳（照片／文字）＋雲端題庫自動載入 ====================
 let cloudDynamicBank = [];
 let pendingSyllabusImageBase64 = "";
 let pendingSyllabusImageMime = "";
