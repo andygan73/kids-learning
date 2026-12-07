@@ -2,13 +2,13 @@
 <html lang="zh-TW">
 <head>
 <meta charset="UTF-8">
-<!-- 學習小幫手主程式版本：v4.5.0 Hang Out 1 單元單字卡＋多題型出題引擎＋100%全注音版 -->
-<meta name="app-version" content="v4.5.0">
+<!-- 學習小幫手主程式版本：v4.6.0 視覺圖解升級（高度階梯圖＋真實顏色氣球＋單排動物不折行＋手機防遮擋版面） -->
+<meta name="app-version" content="v4.6.0">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>國小全科學習大冒險 v4.5.0 Hang Out 1 單元單字卡＋多題型出題引擎＋100%全注音版</title>
+<title>國小全科學習大冒險 v4.6.0 視覺圖解升級（高度階梯圖＋真實顏色氣球＋單排動物不折行＋手機防遮擋版面）</title>
 <style>
   :root {
     --primary: #FF6B6B;
@@ -957,7 +957,7 @@
   }
 
 
-  /* ==================== v4.5.0 詩詞朗讀館樣式 ==================== */
+  /* ==================== v4.6.0 詩詞朗讀館樣式 ==================== */
   .subject-card.poetry {
     border-color: #FBD38D;
     background: linear-gradient(180deg, #FFFBEB 0%, #FFFFFF 100%);
@@ -1028,7 +1028,7 @@
   }
 
 
-  /* ==================== v4.5.0 Hang Out 1 單字卡與單元題型樣式 ==================== */
+  /* ==================== v4.6.0 Hang Out 1 單字卡與單元題型樣式 ==================== */
   .ho1-unit-bar {
     display: flex;
     flex-wrap: wrap;
@@ -1073,6 +1073,49 @@
   .ho1-word-zh { font-size: 0.88rem; color: #4A5568; margin-top: 2px; line-height: 1.65; }
   .ho1-word-u { font-size: 0.72rem; color: #718096; font-weight: 700; }
 
+
+  /* ==================== v4.6.0 手機直覺版面與防遮擋優化 ==================== */
+  body.playing-mode .buddy-widget {
+    display: none !important;
+  }
+  @media (max-width: 640px) {
+    body.playing-mode .container { padding: 8px 10px 40px; }
+    .question-box { padding: 12px 10px; margin-bottom: 10px; }
+    #q-source-badge {
+      font-size: 0.76rem !important;
+      padding: 3px 10px !important;
+      margin-bottom: 6px !important;
+      border-radius: 999px !important;
+      text-align: center !important;
+    }
+    .q-prompt {
+      font-size: 1.12rem;
+      line-height: 1.95;
+      margin: 4px 0 8px;
+    }
+    .visual-stage {
+      margin: 8px auto;
+      padding: 10px 8px;
+      min-height: 70px;
+    }
+    .options-grid.compact-2col {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 8px;
+    }
+    .option-btn {
+      padding: 10px 8px;
+      min-height: 52px;
+      font-size: 1.08rem;
+      line-height: 1.75;
+    }
+    .feedback-bar {
+      margin-top: 10px;
+      padding: 10px 12px;
+      font-size: 1rem;
+      scroll-margin-bottom: 24px;
+    }
+  }
+
 </style>
 </head>
 <body>
@@ -1094,7 +1137,7 @@
   </div>
 
   <div style="display:flex;gap:6px;align-items:center;">
-    <span class="version-tag" id="app-version-badge">v4.5.0</span>
+    <span class="version-tag" id="app-version-badge">v4.6.0</span>
     <button class="icon-btn active" id="btn-sound" onclick="toggleSound()">🔊 聲音開</button>
     <button class="icon-btn active" id="btn-bopomofo" onclick="toggleBopomofo()">ㄅㄆㄇ</button>
     <button class="icon-btn" id="btn-timer-mode" onclick="toggleTimerMode()">🌿 無壓力計時</button>
@@ -1538,7 +1581,7 @@
 </div>
 
 <script>
-const APP_VERSION = "v4.5.0";
+const APP_VERSION = "v4.6.0";
 const DEFAULT_CLOUD_SYNC_URL = "https://script.google.com/macros/s/AKfycbwl8YbNAndlO-nYaosGZ-kvWZNAKYkr7XcQHwqj2LkpJkkSbWUuxtaahi9j9p4ycIS7sA/exec";
 
 // ==================== 0. 國字直式注音引擎 ====================
@@ -2698,7 +2741,7 @@ function generateRichMathWordProblem(grade) {
 }
 
 
-// ==================== v4.5.0 小一上國語《語文百寶箱四》13字專屬題庫（注音／部首／外筆畫／總筆畫／看注音選國字） ====================
+// ==================== v4.6.0 小一上國語《語文百寶箱四》13字專屬題庫（注音／部首／外筆畫／總筆畫／看注音選國字） ====================
 const ZH_G1_BOX4_CHARS = [
   { char:"請", zy:"ㄑㄧㄥˇ", rad:"言部", ext:8, tot:15, word:"請問", emoji:"🙋",
     zyOpts:["ㄑㄧㄥˇ","ㄑㄧㄥˊ","ㄑㄧㄥˋ","ㄑㄧㄣˇ"],
@@ -2768,7 +2811,7 @@ const ZH_G1_BOX4_CHARS = [
 ];
 
 
-// ==================== v4.5.0 國小一年級上學期詩詞選（五言絕句全 24 首：逐句朗讀＋白話賞析＋詩句接龍測驗） ====================
+// ==================== v4.6.0 國小一年級上學期詩詞選（五言絕句全 24 首：逐句朗讀＋白話賞析＋詩句接龍測驗） ====================
 const G1_SEM1_POEMS = [
   { no: 1, page: 1, title: "答人", dynasty: "唐", author: "太上隱者",
     lines: ["偶來松樹下，", "高枕石頭眠。", "山中無曆日，", "寒盡不知年。"],
@@ -2980,7 +3023,7 @@ function completePoemRecitation() {
 }
 
 
-// ==================== v4.5.0 Hang Out 1 學校單字庫（1a～5b 全100筆）＋單字卡＆多題型出題引擎 ====================
+// ==================== v4.6.0 Hang Out 1 學校單字庫（1a～5b 全100筆）＋單字卡＆多題型出題引擎 ====================
 const HANGOUT1_WORDS = [
   { u:"1a", en:"backpack", zh:"後背包", emoji:"🎒" },
   { u:"1a", en:"stapler", zh:"釘書機", emoji:"📎" },
@@ -3531,7 +3574,7 @@ function makeClockSvg(hour, isHalf) {
 }
 
 
-// ==================== v4.5.0 小一上數學作業簿全 9 單元專屬題庫引擎 ====================
+// ==================== v4.6.0 小一上數學作業簿全 9 單元專屬題庫引擎 ====================
 function generateG1Sem1TextbookMath() {
   const unit = pickNoRepeat('g1_sem1_math_units', [
     'u1_count10', 'u2_length', 'u3_split_merge', 'u4_order_qty',
@@ -3616,7 +3659,10 @@ function generateG1Sem1TextbookMath() {
         prompt: `黃色緞帶佔了 ${g1} 格，粉紅緞帶佔了 ${g2} 格，粉紅緞帶比黃色緞帶多幾格？`,
         speak: `黃色緞帶佔了${g1}格，粉紅緞帶佔了${g2}格，粉紅緞帶比黃色緞帶多幾格？`,
         tip: `${g2} 格 － ${g1} 格 ＝ 多 2 格。`,
-        visualHTML: `<div style="font-size:1.5rem;line-height:1.7;">🟡 ${"🟨".repeat(g1)}<br>🌸 ${"🟪".repeat(g2)}</div>`,
+        visualHTML: `<div style="display:flex;flex-direction:column;gap:8px;align-items:flex-start;width:100%;font-size:0.95rem;font-weight:800;">
+          <div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;"><span style="color:#B7791F;">黃色：</span>${`<span style="display:inline-block;width:20px;height:20px;background:#ECC94B;border:2px solid #B7791F;border-radius:4px;"></span>`.repeat(g1)}</div>
+          <div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;"><span style="color:#D53F8C;">粉紅：</span>${`<span style="display:inline-block;width:20px;height:20px;background:#F687B3;border:2px solid #B83280;border-radius:4px;"></span>`.repeat(g2)}</div>
+        </div>`,
         options: shuffle(["多 2 格", "多 1 格", "多 3 格", "一樣長"]), ans: "多 2 格"
       };
     }
@@ -3635,11 +3681,30 @@ function generateG1Sem1TextbookMath() {
     return {
       type: 'mcq', subjectTag: 'math',
       source: "【小一上數學｜第 2 單元：比長短（比高矮）】",
-      note: "考點註解：比高矮時要站在同一個平面上才公平。",
-      prompt: "小狗站在地上和站在箱子上的小貓一樣高，請問誰本來比較高？",
-      speak: "小狗站在地上和站在箱子上的小貓一樣高，請問誰本來比較高？",
-      tip: "小貓墊了箱子才跟小狗一樣高，表示小狗本來就比較高！",
-      visualHTML: `<div style="font-size:2.6rem;">🐶　　🐱📦</div>`,
+      note: "考點註解：比高矮時要站在同一個地面上才公平。",
+      prompt: "看圖比一比：小狗站在地上，小貓站在箱子上，兩隻頭頂一樣高，請問誰本來比較高？",
+      speak: "看圖比一比，小狗站在地上，小貓站在箱子上，兩隻頭頂一樣高，請問誰本來比較高？",
+      tip: "看紅色虛線就知道：兩隻現在頭頂一樣高，但小貓腳下墊了一個箱子，所以小狗本來比較高！",
+      visualHTML: `
+        <svg width="280" height="156" viewBox="0 0 280 156" style="max-width:100%;height:auto;">
+          <line x1="20" y1="28" x2="260" y2="28" stroke="#E53E3E" stroke-width="2.2" stroke-dasharray="6,4"/>
+          <text x="140" y="19" text-anchor="middle" font-size="13" font-weight="bold" fill="#C53030">── 頭頂一樣高 ──</text>
+          <!-- 左側：小狗站在地面上（身高較高） -->
+          <rect x="48" y="30" width="60" height="96" rx="12" fill="#FEFCBF" stroke="#D69E2E" stroke-width="2.5"/>
+          <text x="78" y="68" text-anchor="middle" font-size="36">🐶</text>
+          <text x="78" y="102" text-anchor="middle" font-size="13" font-weight="bold" fill="#744210">小狗</text>
+          <text x="78" y="118" text-anchor="middle" font-size="11" font-weight="bold" fill="#975A16">（站地面）</text>
+          <!-- 右側：小貓站在箱子上（本身較矮） -->
+          <rect x="172" y="30" width="60" height="54" rx="12" fill="#EBF8FF" stroke="#4299E1" stroke-width="2.5"/>
+          <text x="202" y="65" text-anchor="middle" font-size="32">🐱</text>
+          <text x="202" y="79" text-anchor="middle" font-size="11" font-weight="bold" fill="#2B6CB0">小貓</text>
+          <rect x="164" y="86" width="76" height="40" rx="8" fill="#C05621" stroke="#7B341E" stroke-width="2.5"/>
+          <text x="202" y="111" text-anchor="middle" font-size="14" font-weight="bold" fill="#FFFFFF">📦 箱子</text>
+          <!-- 地面基準線 -->
+          <line x1="16" y1="128" x2="264" y2="128" stroke="#2F855A" stroke-width="5" stroke-linecap="round"/>
+          <text x="140" y="146" text-anchor="middle" font-size="12" font-weight="bold" fill="#276749">地面（同一個平面）</text>
+        </svg>
+      `,
       options: shuffle(["小狗比較高", "小貓比較高", "兩隻一樣高"]), ans: "小狗比較高"
     };
   }
@@ -3693,7 +3758,7 @@ function generateG1Sem1TextbookMath() {
         prompt: `從左邊數起，把前 ${nth} 隻動物圈起來，圈起來的一共有「幾隻」動物？`,
         speak: `從左邊數起，把前${nth}隻動物圈起來，圈起來的一共有幾隻動物？`,
         tip: `前 ${nth} 隻就是從第 1 隻數到第 ${nth} 隻，一共有 ${nth} 隻。`,
-        visualHTML: `<div style="font-size:2.1rem;letter-spacing:6px;">⬅️ ${row.map(x => x.e).join(' ')}</div>`,
+        visualHTML: `<div style="width:100%;"><div style="font-size:0.82rem;font-weight:800;color:#2B6CB0;margin-bottom:6px;">⬅️ 從左邊開始數（第 1 隻 ➔ 第 ${row.length} 隻）</div><div style="display:flex;flex-wrap:nowrap;justify-content:space-between;align-items:center;gap:4px;width:100%;">${row.map((x, idx) => `<div style="flex:1;min-width:0;background:#FFF;border:2px solid #CBD5E0;border-radius:12px;padding:6px 2px;text-align:center;"><div style="font-size:0.72rem;font-weight:900;color:#718096;">${idx+1}</div><div style="font-size:1.7rem;line-height:1.2;">${x.e}</div></div>`).join('')}</div></div>`,
         options: shuffle([`${nth} 隻`, `${nth + 1} 隻`, `${nth - 1} 隻`, "6 隻"]), ans: `${nth} 隻`
       };
     }
@@ -3705,7 +3770,7 @@ function generateG1Sem1TextbookMath() {
       prompt: `從左邊數起，排在「第 ${nth} 個」的是哪一隻動物？`,
       speak: `從左邊數起，排在第${nth}個的是哪一隻動物？`,
       tip: `從左邊開始數：第 1 個是 ${row[0].n}，數到第 ${nth} 個是 ${target.n}。`,
-      visualHTML: `<div style="font-size:2.1rem;letter-spacing:6px;">⬅️ ${row.map(x => x.e).join(' ')}</div>`,
+      visualHTML: `<div style="width:100%;"><div style="font-size:0.82rem;font-weight:800;color:#2B6CB0;margin-bottom:6px;">⬅️ 從左邊開始數（第 1 隻 ➔ 第 ${row.length} 隻）</div><div style="display:flex;flex-wrap:nowrap;justify-content:space-between;align-items:center;gap:4px;width:100%;">${row.map((x, idx) => `<div style="flex:1;min-width:0;background:#FFF;border:2px solid #CBD5E0;border-radius:12px;padding:6px 2px;text-align:center;"><div style="font-size:0.72rem;font-weight:900;color:#718096;">${idx+1}</div><div style="font-size:1.7rem;line-height:1.2;">${x.e}</div></div>`).join('')}</div></div>`,
       options: shuffle(row.slice(0, 4).some(x => x.n === target.n) ? row.slice(0, 4).map(x => `${x.e} ${x.n}`) : [target, ...row.slice(0, 3)].map(x => `${x.e} ${x.n}`)),
       ans: `${target.e} ${target.n}`
     };
@@ -3831,6 +3896,8 @@ function generateG1Sem1TextbookMath() {
     const ans = a - b;
     const opts = new Set([ans, a + b, ans + 1, Math.max(1, ans - 1)]);
     while (opts.size < 4) opts.add(ans + opts.size + 1);
+    const redBalloonSvg = `<svg width="26" height="34" viewBox="0 0 32 42" style="vertical-align:middle;"><ellipse cx="16" cy="15" rx="12" ry="14" fill="#F56565" stroke="#C53030" stroke-width="2"/><ellipse cx="12" cy="10" rx="3" ry="5" fill="#FEB2B2" opacity="0.7"/><path d="M16 29 Q14 35 17 40" stroke="#718096" stroke-width="2" fill="none"/></svg>`;
+    const blueBalloonSvg = `<svg width="26" height="34" viewBox="0 0 32 42" style="vertical-align:middle;"><ellipse cx="16" cy="15" rx="12" ry="14" fill="#4299E1" stroke="#2B6CB0" stroke-width="2"/><ellipse cx="12" cy="10" rx="3" ry="5" fill="#BEE3F8" opacity="0.75"/><path d="M16 29 Q18 35 15 40" stroke="#718096" stroke-width="2" fill="none"/></svg>`;
     return {
       type: 'mcq', subjectTag: 'math',
       source: "【小一上數學｜第 8 單元：減一減與加減應用】",
@@ -3838,7 +3905,11 @@ function generateG1Sem1TextbookMath() {
       prompt: `紅氣球有 ${a} 顆，藍氣球有 ${b} 顆，紅氣球比藍氣球多幾顆？`,
       speak: `紅氣球有${a}顆，藍氣球有${b}顆，紅氣球比藍氣球多幾顆？`,
       tip: `比多幾顆要用減法算相差：${a} － ${b} ＝ ${ans} 顆。`,
-      visualHTML: `<div style="font-size:2.4rem;">🎈紅 ${a} 顆　🆚　🎈藍 ${b} 顆</div>`,
+      visualHTML: `<div style="display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;font-size:1.25rem;font-weight:900;">
+        <span style="display:inline-flex;align-items:center;gap:6px;background:#FFF5F5;border:2.5px solid #FC8181;padding:6px 12px;border-radius:14px;color:#C53030;">${redBalloonSvg} 紅氣球 ${a} 顆</span>
+        <span style="background:#ECC94B;color:#744210;padding:4px 9px;border-radius:10px;font-size:0.95rem;">VS</span>
+        <span style="display:inline-flex;align-items:center;gap:6px;background:#EBF8FF;border:2.5px solid #63B3ED;padding:6px 12px;border-radius:14px;color:#2B6CB0;">${blueBalloonSvg} 藍氣球 ${b} 顆</span>
+      </div>`,
       options: shuffle(Array.from(opts).map(n => `${n} 顆`)), ans: `${ans} 顆`
     };
   }
@@ -4559,6 +4630,7 @@ function startSubject(subj) {
 
   document.getElementById('screen-home').classList.remove('active');
   document.getElementById('screen-play').classList.add('active');
+  document.body.classList.add('playing-mode');
   startRoundTimer();
   loadNextQuestion();
 }
@@ -4591,6 +4663,7 @@ function exitGame() {
 }
 function goHome() {
   document.getElementById('screen-play').classList.remove('active');
+  document.body.classList.remove('playing-mode');
   document.getElementById('screen-home').classList.add('active');
   updateHeaderUI();
 }
@@ -4861,9 +4934,8 @@ function loadNextQuestion() {
   const srcBadge = document.getElementById('q-source-badge');
   if (srcBadge) {
     const inferredSrc = q.source || (String(q.prompt).includes('【深度素養題】') ? '【素養延伸題庫｜情境推理應用】' : '【國小段考高頻考點｜課綱核心題庫】');
-    const inferredNote = q.note || '';
-    srcBadge.style.display = 'block';
-    srcBadge.innerHTML = `📌 <b>${inferredSrc}</b>${inferredNote ? `<br><span style="color:#4A5568;font-weight:600;">${inferredNote}</span>` : ''}`;
+    srcBadge.style.display = 'inline-block';
+    srcBadge.innerHTML = `📌 ${inferredSrc.replace(/^【|】$/g, '')}`;
   }
   document.getElementById('q-prompt').innerHTML = renderVerticalZhuyin(q.prompt, q.hideZy || []);
   const vStage = document.getElementById('visual-stage');
@@ -4881,7 +4953,8 @@ function loadNextQuestion() {
 
   if (q.type === 'mcq') {
     const grid = document.createElement('div');
-    grid.className = 'options-grid';
+    const allShortOpts = Array.isArray(q.options) && q.options.every(o => String(o).replace(/<[^>]*>/g, '').length <= 6);
+    grid.className = allShortOpts ? 'options-grid compact-2col' : 'options-grid';
     q.options.forEach(opt => {
       const btn = document.createElement('button');
       btn.className = 'option-btn';
@@ -5215,6 +5288,7 @@ function handleCorrectAnswer(sourceEl, chosen) {
     }, 1150);
   } else {
     setTimeout(() => document.getElementById('buddy-widget').classList.remove('cheer'), 1150);
+    setTimeout(() => { fb.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, 120);
   }
 }
 
@@ -5257,6 +5331,7 @@ function handleWrongAnswer(msg, chosen) {
   const coachLine = pickGentleCoachVoice(msg);
   document.getElementById('buddy-msg').textContent = GENTLE_COACH_VOICES[0];
   speakText(coachLine, 'zh-TW', 0.95);
+  setTimeout(() => { fb.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, 120);
 }
 
 function advanceRound() {
@@ -5653,7 +5728,7 @@ function checkDailyFirstOpenGreeting() {
 }
 
 
-// ==================== v4.5.0 課本大綱自動上傳（照片／文字）＋雲端題庫自動載入 ====================
+// ==================== v4.6.0 課本大綱自動上傳（照片／文字）＋雲端題庫自動載入 ====================
 let cloudDynamicBank = [];
 let pendingSyllabusImageBase64 = "";
 let pendingSyllabusImageMime = "";
