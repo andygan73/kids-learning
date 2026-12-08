@@ -6644,8 +6644,8 @@ function finishWelcomeAndStart() {
  modal.classList.remove('active');
  modal.style.display = 'none';
  }
+ try { goHome(); } catch (e) {}
  if (window.scrollTo) window.scrollTo(0, 0);
- startSubject('zh');
 }
 
 // Boot
