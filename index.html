@@ -2052,61 +2052,54 @@ function resolveBestAIVoice(lang) {
   }
 }
 
-function splitNaturalSpeechChunks(text, isZh) {
-  const clean = String(text || '')
-    .replace(/【[^】]+】/g, '')
-    .replace(/（　+）/g, '什麼')
-    .replace(/\s+/g, ' ')
-    .trim();
-  if (!clean) return [];
-  if (!isZh) return [clean];
-  return clean
-    .split(/(?<=[，。？！；：、…])/)
-    .map(s => s.trim())
-    .filter(Boolean);
+function cleanSpeechText(text) {
+ return String(text || '')
+ .replace(/【[^】]+】/g, '')
+ .replace(/（　+）/g, '什麼')
+ .replace(/\s+/g, ' ')
+ .trim();
 }
 
 function speakText(text, lang = 'zh-TW', rate = 0.96) {
-  if (typeof appState !== 'undefined' && appState.soundEnabled === false) return;
-  if (!('speechSynthesis' in window) || !text) return;
-  try { window.speechSynthesis.cancel(); } catch (e) {}
+ if (typeof appState !== 'undefined' && appState.soundEnabled === false) return;
+ if (!('speechSynthesis' in window) || !text) return;
 
-  const isZh = String(lang || '').toLowerCase().startsWith('zh');
-  const voice = resolveBestAIVoice(lang);
-  const chunks = splitNaturalSpeechChunks(text, isZh);
-  if (!chunks.length) return;
+ const clean = cleanSpeechText(text);
+ if (!clean) return;
 
-  chunks.forEach((seg, idx) => {
-    const u = new SpeechSynthesisUtterance(seg);
-    u.lang = (voice && voice.lang) ? voice.lang : lang;
-    if (voice) u.voice = voice;
+ const isZh = String(lang || '').toLowerCase().startsWith('zh');
+ const voice = resolveBestAIVoice(lang);
 
-    // 依標點與句序動態調整語調與語速，模擬真人有活力的抑揚頓挫
-    const isQuestion = /[？?]$/.test(seg);
-    const isExclaim = /[！!]$/.test(seg);
-    const wave = Math.sin(idx * 1.15) * 0.04;
+ try { window.speechSynthesis.cancel(); } catch (e) {}
 
-    if (isZh) {
-      let pitch = 1.12 + wave;
-      let segRate = rate * 1.03;
-      if (isQuestion) {
-        pitch += 0.09; // 問句尾音自然上揚
-        segRate *= 0.98;
-      } else if (isExclaim) {
-        pitch += 0.07; // 驚嘆與鼓勵句充滿朝氣
-        segRate *= 1.05;
-      } else if (idx === chunks.length - 1 && chunks.length > 1) {
-        pitch -= 0.03; // 結尾句自然收斂
-      }
-      u.pitch = Math.min(1.38, Math.max(0.95, pitch));
-      u.rate = Math.min(1.25, Math.max(0.72, segRate));
-    } else {
-      u.pitch = isQuestion ? 1.12 : (isExclaim ? 1.10 : 1.05);
-      u.rate = Math.min(1.15, Math.max(0.68, rate));
-    }
+ const u = new SpeechSynthesisUtterance(clean);
+ u.lang = (voice && voice.lang) ? voice.lang : lang;
+ if (voice) u.voice = voice;
 
-    try { window.speechSynthesis.speak(u); } catch (e) {}
-  });
+ const hasQuestion = /[？?]/.test(clean);
+ const hasExclaim = /[！!]/.test(clean);
+
+ if (isZh) {
+ let pitch = 1.14;
+ let segRate = rate * 1.02;
+ if (hasQuestion) pitch += 0.05;
+ if (hasExclaim) {
+ pitch += 0.04;
+ segRate *= 1.03;
+ }
+ u.pitch = Math.min(1.35, Math.max(0.95, pitch));
+ u.rate = Math.min(1.22, Math.max(0.72, segRate));
+ } else {
+ u.pitch = hasQuestion ? 1.12 : (hasExclaim ? 1.10 : 1.05);
+ u.rate = Math.min(1.15, Math.max(0.68, rate));
+ }
+
+ setTimeout(() => {
+ try {
+ if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+ window.speechSynthesis.speak(u);
+ } catch (e) {}
+ }, 40);
 }
 
 if (typeof window !== 'undefined' && 'speechSynthesis' in window && window.speechSynthesis.addEventListener) {
@@ -6168,8 +6161,10 @@ function pullGacha() {
  if (p.coins < 50) {
  const lack = 50 - p.coins;
  const voiceTip = `哎呀，金幣還差 ${lack} 枚喔！我們再去闖關答題賺金幣吧！`;
- speakText(voiceTip, 'zh-TW', 0.98);
- alert("金幣還不夠 50 枚喔！再去闖關賺金幣吧！");
+ const mach = document.getElementById('gacha-machine');
+ if (mach) { mach.style.animation = 'shake 0.4s'; setTimeout(() => { mach.style.animation = ''; }, 450); }
+ speakText(voiceTip, 'zh-TW', 1.0);
+ document.getElementById('buddy-msg').textContent = voiceTip;
  return;
  }
  p.coins -= 50;
@@ -6227,8 +6222,8 @@ function redeemReward(id) {
  if (p.stars < r.cost) {
  const needStars = r.cost - p.stars;
  const lackStarVoice = `星星還差 ${needStars} 顆喔！繼續加油收集星星吧！`;
- speakText(lackStarVoice, 'zh-TW', 0.98);
- alert(`星星還差 ${needStars} 顆喔！繼續加油！`);
+ speakText(lackStarVoice, 'zh-TW', 1.0);
+ document.getElementById('buddy-msg').textContent = lackStarVoice;
  return;
  }
  if (confirm(`確定要花費 ${r.cost} 顆星星兌換「${r.title}」嗎？`)) {
