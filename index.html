@@ -5936,8 +5936,6 @@ function calculateRoundStars(correct, total, elapsedSec, grade) {
 function showRoundSummary() {
  clearInterval(currentSession.roundTimerInterval);
  const totalSec = Math.max(1, Math.floor((Date.now() - currentSession.roundStartMs) / 1000));
- SFX.fanfare();
- launchConfetti();
 
  const p = getProfile();
  const todayStats = getTodayStats();
@@ -5945,10 +5943,37 @@ function showRoundSummary() {
  p.stars += earnedStars;
  saveState(); updateHeaderUI();
 
- if (earnedStars > 0) flyStarsToBadge(document.getElementById('summary-trophy'), earnedStars);
+ const trophyEl = document.getElementById('summary-trophy');
+ const isAllWrong = currentSession.correctCount <= 0 || earnedStars <= 0;
 
- document.getElementById('summary-stars-banner').textContent =
- earnedStars > 0 ? `獲得星星：${'⭐'.repeat(earnedStars)}（+${earnedStars} 顆）` : '再接再厲，下次一定拿到星星！';
+ if (trophyEl) {
+ trophyEl.style.transition = 'transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1)';
+ trophyEl.style.transform = 'scale(0.6)';
+ }
+
+ if (!isAllWrong) {
+ if (trophyEl) {
+ trophyEl.textContent = '🏆';
+ setTimeout(() => { trophyEl.style.transform = 'scale(1.12)'; }, 60);
+ setTimeout(() => { trophyEl.style.transform = 'scale(1)'; }, 340);
+ }
+ SFX.fanfare();
+ launchConfetti();
+ flyStarsToBadge(trophyEl, earnedStars);
+ } else {
+ if (trophyEl) {
+ trophyEl.textContent = '🌱';
+ setTimeout(() => { trophyEl.style.transform = 'scale(1)'; }, 80);
+ }
+ SFX.click();
+ }
+
+ const starsBannerEl = document.getElementById('summary-stars-banner');
+ if (starsBannerEl) {
+ starsBannerEl.textContent = !isAllWrong
+ ? `獲得星星：${'⭐'.repeat(earnedStars)}（+${earnedStars} 顆）`
+ : '再接再厲，下次一定拿到星星！';
+ }
 
  document.getElementById('summary-stats').innerHTML =
  `本輪答對 <b>${currentSession.correctCount} / ${currentSession.maxRounds}</b> 題 ｜ 總耗時 <b>${totalSec} 秒</b><br>今日累計完成 <b>${todayStats.total}</b> 題`;
