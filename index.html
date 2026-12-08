@@ -1,4 +1,4 @@
-
+<!DOCTYPE html>
 <html lang="zh-TW">
 <head>
 <meta charset="UTF-8">
@@ -1406,6 +1406,16 @@
  .milestone-badge { padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; background: #EDF2F7; color: #A0AEC0; border: 1.5px solid #CBD5E0; }
  .milestone-badge.unlocked { background: #FEFCBF; color: #744210; border-color: #ECC94B; }
 
+
+ /* ==================== v5.1.0 唐詩線上勾選納入測驗樣式 ==================== */
+ .poem-filter-bar { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; align-items:center; margin:8px 0 12px; padding:10px; background:#FFFBEB; border:2px solid #F6E05E; border-radius:16px; }
+ .poem-chip-wrap { position:relative; display:flex; flex-direction:column; background:#FFFFFF; border:2.5px solid #E2E8F0; border-radius:16px; overflow:hidden; box-shadow:0 3px 8px rgba(0,0,0,0.05); }
+ .poem-chip-wrap.selected-poem { background:#FFFDF5; border-color:#F6E05E; box-shadow:0 3px 10px rgba(236,201,75,0.22); }
+ .poem-chip-wrap.read-done { border-color:#68D391; }
+ .poem-chip-main { padding:9px 8px 6px; text-align:center; cursor:pointer; flex:1; }
+ .poem-chip-toggle { display:flex; align-items:center; justify-content:center; gap:5px; padding:5px 6px; font-size:0.78rem; font-weight:900; border-top:1.5px dashed #E2E8F0; background:#F7FAFC; color:#718096; cursor:pointer; }
+ .poem-chip-wrap.selected-poem .poem-chip-toggle { background:#FEFCBF; color:#744210; }
+
 </style>
 </head>
 <body>
@@ -1746,25 +1756,32 @@
 </div>
 
 
-<!-- MODAL: Poetry Recitation & Quiz (國小一年級上學期詩詞選 24首五言絕句) -->
+<!-- MODAL: Poetry Recitation & Quiz (國小一年級上學期詩詞選 24首五言絕句 + 線上自選納入測驗) -->
 <div class="modal-backdrop" id="poetry-modal">
  <div class="modal-card">
  <button class="close-modal" onclick="stopPoemSpeech();closeModal('poetry-modal')">✕</button>
  <h2 style="text-align:center;margin-top:0;">📜 <ruby>國小<rt>ㄍㄨㄛˊ ㄒㄧㄠˇ</rt></ruby><ruby>一年級<rt>ㄧ ㄋㄧㄢˊ ㄐㄧˊ</rt></ruby><ruby>上學期<rt>ㄕㄤˋ ㄒㄩㄝˊ ㄑㄧˊ</rt></ruby><ruby>詩詞選<rt>ㄕ ㄘˊ ㄒㄩㄢˇ</rt></ruby></h2>
- <p style="text-align:center;font-size:0.9rem;color:#744210;margin:0 0 10px;">
- 共收錄課本目錄全 <b>24 首</b>五言絕句（已朗讀完成 <b id="poem-read-count">0</b> / 24 首）
+ <p style="text-align:center;font-size:0.9rem;color:#744210;margin:0 0 8px;">
+ 共收錄 <b>24 首</b>五言絕句（已朗讀 <b id="poem-read-count">0</b> / 24 首｜目前納入測驗 <b id="poem-selected-count">24</b> / 24 首）
  </p>
 
  <div id="poetry-list-view">
- <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px;">
- <button class="btn-primary" onclick="closeModal('poetry-modal');startSubject('zh_poetry')">🎯 開始詩詞接龍與作者測驗</button>
+ <div class="poem-filter-bar">
+ <button class="btn-primary" style="padding:9px 14px;font-size:0.95rem;" onclick="startSelectedPoetryQuiz()">🎯 開始已勾選唐詩測驗</button>
+ <button class="icon-btn" onclick="selectAllPoems()">✅ 全部勾選 (24首)</button>
+ <button class="icon-btn" onclick="selectReadPoemsOnly()">📖 只選已跟讀過</button>
+ <button class="icon-btn" onclick="clearSelectedPoems()">⬜ 全部取消</button>
+ </div>
+ <div style="font-size:0.82rem;color:#744210;text-align:center;margin-bottom:8px;font-weight:700;">
+ 💡 點擊詩名可「朗讀／看白話」；點擊下方勾選列可「線上直接決定這首是否納入測驗」！
  </div>
  <div class="poem-select-grid" id="poem-select-grid"></div>
  </div>
 
  <div id="poetry-reader-view" style="display:none;">
- <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+ <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
  <button class="icon-btn" onclick="backToPoemList()">⬅️ 回詩詞目錄</button>
+ <button class="icon-btn" id="btn-reader-toggle-quiz" onclick="toggleCurrentPoemInQuiz()">☑️ 納入測驗中</button>
  <div style="font-size:0.85rem;font-weight:800;color:#975A16;" id="poem-page-badge">第 1 首</div>
  </div>
 
@@ -1796,7 +1813,6 @@
  <button class="btn-back-fun btn-back-modal" onclick="stopPoemSpeech();closeModal('poetry-modal')"><span class="back-icon">⬅️</span><span><ruby>返回<rt>ㄈㄢˇ ㄏㄨㄟˊ</rt></ruby><ruby>首頁<rt>ㄕㄡˇ ㄧㄝˋ</rt></ruby></span></button>
  </div>
 </div>
-
 
 <!-- MODAL: Hang Out 1 Spelling Words (單字卡點讀＋多題型測驗) -->
 <div class="modal-backdrop" id="ho1-modal">
@@ -3282,6 +3298,89 @@ const G1_SEM1_POEMS = [
 let activePoemIndex = 0;
 let poemSpeechTimer = null;
 
+function ensureSelectedPoems(p) {
+ if (!Array.isArray(p.selectedPoems)) {
+ // 預設全 24 首皆可納入，若使用者曾讀過部分詩詞也可自行調整勾選
+ p.selectedPoems = G1_SEM1_POEMS.map(x => x.no);
+ }
+ return p.selectedPoems;
+}
+
+function getQuizPoemPool() {
+ const p = getProfile();
+ const sel = ensureSelectedPoems(p);
+ const filtered = G1_SEM1_POEMS.filter(pm => sel.includes(pm.no));
+ return filtered.length > 0 ? filtered : G1_SEM1_POEMS;
+}
+
+function togglePoemSelection(no, ev) {
+ if (ev) ev.stopPropagation();
+ SFX.click();
+ const p = getProfile();
+ const sel = ensureSelectedPoems(p);
+ const idx = sel.indexOf(no);
+ if (idx >= 0) sel.splice(idx, 1);
+ else sel.push(no);
+ saveState();
+ renderPoetryCatalog();
+ if (document.getElementById('poetry-reader-view').style.display !== 'none') {
+ updateReaderQuizToggleBtn();
+ }
+}
+
+function selectAllPoems() {
+ SFX.click();
+ const p = getProfile();
+ p.selectedPoems = G1_SEM1_POEMS.map(x => x.no);
+ saveState();
+ renderPoetryCatalog();
+}
+
+function selectReadPoemsOnly() {
+ SFX.click();
+ const p = getProfile();
+ const readList = Array.isArray(p.readPoems) && p.readPoems.length > 0 ? p.readPoems : G1_SEM1_POEMS.map(x => x.no);
+ p.selectedPoems = [...readList];
+ saveState();
+ renderPoetryCatalog();
+}
+
+function clearSelectedPoems() {
+ SFX.click();
+ const p = getProfile();
+ p.selectedPoems = [];
+ saveState();
+ renderPoetryCatalog();
+}
+
+function startSelectedPoetryQuiz() {
+ const p = getProfile();
+ const sel = ensureSelectedPoems(p);
+ if (!sel || sel.length === 0) {
+ alert("請先至少勾選 1 首唐詩再開始測驗喔！");
+ return;
+ }
+ stopPoemSpeech();
+ closeModal('poetry-modal');
+ startSubject('zh_poetry');
+}
+
+function updateReaderQuizToggleBtn() {
+ const btn = document.getElementById('btn-reader-toggle-quiz');
+ if (!btn) return;
+ const pm = G1_SEM1_POEMS[activePoemIndex];
+ const p = getProfile();
+ const sel = ensureSelectedPoems(p);
+ const isIn = sel.includes(pm.no);
+ btn.classList.toggle('active', isIn);
+ btn.textContent = isIn ? '☑️ 已納入測驗' : '⬜ 未納入測驗';
+}
+
+function toggleCurrentPoemInQuiz() {
+ const pm = G1_SEM1_POEMS[activePoemIndex];
+ togglePoemSelection(pm.no);
+}
+
 function openPoetryModal() {
  renderPoetryCatalog();
  backToPoemList();
@@ -3291,18 +3390,28 @@ function openPoetryModal() {
 function renderPoetryCatalog() {
  const p = getProfile();
  if (!Array.isArray(p.readPoems)) p.readPoems = [];
+ const sel = ensureSelectedPoems(p);
+
  const countEl = document.getElementById('poem-read-count');
  if (countEl) countEl.textContent = p.readPoems.length;
+ const selCountEl = document.getElementById('poem-selected-count');
+ if (selCountEl) selCountEl.textContent = sel.length;
 
  const grid = document.getElementById('poem-select-grid');
  if (!grid) return;
  grid.innerHTML = G1_SEM1_POEMS.map((pm, idx) => {
  const done = p.readPoems.includes(pm.no);
+ const inQuiz = sel.includes(pm.no);
  return `
- <div class="poem-chip-btn ${done ? 'read-done' : ''}" onclick="openPoemReader(${idx})">
- <div style="font-size:0.75rem;color:#975A16;font-weight:800;">第 ${pm.no} 首（p.${pm.page}）${done ? ' ✅' : ''}</div>
- <div style="font-size:1.12rem;font-weight:900;margin:3px 0;line-height:1.6;">${renderVerticalZhuyin(pm.title)}</div>
- <div style="font-size:0.8rem;color:#4A5568;font-weight:700;">（${pm.dynasty}）${pm.author}</div>
+ <div class="poem-chip-wrap ${inQuiz ? 'selected-poem' : ''} ${done ? 'read-done' : ''}">
+ <div class="poem-chip-main" onclick="openPoemReader(${idx})">
+ <div style="font-size:0.74rem;color:#975A16;font-weight:800;">第 ${pm.no} 首（p.${pm.page}）${done ? ' ✅' : ''}</div>
+ <div style="font-size:1.1rem;font-weight:900;margin:3px 0;line-height:1.6;">${renderVerticalZhuyin(pm.title)}</div>
+ <div style="font-size:0.78rem;color:#4A5568;font-weight:700;">（${pm.dynasty}）${pm.author}</div>
+ </div>
+ <div class="poem-chip-toggle" onclick="togglePoemSelection(${pm.no}, event)">
+ <span>${inQuiz ? '☑️ 納入測驗' : '⬜ 不出題'}</span>
+ </div>
  </div>
  `;
  }).join('');
@@ -3322,12 +3431,14 @@ function openPoemReader(idx) {
  const pm = G1_SEM1_POEMS[activePoemIndex];
  const p = getProfile();
  if (!Array.isArray(p.readPoems)) p.readPoems = [];
+ ensureSelectedPoems(p);
 
  document.getElementById('poetry-list-view').style.display = 'none';
  document.getElementById('poetry-reader-view').style.display = 'block';
  document.getElementById('poem-page-badge').textContent = `第 ${pm.no} / 24 首（課本第 ${pm.page} 頁）`;
  document.getElementById('poem-reader-title').innerHTML = renderVerticalZhuyin(pm.title);
  document.getElementById('poem-reader-author').innerHTML = `（${renderVerticalZhuyin(pm.dynasty)}）${renderVerticalZhuyin(pm.author)}`;
+ updateReaderQuizToggleBtn();
 
  const linesBox = document.getElementById('poem-lines-container');
  linesBox.innerHTML = pm.lines.map((line, i) => `
@@ -3413,7 +3524,6 @@ function completePoemRecitation() {
  playFullPoem(0.88);
  }
 }
-
 
 // ==================== v5.0.0 Hang Out 1 學校單字庫（1a～5b 全100筆）＋單字卡＆多題型出題引擎 ====================
 const HANGOUT1_WORDS = [
@@ -3633,16 +3743,16 @@ function generateHangOut1Question(modeOverride = null) {
 }
 
 function generateG1PoetryQuestion() {
- const pm = pickNoRepeat('zh_g1_poems', G1_SEM1_POEMS, x => String(x.no));
+ const poemPool = getQuizPoemPool();
+ const pm = pickNoRepeat('zh_g1_poems', poemPool, x => String(x.no));
  const mode = pickNoRepeat('zh_g1_poem_modes', ['next_line', 'author', 'meaning', 'listen_title'], m => m);
 
  if (mode === 'next_line') {
  const pairIdx = Math.random() > 0.5 ? 0 : 2;
  const given = pm.lines[pairIdx];
  const ans = pm.lines[pairIdx + 1];
- const distractors = shuffle(
- G1_SEM1_POEMS.filter(x => x.no !== pm.no).map(x => x.lines[pairIdx + 1])
- ).slice(0, 3);
+ const candDistractors = G1_SEM1_POEMS.filter(x => x.no !== pm.no).map(x => x.lines[pairIdx + 1]);
+ const distractors = shuffle(candDistractors).slice(0, 3);
  return {
  type: 'mcq', subjectTag: 'zh',
  source: `【小一上詩詞選｜第 ${pm.no} 首《${pm.title}》詩句接龍】`,
