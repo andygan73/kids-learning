@@ -1400,7 +1400,6 @@
  <div style="display:flex;gap:6px;align-items:center;">
  <span class="version-tag" id="app-version-badge">v4.9.3</span>
  <button class="icon-btn active" id="btn-sound" onclick="toggleSound()">🔊 聲音開</button>
- <button class="icon-btn" id="btn-voice-style" onclick="openVoicePackModal()" title="選擇語音角色（朵拉／派大星／海綿寶寶／米奇老鼠／活力老師／一般）">🎙️ 一般</button>
  <button class="icon-btn active" id="btn-bopomofo" onclick="toggleBopomofo()">ㄅㄆㄇ</button>
  <button class="icon-btn" id="btn-timer-mode" onclick="toggleTimerMode()">🌿 無壓力計時</button>
  <button class="icon-btn" onclick="openParentGate()">⚙️</button>
@@ -2014,243 +2013,109 @@ const SFX = {
  }
 };
 
-const VOICE_STYLE_PRESETS = {
- normal: {
- id: 'normal',
- icon: '🎙️',
- name: '一般',
- label: '🎙️ 一般',
- desc: '平穩自然、清楚親切',
- pitch: 1.0,
- pitchSpread: 0.0,
- rateScale: 0.96,
- cadence: 'steady',
- voicePrefs: ['Mei-Jia', 'Yating', 'zh-TW', 'zh-HK', 'zh-CN'],
- sample: '你好，現在是一般語音，我們一起來練習吧。'
- },
- dora: {
- id: 'dora',
- icon: '🧭',
- name: '朵拉',
- label: '🧭 朵拉',
- desc: '上揚探險、充滿好奇',
- pitch: 1.24,
- pitchSpread: 0.08,
- rateScale: 1.08,
- cadence: 'bouncy',
- voicePrefs: ['Hsiao-Chen', 'Yating', 'Mei-Jia', 'zh-TW'],
- sample: '嗨！我是朵拉，準備好一起去大冒險了嗎？我們出發吧！'
- },
- patrick: {
- id: 'patrick',
- icon: '⭐',
- name: '派大星',
- desc: '低沉慢吞、憨厚逗趣',
- pitch: 0.72,
- pitchSpread: 0.04,
- rateScale: 0.76,
- cadence: 'slow',
- voicePrefs: ['Yun-Jhe', 'Kangkang', 'Danny', 'zh-CN', 'zh-TW'],
- sample: '呃……我是派大星，我們慢慢想，一定會想出來的……'
- },
- spongebob: {
- id: 'spongebob',
- icon: '🧽',
- name: '海綿寶寶',
- label: '🧽 海綿寶寶',
- desc: '高昂元氣、快節奏活力',
- pitch: 1.34,
- pitchSpread: 0.10,
- rateScale: 1.15,
- cadence: 'energetic',
- voicePrefs: ['Hsiao-Chen', 'Mei-Jia', 'Yating', 'zh-CN'],
- sample: '我準備好啦！海綿寶寶陪你一起開心答題！'
- },
- mickey: {
- id: 'mickey',
- icon: '🐭',
- name: '米奇老鼠',
- label: '🐭 米奇老鼠',
- desc: '清亮跳躍、友善親切',
- pitch: 1.28,
- pitchSpread: 0.07,
- rateScale: 1.06,
- cadence: 'bouncy',
- voicePrefs: ['Mei-Jia', 'Hsiao-Chen', 'Yating', 'zh-TW'],
- sample: '哈囉！我是米奇老鼠，今天也要一起加油喔！'
- },
- coach: {
- id: 'coach',
- icon: '📣',
- name: '活力老師',
- label: '📣 活力老師',
- desc: '沉穩清晰、重點引導',
- pitch: 0.94,
- pitchSpread: 0.05,
- rateScale: 0.92,
- cadence: 'coach',
- voicePrefs: ['Yating', 'Mei-Jia', 'Hsiao-Chen', 'zh-TW'],
- sample: '準備好了嗎？活力老師陪你一題一題慢慢看清楚喔！'
- }
+// ==================== AI 活力自然韻律語音引擎 ====================
+const AI_VOICE_ENGINE = {
+  zhPrefs: ['Hsiao-Chen', 'Hsiao-Yu', 'Mei-Jia', 'Yating', 'Natural', 'Neural', 'Online', 'Google 國語', 'zh-TW'],
+  enPrefs: ['Jenny', 'Aria', 'Ana', 'Guy', 'Samantha', 'Natural', 'Neural', 'Google US English', 'en-US'],
+  cachedZhVoice: null,
+  cachedEnVoice: null
 };
 
-function getVoicePreset() {
- const style = (typeof appState !== 'undefined' && appState.voiceStyle) ? appState.voiceStyle : 'normal';
- return VOICE_STYLE_PRESETS[style] || VOICE_STYLE_PRESETS.normal;
+function resolveBestAIVoice(lang) {
+  try {
+    if (!('speechSynthesis' in window)) return null;
+    const voices = window.speechSynthesis.getVoices() || [];
+    if (!voices.length) return null;
+    const isZh = String(lang || '').toLowerCase().startsWith('zh');
+    if (isZh && AI_VOICE_ENGINE.cachedZhVoice) return AI_VOICE_ENGINE.cachedZhVoice;
+    if (!isZh && AI_VOICE_ENGINE.cachedEnVoice) return AI_VOICE_ENGINE.cachedEnVoice;
+
+    const pool = isZh
+      ? voices.filter(v => /zh|cmn|taiwan|hong kong|china/i.test(`${v.lang} ${v.name}`))
+      : voices.filter(v => /^en/i.test(v.lang));
+    if (!pool.length) return null;
+
+    const prefs = isZh ? AI_VOICE_ENGINE.zhPrefs : AI_VOICE_ENGINE.enPrefs;
+    for (const kw of prefs) {
+      const hit = pool.find(v => `${v.name} ${v.lang}`.toLowerCase().includes(kw.toLowerCase()));
+      if (hit) {
+        if (isZh) AI_VOICE_ENGINE.cachedZhVoice = hit;
+        else AI_VOICE_ENGINE.cachedEnVoice = hit;
+        return hit;
+      }
+    }
+    if (isZh) AI_VOICE_ENGINE.cachedZhVoice = pool[0];
+    else AI_VOICE_ENGINE.cachedEnVoice = pool[0];
+    return pool[0];
+  } catch (e) {
+    return null;
+  }
 }
 
-function getAvailableZhVoices() {
- try {
- if (!('speechSynthesis' in window)) return [];
- const voices = window.speechSynthesis.getVoices() || [];
- return voices.filter(v => /zh|cmn|yue|taiwan|hong kong|china/i.test(`${v.lang} ${v.name}`));
- } catch (e) {
- return [];
- }
+function splitNaturalSpeechChunks(text, isZh) {
+  const clean = String(text || '')
+    .replace(/【[^】]+】/g, '')
+    .replace(/（　+）/g, '什麼')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (!clean) return [];
+  if (!isZh) return [clean];
+  return clean
+    .split(/(?<=[，。？！；：、…])/)
+    .map(s => s.trim())
+    .filter(Boolean);
 }
 
-function pickBestSpeechVoice(lang, prefs = []) {
- try {
- if (!('speechSynthesis' in window)) return null;
- const voices = window.speechSynthesis.getVoices() || [];
- if (!voices.length) return null;
- const isZh = String(lang || '').toLowerCase().startsWith('zh');
- if (isZh) {
- const zhVoices = voices.filter(v => /zh|cmn|yue|taiwan|hong kong|china/i.test(`${v.lang} ${v.name}`));
- if (!zhVoices.length) return null;
+function speakText(text, lang = 'zh-TW', rate = 0.96) {
+  if (typeof appState !== 'undefined' && appState.soundEnabled === false) return;
+  if (!('speechSynthesis' in window) || !text) return;
+  try { window.speechSynthesis.cancel(); } catch (e) {}
 
- // 盡量為不同角色挑選不同聲線；若只有 1 種中文聲線則回傳該聲線
- const style = (typeof appState !== 'undefined' && appState.voiceStyle) ? appState.voiceStyle : 'normal';
- const preferredByStyle = {
- normal: ['Mei-Jia', 'Yating', 'zh-TW'],
- dora: ['Hsiao-Chen', 'Mei-Jia', 'zh-TW'],
- patrick: ['Yun-Jhe', 'Kangkang', 'Danny', 'zh-CN'],
- spongebob: ['Hsiao-Chen', 'Yating', 'zh-CN'],
- mickey: ['Mei-Jia', 'Hsiao-Chen', 'zh-TW'],
- coach: ['Yating', 'Mei-Jia', 'zh-TW']
- };
- const stylePrefs = [...(preferredByStyle[style] || []), ...(prefs || [])];
- for (const pref of stylePrefs) {
- const hit = zhVoices.find(v => v.name.toLowerCase().includes(pref.toLowerCase()) || v.lang.toLowerCase().includes(pref.toLowerCase()));
- if (hit) return hit;
- }
- const idxMap = { normal: 0, dora: 1, patrick: 2, spongebob: 1, mickey: 0, coach: 0 };
- const pickIdx = (idxMap[style] || 0) % zhVoices.length;
- return zhVoices[pickIdx] || zhVoices[0];
- }
- const enVoices = voices.filter(v => /^en/i.test(v.lang));
- return enVoices.find(v => /en-us/i.test(v.lang)) || enVoices[0] || null;
- } catch (e) {
- return null;
- }
-}
+  const isZh = String(lang || '').toLowerCase().startsWith('zh');
+  const voice = resolveBestAIVoice(lang);
+  const chunks = splitNaturalSpeechChunks(text, isZh);
+  if (!chunks.length) return;
 
-function playCharacterCueSound(styleId) {
- if (typeof appState !== 'undefined' && appState.soundEnabled === false) return;
- try {
- if (styleId === 'patrick') {
- playTone(190, 'sine', 0.16, 0, 0.14);
- playTone(165, 'sine', 0.20, 0.14, 0.12);
- } else if (styleId === 'spongebob') {
- playTone(660, 'triangle', 0.08, 0, 0.14);
- playTone(880, 'triangle', 0.08, 0.07, 0.14);
- playTone(1174, 'triangle', 0.11, 0.14, 0.14);
- } else if (styleId === 'dora') {
- playTone(587.33, 'sine', 0.09, 0, 0.14);
- playTone(783.99, 'sine', 0.11, 0.09, 0.14);
- } else if (styleId === 'mickey') {
- playTone(659.25, 'triangle', 0.08, 0, 0.13);
- playTone(987.77, 'triangle', 0.10, 0.08, 0.13);
- } else if (styleId === 'coach') {
- playTone(523.25, 'sine', 0.10, 0, 0.12);
- }
- } catch (e) {}
-}
+  chunks.forEach((seg, idx) => {
+    const u = new SpeechSynthesisUtterance(seg);
+    u.lang = (voice && voice.lang) ? voice.lang : lang;
+    if (voice) u.voice = voice;
 
-function selectVoiceCharacter(styleId) {
- const preset = VOICE_STYLE_PRESETS[styleId] || VOICE_STYLE_PRESETS.normal;
- appState.voiceStyle = preset.id;
- if (typeof appState.soundEnabled === 'undefined' || appState.soundEnabled === false) {
- appState.soundEnabled = true;
- }
- try { saveState(); } catch (e) {}
- try { updateHeaderUI(); } catch (e) {}
- try { renderVoicePackModal(); } catch (e) {}
- playCharacterCueSound(preset.id);
- speakText(preset.sample, 'zh-TW', 0.96);
-}
+    // 依標點與句序動態調整語調與語速，模擬真人有活力的抑揚頓挫
+    const isQuestion = /[？?]$/.test(seg);
+    const isExclaim = /[！!]$/.test(seg);
+    const wave = Math.sin(idx * 1.15) * 0.04;
 
-function renderVoicePackModal() {
- const grid = document.getElementById('voice-pack-grid');
- if (!grid) return;
- const cur = (typeof appState !== 'undefined' && appState.voiceStyle) ? appState.voiceStyle : 'normal';
- const zhVoices = getAvailableZhVoices();
- const voiceHint = zhVoices.length > 1
- ? `目前裝置偵測到 ${zhVoices.length} 種中文語音聲線（將自動搭配不同聲線與語調）。`
- : `目前裝置僅有 1 種系統中文語音，將透過不同音高、語速、分句節奏與提示音效做出角色差異。`;
+    if (isZh) {
+      let pitch = 1.12 + wave;
+      let segRate = rate * 1.03;
+      if (isQuestion) {
+        pitch += 0.09; // 問句尾音自然上揚
+        segRate *= 0.98;
+      } else if (isExclaim) {
+        pitch += 0.07; // 驚嘆與鼓勵句充滿朝氣
+        segRate *= 1.05;
+      } else if (idx === chunks.length - 1 && chunks.length > 1) {
+        pitch -= 0.03; // 結尾句自然收斂
+      }
+      u.pitch = Math.min(1.38, Math.max(0.95, pitch));
+      u.rate = Math.min(1.25, Math.max(0.72, segRate));
+    } else {
+      u.pitch = isQuestion ? 1.12 : (isExclaim ? 1.10 : 1.05);
+      u.rate = Math.min(1.15, Math.max(0.68, rate));
+    }
 
- grid.innerHTML = `
- <div style="grid-column:1/-1;background:#EDF2F7;border-radius:12px;padding:8px 12px;font-size:0.8rem;color:#4A5568;line-height:1.45;">
- 💡 ${voiceHint}
- </div>
- ` + Object.values(VOICE_STYLE_PRESETS).map(vp => {
- const active = vp.id === cur;
- return `
- <div onclick="selectVoiceCharacter('${vp.id}')" style="cursor:pointer;padding:12px;border-radius:16px;border:2.5px solid ${active ? '#319795' : '#E2E8F0'};background:${active ? '#E6FFFA' : '#F7FAFC'};transition:0.15s;">
- <div style="font-size:1.35rem;font-weight:900;color:#2D3748;">${vp.icon} ${vp.name} ${active ? '<span style="font-size:0.75rem;color:#2C7A7B;">(使用中)</span>' : ''}</div>
- <div style="font-size:0.82rem;color:#4A5568;margin-top:4px;line-height:1.45;">${vp.desc}</div>
- </div>
- `;
- }).join('');
-}
-
-function openVoicePackModal() {
- renderVoicePackModal();
- openModal('voice-pack-modal');
-}
-
-function cycleVoiceStyle() {
- const order = ['normal', 'dora', 'patrick', 'spongebob', 'mickey', 'coach'];
- const cur = (typeof appState !== 'undefined' && appState.voiceStyle) ? appState.voiceStyle : 'normal';
- const next = order[(order.indexOf(cur) + 1) % order.length];
- selectVoiceCharacter(next);
-}
-
-function speakText(text, lang = 'zh-TW', rate = 0.92) {
- if (typeof appState !== 'undefined' && appState.soundEnabled === false) return;
- if (!('speechSynthesis' in window) || !text) return;
- try { window.speechSynthesis.cancel(); } catch (e) {}
- const preset = getVoicePreset();
- const chosenVoice = pickBestSpeechVoice(lang, preset.voicePrefs || []);
- const isZh = String(lang || '').toLowerCase().startsWith('zh');
-
- // 將長句依標點拆成短句，逐段微調 pitch 與 rate，減少單調感
- const parts = isZh
- ? String(text).split(/(?<=[，。？！、…])/).map(s => s.trim()).filter(Boolean)
- : [String(text)];
- const chunks = parts.length > 0 ? parts : [String(text)];
-
- chunks.forEach((seg, idx) => {
- const u = new SpeechSynthesisUtterance(seg);
- u.lang = (chosenVoice && chosenVoice.lang) ? chosenVoice.lang : lang;
- if (chosenVoice) u.voice = chosenVoice;
-
- const wave = preset.pitchSpread ? Math.sin(idx * 1.4) * preset.pitchSpread : 0;
- const basePitch = isZh ? preset.pitch : Math.min(1.18, Math.max(0.88, (preset.pitch + 1) / 2));
- u.pitch = Math.min(1.55, Math.max(0.6, basePitch + wave));
-
- const segRateBoost = (preset.cadence === 'energetic' && idx === chunks.length - 1) ? 1.05 : 1.0;
- u.rate = Math.min(1.45, Math.max(0.55, rate * preset.rateScale * segRateBoost));
- try { window.speechSynthesis.speak(u); } catch (e) {}
- });
+    try { window.speechSynthesis.speak(u); } catch (e) {}
+  });
 }
 
 if (typeof window !== 'undefined' && 'speechSynthesis' in window && window.speechSynthesis.addEventListener) {
- try {
- window.speechSynthesis.addEventListener('voiceschanged', () => {
- try { updateHeaderUI(); } catch (e) {}
- });
- } catch (e) {}
+  try {
+    window.speechSynthesis.addEventListener('voiceschanged', () => {
+      AI_VOICE_ENGINE.cachedZhVoice = null;
+      AI_VOICE_ENGINE.cachedEnVoice = null;
+    });
+  } catch (e) {}
 }
 
 // ==================== 2. 100倍變化題型引擎（國小1～6年級） ====================
@@ -5156,13 +5021,7 @@ function updateHeaderUI() {
  soundBtn.classList.toggle('active', appState.soundEnabled !== false);
  soundBtn.textContent = appState.soundEnabled !== false ? '🔊 聲音開' : '🔇 靜音';
  }
- const voiceStyleBtn = document.getElementById('btn-voice-style');
- if (voiceStyleBtn) {
- const preset = getVoicePreset();
- const isCustomVoice = (appState.voiceStyle && appState.voiceStyle !== 'normal');
- voiceStyleBtn.classList.toggle('active', appState.soundEnabled !== false && isCustomVoice);
- voiceStyleBtn.textContent = preset.label;
- }
+
  document.getElementById('btn-timer-mode').textContent = appState.timerEnabled ? '⏱️ 整輪限時' : '🌿 無壓力計時';
 }
 
@@ -6308,15 +6167,7 @@ function pullGacha() {
  if (!p.petLevels) p.petLevels = {};
  if (p.coins < 50) {
  const lack = 50 - p.coins;
- const lackByRole = {
- dora: `哎呀，金幣還差 ${lack} 枚喔！我們再去闖關找找金幣吧！`,
- patrick: `呃……金幣還差 ${lack} 枚耶，我們再去賺一點金幣吧……`,
- spongebob: `喔喔！金幣還差 ${lack} 枚！快去答對幾題賺金幣吧！`,
- mickey: `嗨，金幣還差 ${lack} 枚喔！再去闖關賺金幣吧！`,
- coach: `金幣還差 ${lack} 枚喔，先去練習幾題累積金幣吧！`,
- normal: `金幣還差 ${lack} 枚喔，再去答對幾題賺金幣吧！`
- };
- const voiceTip = lackByRole[appState.voiceStyle] || lackByRole.normal;
+ const voiceTip = `哎呀，金幣還差 ${lack} 枚喔！我們再去闖關答題賺金幣吧！`;
  speakText(voiceTip, 'zh-TW', 0.98);
  alert("金幣還不夠 50 枚喔！再去闖關賺金幣吧！");
  return;
@@ -6375,15 +6226,7 @@ function redeemReward(id) {
  if (!r) return;
  if (p.stars < r.cost) {
  const needStars = r.cost - p.stars;
- const lackStarByRole = {
- dora: `星星還差 ${needStars} 顆喔！我們繼續探險收集星星吧！`,
- patrick: `嗯……星星還差 ${needStars} 顆耶，我們慢慢加油……`,
- spongebob: `哇！星星還差 ${needStars} 顆！繼續努力集星星吧！`,
- mickey: `星星還差 ${needStars} 顆喔！繼續加油，很快就可以囉！`,
- coach: `星星還差 ${needStars} 顆喔，再完成幾輪就能兌換了！`,
- normal: `星星還差 ${needStars} 顆喔！繼續加油！`
- };
- const lackStarVoice = lackStarByRole[appState.voiceStyle] || lackStarByRole.normal;
+ const lackStarVoice = `星星還差 ${needStars} 顆喔！繼續加油收集星星吧！`;
  speakText(lackStarVoice, 'zh-TW', 0.98);
  alert(`星星還差 ${needStars} 顆喔！繼續加油！`);
  return;
@@ -6392,15 +6235,7 @@ function redeemReward(id) {
  p.stars -= r.cost; saveState();
  if (isCloudLoggedIn()) syncToGoogleCloud(true);
  updateHeaderUI(); SFX.fanfare(); launchConfetti();
- const okByRole = {
- dora: `太棒了！成功兌換${r.title}！快拿給爸爸媽媽看吧！`,
- patrick: `哇喔……成功兌換${r.title}了耶，快拿給爸爸媽媽看吧……`,
- spongebob: `耶！成功兌換${r.title}！快拿給爸爸媽媽看吧！`,
- mickey: `太棒了！成功兌換${r.title}，快拿給爸爸媽媽看喔！`,
- coach: `做得很好！成功兌換${r.title}，請把畫面拿給爸爸媽媽看！`,
- normal: `太棒了！成功兌換${r.title}，請把這個畫面拿給爸爸媽媽看吧！`
- };
- const okVoice = okByRole[appState.voiceStyle] || okByRole.normal;
+ const okVoice = `太棒了！成功兌換${r.title}！快把這個畫面拿給爸爸媽媽看吧！`;
  speakText(okVoice, 'zh-TW', 1.0);
  alert(`🎉 兌換成功！請把這個畫面拿給爸爸媽媽看：\n\n【兌換獎狀】${p.name} 已成功兌換：${r.title}`);
  openRewardShop();
@@ -6520,8 +6355,7 @@ function launchConfetti() {
 
 function downloadUpdatedIndexHtml() {
  try {
- const htmlContent = document.documentElement ? ('<!DOCTYPE html>
-' + document.documentElement.outerHTML) : '';
+ const htmlContent = document.documentElement ? ('<!DOCTYPE html>\n' + document.documentElement.outerHTML) : '';
  if (!htmlContent) {
  alert("目前無法產生下載檔案，請重新整理頁面後再試。");
  return;
@@ -7034,18 +6868,5 @@ try { showWelcomeGateModal(); } catch (e) {}
 </div>
 
 </body>
-
-<!-- MODAL: Voice Character Pack Selector -->
-<div class="modal-backdrop" id="voice-pack-modal">
- <div class="modal-card" style="text-align:center;">
- <button class="close-modal" onclick="closeModal('voice-pack-modal')">✕</button>
- <h2 style="margin-top:0;">🎙️ 選擇語音角色包</h2>
- <p style="font-size:0.9rem;color:#4A5568;margin:0 0 12px;">
- 點選下方任一角色即可切換並試聽語音（題目播報、鼓勵、金幣不足與兌換成功都會套用）：
- </p>
- <div id="voice-pack-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;text-align:left;"></div>
- <button class="btn-back-fun btn-back-modal" onclick="closeModal('voice-pack-modal')"><span class="back-icon">⬅️</span><span>完成選擇</span></button>
- </div>
-</div>
 
 </html>
