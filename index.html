@@ -1414,35 +1414,42 @@
 <button class="btn-primary" style="background:#FFE66D;color:#744210;box-shadow:none;" onclick="openStatsModal()">
  📊 <ruby>學習<rt>ㄒㄩㄝˊ ㄒㄧˊ</rt></ruby><ruby>戰情室<rt>ㄓㄢˋ ㄑㄧㄥˊ ㄕˋ</rt></ruby>
  </button>
-
- <div class="grade-tabs">
+ <div class="grade-tabs" style="width:100%;">
  <div class="grade-tab active" data-grade="low" onclick="setGrade('low')">
  🌱 <ruby>低年級<rt>ㄉㄧ ㄋㄧㄢˊ ㄐㄧˊ</rt></ruby><br><small>1～2 年級</small>
+ </div>
  <div class="grade-tab" data-grade="mid" onclick="setGrade('mid')">
  🌿 <ruby>中年級<rt>ㄓㄨㄥ ㄋㄧㄢˊ ㄐㄧˊ</rt></ruby><br><small>3～4 年級</small>
+ </div>
  <div class="grade-tab" data-grade="high" onclick="setGrade('high')">
  🌳 <ruby>高年級<rt>ㄍㄠ ㄋㄧㄢˊ ㄐㄧˊ</rt></ruby><br><small>5～6 年級</small>
+ </div>
+ </div>
 
- <div class="subjects-grid">
+ <div class="subjects-grid" style="width:100%;">
  <div class="subject-card zh" onclick="startSubject('zh')">
  <span class="subject-emoji">🏮</span>
  <div class="subject-title"><ruby>國文<rt>ㄍㄨㄛˊ ㄨㄣˊ</rt></ruby><ruby>魔法館<rt>ㄇㄛˊ ㄈㄚˇ ㄍㄨㄢˇ</rt></ruby></div>
  <div class="subject-desc">低年級注音量詞、中年級部首修辭、高年級成語詩詞與語病修改</div>
+ </div>
 
  <div class="subject-card math" onclick="startSubject('math')">
  <span class="subject-emoji">🚀</span>
  <div class="subject-title"><ruby>數學<rt>ㄕㄨˋ ㄒㄩㄝˊ</rt></ruby><ruby>冒險島<rt>ㄇㄠˋ ㄒㄧㄢˇ ㄉㄠˇ</rt></ruby></div>
  <div class="subject-desc">低年級時鐘硬幣、中年級乘除周長面積小數、高年級四則分數折扣速率</div>
+ </div>
 
  <div class="subject-card en" onclick="startSubject('en')">
  <span class="subject-emoji">🦄</span>
  <div class="subject-title">ABC <ruby>雙語<rt>ㄕㄨㄤ ㄩˇ</rt></ruby><ruby>探險家<rt>ㄊㄢˋ ㄒㄧㄢˇ ㄐㄧㄚ</rt></ruby></div>
  <div class="subject-desc">低年級發音對話、中年級現在式與介系詞、高年級過去式比較級與造句</div>
+ </div>
 
  <div class="subject-card focus" onclick="openFocusModal()">
  <span class="subject-emoji">🎯</span>
  <div class="subject-title"><ruby>考前<rt>ㄎㄠˇ ㄑㄧㄢˊ</rt></ruby><ruby>特訓營<rt>ㄊㄜˋ ㄒㄩㄣˋ ㄧㄥˊ</rt></ruby></div>
  <div class="subject-desc"><ruby>專攻<rt>ㄓㄨㄢ ㄍㄨㄥ</rt></ruby><ruby>本週<rt>ㄅㄣˇ ㄓㄡ</rt></ruby><ruby>新單字<rt>ㄒㄧㄣ ㄉㄢ ㄗˋ</rt></ruby>、<ruby>單一<rt>ㄉㄢ ㄧ</rt></ruby><ruby>題型<rt>ㄊㄧˊ ㄒㄧㄥˊ</rt></ruby><ruby>與<rt>ㄩˇ</rt></ruby><ruby>魔王<rt>ㄇㄛˊ ㄨㄤˊ</rt></ruby><ruby>錯題本<rt>ㄘㄨㄛˋ ㄊㄧˊ ㄅㄣˇ</rt></ruby></div>
+ </div>
 
  <div class="subject-card poetry" onclick="openPoetryModal()">
  <span class="subject-emoji">📜</span>
@@ -1451,29 +1458,22 @@
  </div>
  </div>
 
- <div class="nav-cards" style="grid-template-columns: repeat(2, 1fr);">
+ <div class="nav-cards" style="grid-template-columns: repeat(2, 1fr); width:100%;">
  <div class="nav-card-btn" onclick="openGachaModal()">
  🎰 <ruby>萌寵<rt>ㄇㄥˊ ㄔㄨㄥˇ</rt></ruby><ruby>扭蛋機<rt>ㄋㄧㄡˇ ㄉㄢˋ ㄐㄧ</rt></ruby>
+ </div>
  <div class="nav-card-btn" onclick="openRewardShop()">
  🎁 <ruby>星星<rt>ㄒㄧㄥ ㄒㄧㄥ</rt></ruby><ruby>兌換券<rt>ㄉㄨㄟˋ ㄏㄨㄢˋ ㄑㄩㄢˋ</rt></ruby>
+ </div>
  <div class="nav-card-btn" onclick="openStatsModal()">
  📅 <ruby>日週月<rt>ㄖˋ ㄓㄡ ㄩㄝˋ</rt></ruby><ruby>統計<rt>ㄊㄨㄥˇ ㄐㄧˋ</rt></ruby>
+ </div>
  <div class="nav-card-btn" style="background:#EBF8FF;border-color:#90CDF4;color:#2B6CB0;" onclick="openTextbookUploadModal()">
  📤 <ruby>上傳<rt>ㄕㄤˋ ㄔㄨㄢˊ</rt></ruby><ruby>課本<rt>ㄎㄜˋ ㄅㄣˇ</rt></ruby><ruby>大綱<rt>ㄉㄚˋ ㄍㄤ</rt></ruby>
  </div>
  </div>
  </div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
+
 
 <!-- GAME PLAY SCREEN -->
  <div id="screen-play" class="screen">
@@ -6672,187 +6672,6 @@ try {
 try { updateHeaderUI(); } catch (e) {}
 try { startProFestivalCanvas(); } catch (e) {}
 try { showWelcomeGateModal(); } catch (e) {}
-
-
-Object.assign(ZY_DICT, {"歡": "ㄏㄨㄢ", "迎": "ㄧㄥˊ", "勇": "ㄩㄥˇ", "士": "ㄕˋ", "早": "ㄗㄠˇ", "安": "ㄢ", "你": "ㄋㄧˇ", "好": "ㄏㄠˇ", "呀": "˙ㄧㄚ", "今": "ㄐㄧㄣ", "新": "ㄒㄧㄣ", "開": "ㄎㄞ", "始": "ㄕˇ", "我": "ㄨㄛˇ", "們": "˙ㄇㄣ", "起": "ㄑㄧˇ", "慢": "ㄇㄢˋ", "闖": "ㄔㄨㄤˇ", "關": "ㄍㄨㄢ", "學": "ㄒㄩㄝˊ", "習": "ㄒㄧˊ", "吧": "˙ㄅㄚ", "回": "ㄏㄨㄟˊ", "來": "ㄌㄞˊ", "只": "ㄓˇ", "要": "ㄧㄠˋ", "步": "ㄅㄨˋ", "對": "ㄉㄨㄟˋ", "錯": "ㄘㄨㄛˋ", "都": "ㄉㄡ", "沒": "ㄇㄟˊ", "係": "ㄒㄧˋ", "加": "ㄐㄧㄚ", "油": "ㄧㄡˊ", "喔": "ㄛ", "嗨": "ㄏㄞ", "到": "ㄉㄠˋ", "囉": "˙ㄌㄨㄛ", "準": "ㄓㄨㄣˇ", "備": "ㄅㄟˋ", "和": "ㄏㄢˋ", "伴": "ㄅㄢˋ", "探": "ㄊㄢˋ", "險": "ㄒㄧㄢˇ", "嗎": "˙ㄇㄚ", "選": "ㄒㄩㄢˇ", "科": "ㄎㄜ", "目": "ㄇㄨˋ", "挑": "ㄊㄧㄠ", "戰": "ㄓㄢˋ", "專": "ㄓㄨㄢ", "心": "ㄒㄧㄣ", "看": "ㄎㄢˋ", "題": "ㄊㄧˊ", "仔": "ㄗˇ", "細": "ㄒㄧˋ", "算": "ㄙㄨㄢˋ", "表": "ㄅㄧㄠˇ", "現": "ㄒㄧㄢˋ", "很": "ㄏㄣˇ", "棒": "ㄅㄤˋ", "故": "ㄍㄨˋ", "事": "ㄕˋ", "由": "ㄧㄡˊ", "節": "ㄐㄧㄝˊ", "幕": "ㄇㄨˋ", "重": "ㄓㄨㄥˋ", "播": "ㄅㄛ", "跳": "ㄊㄧㄠˋ", "過": "ㄍㄨㄛˋ", "禮": "ㄌㄧˇ", "物": "ㄨˋ", "雪": "ㄒㄩㄝˇ", "橇": "ㄑㄧㄠ", "燈": "ㄉㄥ", "龍": "ㄌㄨㄥˊ", "舟": "ㄓㄡ", "粽": "ㄗㄨㄥˋ", "月": "ㄩㄝˋ", "兔": "ㄊㄨˋ", "南": "ㄋㄢˊ", "瓜": "ㄍㄨㄚ", "夜": "ㄧㄝˋ", "彩": "ㄘㄞˇ", "虹": "ㄏㄨㄥˊ"});
-
-const FESTIVAL_ORIGIN_STORIES = {
-  xmas: {
-    title: "聖誕節的由來小劇場",
-    scenes: [
-      { emoji: "❄️🎄✨", caption: "冬天夜晚飄著雪花，聖誕老公公準備出發送禮物囉！", voice: "冬天夜晚飄著雪花，聖誕老公公準備出發送禮物囉！" },
-      { emoji: "🦌🛷🎁", caption: "麋鹿拉著雪橇飛過夜空，把溫暖與驚喜送到每一個家。", voice: "麋鹿拉著雪橇飛過夜空，把溫暖與驚喜送到每一個家。" },
-      { emoji: "🧦🌟❤️", caption: "分享與關懷是聖誕節最棒的禮物，今天也一起開心學習吧！", voice: "分享與關懷是聖誕節最棒的禮物，今天也一起開心學習吧！" }
-    ]
-  },
-  cny: {
-    title: "過年與年獸的故事",
-    scenes: [
-      { emoji: "🏔️🐾🌑", caption: "很久以前，冬天常有年獸下山，大家都會早早關好門窗。", voice: "很久以前，冬天常有年獸下山，大家都會早早關好門窗。" },
-      { emoji: "🧧🧨🔴", caption: "後來大家發現年獸怕紅色、亮光與熱鬧聲，就貼春聯、放鞭炮！", voice: "後來大家發現年獸怕紅色、亮光與熱鬧聲，就貼春聯、放鞭炮！" },
-      { emoji: "🍊🎉😊", caption: "趕走年獸後，大家一起團圓說好話，迎來平安快樂的新一年！", voice: "趕走年獸後，大家一起團圓說好話，迎來平安快樂的新一年！" }
-    ]
-  },
-  dragonboat: {
-    title: "端午節與龍舟由來",
-    scenes: [
-      { emoji: "🌊🚣‍♂️🥁", caption: "端午節時，江面上划起熱鬧的龍舟，鼓聲咚咚好有精神！", voice: "端午節時，江面上划起熱鬧的龍舟，鼓聲咚咚好有精神！" },
-      { emoji: "🍃🍙🌿", caption: "大家包起香噴噴的粽子，並在門前掛上艾草與菖蒲祈求平安。", voice: "大家包起香噴噴的粽子，並在門前掛上艾草與菖蒲祈求平安。" },
-      { emoji: "☀️🐉💪", caption: "夏天來了，划龍舟與吃粽子象徵團結、勇敢與健康！", voice: "夏天來了，划龍舟與吃粽子象徵團結、勇敢與健康！" }
-    ]
-  },
-  midautumn: {
-    title: "中秋節賞月故事",
-    scenes: [
-      { emoji: "🌕✨☁️", caption: "秋天夜晚月亮又圓又亮，像一顆大玉盤掛在天空中。", voice: "秋天夜晚月亮又圓又亮，像一顆大玉盤掛在天空中。" },
-      { emoji: "🐇🌿🌕", caption: "傳說月亮上有可愛的玉兔在搗藥，陪著大家一起賞月。", voice: "傳說月亮上有可愛的玉兔在搗藥，陪著大家一起賞月。" },
-      { emoji: "🥮🏮👨‍👩‍👧‍👦", caption: "大家吃月餅、提燈籠、和家人團圓，享受美好的秋夜時光！", voice: "大家吃月餅、提燈籠、和家人團圓，享受美好的秋夜時光！" }
-    ]
-  },
-  halloween: {
-    title: "萬聖節提燈由來",
-    scenes: [
-      { emoji: "🎃🕯️🌙", caption: "秋末夜晚，人們把南瓜刻出笑臉、點上蠟燭，變成溫暖的南瓜燈。", voice: "秋末夜晚，人們把南瓜刻出笑臉、點上蠟燭，變成溫暖的南瓜燈。" },
-      { emoji: "🎭🍬👣", caption: "小朋友換上可愛裝扮去敲門，說一聲不給糖就搗蛋！", voice: "小朋友換上可愛裝扮去敲門，說一聲不給糖就搗蛋！" },
-      { emoji: "🎉🍭😄", caption: "提著燈籠走過夜晚，分享糖果與歡笑，變成最開心的派對！", voice: "提著燈籠走過夜晚，分享糖果與歡笑，變成最開心的派對！" }
-    ]
-  },
-  children: {
-    title: "兒童節歡樂由來",
-    scenes: [
-      { emoji: "🌈🎈🎠", caption: "兒童節是專屬於小朋友的節日，希望大家健康、快樂又自信！", voice: "兒童節是專屬於小朋友的節日，希望大家健康、快樂又自信！" },
-      { emoji: "📚🎨🧩", caption: "在玩樂與探索中發現新事物，每一次嘗試都是成長的腳步。", voice: "在玩樂與探索中發現新事物，每一次嘗試都是成長的腳步。" },
-      { emoji: "🏆⭐🚀", caption: "帶著好奇心出發吧！今天一起開心闖關、收集星星！", voice: "帶著好奇心出發吧！今天一起開心闖關、收集星星！" }
-    ]
-  }
-};
-
-let storySceneIdx = 0;
-let storyAutoTimer = null;
-let currentStoryKey = 'children';
-
-function resolveCurrentFestivalKey(d = new Date()) {
-  const m = d.getMonth() + 1;
-  const day = d.getDate();
-  if (m === 12) return 'xmas';
-  if (m === 1 || (m === 2 && day <= 25)) return 'cny';
-  if ((m === 5 && day >= 25) || (m === 6 && day <= 25)) return 'dragonboat';
-  if ((m === 9 && day >= 10) || (m === 10 && day <= 5)) return 'midautumn';
-  if ((m === 10 && day >= 20) || (m === 11 && day <= 2)) return 'halloween';
-  return 'children';
-}
-
-function syncHomeFestivalRibbonAndGarland() {
-  const fKey = resolveCurrentFestivalKey(new Date());
-  const cfg = (typeof PRO_FESTIVAL_CONFIGS !== 'undefined' && PRO_FESTIVAL_CONFIGS[fKey]) ? PRO_FESTIVAL_CONFIGS[fKey] : null;
-  const banner = document.getElementById('fest-ribbon-banner');
-  if (banner && cfg) {
-    banner.style.cssText = 'margin-bottom:14px;padding:10px 16px;border-radius:16px;background:rgba(255,255,255,0.92);border:2px solid #F6E05E;font-weight:900;color:#744210;display:flex;align-items:center;justify-content:space-between;gap:8px;box-shadow:0 4px 12px rgba(0,0,0,0.05);';
-    banner.innerHTML = `<span>${renderVerticalZhuyin(cfg.badge)}</span><button type="button" class="icon-btn" style="font-size:0.82rem;padding:4px 10px;" onclick="showWelcomeGateModal()">📖 ${renderVerticalZhuyin('節日故事')}</button>`;
-  }
-  const garland = document.getElementById('festival-garland');
-  if (garland && cfg) {
-    garland.style.display = 'flex';
-    garland.innerHTML = Array.from({ length: 7 }, (_, i) => `<span style="font-size:1.05rem;opacity:0.85;">${i % 2 === 0 ? cfg.icon : '✨'}</span>`).join('');
-  }
-}
-
-function stopStoryTheaterTimer() {
-  if (storyAutoTimer) {
-    clearTimeout(storyAutoTimer);
-    storyAutoTimer = null;
-  }
-}
-
-function renderStoryTheaterScene(idx, shouldSpeak = true) {
-  stopStoryTheaterTimer();
-  currentStoryKey = resolveCurrentFestivalKey(new Date());
-  const story = FESTIVAL_ORIGIN_STORIES[currentStoryKey] || FESTIVAL_ORIGIN_STORIES.children;
-  storySceneIdx = ((idx % story.scenes.length) + story.scenes.length) % story.scenes.length;
-  const sc = story.scenes[storySceneIdx];
-
-  const badge = document.getElementById('fest-story-badge');
-  const stage = document.getElementById('fest-story-stage');
-  const cap = document.getElementById('fest-story-caption');
-  const stepEl = document.getElementById('fest-story-step');
-
-  if (badge) badge.innerHTML = renderVerticalZhuyin(`📖 ${story.title}`);
-  if (stage) {
-    stage.textContent = sc.emoji;
-    stage.style.transform = storySceneIdx % 2 === 0 ? 'scale(1.06) translateY(-3px)' : 'scale(1.0) translateY(2px)';
-  }
-  if (cap) cap.innerHTML = renderVerticalZhuyin(sc.caption);
-  if (stepEl) stepEl.textContent = `第 ${storySceneIdx + 1} / ${story.scenes.length} 幕`;
-
-  if (shouldSpeak && typeof speakText === 'function') {
-    try { speakText(sc.voice, 'zh-TW', 0.94); } catch (e) {}
-  }
-
-  storyAutoTimer = setTimeout(() => {
-    renderStoryTheaterScene(storySceneIdx + 1, true);
-  }, 4600);
-}
-
-function stepFestivalStory(delta) {
-  try { if (typeof SFX !== 'undefined' && SFX.click) SFX.click(); } catch (e) {}
-  renderStoryTheaterScene(storySceneIdx + delta, true);
-}
-
-function replayFestivalStory() {
-  try { if (typeof SFX !== 'undefined' && SFX.click) SFX.click(); } catch (e) {}
-  renderStoryTheaterScene(0, true);
-}
-
-const _origShowWelcomeGateModal = typeof showWelcomeGateModal === 'function' ? showWelcomeGateModal : null;
-showWelcomeGateModal = function() {
-  if (_origShowWelcomeGateModal) _origShowWelcomeGateModal();
-  const p = (typeof getProfile === 'function' && getProfile()) ? getProfile() : { grade: 'low' };
-  const titleEl = document.getElementById('hero-gate-title');
-  const subEl = document.getElementById('hero-gate-sub');
-  const btnVoice = document.getElementById('btn-replay-welcome-voice');
-  const btnStart = document.getElementById('btn-finish-welcome-start');
-  const line = (typeof getDailyWelcomeLine === 'function')
-    ? getDailyWelcomeLine(p.grade || 'low')
-    : '早安／你好呀！今天新的一天開始了，我們一起慢慢闖關吧！';
-  lastDailyWelcomeVoice = line;
-  if (titleEl) titleEl.innerHTML = renderVerticalZhuyin('歡迎小勇士！');
-  if (subEl) subEl.innerHTML = renderVerticalZhuyin(line);
-  if (btnVoice) btnVoice.innerHTML = `🔊 ${renderVerticalZhuyin('再聽一次歡迎語音')}`;
-  if (btnStart) btnStart.innerHTML = `🚀 ${renderVerticalZhuyin('結束歡迎，開始闖關！')}`;
-
-  const fKey = resolveCurrentFestivalKey(new Date());
-  const todayKey = typeof getTodayStr === 'function' ? getTodayStr() : 'today';
-  const seenStoryKey = `kids_fest_story_seen_${todayKey}_${fKey}`;
-  let alreadySeenToday = false;
-  try { alreadySeenToday = !!localStorage.getItem(seenStoryKey); } catch (e) {}
-  try { localStorage.setItem(seenStoryKey, '1'); } catch (e) {}
-
-  renderStoryTheaterScene(0, !alreadySeenToday);
-};
-
-const _origFinishWelcomeAndStart = typeof finishWelcomeAndStart === 'function' ? finishWelcomeAndStart : null;
-finishWelcomeAndStart = function() {
-  stopStoryTheaterTimer();
-  if (_origFinishWelcomeAndStart) {
-    _origFinishWelcomeAndStart();
-  } else {
-    const modal = document.getElementById('hero-gate-modal');
-    if (modal) { modal.classList.remove('active'); modal.style.display = 'none'; }
-    if (typeof startSubject === 'function') startSubject('zh');
-  }
-};
-
-const _origStartSubject = typeof startSubject === 'function' ? startSubject : null;
-startSubject = function(subj) {
-  stopStoryTheaterTimer();
-  if ('speechSynthesis' in window) {
-    try { window.speechSynthesis.cancel(); } catch (e) {}
-  }
-  if (_origStartSubject) _origStartSubject(subj);
-};
-
-try { syncHomeFestivalRibbonAndGarland(); } catch (e) {}
-
 </script>
 
 
@@ -6866,21 +6685,6 @@ try { syncHomeFestivalRibbonAndGarland(); } catch (e) {}
  <div style="font-size:3.5rem;line-height:1.15;margin-bottom:6px;" id="hero-gate-icon">🌟</div>
  <h2 style="margin:4px 0 8px;color:#744210;font-size:1.55rem;line-height:1.75;" id="hero-gate-title">歡迎小勇士！</h2>
  <p style="color:#4A5568;font-size:1.05rem;font-weight:700;line-height:1.95;margin:0 0 16px;background:#FFFBEB;border:2px solid #FDE68A;border-radius:18px;padding:14px 16px;" id="hero-gate-sub">早安／你好呀！今天新的一天開始了，我們一起慢慢闖關、開心學國文、英文和數學吧！</p>
-
- 
-<div id="fest-origin-story-box" style="margin:10px 0 14px;padding:12px 14px;background:#F0FFF4;border:2.5px solid #9AE6B4;border-radius:18px;text-align:center;">
-  <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px;font-size:0.84rem;font-weight:900;color:#22543D;">
-    <span id="fest-story-badge">📖 節日由來小劇場</span>
-    <span id="fest-story-step" style="background:#FFFFFF;padding:2px 8px;border-radius:999px;border:1.5px solid #9AE6B4;">第 1 / 3 幕</span>
-  </div>
-  <div id="fest-story-stage" style="font-size:2.4rem;line-height:1.3;padding:6px 0;transition:transform 0.4s ease;">❄️🎄✨</div>
-  <div id="fest-story-caption" style="font-size:0.98rem;font-weight:800;color:#2D3748;line-height:1.95;margin:4px 0 8px;">冬天夜晚飄著雪花，聖誕老公公準備出發送禮物囉！</div>
-  <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;">
-    <button type="button" class="icon-btn" style="font-size:0.82rem;padding:4px 10px;" onclick="stepFestivalStory(-1)">⬅️ 上一幕</button>
-    <button type="button" class="icon-btn" style="font-size:0.82rem;padding:4px 10px;" onclick="replayFestivalStory()">🔄 重播故事</button>
-    <button type="button" class="icon-btn" style="font-size:0.82rem;padding:4px 10px;" onclick="stepFestivalStory(1)">下一幕 ➡️</button>
-  </div>
-</div>
 
  <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:14px;">
  <button class="speak-btn" style="margin-bottom:0;font-size:1.02rem;padding:10px 18px;" onclick="replayDailyWelcomeVoice()">
@@ -6896,6 +6700,6 @@ try { syncHomeFestivalRibbonAndGarland(); } catch (e) {}
 
 </body>
 </html>��o��k
-!1j8Fi2iPBvc_g8Qs4Wu__xOKHFvzqrD9d "DEgwIxaDd2AYQgKn52wEaITFqOEZpMmlQQnZjX2c4UXM0V3VfX3hPS0hGdnpxckQ5ZCAB�"4
+!1j8Fi2iPBvc_g8Qs4Wu__xOKHFvzqrD9d "DEgwI86Xd2AYQuN/o9gIaITFqOEZpMmlQQnZjX2c4UXM0V3VfX3hPS0hGdnpxckQ5ZCAB�"4
 2".
 !1j8Fi2iPBvc_g8Qs4Wu__xOKHFvzqrD9d	text/html0
