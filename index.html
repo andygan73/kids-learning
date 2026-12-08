@@ -2,13 +2,13 @@
 <html lang="zh-TW">
 <head>
 <meta charset="UTF-8">
-<!-- 學習小幫手主程式版本：v4.9.3 每輪題目增加到 10 題 -->
-<meta name="app-version" content="v4.9.3">
+<!-- 學習小幫手主程式版本：v5.0.0 每輪題目增加到 10 題 -->
+<meta name="app-version" content="v5.0.0">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>國小全科學習大冒險 v4.9.3 每輪題目增加到 10 題（含直式／橫式加減法與小一數學段考特訓）</title>
+<title>國小全科學習大冒險 v5.0.0 每輪題目增加到 10 題（含直式／橫式加減法與小一數學段考特訓）</title>
 <style>
  :root {
  --primary: #FF6B6B;
@@ -957,7 +957,7 @@
  }
 
 
- /* ==================== v4.9.3 詩詞朗讀館樣式 ==================== */
+ /* ==================== v5.0.0 詩詞朗讀館樣式 ==================== */
  .subject-card.poetry {
  border-color: #FBD38D;
  background: linear-gradient(180deg, #FFFBEB 0%, #FFFFFF 100%);
@@ -1028,7 +1028,7 @@
  }
 
 
- /* ==================== v4.9.3 Hang Out 1 單字卡與單元題型樣式 ==================== */
+ /* ==================== v5.0.0 Hang Out 1 單字卡與單元題型樣式 ==================== */
  .ho1-unit-bar {
  display: flex;
  flex-wrap: wrap;
@@ -1074,7 +1074,7 @@
  .ho1-word-u { font-size: 0.72rem; color: #718096; font-weight: 700; }
 
 
- /* ==================== v4.9.3 手機直覺版面與防遮擋優化 ==================== */
+ /* ==================== v5.0.0 手機直覺版面與防遮擋優化 ==================== */
  body.playing-mode .buddy-widget {
  display: none !important;
  }
@@ -1117,7 +1117,7 @@
  }
 
 
- /* ==================== v4.9.3 20以內直式／橫式加法專攻樣式 ==================== */
+ /* ==================== v5.0.0 20以內直式／橫式加法專攻樣式 ==================== */
  .vcalc-card {
  display: inline-flex;
  flex-direction: column;
@@ -1321,7 +1321,7 @@
  }
 
 
- /* v4.9.3 專業節日動態背景與全畫面切換穩定性 */
+ /* v5.0.0 專業節日動態背景與全畫面切換穩定性 */
  #festival-bg-canvas {
  position: fixed;
  inset: 0;
@@ -1375,6 +1375,37 @@
  linear-gradient(145deg, #EDE9FE 0%, #FFEDD5 55%, #FCE7F3 100%);
  }
 
+
+ /* ==================== v5.0.0 萌寵升星進化視覺光環與徽章 ==================== */
+ .pet-card.lv2 { border-color: #63B3ED; background: linear-gradient(180deg, #EBF8FF 0%, #FFFBEB 100%); box-shadow: 0 3px 10px rgba(66, 153, 225, 0.2); }
+ .pet-card.lv3 { border-color: #ECC94B; background: linear-gradient(180deg, #FEFCBF 0%, #FFF5F5 100%); box-shadow: 0 4px 14px rgba(236, 201, 75, 0.45); }
+ .pet-card.lv4 { border-color: #D53F8C; background: linear-gradient(135deg, #FFF5F7 0%, #FEFCBF 50%, #EBF8FF 100%); box-shadow: 0 4px 16px rgba(213, 63, 140, 0.35); }
+ .pet-skill-pill { display: inline-block; font-size: 0.66rem; font-weight: 900; padding: 2px 6px; border-radius: 999px; margin-top: 3px; background: #EDF2F7; color: #4A5568; }
+ .pet-card.lv2 .pet-skill-pill { background: #BEE3F8; color: #2B6CB0; }
+ .pet-card.lv3 .pet-skill-pill { background: #FEFCBF; color: #975A16; border: 1px solid #D69E2E; }
+ .pet-card.lv4 .pet-skill-pill { background: #FED7E2; color: #97266D; border: 1px solid #D53F8C; }
+ .buddy-widget.evo-lv3 { border-color: #D69E2E; background: linear-gradient(90deg, #FFFDF0 0%, #FFFFFF 100%); box-shadow: 0 6px 20px rgba(214, 158, 46, 0.32); }
+ .buddy-widget.evo-lv4 { border-color: #D53F8C; background: linear-gradient(90deg, #FFF5F7 0%, #FFFDF0 100%); box-shadow: 0 6px 22px rgba(213, 63, 140, 0.32); }
+
+
+ /* ==================== v5.0.0 Lv.1~Lv.100 階梯進化與星冠轉生（★1~★5） ==================== */
+ .pet-card.lv10 { border-color: #ECC94B; background: linear-gradient(180deg, #FEFCBF 0%, #FFFBEB 100%); box-shadow: 0 3px 12px rgba(236, 201, 75, 0.35); }
+ .pet-card.lv30 { border-color: #4FD1C5; background: linear-gradient(180deg, #E6FFFA 0%, #EBF8FF 100%); box-shadow: 0 4px 14px rgba(49, 151, 149, 0.3); }
+ .pet-card.lv50 { border-color: #F56565; background: linear-gradient(180deg, #FFF5F5 0%, #FEEBC8 100%); box-shadow: 0 4px 15px rgba(229, 62, 62, 0.35); }
+ .pet-card.lv80 { border-color: #9F7AEA; background: linear-gradient(135deg, #FAF5FF 0%, #EBF8FF 100%); box-shadow: 0 4px 16px rgba(128, 90, 213, 0.35); }
+ .pet-card.lv100 { border-color: #D53F8C; background: linear-gradient(135deg, #FFF5F7 0%, #FEFCBF 45%, #EBF8FF 100%); box-shadow: 0 5px 18px rgba(213, 63, 140, 0.45); }
+ .pet-exp-bar { width: 100%; height: 6px; background: #E2E8F0; border-radius: 999px; overflow: hidden; margin-top: 4px; }
+ .pet-exp-fill { height: 100%; background: linear-gradient(90deg, #48BB78, #38B2AC); transition: width 0.3s; }
+ .buddy-widget.evo-lv10 { border-color: #D69E2E; background: linear-gradient(90deg, #FFFDF0 0%, #FFFFFF 100%); }
+ .buddy-widget.evo-lv30 { border-color: #319795; background: linear-gradient(90deg, #E6FFFA 0%, #FFFFFF 100%); }
+ .buddy-widget.evo-lv50 { border-color: #DD6B20; background: linear-gradient(90deg, #FFFAF0 0%, #FFF5F5 100%); }
+ .buddy-widget.evo-lv80 { border-color: #805AD5; background: linear-gradient(90deg, #FAF5FF 0%, #EBF8FF 100%); }
+ .buddy-widget.evo-lv100 { border-color: #D53F8C; background: linear-gradient(90deg, #FFF5F7 0%, #FEFCBF 100%); box-shadow: 0 6px 24px rgba(213, 63, 140, 0.38); }
+ .rebirth-banner { margin-top: 8px; padding: 8px 12px; border-radius: 14px; background: linear-gradient(135deg, #FAF5FF, #FFF5F7); border: 2px solid #D53F8C; color: #702459; font-size: 0.86rem; font-weight: 800; }
+ .milestone-strip { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 10px; }
+ .milestone-badge { padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; background: #EDF2F7; color: #A0AEC0; border: 1.5px solid #CBD5E0; }
+ .milestone-badge.unlocked { background: #FEFCBF; color: #744210; border-color: #ECC94B; }
+
 </style>
 </head>
 <body>
@@ -1398,7 +1429,7 @@
  </div>
 
  <div style="display:flex;gap:6px;align-items:center;">
- <span class="version-tag" id="app-version-badge">v4.9.3</span>
+ <span class="version-tag" id="app-version-badge">v5.0.0</span>
  <button class="icon-btn active" id="btn-sound" onclick="toggleSound()">🔊 聲音開</button>
  <button class="icon-btn active" id="btn-bopomofo" onclick="toggleBopomofo()">ㄅㄆㄇ</button>
  <button class="icon-btn" id="btn-timer-mode" onclick="toggleTimerMode()">🌿 無壓力計時</button>
@@ -1562,7 +1593,7 @@
  <p id="summary-stats" style="font-size:1.05rem;font-weight:700;color:#4A5568;margin:6px 0;"></p>
  <div id="sync-save-hint" style="font-size:0.85rem;font-weight:800;margin:6px 0;"></div>
  <div id="daily-trophy-unlocked" style="display:none;background:#FEFCBF;border:3px solid #ECC94B;border-radius:16px;padding:10px;margin:10px 0;font-weight:900;color:#975A16;">
- 🎉 <ruby>恭喜<rt>ㄍㄨㄥ ㄒㄧˇ</rt></ruby><ruby>達成<rt>ㄉㄚˊ ㄔㄥˊ</rt></ruby><ruby>今日<rt>ㄐㄧㄣ ㄖˋ</rt></ruby> 15 <ruby>題<rt>ㄊㄧˊ</rt></ruby><ruby>目標<rt>ㄇㄨˋ ㄅㄧㄠ</rt></ruby>！<ruby>獲得<rt>ㄏㄨㄛˋ ㄉㄜˊ</rt></ruby><ruby>每日<rt>ㄇㄟˇ ㄖˋ</rt></ruby><ruby>榮譽<rt>ㄖㄨㄥˊ ㄩˋ</rt></ruby><ruby>大獎盃<rt>ㄉㄚˋ ㄐㄧㄤˇ ㄅㄟ</rt></ruby>＋ 50 <ruby>金幣<rt>ㄐㄧㄣ ㄅㄧˋ</rt></ruby>！
+ 🎉 <ruby>恭喜<rt>ㄍㄨㄥ ㄒㄧˇ</rt></ruby><ruby>達成<rt>ㄉㄚˊ ㄔㄥˊ</rt></ruby><ruby>今日<rt>ㄐㄧㄣ ㄖˋ</rt></ruby> 15 <ruby>題<rt>ㄊㄧˊ</rt></ruby><ruby>目標<rt>ㄇㄨˋ ㄅㄧㄠ</rt></ruby>！<ruby>獲得<rt>ㄏㄨㄛˋ ㄉㄜˊ</rt></ruby><ruby>每日<rt>ㄇㄟˇ ㄖˋ</rt></ruby><ruby>榮譽<rt>ㄖㄨㄥˊ ㄩˋ</rt></ruby><ruby>大獎盃<rt>ㄉㄚˋ ㄐㄧㄤˇ ㄅㄟ</rt></ruby>＋ 10 <ruby>金幣<rt>ㄐㄧㄣ ㄅㄧˋ</rt></ruby>！
  </div>
  <div style="text-align:left;font-weight:900;margin-top:12px;color:#2D3748;">📝 本輪全部題目與答案回顧（綠＝答對／紅＝答錯）：</div>
  <div id="summary-review-list" class="review-list"></div>
@@ -1578,9 +1609,9 @@
  <div class="modal-card" style="text-align:center;">
  <button class="close-modal" onclick="closeModal('gacha-modal')">✕</button>
  <h2>🎰 <ruby>萌寵<rt>ㄇㄥˊ ㄔㄨㄥˇ</rt></ruby><ruby>扭蛋機<rt>ㄋㄧㄡˇ ㄉㄢˋ ㄐㄧ</rt></ruby></h2>
- <p><ruby>花費<rt>ㄏㄨㄚ ㄈㄟˋ</rt></ruby> <b>50 🪙</b> <ruby>抽一隻<rt>ㄔㄡ ㄧ ㄓ</rt></ruby><ruby>新夥伴<rt>ㄒㄧㄣ ㄏㄨㄛˇ ㄅㄢˋ</rt></ruby>！（<ruby>點擊<rt>ㄉㄧㄢˇ ㄐㄧˊ</rt></ruby><ruby>已擁有<rt>ㄧˇ ㄩㄥ ㄧㄡˇ</rt></ruby><ruby>寵物<rt>ㄔㄨㄥˇ ㄨˋ</rt></ruby><ruby>可設為<rt>ㄎㄜˇ ㄕㄜˋ ㄨㄟˊ</rt></ruby><ruby>陪伴<rt>ㄆㄟˊ ㄅㄢˋ</rt></ruby><ruby>夥伴<rt>ㄏㄨㄛˇ ㄅㄢˋ</rt></ruby>）</p>
+ <p><ruby>花費<rt>ㄏㄨㄚ ㄈㄟˋ</rt></ruby> <b>30 🪙</b> <ruby>抽一隻<rt>ㄔㄡ ㄧ ㄓ</rt></ruby><ruby>新夥伴<rt>ㄒㄧㄣ ㄏㄨㄛˇ ㄅㄢˋ</rt></ruby>！（<ruby>點擊<rt>ㄉㄧㄢˇ ㄐㄧˊ</rt></ruby><ruby>已擁有<rt>ㄧˇ ㄩㄥ ㄧㄡˇ</rt></ruby><ruby>寵物<rt>ㄔㄨㄥˇ ㄨˋ</rt></ruby><ruby>可設為<rt>ㄎㄜˇ ㄕㄜˋ ㄨㄟˊ</rt></ruby><ruby>陪伴<rt>ㄆㄟˊ ㄅㄢˋ</rt></ruby><ruby>夥伴<rt>ㄏㄨㄛˇ ㄅㄢˋ</rt></ruby>）</p>
  <div id="gacha-machine" style="font-size:4.5rem;margin:10px 0;">🔮</div>
- <button class="btn-primary" onclick="pullGacha()">✨ <ruby>轉動<rt>ㄓㄨㄢˇ ㄉㄨㄥˋ</rt></ruby><ruby>扭蛋<rt>ㄋㄧㄡˇ ㄉㄢˋ</rt></ruby> (50 🪙)</button>
+ <button class="btn-primary" onclick="pullGacha()">✨ <ruby>轉動<rt>ㄓㄨㄢˇ ㄉㄨㄥˋ</rt></ruby><ruby>扭蛋<rt>ㄋㄧㄡˇ ㄉㄢˋ</rt></ruby> (30 🪙)</button>
  <div class="pet-grid" id="pet-grid"></div>
  <button class="btn-back-fun btn-back-modal" onclick="closeModal('gacha-modal')"><span class="back-icon">⬅️</span><span><ruby>返回<rt>ㄈㄢˇ ㄏㄨㄟˊ</rt></ruby><ruby>首頁<rt>ㄕㄡˇ ㄧㄝˋ</rt></ruby></span></button>
  </div>
@@ -1752,7 +1783,7 @@
  <div class="poem-meaning-box" id="poem-reader-meaning"></div>
 
  <div style="margin-top:14px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
- <button class="btn-secondary" style="background:#38A169;" id="btn-claim-poem-reward" onclick="completePoemRecitation()">🌟 我跟讀完了！領取 +15 🪙 金幣</button>
+ <button class="btn-secondary" style="background:#38A169;" id="btn-claim-poem-reward" onclick="completePoemRecitation()">🌟 我跟讀完了！領取 +3 🪙 金幣</button>
  </div>
  </div>
 
@@ -1855,7 +1886,7 @@
 </div>
 
 <script>
-const APP_VERSION = "v4.9.3";
+const APP_VERSION = "v5.0.0";
 const DEFAULT_CLOUD_SYNC_URL = "https://script.google.com/macros/s/AKfycbwl8YbNAndlO-nYaosGZ-kvWZNAKYkr7XcQHwqj2LkpJkkSbWUuxtaahi9j9p4ycIS7sA/exec";
 
 // ==================== 0. 國字直式注音引擎 ====================
@@ -3102,7 +3133,7 @@ function generateRichMathWordProblem(grade) {
 }
 
 
-// ==================== v4.9.3 小一上國語《語文百寶箱四》13字專屬題庫（注音／部首／外筆畫／總筆畫／看注音選國字） ====================
+// ==================== v5.0.0 小一上國語《語文百寶箱四》13字專屬題庫（注音／部首／外筆畫／總筆畫／看注音選國字） ====================
 const ZH_G1_BOX4_CHARS = [
  { char:"請", zy:"ㄑㄧㄥˇ", rad:"言部", ext:8, tot:15, word:"請問", emoji:"🙋",
  zyOpts:["ㄑㄧㄥˇ","ㄑㄧㄥˊ","ㄑㄧㄥˋ","ㄑㄧㄣˇ"],
@@ -3172,7 +3203,7 @@ const ZH_G1_BOX4_CHARS = [
 ];
 
 
-// ==================== v4.9.3 國小一年級上學期詩詞選（五言絕句全 24 首：逐句朗讀＋白話賞析＋詩句接龍測驗） ====================
+// ==================== v5.0.0 國小一年級上學期詩詞選（五言絕句全 24 首：逐句朗讀＋白話賞析＋詩句接龍測驗） ====================
 const G1_SEM1_POEMS = [
  { no: 1, page: 1, title: "答人", dynasty: "唐", author: "太上隱者",
  lines: ["偶來松樹下，", "高枕石頭眠。", "山中無曆日，", "寒盡不知年。"],
@@ -3313,7 +3344,7 @@ function openPoemReader(idx) {
  if (p.readPoems.includes(pm.no)) {
  btnReward.textContent = "✅ 本首已跟讀完成（點擊可再朗讀複習）";
  } else {
- btnReward.textContent = "🌟 我跟讀完了！領取 +15 🪙 金幣";
+ btnReward.textContent = "🌟 我跟讀完了！領取 +3 🪙 金幣";
  }
 }
 
@@ -3368,13 +3399,13 @@ function completePoemRecitation() {
  if (!Array.isArray(p.readPoems)) p.readPoems = [];
  if (!p.readPoems.includes(pm.no)) {
  p.readPoems.push(pm.no);
- p.coins += 15;
+ p.coins += 3;
  saveState();
  updateHeaderUI();
  if (isCloudLoggedIn()) syncToGoogleCloud(true);
  SFX.fanfare();
  launchConfetti();
- const msg = `太棒了！完成《${pm.title}》朗讀，獲得 15 枚金幣！`;
+ const msg = `太棒了！完成《${pm.title}》朗讀，獲得 3 枚金幣！`;
  document.getElementById('buddy-msg').textContent = msg;
  speakText(msg, 'zh-TW', 1.0);
  openPoemReader(activePoemIndex);
@@ -3384,7 +3415,7 @@ function completePoemRecitation() {
 }
 
 
-// ==================== v4.9.3 Hang Out 1 學校單字庫（1a～5b 全100筆）＋單字卡＆多題型出題引擎 ====================
+// ==================== v5.0.0 Hang Out 1 學校單字庫（1a～5b 全100筆）＋單字卡＆多題型出題引擎 ====================
 const HANGOUT1_WORDS = [
  { u:"1a", en:"backpack", zh:"後背包", emoji:"🎒" },
  { u:"1a", en:"stapler", zh:"釘書機", emoji:"📎" },
@@ -3935,7 +3966,7 @@ function makeClockSvg(hour, isHalf) {
 }
 
 
-// ==================== v4.9.3 小一上數學作業簿全 9 單元專屬題庫引擎 ====================
+// ==================== v5.0.0 小一上數學作業簿全 9 單元專屬題庫引擎 ====================
 function generateG1Sem1TextbookMath() {
  const unit = pickNoRepeat('g1_sem1_math_units', [
  'u1_count10', 'u2_length', 'u3_split_merge', 'u4_order_qty',
@@ -4326,7 +4357,7 @@ function generateG1Sem1TextbookMath() {
 }
 
 
-// ==================== v4.9.3 國小一年級 20 以內直式／橫式加減法專攻引擎 ====================
+// ==================== v5.0.0 國小一年級 20 以內直式／橫式加減法專攻引擎 ====================
 let selectedAdd20Style = 'mixed';
 let selectedAdd20Num = 'ALL';
 
@@ -5000,8 +5031,20 @@ function updateHeaderUI() {
  }
 
  const petObj = PETS.find(x => x.id === p.activePet) || PETS[0];
- document.getElementById('buddy-avatar').textContent = petObj.emoji;
- document.getElementById('buddy-name').textContent = petObj.name;
+ const petLv = getPetLevel(p.activePet);
+ const petRb = getPetRebirth(p.activePet);
+ const petEvo = getPetEvolutionInfo(petLv, petRb);
+ document.getElementById('buddy-avatar').textContent = petEvo.aura + petObj.emoji;
+ document.getElementById('buddy-name').textContent = `${getRebirthStarsText(petRb)}${petObj.name} Lv.${petLv}`;
+ const bw = document.getElementById('buddy-widget');
+ if (bw) {
+ bw.classList.remove('evo-lv3', 'evo-lv4', 'evo-lv10', 'evo-lv30', 'evo-lv50', 'evo-lv80', 'evo-lv100');
+ if (petLv >= 100) bw.classList.add('evo-lv100');
+ else if (petLv >= 80) bw.classList.add('evo-lv80');
+ else if (petLv >= 50) bw.classList.add('evo-lv50');
+ else if (petLv >= 30) bw.classList.add('evo-lv30');
+ else if (petLv >= 10) bw.classList.add('evo-lv10');
+ }
 
  document.querySelectorAll('.grade-tab').forEach(el => {
  el.classList.toggle('active', el.dataset.grade === p.grade);
@@ -5144,7 +5187,14 @@ function buddyCheer() {
  SFX.click();
  const w = document.getElementById('buddy-widget');
  w.classList.add('cheer');
- const lines = ["加油！你最棒了！", "仔細看題目，一定會答對！", "再答對幾題就能轉扭蛋囉！"];
+ const p = getProfile();
+ const lv = getPetLevel(p.activePet);
+ const evo = getPetEvolutionInfo(lv);
+ const lines = [
+ "加油！你最棒了！",
+ "仔細看題目，一定會答對！",
+ `我是 Lv.${lv} ${evo.badge}，我的超能力是：${evo.shortSkill}！`
+ ];
  const msg = lines[randInt(0, lines.length - 1)];
  document.getElementById('buddy-msg').textContent = msg;
  speakText(msg, 'zh-TW', 1.0);
@@ -5229,7 +5279,7 @@ function goHome() {
 function playAgain() { startSubject(currentSession.subject); }
 
 
-// ==================== v4.9.3 小一數學段考高頻考點題庫 ====================
+// ==================== v5.0.0 小一數學段考高頻考點題庫 ====================
 const G1_KANG_MATH_BANK = [
  {
  source: "【小一數學段考｜夠不夠與差幾份】",
@@ -5919,10 +5969,34 @@ function handleCorrectAnswer(sourceEl, chosen) {
 
  const p = getProfile();
  const todayStats = getTodayStats();
- const earnedCoins = 12;
+ p.streak += 1;
+ const activeLv = getPetLevel(p.activePet);
+ const activeRb = getPetRebirth(p.activePet);
+ const activeEvo = getPetEvolutionInfo(activeLv, activeRb);
+ let earnedCoins = activeEvo.baseCoin;
+ let petBonusTag = activeLv >= 10 ? `（${activeEvo.badge}加成！）` : '';
+ if (activeEvo.streakBonus > 0 && p.streak >= 3) {
+ earnedCoins += activeEvo.streakBonus;
+ petBonusTag = '（🌟 見習夥伴連勝加碼！）';
+ }
+
+ // 出戰夥伴累積親密經驗值：每答對 5 題自動升 1 級（最高 Lv.100）
+ if (!p.petExp) p.petExp = {};
+ if (!p.petLevels) p.petLevels = {};
+ let levelUpNotice = '';
+ if (activeLv < 100) {
+ const nextExp = (p.petExp[p.activePet] || 0) + 1;
+ if (nextExp >= 5) {
+ p.petExp[p.activePet] = 0;
+ const up = addPetLevel(p.activePet, 1);
+ const petObjNow = PETS.find(x => x.id === p.activePet) || PETS[0];
+ levelUpNotice = `<div style="margin-top:6px;padding:6px 10px;border-radius:10px;background:#FEFCBF;border:2px solid #ECC94B;color:#744210;font-size:0.92rem;">🎊 <b>${petObjNow.emoji} ${petObjNow.name} 升到 Lv.${up.newLv} 囉！</b>${up.milestoneReward}</div>`;
+ } else {
+ p.petExp[p.activePet] = nextExp;
+ }
+ }
 
  p.coins += earnedCoins;
- p.streak += 1;
  currentSession.correctCount += 1;
 
  todayStats.total += 1;
@@ -5950,8 +6024,8 @@ function handleCorrectAnswer(sourceEl, chosen) {
  fb.className = 'feedback-bar ok';
  const hasPauseDetail = !!(strokeOrderHtml || tipBox);
  fb.innerHTML = hasPauseDetail
- ? `<div>🎉 太厲害了！獲得 <b>+${earnedCoins} 🪙</b>（連勝 ${p.streak} 題）</div>${tipBox}${strokeOrderHtml}<button class="btn-primary" style="margin-top:12px;width:100%;" onclick="advanceRound()">看懂解析了，下一題 ➡️</button>`
- : `🎉 太厲害了！獲得 <b>+${earnedCoins} 🪙</b>（連勝 ${p.streak} 題）`;
+ ? `<div>🎉 太厲害了！獲得 <b>+${earnedCoins} 🪙</b>（連勝 ${p.streak} 題）${petBonusTag}</div>${levelUpNotice}${levelUpNotice}${tipBox}${strokeOrderHtml}<button class="btn-primary" style="margin-top:12px;width:100%;" onclick="advanceRound()">看懂解析了，下一題 ➡️</button>`
+ : `<div>🎉 太厲害了！獲得 <b>+${earnedCoins} 🪙</b>（連勝 ${p.streak} 題）${petBonusTag}</div>${levelUpNotice}${levelUpNotice}`;
 
  const praiseLine = pickPraiseVoice(p.streak);
  document.getElementById('buddy-msg').textContent = praiseLine;
@@ -6019,9 +6093,11 @@ function calculateRoundStars(correct, total, elapsedSec, grade) {
  if (correct <= 0) return 0;
  const acc = correct / total;
  const targetSec = grade === 'low' ? 100 : (grade === 'mid' ? 75 : 60);
- if (acc >= 0.8 && elapsedSec <= targetSec) return 3;
- if (acc === 1) return 3;
- if (acc >= 0.6) return 2;
+ if (acc === 1) return 5;
+ if (acc >= 0.8 && elapsedSec <= targetSec) return 5;
+ if (acc >= 0.8) return 4;
+ if (acc >= 0.6) return 3;
+ if (acc >= 0.4) return 2;
  return 1;
 }
 
@@ -6033,6 +6109,14 @@ function showRoundSummary() {
  const todayStats = getTodayStats();
  const earnedStars = calculateRoundStars(currentSession.correctCount, currentSession.maxRounds, totalSec, p.grade);
  p.stars += earnedStars;
+ let chestBonusHtml = '';
+ const endEvo = getPetEvolutionInfo(getPetLevel(p.activePet), getPetRebirth(p.activePet));
+ if (currentSession.correctCount > 0 && (endEvo.chestCoin > 0 || endEvo.chestStar > 0)) {
+ p.coins += endEvo.chestCoin;
+ p.stars += endEvo.chestStar;
+ const starTxt = endEvo.chestStar > 0 ? ` ＋ ${endEvo.chestStar} ⭐` : '';
+ chestBonusHtml = `<br>${endEvo.aura} <b>${endEvo.badge}過關寶箱：額外獲得 +${endEvo.chestCoin} 🪙${starTxt}！</b>`;
+ }
  saveState(); updateHeaderUI();
 
  const trophyEl = document.getElementById('summary-trophy');
@@ -6068,7 +6152,7 @@ function showRoundSummary() {
  }
 
  document.getElementById('summary-stats').innerHTML =
- `本輪答對 <b>${currentSession.correctCount} / ${currentSession.maxRounds}</b> 題 ｜ 總耗時 <b>${totalSec} 秒</b><br>今日累計完成 <b>${todayStats.total}</b> 題`;
+ `本輪答對 <b>${currentSession.correctCount} / ${currentSession.maxRounds}</b> 題 ｜ 總耗時 <b>${totalSec} 秒</b><br>今日累計完成 <b>${todayStats.total}</b> 題${chestBonusHtml}`;
 
  const reviewBox = document.getElementById('summary-review-list');
  reviewBox.innerHTML = currentSession.records.map((r, i) => {
@@ -6093,7 +6177,7 @@ function showRoundSummary() {
  const trophyBanner = document.getElementById('daily-trophy-unlocked');
  if (todayStats.total >= 15 && !todayStats.trophyClaimed) {
  todayStats.trophyClaimed = true;
- p.coins += 50;
+ p.coins += 10;
  saveState(); updateHeaderUI();
  trophyBanner.style.display = 'block';
  } else {
@@ -6133,24 +6217,206 @@ function flyStarsToBadge(sourceEl, count) {
 }
 
 // ==================== 7. GACHA, REWARD SHOP, STATS, PARENT TOOLS ====================
+
+function getPetLevel(petId) {
+ const p = getProfile();
+ return (p && p.petLevels && p.petLevels[petId]) ? p.petLevels[petId] : 1;
+}
+
+function getPetExp(petId) {
+ const p = getProfile();
+ return (p && p.petExp && p.petExp[petId]) ? p.petExp[petId] : 0;
+}
+
+function getPetRebirth(petId) {
+ const p = getProfile();
+ return (p && p.petRebirths && p.petRebirths[petId]) ? p.petRebirths[petId] : 0;
+}
+
+function getRebirthStarsText(rb) {
+ return rb > 0 ? ('★'.repeat(Math.min(5, rb)) + ' ') : '';
+}
+
+function getPetEvolutionInfo(lv, rb = 0) {
+ const rbBonus = Math.min(5, rb);
+ if (lv >= 100) {
+ return {
+ cls: 'lv100',
+ badge: '🏆 神話殿堂王',
+ shortSkill: `答對 ${4 + rbBonus}🪙＋寶箱 ${8 + rbBonus}🪙`,
+ desc: `滿級神話光環！每答對 1 題拿 ${4 + rbBonus} 🪙，每輪過關送 +${8 + rbBonus} 🪙（可進行星冠轉生！）`,
+ aura: '🏆👑✨',
+ baseCoin: 4 + rbBonus,
+ streakBonus: 0,
+ chestCoin: 8 + rbBonus,
+ chestStar: 1
+ };
+ }
+ if (lv >= 80) {
+ return {
+ cls: 'lv80',
+ badge: '🌌 銀河守護神',
+ shortSkill: `答對 ${3 + rbBonus}🪙＋過關 +1⭐`,
+ desc: `每答對 1 題拿 ${3 + rbBonus} 🪙，過關寶箱 +${5 + rbBonus} 🪙 並額外送 +1 顆 ⭐！`,
+ aura: '🌌✨',
+ baseCoin: 3 + rbBonus,
+ streakBonus: 0,
+ chestCoin: 5 + rbBonus,
+ chestStar: 1
+ };
+ }
+ if (lv >= 50) {
+ return {
+ cls: 'lv50',
+ badge: '🔥 星耀戰神',
+ shortSkill: `答對 ${3 + rbBonus}🪙＋寶箱 ${5 + rbBonus}🪙`,
+ desc: `每答對 1 題拿 ${3 + rbBonus} 🪙，每輪過關寶箱再送 +${5 + rbBonus} 🪙！`,
+ aura: '🔥👑',
+ baseCoin: 3 + rbBonus,
+ streakBonus: 0,
+ chestCoin: 5 + rbBonus,
+ chestStar: 0
+ };
+ }
+ if (lv >= 30) {
+ return {
+ cls: 'lv30',
+ badge: '💎 鑽石導師',
+ shortSkill: `答對 ${2 + rbBonus}🪙＋寶箱 ${3 + rbBonus}🪙`,
+ desc: `每答對 1 題拿 ${2 + rbBonus} 🪙，每輪過關開啟鑽石寶箱再送 +${3 + rbBonus} 🪙！`,
+ aura: '💎',
+ baseCoin: 2 + rbBonus,
+ streakBonus: 0,
+ chestCoin: 3 + rbBonus,
+ chestStar: 0
+ };
+ }
+ if (lv >= 10) {
+ return {
+ cls: 'lv10',
+ badge: '👑 皇家騎士',
+ shortSkill: `答對 ${2 + rbBonus} 🪙`,
+ desc: `開啟皇家金幣光環！每答對 1 題直接拿 ${2 + rbBonus} 🪙！`,
+ aura: '👑',
+ baseCoin: 2 + rbBonus,
+ streakBonus: 0,
+ chestCoin: 0,
+ chestStar: 0
+ };
+ }
+ return {
+ cls: 'lv2',
+ badge: '🌟 見習夥伴',
+ shortSkill: rbBonus > 0 ? `基礎 ${1 + rbBonus}🪙＋連勝 +1🪙` : '連勝3題額外 +1🪙',
+ desc: `帶著出戰每答對 5 題升 1 級（最高 Lv.100）！連勝 3 題以上每題額外 +1 🪙！`,
+ aura: '🌟',
+ baseCoin: 1 + rbBonus,
+ streakBonus: 1,
+ chestCoin: 0,
+ chestStar: 0
+ };
+}
+
+function addPetLevel(petId, deltaLevels = 1) {
+ const p = getProfile();
+ if (!p.petLevels) p.petLevels = {};
+ if (!p.petRebirths) p.petRebirths = {};
+ const oldLv = p.petLevels[petId] || 1;
+ const newLv = Math.min(100, oldLv + deltaLevels);
+ p.petLevels[petId] = newLv;
+ const rb = getPetRebirth(petId);
+ const oldTier = getPetEvolutionInfo(oldLv, rb).badge;
+ const newEvo = getPetEvolutionInfo(newLv, rb);
+ let milestoneReward = '';
+ if (oldLv < 100 && newLv === 100) {
+ p.coins += 30;
+ p.stars += 5;
+ milestoneReward = ' 🎉 首次達成 Lv.100 滿級榮譽，獲贈 +30 🪙 與 +5 ⭐！';
+ } else if (oldTier !== newEvo.badge) {
+ milestoneReward = ` ✨ 晉升為「${newEvo.badge}」，解鎖新能力：${newEvo.desc}`;
+ }
+ return { oldLv, newLv, evolved: oldTier !== newEvo.badge || newLv === 100, milestoneReward, evo: newEvo };
+}
+
+function rebirthActivePet() {
+ const p = getProfile();
+ const id = p.activePet;
+ const lv = getPetLevel(id);
+ const rb = getPetRebirth(id);
+ if (lv < 100) return;
+ if (rb >= 5) {
+ alert("這隻夥伴已經達到最高 ★5 滿星冠殿堂囉！可以換另一隻動物繼續培養！");
+ return;
+ }
+ const petObj = PETS.find(x => x.id === id) || PETS[0];
+ if (confirm(`要讓「${petObj.name} Lv.100」進行星冠轉生（★${rb + 1}）嗎？\n\n轉生後等級回到 Lv.1 重新修練，但會永久增加 ★ 皇冠標記，且每題基礎金幣永久 +1 🪙！`)) {
+ p.petLevels[id] = 1;
+ if (!p.petExp) p.petExp = {};
+ p.petExp[id] = 0;
+ if (!p.petRebirths) p.petRebirths = {};
+ p.petRebirths[id] = rb + 1;
+ p.coins += 20;
+ saveState();
+ if (isCloudLoggedIn()) syncToGoogleCloud(true);
+ updateHeaderUI();
+ renderPetGrid();
+ SFX.fanfare();
+ launchConfetti();
+ const msg = `恭喜！${petObj.name}完成第 ${rb + 1} 次星冠轉生，每題金幣永久加碼！`;
+ speakText(msg, 'zh-TW', 1.0);
+ }
+}
+
+function getLifetimeSolvedCount() {
+ const p = getProfile();
+ if (!p || !p.dailyLog) return 0;
+ return Object.values(p.dailyLog).reduce((sum, day) => sum + (day.correct || 0), 0);
+}
+
 function openGachaModal() { renderPetGrid(); openModal('gacha-modal'); }
 function renderPetGrid() {
  const p = getProfile();
  if (!p.petLevels) p.petLevels = {};
+ if (!p.petExp) p.petExp = {};
+ if (!p.petRebirths) p.petRebirths = {};
  const ownedCount = p.pets.length;
+ const activeLv = getPetLevel(p.activePet);
+ const activeExp = getPetExp(p.activePet);
+ const activeRb = getPetRebirth(p.activePet);
+ const activeEvo = getPetEvolutionInfo(activeLv, activeRb);
+ const activePetObj = PETS.find(x => x.id === p.activePet) || PETS[0];
  const headerP = document.querySelector('#gacha-modal p');
  if (headerP) {
- headerP.innerHTML = `已收集 <b>${ownedCount} / ${PETS.length}</b> 隻萌寵！花費 <b>50 🪙</b> 抽新夥伴（抽到已擁有可升星進化 Lv.+1）`;
+ const expText = activeLv >= 100
+ ? '已達 Lv.100 滿級！可進行「星冠轉生」永久疊加金幣加成'
+ : `升級進度：答對 ${activeExp} / 5 題升下一級（每答對 5 題或扭蛋抽中皆可升級，最高 Lv.100）`;
+ const rebirthBtn = (activeLv >= 100 && activeRb < 5)
+ ? `<div style="margin-top:8px;"><button class="btn-primary" style="background:linear-gradient(135deg,#D53F8C,#805AD5);padding:8px 16px;font-size:0.95rem;" onclick="rebirthActivePet()">🌟 進行星冠轉生（晉升 ${'★'.repeat(activeRb + 1)}，每題金幣永久 +1 🪙）</button></div>`
+ : '';
+ headerP.innerHTML = `
+ 已收集 <b>${ownedCount} / ${PETS.length}</b> 隻萌寵！花費 <b>30 🪙</b> 抽夥伴<br>
+ <div class="rebirth-banner">
+ 目前出戰：${activePetObj.emoji} <b>${getRebirthStarsText(activeRb)}${activePetObj.name} Lv.${activeLv}/100</b>（${activeEvo.badge}）<br>
+ <span style="color:#2D3748;">超能力：${activeEvo.desc}</span><br>
+ <small style="color:#4A5568;">${expText}</small>
+ ${rebirthBtn}
+ </div>
+ `;
  }
  document.getElementById('pet-grid').innerHTML = PETS.map(pet => {
  const owned = p.pets.includes(pet.id), selected = p.activePet === pet.id;
  const lv = p.petLevels[pet.id] || 1;
+ const exp = p.petExp[pet.id] || 0;
+ const rb = p.petRebirths[pet.id] || 0;
+ const evo = getPetEvolutionInfo(lv, rb);
  const rarityColor = pet.rarity === '神話' ? '#D53F8C' : (pet.rarity === '傳說' ? '#DD6B20' : (pet.rarity === '史詩' ? '#805AD5' : '#B7791F'));
+ const expPct = lv >= 100 ? 100 : Math.min(100, (exp / 5) * 100);
  return `
- <div class="pet-card ${owned ? 'owned' : ''} ${selected ? 'selected' : ''}" onclick="selectPet('${pet.id}')">
- <div style="font-size:2.3rem;">${owned ? pet.emoji : '❓'}</div>
- <div style="font-size:0.82rem;font-weight:800;">${owned ? pet.name : '未解鎖'}</div>
- <div style="font-size:0.7rem;font-weight:800;color:${rarityColor};">${pet.rarity}${owned ? ` · Lv.${lv}` : ''}</div>
+ <div class="pet-card ${owned ? 'owned ' + evo.cls : ''} ${selected ? 'selected' : ''}" onclick="selectPet('${pet.id}')">
+ <div style="font-size:2.1rem;">${owned ? (evo.aura + pet.emoji) : '❓'}</div>
+ <div style="font-size:0.8rem;font-weight:800;">${owned ? (getRebirthStarsText(rb) + pet.name) : '未解鎖'}</div>
+ <div style="font-size:0.68rem;font-weight:800;color:${rarityColor};">${pet.rarity}${owned ? ` · Lv.${lv}` : ''}</div>
+ ${owned ? `<div class="pet-skill-pill">${evo.shortSkill}</div><div class="pet-exp-bar"><div class="pet-exp-fill" style="width:${expPct}%"></div></div>` : ''}
  </div>
  `;
  }).join('');
@@ -6158,16 +6424,16 @@ function renderPetGrid() {
 function pullGacha() {
  const p = getProfile();
  if (!p.petLevels) p.petLevels = {};
- if (p.coins < 50) {
- const lack = 50 - p.coins;
- const voiceTip = `哎呀，金幣還差 ${lack} 枚喔！我們再去闖關答題賺金幣吧！`;
+ if (p.coins < 30) {
+ const lack = 30 - p.coins;
+ const voiceTip = `哎呀金幣還差 ${lack} 枚喔，我們再去闖關賺金幣吧！`;
  const mach = document.getElementById('gacha-machine');
  if (mach) { mach.style.animation = 'shake 0.4s'; setTimeout(() => { mach.style.animation = ''; }, 450); }
  speakText(voiceTip, 'zh-TW', 1.0);
  document.getElementById('buddy-msg').textContent = voiceTip;
  return;
  }
- p.coins -= 50;
+ p.coins -= 30;
  const mach = document.getElementById('gacha-machine');
  mach.style.animation = 'shake 0.5s infinite';
  SFX.tick();
@@ -6184,11 +6450,15 @@ function pullGacha() {
  mach.textContent = won.emoji; SFX.fanfare(); launchConfetti();
  speakText(`恭喜抽中${won.rarity}夥伴，${won.name}！`, 'zh-TW');
  } else {
- p.petLevels[won.id] = (p.petLevels[won.id] || 1) + 1;
- p.coins += 15;
- mach.textContent = won.emoji; SFX.correct();
- speakText(`${won.name}升到第${p.petLevels[won.id]}級囉！`, 'zh-TW');
- alert(`✨ 「${won.name}」進化升級為 Lv.${p.petLevels[won.id]}！並退還 15 枚金幣！`);
+ p.activePet = won.id;
+ p.coins += 5;
+ const up = addPetLevel(won.id, 1);
+ mach.textContent = up.evo.aura + won.emoji;
+ SFX.fanfare();
+ launchConfetti();
+ const evoMsg = `太厲害了！${won.name}升到第 ${up.newLv} 級！${up.milestoneReward || ('目前能力：' + up.evo.shortSkill)}`;
+ speakText(evoMsg, 'zh-TW', 1.0);
+ document.getElementById('buddy-msg').textContent = `${won.name} Lv.${up.newLv}！`;
  }
  saveState(); if (isCloudLoggedIn()) syncToGoogleCloud(true);
  updateHeaderUI(); renderPetGrid();
@@ -6221,7 +6491,7 @@ function redeemReward(id) {
  if (!r) return;
  if (p.stars < r.cost) {
  const needStars = r.cost - p.stars;
- const lackStarVoice = `星星還差 ${needStars} 顆喔！繼續加油收集星星吧！`;
+ const lackStarVoice = `星星還差 ${needStars} 顆喔，繼續加油收集星星吧！`;
  speakText(lackStarVoice, 'zh-TW', 1.0);
  document.getElementById('buddy-msg').textContent = lackStarVoice;
  return;
@@ -6252,6 +6522,18 @@ function switchStatsTab(tab) {
  <span>🏮 國文：${todayStats.zh || 0} 題</span>
  <span>🚀 數學：${todayStats.math || 0} 題</span>
  <span>🦄 英文：${todayStats.en || 0} 題</span>
+ </div>
+ <div style="margin-top:14px;padding-top:12px;border-top:2px dashed #9AE6B4;">
+ <div style="font-weight:900;color:#22543D;font-size:0.98rem;">🎓 小學六年累積總答對：<b>${getLifetimeSolvedCount()}</b> 題</div>
+ <div class="milestone-strip">
+ ${[
+ { req: 50, label: '🌱 新手啟航 (50題)' },
+ { req: 200, label: '🥉 銅牌小學士 (200題)' },
+ { req: 500, label: '🥈 銀牌小博士 (500題)' },
+ { req: 1500, label: '🥇 金牌小碩士 (1500題)' },
+ { req: 3000, label: '👑 國小畢業傳奇 (3000題)' }
+ ].map(m => `<span class="milestone-badge ${getLifetimeSolvedCount() >= m.req ? 'unlocked' : ''}">${m.label}</span>`).join('')}
+ </div>
  </div>
  </div>`;
  } else if (tab === 'week') {
@@ -6396,6 +6678,20 @@ function syncToGoogleCloud(isSilentBackup = false) {
  body: JSON.stringify(payload)
  }).catch(() => {});
 }
+
+// 每次答題存檔後，若已登入雲端，自動背景備份 saveData，避免中途離開掉進度
+if (typeof saveState === 'function') {
+ const __origSaveState = saveState;
+ saveState = function() {
+ __origSaveState();
+ try {
+ if (typeof isCloudLoggedIn === 'function' && isCloudLoggedIn() && typeof syncToGoogleCloud === 'function') {
+ clearTimeout(window.__cloudAutoBackupTimer);
+ window.__cloudAutoBackupTimer = setTimeout(() => syncToGoogleCloud(true), 400);
+ }
+ } catch (e) {}
+ };
+}
 function checkFirstLaunchReminder() {
  try { if (!localStorage.getItem('kids_learning_v33_welcomed')) openModal('welcome-modal'); } catch (e) {}
 }
@@ -6410,7 +6706,7 @@ function dismissWelcomeModal() {
 
 
 
-// ==================== v4.9.3 課本大綱自動上傳（照片／文字）＋雲端題庫自動載入 ====================
+// ==================== v5.0.0 課本大綱自動上傳（照片／文字）＋雲端題庫自動載入 ====================
 let cloudDynamicBank = [];
 let pendingSyllabusImageBase64 = "";
 let pendingSyllabusImageMime = "";
@@ -6566,7 +6862,7 @@ function fetchCloudQuestionBank(showAlert = false) {
 
  
 
-// ==================== v4.9.3 專業迎賓彈窗流程與多層節日 Canvas 動畫 ====================
+// ==================== v5.0.0 專業迎賓彈窗流程與多層節日 Canvas 動畫 ====================
 const DAILY_WELCOME_LINES_LOW = [
  "早安／你好呀！今天新的一天開始了，我們一起慢慢闖關、開心學國文、英文和數學吧！",
  "歡迎回來！今天只要一步一步來，答對答錯都沒關係，我們一起加油喔！",
@@ -6840,7 +7136,7 @@ try { showWelcomeGateModal(); } catch (e) {}
 
 
 
-<!-- MODAL: v4.9.3 專業迎賓彈窗（先跳出 → 播歡迎語音 → 點擊「結束歡迎，開始闖關」才開始遊戲） -->
+<!-- MODAL: v5.0.0 專業迎賓彈窗（先跳出 → 播歡迎語音 → 點擊「結束歡迎，開始闖關」才開始遊戲） -->
 <div class="modal-backdrop active" id="hero-gate-modal" style="display:flex;z-index:260;background:rgba(15,23,42,0.62);backdrop-filter:blur(7px);">
  <div class="modal-card" style="max-width:500px;text-align:center;border:4px solid #F6E05E;box-shadow:0 24px 54px rgba(15,23,42,0.36);background:linear-gradient(180deg,#FFFDF5 0%,#FFFFFF 100%);">
  <div style="display:inline-flex;align-items:center;gap:6px;background:#FEFCBF;color:#975A16;border:2px solid #F6E05E;border-radius:999px;padding:4px 14px;font-size:0.84rem;font-weight:900;margin-bottom:8px;" id="hero-gate-fest-badge">
