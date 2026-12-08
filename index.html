@@ -2,13 +2,13 @@
 <html lang="zh-TW">
 <head>
 <meta charset="UTF-8">
-<!-- 學習小幫手主程式版本：v4.9.0 每輪題目增加到 10 題 -->
-<meta name="app-version" content="v4.9.0">
+<!-- 學習小幫手主程式版本：v4.9.2 每輪題目增加到 10 題 -->
+<meta name="app-version" content="v4.9.2">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>國小全科學習大冒險 v4.9.0 每輪題目增加到 10 題（含直式／橫式加減法與小一數學段考特訓）</title>
+<title>國小全科學習大冒險 v4.9.2 每輪題目增加到 10 題（含直式／橫式加減法與小一數學段考特訓）</title>
 <style>
  :root {
  --primary: #FF6B6B;
@@ -957,7 +957,7 @@
  }
 
 
- /* ==================== v4.9.0 詩詞朗讀館樣式 ==================== */
+ /* ==================== v4.9.2 詩詞朗讀館樣式 ==================== */
  .subject-card.poetry {
  border-color: #FBD38D;
  background: linear-gradient(180deg, #FFFBEB 0%, #FFFFFF 100%);
@@ -1028,7 +1028,7 @@
  }
 
 
- /* ==================== v4.9.0 Hang Out 1 單字卡與單元題型樣式 ==================== */
+ /* ==================== v4.9.2 Hang Out 1 單字卡與單元題型樣式 ==================== */
  .ho1-unit-bar {
  display: flex;
  flex-wrap: wrap;
@@ -1074,7 +1074,7 @@
  .ho1-word-u { font-size: 0.72rem; color: #718096; font-weight: 700; }
 
 
- /* ==================== v4.9.0 手機直覺版面與防遮擋優化 ==================== */
+ /* ==================== v4.9.2 手機直覺版面與防遮擋優化 ==================== */
  body.playing-mode .buddy-widget {
  display: none !important;
  }
@@ -1117,7 +1117,7 @@
  }
 
 
- /* ==================== v4.9.0 20以內直式／橫式加法專攻樣式 ==================== */
+ /* ==================== v4.9.2 20以內直式／橫式加法專攻樣式 ==================== */
  .vcalc-card {
  display: inline-flex;
  flex-direction: column;
@@ -1200,7 +1200,7 @@
 
 
 
- .festival-garland {
+.festival-garland {
  position: fixed;
  top: 54px;
  left: 0;
@@ -1227,7 +1227,101 @@
  }
 
 
-  /* v4.9.0 專業節日動態背景與玻璃質感卡片 */
+ 
+ .top-bar, .container, .buddy-widget {
+ position: relative;
+ }
+ .top-bar { z-index: 100; }
+ .container { z-index: 10; }
+ .buddy-widget { z-index: 90; }
+
+ body.fest-xmas {
+ background:
+ radial-gradient(circle at 14% 16%, rgba(229, 62, 62, 0.22) 0%, transparent 45%),
+ radial-gradient(circle at 86% 18%, rgba(46, 196, 182, 0.25) 0%, transparent 45%),
+ radial-gradient(circle at 50% 88%, rgba(255, 215, 0, 0.22) 0%, transparent 52%),
+ linear-gradient(145deg, #E8F8F0 0%, #FFF3F5 52%, #EBF6FF 100%);
+ }
+ body.fest-cny {
+ background:
+ radial-gradient(circle at 16% 16%, rgba(229, 62, 62, 0.25) 0%, transparent 45%),
+ radial-gradient(circle at 84% 20%, rgba(246, 224, 94, 0.30) 0%, transparent 48%),
+ linear-gradient(145deg, #FFEAEA 0%, #FFF7CE 52%, #FFEFDB 100%);
+ }
+ body.fest-children {
+ background:
+ radial-gradient(circle at 16% 16%, rgba(255, 107, 107, 0.20) 0%, transparent 45%),
+ radial-gradient(circle at 84% 18%, rgba(78, 205, 196, 0.24) 0%, transparent 45%),
+ linear-gradient(145deg, #E3F4FF 0%, #FFF9DB 52%, #E8FCF5 100%);
+ }
+ body.fest-dragonboat {
+ background:
+ radial-gradient(circle at 18% 18%, rgba(49, 151, 149, 0.22) 0%, transparent 45%),
+ radial-gradient(circle at 82% 20%, rgba(104, 211, 145, 0.22) 0%, transparent 45%),
+ linear-gradient(145deg, #DCFCF5 0%, #ECFDF3 55%, #E4F2FE 100%);
+ }
+ body.fest-midautumn {
+ background:
+ radial-gradient(circle at 50% 15%, rgba(255, 230, 109, 0.36) 0%, transparent 45%),
+ radial-gradient(circle at 85% 78%, rgba(159, 122, 234, 0.20) 0%, transparent 48%),
+ linear-gradient(145deg, #F3E8FF 0%, #FEF3C7 55%, #FFFBEB 100%);
+ }
+ body.fest-halloween {
+ background:
+ radial-gradient(circle at 18% 18%, rgba(237, 137, 54, 0.24) 0%, transparent 45%),
+ radial-gradient(circle at 82% 20%, rgba(128, 90, 213, 0.22) 0%, transparent 45%),
+ linear-gradient(145deg, #EDE9FE 0%, #FFEDD5 55%, #FCE7F3 100%);
+ }
+
+
+  
+  .top-bar, .container, .buddy-widget {
+    position: relative;
+  }
+  .top-bar { z-index: 100; }
+  .container { z-index: 10; }
+  .buddy-widget { z-index: 90; }
+
+  body.fest-xmas {
+    background:
+      radial-gradient(circle at 14% 16%, rgba(229, 62, 62, 0.22) 0%, transparent 45%),
+      radial-gradient(circle at 86% 18%, rgba(46, 196, 182, 0.25) 0%, transparent 45%),
+      radial-gradient(circle at 50% 88%, rgba(255, 215, 0, 0.22) 0%, transparent 52%),
+      linear-gradient(145deg, #E8F8F0 0%, #FFF3F5 52%, #EBF6FF 100%);
+  }
+  body.fest-cny {
+    background:
+      radial-gradient(circle at 16% 16%, rgba(229, 62, 62, 0.25) 0%, transparent 45%),
+      radial-gradient(circle at 84% 20%, rgba(246, 224, 94, 0.30) 0%, transparent 48%),
+      linear-gradient(145deg, #FFEAEA 0%, #FFF7CE 52%, #FFEFDB 100%);
+  }
+  body.fest-children {
+    background:
+      radial-gradient(circle at 16% 16%, rgba(255, 107, 107, 0.20) 0%, transparent 45%),
+      radial-gradient(circle at 84% 18%, rgba(78, 205, 196, 0.24) 0%, transparent 45%),
+      linear-gradient(145deg, #E3F4FF 0%, #FFF9DB 52%, #E8FCF5 100%);
+  }
+  body.fest-dragonboat {
+    background:
+      radial-gradient(circle at 18% 18%, rgba(49, 151, 149, 0.22) 0%, transparent 45%),
+      radial-gradient(circle at 82% 20%, rgba(104, 211, 145, 0.22) 0%, transparent 45%),
+      linear-gradient(145deg, #DCFCF5 0%, #ECFDF3 55%, #E4F2FE 100%);
+  }
+  body.fest-midautumn {
+    background:
+      radial-gradient(circle at 50% 15%, rgba(255, 230, 109, 0.36) 0%, transparent 45%),
+      radial-gradient(circle at 85% 78%, rgba(159, 122, 234, 0.20) 0%, transparent 48%),
+      linear-gradient(145deg, #F3E8FF 0%, #FEF3C7 55%, #FFFBEB 100%);
+  }
+  body.fest-halloween {
+    background:
+      radial-gradient(circle at 18% 18%, rgba(237, 137, 54, 0.24) 0%, transparent 45%),
+      radial-gradient(circle at 82% 20%, rgba(128, 90, 213, 0.22) 0%, transparent 45%),
+      linear-gradient(145deg, #EDE9FE 0%, #FFEDD5 55%, #FCE7F3 100%);
+  }
+
+
+  /* v4.9.2 專業節日動態背景與全畫面切換穩定性 */
   #festival-bg-canvas {
     position: fixed;
     inset: 0;
@@ -1240,6 +1334,8 @@
   .top-bar { z-index: 100; }
   .container { z-index: 10; }
   .buddy-widget { z-index: 90; }
+  .screen { display: none !important; }
+  .screen.active { display: block !important; }
 
   body.fest-xmas {
     background:
@@ -1302,7 +1398,7 @@
  </div>
 
  <div style="display:flex;gap:6px;align-items:center;">
- <span class="version-tag" id="app-version-badge">v4.9.0</span>
+ <span class="version-tag" id="app-version-badge">v4.9.2</span>
  <button class="icon-btn active" id="btn-sound" onclick="toggleSound()">🔊 聲音開</button>
  <button class="icon-btn active" id="btn-bopomofo" onclick="toggleBopomofo()">ㄅㄆㄇ</button>
  <button class="icon-btn" id="btn-timer-mode" onclick="toggleTimerMode()">🌿 無壓力計時</button>
@@ -1759,7 +1855,7 @@
 </div>
 
 <script>
-const APP_VERSION = "v4.9.0";
+const APP_VERSION = "v4.9.2";
 const DEFAULT_CLOUD_SYNC_URL = "https://script.google.com/macros/s/AKfycbwl8YbNAndlO-nYaosGZ-kvWZNAKYkr7XcQHwqj2LkpJkkSbWUuxtaahi9j9p4ycIS7sA/exec";
 
 // ==================== 0. 國字直式注音引擎 ====================
@@ -2918,7 +3014,7 @@ function generateRichMathWordProblem(grade) {
 }
 
 
-// ==================== v4.9.0 小一上國語《語文百寶箱四》13字專屬題庫（注音／部首／外筆畫／總筆畫／看注音選國字） ====================
+// ==================== v4.9.2 小一上國語《語文百寶箱四》13字專屬題庫（注音／部首／外筆畫／總筆畫／看注音選國字） ====================
 const ZH_G1_BOX4_CHARS = [
  { char:"請", zy:"ㄑㄧㄥˇ", rad:"言部", ext:8, tot:15, word:"請問", emoji:"🙋",
  zyOpts:["ㄑㄧㄥˇ","ㄑㄧㄥˊ","ㄑㄧㄥˋ","ㄑㄧㄣˇ"],
@@ -2988,7 +3084,7 @@ const ZH_G1_BOX4_CHARS = [
 ];
 
 
-// ==================== v4.9.0 國小一年級上學期詩詞選（五言絕句全 24 首：逐句朗讀＋白話賞析＋詩句接龍測驗） ====================
+// ==================== v4.9.2 國小一年級上學期詩詞選（五言絕句全 24 首：逐句朗讀＋白話賞析＋詩句接龍測驗） ====================
 const G1_SEM1_POEMS = [
  { no: 1, page: 1, title: "答人", dynasty: "唐", author: "太上隱者",
  lines: ["偶來松樹下，", "高枕石頭眠。", "山中無曆日，", "寒盡不知年。"],
@@ -3200,7 +3296,7 @@ function completePoemRecitation() {
 }
 
 
-// ==================== v4.9.0 Hang Out 1 學校單字庫（1a～5b 全100筆）＋單字卡＆多題型出題引擎 ====================
+// ==================== v4.9.2 Hang Out 1 學校單字庫（1a～5b 全100筆）＋單字卡＆多題型出題引擎 ====================
 const HANGOUT1_WORDS = [
  { u:"1a", en:"backpack", zh:"後背包", emoji:"🎒" },
  { u:"1a", en:"stapler", zh:"釘書機", emoji:"📎" },
@@ -3751,7 +3847,7 @@ function makeClockSvg(hour, isHalf) {
 }
 
 
-// ==================== v4.9.0 小一上數學作業簿全 9 單元專屬題庫引擎 ====================
+// ==================== v4.9.2 小一上數學作業簿全 9 單元專屬題庫引擎 ====================
 function generateG1Sem1TextbookMath() {
  const unit = pickNoRepeat('g1_sem1_math_units', [
  'u1_count10', 'u2_length', 'u3_split_merge', 'u4_order_qty',
@@ -4142,7 +4238,7 @@ function generateG1Sem1TextbookMath() {
 }
 
 
-// ==================== v4.9.0 國小一年級 20 以內直式／橫式加減法專攻引擎 ====================
+// ==================== v4.9.2 國小一年級 20 以內直式／橫式加減法專攻引擎 ====================
 let selectedAdd20Style = 'mixed';
 let selectedAdd20Num = 'ALL';
 
@@ -4975,9 +5071,12 @@ function startSubject(subj) {
  currentSession.roundElapsedSec = 0;
  currentSession.roundMaxSec = p.grade === 'low' ? 120 : (p.grade === 'mid' ? 95 : 80);
 
- document.getElementById('screen-home').classList.remove('active');
- document.getElementById('screen-play').classList.add('active');
+ const homeEl = document.getElementById('screen-home');
+ const playEl = document.getElementById('screen-play');
+ if (homeEl) { homeEl.classList.remove('active'); homeEl.style.display = 'none'; }
+ if (playEl) { playEl.classList.add('active'); playEl.style.display = 'block'; }
  document.body.classList.add('playing-mode');
+ if (window.scrollTo) window.scrollTo(0, 0);
  startRoundTimer();
  loadNextQuestion();
 }
@@ -5009,15 +5108,18 @@ function exitGame() {
  goHome();
 }
 function goHome() {
- document.getElementById('screen-play').classList.remove('active');
+ const playEl = document.getElementById('screen-play');
+ const homeEl = document.getElementById('screen-home');
+ if (playEl) { playEl.classList.remove('active'); playEl.style.display = 'none'; }
  document.body.classList.remove('playing-mode');
- document.getElementById('screen-home').classList.add('active');
+ if (homeEl) { homeEl.classList.add('active'); homeEl.style.display = 'block'; }
+ if (window.scrollTo) window.scrollTo(0, 0);
  updateHeaderUI();
 }
 function playAgain() { startSubject(currentSession.subject); }
 
 
-// ==================== v4.9.0 小一數學段考高頻考點題庫 ====================
+// ==================== v4.9.2 小一數學段考高頻考點題庫 ====================
 const G1_KANG_MATH_BANK = [
  {
  source: "【小一數學段考｜夠不夠與差幾份】",
@@ -6135,7 +6237,7 @@ function dismissWelcomeModal() {
 
 
 
-// ==================== v4.9.0 課本大綱自動上傳（照片／文字）＋雲端題庫自動載入 ====================
+// ==================== v4.9.2 課本大綱自動上傳（照片／文字）＋雲端題庫自動載入 ====================
 let cloudDynamicBank = [];
 let pendingSyllabusImageBase64 = "";
 let pendingSyllabusImageMime = "";
@@ -6291,7 +6393,7 @@ function fetchCloudQuestionBank(showAlert = false) {
 
  
 
-// ==================== v4.9.0 專業迎賓彈窗流程與多層節日 Canvas 動畫 ====================
+// ==================== v4.9.2 專業迎賓彈窗流程與多層節日 Canvas 動畫 ====================
 const DAILY_WELCOME_LINES_LOW = [
   "早安／你好呀！今天新的一天開始了，我們一起慢慢闖關、開心學國文、英文和數學吧！",
   "歡迎回來！今天只要一步一步來，答對答錯都沒關係，我們一起加油喔！",
@@ -6386,7 +6488,6 @@ function startProFestivalCanvas() {
   };
   resize();
 
-  // 1. 頂部垂掛彩燈串（依螢幕寬度自動調整燈泡數）
   const bulbCount = window.innerWidth < 640 ? 9 : 15;
   const bulbs = Array.from({ length: bulbCount }, (_, i) => ({
     x: ((i + 0.5) / bulbCount) * canvas.width,
@@ -6396,7 +6497,6 @@ function startProFestivalCanvas() {
     phase: i * 0.55
   }));
 
-  // 2. 柔光光暈粒子
   const glows = Array.from({ length: 5 }, (_, i) => ({
     x: ((i + 0.5) / 5) * canvas.width,
     y: Math.random() * canvas.height,
@@ -6406,7 +6506,6 @@ function startProFestivalCanvas() {
     color: cfg.colors[i % cfg.colors.length]
   }));
 
-  // 3. 飄落光點／雪花／星塵
   const particles = Array.from({ length: cfg.snowCount }, () => ({
     x: Math.random() * canvas.width,
     y: Math.random() * canvas.height,
@@ -6426,7 +6525,6 @@ function startProFestivalCanvas() {
     const isPlaying = document.body.classList.contains('playing-mode');
     const alphaScale = isPlaying ? 0.28 : 0.85;
 
-    // 畫柔光圈
     glows.forEach(g => {
       g.x += g.vx;
       g.y += g.vy;
@@ -6445,7 +6543,6 @@ function startProFestivalCanvas() {
       ctx.restore();
     });
 
-    // 畫頂部彩燈線與閃爍燈泡
     ctx.save();
     ctx.globalAlpha = alphaScale;
     ctx.strokeStyle = 'rgba(113, 128, 150, 0.35)';
@@ -6467,7 +6564,6 @@ function startProFestivalCanvas() {
     });
     ctx.restore();
 
-    // 畫飄落雪花／星光粒子
     particles.forEach(pt => {
       pt.y += pt.vy;
       pt.x += pt.vx + Math.sin(t * 0.8 + pt.phase) * 0.45;
@@ -6523,7 +6619,10 @@ function showWelcomeGateModal() {
     try { subEl.innerHTML = renderVerticalZhuyin(line); } catch (e) {}
   }
   const modal = document.getElementById('hero-gate-modal');
-  if (modal) modal.classList.add('active');
+  if (modal) {
+    modal.style.display = 'flex';
+    modal.classList.add('active');
+  }
 }
 
 function finishWelcomeAndStart() {
@@ -6532,9 +6631,12 @@ function finishWelcomeAndStart() {
   }
   try { if (typeof SFX !== 'undefined' && SFX.correct) SFX.correct(); } catch (e) {}
   const modal = document.getElementById('hero-gate-modal');
-  if (modal) modal.classList.remove('active');
-  // 結束歡迎後直接進入國文魔法館開始闖關（或可在首頁切換其他科目）
-  try { startSubject('zh'); } catch (e) {}
+  if (modal) {
+    modal.classList.remove('active');
+    modal.style.display = 'none';
+  }
+  if (window.scrollTo) window.scrollTo(0, 0);
+  startSubject('zh');
 }
 
 // Boot
@@ -6555,15 +6657,17 @@ try { startProFestivalCanvas(); } catch (e) {}
 try { showWelcomeGateModal(); } catch (e) {}
 </script>
 
-<!-- MODAL: v4.9.0 專業迎賓彈窗（先跳出 → 播歡迎語音 → 點擊「結束歡迎，開始闖關」才開始遊戲） -->
-<div class="modal-backdrop" id="hero-gate-modal" style="z-index:260;background:rgba(15,23,42,0.58);backdrop-filter:blur(7px);">
-  <div class="modal-card" style="max-width:500px;text-align:center;border:4px solid #F6E05E;box-shadow:0 24px 54px rgba(15,23,42,0.34);background:linear-gradient(180deg,#FFFDF5 0%,#FFFFFF 100%);">
+
+
+<!-- MODAL: v4.9.2 專業迎賓彈窗（先跳出 → 播歡迎語音 → 點擊「結束歡迎，開始闖關」才開始遊戲） -->
+<div class="modal-backdrop active" id="hero-gate-modal" style="display:flex;z-index:260;background:rgba(15,23,42,0.62);backdrop-filter:blur(7px);">
+  <div class="modal-card" style="max-width:500px;text-align:center;border:4px solid #F6E05E;box-shadow:0 24px 54px rgba(15,23,42,0.36);background:linear-gradient(180deg,#FFFDF5 0%,#FFFFFF 100%);">
     <div style="display:inline-flex;align-items:center;gap:6px;background:#FEFCBF;color:#975A16;border:2px solid #F6E05E;border-radius:999px;padding:4px 14px;font-size:0.84rem;font-weight:900;margin-bottom:8px;" id="hero-gate-fest-badge">
       🎄 聖誕歡樂季・每日迎賓
     </div>
     <div style="font-size:3.5rem;line-height:1.15;margin-bottom:6px;" id="hero-gate-icon">🌟</div>
-    <h2 style="margin:4px 0 8px;color:#744210;font-size:1.55rem;line-height:1.75;" id="hero-gate-title"></h2>
-    <p style="color:#4A5568;font-size:1.05rem;font-weight:700;line-height:1.95;margin:0 0 16px;background:#FFFBEB;border:2px solid #FDE68A;border-radius:18px;padding:14px 16px;" id="hero-gate-sub"></p>
+    <h2 style="margin:4px 0 8px;color:#744210;font-size:1.55rem;line-height:1.75;" id="hero-gate-title">歡迎小勇士！</h2>
+    <p style="color:#4A5568;font-size:1.05rem;font-weight:700;line-height:1.95;margin:0 0 16px;background:#FFFBEB;border:2px solid #FDE68A;border-radius:18px;padding:14px 16px;" id="hero-gate-sub">早安／你好呀！今天新的一天開始了，我們一起慢慢闖關、開心學國文、英文和數學吧！</p>
 
     <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:14px;">
       <button class="speak-btn" style="margin-bottom:0;font-size:1.02rem;padding:10px 18px;" onclick="replayDailyWelcomeVoice()">
