@@ -4899,10 +4899,13 @@ function updateHeaderUI() {
  document.getElementById('stat-streak').textContent = p.streak;
 
  const count = Math.min(15, todayStats.total);
- document.getElementById('daily-count').textContent = todayStats.total;
- document.getElementById('daily-progress-fill').style.width = `${(count / 15) * 100}%`;
- if (todayStats.trophyClaimed) {
- document.getElementById('daily-subtext').innerHTML = "🎉 <b>今日榮譽大獎盃已領取！</b> 繼續挑戰賺更多金幣吧！";
+ const dailyCountEl = document.getElementById('daily-count');
+ if (dailyCountEl) dailyCountEl.textContent = todayStats.total;
+ const dailyFillEl = document.getElementById('daily-progress-fill');
+ if (dailyFillEl) dailyFillEl.style.width = `${(count / 15) * 100}%`;
+ const dailySubEl = document.getElementById('daily-subtext');
+ if (dailySubEl && todayStats.trophyClaimed) {
+ dailySubEl.innerHTML = "🎉 <b>今日榮譽大獎盃已領取！</b> 繼續挑戰賺更多金幣吧！";
  }
 
  const petObj = PETS.find(x => x.id === p.activePet) || PETS[0];
