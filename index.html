@@ -5035,7 +5035,13 @@ function toggleSound() {
  updateHeaderUI();
 }
 function toggleTimerMode() { SFX.click(); appState.timerEnabled = !appState.timerEnabled; saveState(); updateHeaderUI(); }
-function setGrade(grade) { SFX.click(); getProfile().grade = grade; saveState(); updateHeaderUI(); checkDailyFirstOpenGreeting(); }
+function setGrade(grade) {
+ try { if (typeof SFX !== 'undefined' && SFX.click) SFX.click(); } catch (e) {}
+ const p = getProfile();
+ if (p) { p.grade = grade; }
+ saveState();
+ updateHeaderUI();
+}
 function openModal(id) { SFX.click(); document.getElementById(id).classList.add('active'); }
 function closeModal(id) { document.getElementById(id).classList.remove('active'); }
 
