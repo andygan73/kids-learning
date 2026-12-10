@@ -6178,7 +6178,7 @@ function renderSentenceUI() {
  html += `<div class="candy-keyboard">`;
  q.shuffledWords.forEach(w => {
  const used = currentSession.filledLetters.includes(w);
- const safeW = w.replace(/'/g, "\'");
+ const safeW = w.replace(/'/g, "'");
  html += `<button class="key-btn" style="font-size:1.05rem;opacity:${used?0.4:1}" onclick="pickSentenceWord('${safeW}')">${w}</button>`;
  });
  html += `<button class="key-btn clear" onclick="resetSentenceWords()">🔄 重排</button></div>`;
@@ -6521,7 +6521,7 @@ function showRoundSummary(isTimeout = false) {
 
  const reviewBox = document.getElementById('summary-review-list');
  reviewBox.innerHTML = currentSession.records.map((r, i) => {
- const safeSpeak = String(r.speak || r.prompt).replace(/'/g, "\'");
+ const safeSpeak = String(r.speak || r.prompt).replace(/'/g, "'");
  const qHtml = renderVerticalZhuyin(r.prompt, r.hideZy || []);
  if (r.isCorrect) {
  return `
@@ -6948,8 +6948,7 @@ function importCustomWords() {
  if (!raw) return;
  const p = getProfile();
  let added = 0;
- raw.split(/[,，
-]+/).map(s => s.trim()).filter(Boolean).forEach(tok => {
+ raw.split(/[,，\n]+/).map(s => s.trim()).filter(Boolean).forEach(tok => {
  const parts = tok.split(/[=:：]/);
  const word = parts[0].trim().toLowerCase();
  const zh = parts[1] ? parts[1].trim() : '本週新單字';
@@ -7002,8 +7001,7 @@ function launchConfetti() {
 
 function downloadUpdatedIndexHtml() {
  try {
- const htmlContent = document.documentElement ? ('<!DOCTYPE html>
-' + document.documentElement.outerHTML) : '';
+ const htmlContent = document.documentElement ? ('<!DOCTYPE html>\n' + document.documentElement.outerHTML) : '';
  if (!htmlContent) {
  alert("目前無法產生下載檔案，請重新整理頁面後再試。");
  return;
@@ -7470,22 +7468,28 @@ function finishWelcomeAndStart() {
  try { window.speechSynthesis.cancel(); } catch (e) {}
  }
  try { if (typeof SFX !== 'undefined' && SFX.correct) SFX.correct(); } catch (e) {}
- const modal = document.getElementById('hero-gate-modal');
- if (modal) {
- modal.classList.remove('active');
- modal.style.setProperty('display', 'none', 'important');
- modal.style.setProperty('pointer-events', 'none', 'important');
- modal.style.setProperty('visibility', 'hidden', 'important');
- }
- document.querySelectorAll('.modal-backdrop').forEach(m => {
+ document.querySelectorAll('#hero-gate-modal, .modal-backdrop').forEach(m => {
  if (m.id === 'hero-gate-modal') {
  m.classList.remove('active');
  m.style.setProperty('display', 'none', 'important');
  m.style.setProperty('pointer-events', 'none', 'important');
  m.style.setProperty('visibility', 'hidden', 'important');
+ m.style.setProperty('opacity', '0', 'important');
  }
  });
- try { goHome(); } catch (e) {}
+ try {
+ if (typeof goHome === 'function') goHome();
+ } catch (e) {}
+ document.querySelectorAll('.screen').forEach(sc => {
+ sc.classList.remove('active');
+ sc.style.display = 'none';
+ });
+ const homeEl = document.getElementById('screen-home');
+ if (homeEl) {
+ homeEl.classList.add('active');
+ homeEl.style.display = 'block';
+ }
+ document.body.classList.remove('playing-mode');
  if (window.scrollTo) window.scrollTo(0, 0);
 }
 
