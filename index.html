@@ -728,7 +728,7 @@
  <div style="margin-bottom:12px;"><label style="font-size:0.85rem;font-weight:800;">或貼上課本目錄／大綱文字</label><textarea id="syllabus-text-input" rows="3"></textarea></div>
  <div id="syllabus-upload-msg" style="display:none;padding:10px 12px;border-radius:12px;font-size:0.9rem;font-weight:800;margin-bottom:10px;"></div>
  <button class="btn-primary" id="btn-submit-syllabus" style="width:100%;" onclick="submitTextbookSyllabus()">🚀 上傳大綱並自動產生題庫</button>
- <button class="btn-secondary" style="width:100%;margin-top:8px;" onclick="downloadUpdatedIndexHtml()">⬇️ 直接下載最新 Index.html 檔案</button>
+ <button class="btn-secondary" style="width:100%;margin-top:8px;" onclick="downloadUpdatedIndexHtml()">⬇️ 直接下載最新 index.html 檔案</button>
  <button class="btn-back-fun btn-back-modal" onclick="closeModal('syllabus-modal')"><span>⬅️</span><span>返回首頁</span></button>
  </div>
 </div>
@@ -1520,9 +1520,8 @@ function finishWelcomeAndStart() {
  goHome();
 }
 function downloadUpdatedIndexHtml() {
- const blob = new Blob(['<!DOCTYPE html>
-' + document.documentElement.outerHTML], { type:'text/html;charset=utf-8' });
- const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'Index.html'; a.click();
+ const blob = new Blob(['<!DOCTYPE html>' + String.fromCharCode(10) + document.documentElement.outerHTML], { type:'text/html;charset=utf-8' });
+ const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'index.html'; a.click();
 }
 function saveCloudSyncUrl() { appState.cloudSyncUrl = document.getElementById('google-sync-url').value.trim() || DEFAULT_CLOUD_SYNC_URL; saveState(); alert('✅ 已儲存！'); }
 function syncToGoogleCloud() { if (!isCloudLoggedIn()) return; fetch(appState.cloudSyncUrl, { method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({ accountId:appState.cloudAuth.accountId, saveData:JSON.stringify(getProfile()) }) }).catch(()=>{}); }
