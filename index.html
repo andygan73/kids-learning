@@ -2,13 +2,13 @@
 <html lang="zh-TW">
 <head>
 <meta charset="UTF-8">
-<!-- 學習小幫手主程式版本：v5.2.0 每輪題目增加到 10 題 -->
-<meta name="app-version" content="v5.2.0">
+<!-- 學習小幫手主程式版本：v5.3.0 每輪題目增加到 10 題 -->
+<meta name="app-version" content="v5.3.0">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>國小全科學習大冒險 v5.2.0 每輪題目增加到 10 題（含直式／橫式加減法與小一數學段考特訓）</title>
+<title>國小全科學習大冒險 v5.3.0 每輪題目增加到 10 題（含直式／橫式加減法與小一數學段考特訓）</title>
 <style>
  :root {
  --primary: #FF6B6B;
@@ -957,7 +957,7 @@
  }
 
 
- /* ==================== v5.2.0 詩詞朗讀館樣式 ==================== */
+ /* ==================== v5.3.0 詩詞朗讀館樣式 ==================== */
  .subject-card.poetry {
  border-color: #FBD38D;
  background: linear-gradient(180deg, #FFFBEB 0%, #FFFFFF 100%);
@@ -1028,7 +1028,7 @@
  }
 
 
- /* ==================== v5.2.0 Hang Out 1 單字卡與單元題型樣式 ==================== */
+ /* ==================== v5.3.0 Hang Out 1 單字卡與單元題型樣式 ==================== */
  .ho1-unit-bar {
  display: flex;
  flex-wrap: wrap;
@@ -1074,7 +1074,7 @@
  .ho1-word-u { font-size: 0.72rem; color: #718096; font-weight: 700; }
 
 
- /* ==================== v5.2.0 手機直覺版面與防遮擋優化 ==================== */
+ /* ==================== v5.3.0 手機直覺版面與防遮擋優化 ==================== */
  body.playing-mode .buddy-widget {
  display: none !important;
  }
@@ -1117,7 +1117,7 @@
  }
 
 
- /* ==================== v5.2.0 20以內直式／橫式加法專攻樣式 ==================== */
+ /* ==================== v5.3.0 20以內直式／橫式加法專攻樣式 ==================== */
  .vcalc-card {
  display: inline-flex;
  flex-direction: column;
@@ -1321,7 +1321,7 @@
  }
 
 
- /* v5.2.0 專業節日動態背景與全畫面切換穩定性 */
+ /* v5.3.0 專業節日動態背景與全畫面切換穩定性 */
  #festival-bg-canvas {
  position: fixed;
  inset: 0;
@@ -1376,7 +1376,7 @@
  }
 
 
- /* ==================== v5.2.0 萌寵升星進化視覺光環與徽章 ==================== */
+ /* ==================== v5.3.0 萌寵升星進化視覺光環與徽章 ==================== */
  .pet-card.lv2 { border-color: #63B3ED; background: linear-gradient(180deg, #EBF8FF 0%, #FFFBEB 100%); box-shadow: 0 3px 10px rgba(66, 153, 225, 0.2); }
  .pet-card.lv3 { border-color: #ECC94B; background: linear-gradient(180deg, #FEFCBF 0%, #FFF5F5 100%); box-shadow: 0 4px 14px rgba(236, 201, 75, 0.45); }
  .pet-card.lv4 { border-color: #D53F8C; background: linear-gradient(135deg, #FFF5F7 0%, #FEFCBF 50%, #EBF8FF 100%); box-shadow: 0 4px 16px rgba(213, 63, 140, 0.35); }
@@ -1388,7 +1388,7 @@
  .buddy-widget.evo-lv4 { border-color: #D53F8C; background: linear-gradient(90deg, #FFF5F7 0%, #FFFDF0 100%); box-shadow: 0 6px 22px rgba(213, 63, 140, 0.32); }
 
 
- /* ==================== v5.2.0 Lv.1~Lv.100 階梯進化與星冠轉生（★1~★5） ==================== */
+ /* ==================== v5.3.0 Lv.1~Lv.100 階梯進化與星冠轉生（★1~★5） ==================== */
  .pet-card.lv10 { border-color: #ECC94B; background: linear-gradient(180deg, #FEFCBF 0%, #FFFBEB 100%); box-shadow: 0 3px 12px rgba(236, 201, 75, 0.35); }
  .pet-card.lv30 { border-color: #4FD1C5; background: linear-gradient(180deg, #E6FFFA 0%, #EBF8FF 100%); box-shadow: 0 4px 14px rgba(49, 151, 149, 0.3); }
  .pet-card.lv50 { border-color: #F56565; background: linear-gradient(180deg, #FFF5F5 0%, #FEEBC8 100%); box-shadow: 0 4px 15px rgba(229, 62, 62, 0.35); }
@@ -1416,6 +1416,105 @@
  .poem-chip-toggle { display:flex; align-items:center; justify-content:center; gap:5px; padding:5px 6px; font-size:0.78rem; font-weight:900; border-top:1.5px dashed #E2E8F0; background:#F7FAFC; color:#718096; cursor:pointer; }
  .poem-chip-wrap.selected-poem .poem-chip-toggle { background:#FEFCBF; color:#744210; }
 
+
+ /* ==================== v5.3.0 上下注音連線成詞互動樣式 ==================== */
+ .zy-connect-stage {
+ position: relative;
+ width: 100%;
+ max-width: 680px;
+ margin: 10px auto;
+ padding: 14px 10px;
+ background: #F8FAFC;
+ border: 2.5px solid #CBD5E0;
+ border-radius: 20px;
+ touch-action: none;
+ }
+ .zy-connect-svg {
+ position: absolute;
+ inset: 0;
+ width: 100%;
+ height: 100%;
+ pointer-events: none;
+ z-index: 2;
+ }
+ .zy-connect-row {
+ position: relative;
+ z-index: 3;
+ display: grid;
+ grid-template-columns: repeat(5, minmax(0, 1fr));
+ gap: 8px;
+ }
+ .zy-connect-row.top-row { margin-bottom: 54px; }
+ .zy-connect-row.bot-row { margin-top: 10px; }
+ .zy-tile-box {
+ position: relative;
+ background: #FFFFFF;
+ border: 2.5px solid #90CDF4;
+ border-radius: 14px;
+ padding: 10px 4px 14px;
+ min-height: 92px;
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ justify-content: center;
+ cursor: pointer;
+ box-shadow: 0 3px 0 #BEE3F8;
+ transition: transform 0.12s, border-color 0.15s, background 0.15s;
+ }
+ .zy-tile-box:active { transform: scale(0.96); }
+ .zy-tile-box.selected {
+ border-color: #DD6B20;
+ background: #FFFAF0;
+ box-shadow: 0 0 0 3px rgba(237, 137, 54, 0.35);
+ transform: translateY(-2px);
+ }
+ .zy-tile-box.matched {
+ border-color: #38A169;
+ background: #F0FFF4;
+ box-shadow: 0 3px 0 #68D391;
+ }
+ .zy-tile-box.wrong-flash {
+ border-color: #E53E3E;
+ background: #FFF5F5;
+ animation: shake 0.35s;
+ }
+ .zy-vert-phonetic {
+ writing-mode: vertical-rl;
+ text-orientation: upright;
+ font-size: 1.25rem;
+ font-weight: 900;
+ letter-spacing: 2px;
+ line-height: 1.15;
+ color: #1A202C;
+ }
+ .zy-port-dot {
+ width: 10px;
+ height: 10px;
+ border-radius: 50%;
+ background: #FFFFFF;
+ border: 2.5px solid #3182CE;
+ position: absolute;
+ }
+ .zy-tile-box.top-tile .zy-port-dot { bottom: -6px; left: 50%; transform: translateX(-50%); }
+ .zy-tile-box.bot-tile .zy-port-dot { top: -6px; left: 50%; transform: translateX(-50%); }
+ .zy-tile-box.matched .zy-port-dot { background: #38A169; border-color: #276749; }
+ .zy-matched-word {
+ margin-top: 4px;
+ font-size: 0.78rem;
+ font-weight: 900;
+ color: #22543D;
+ background: #C6F6D5;
+ border-radius: 999px;
+ padding: 1px 6px;
+ }
+ @media (max-width: 640px) {
+ .zy-connect-stage { padding: 10px 6px; }
+ .zy-connect-row { gap: 4px; }
+ .zy-connect-row.top-row { margin-bottom: 44px; }
+ .zy-tile-box { min-height: 82px; padding: 8px 2px 12px; border-radius: 11px; }
+ .zy-vert-phonetic { font-size: 1.02rem; letter-spacing: 1px; }
+ }
+
 </style>
 </head>
 <body>
@@ -1439,7 +1538,7 @@
  </div>
 
  <div style="display:flex;gap:6px;align-items:center;">
- <span class="version-tag" id="app-version-badge">v5.2.0</span>
+ <span class="version-tag" id="app-version-badge">v5.3.0</span>
  <button class="icon-btn active" id="btn-sound" onclick="toggleSound()">🔊 聲音開</button>
  <button class="icon-btn active" id="btn-bopomofo" onclick="toggleBopomofo()">ㄅㄆㄇ</button>
  <button class="icon-btn" id="btn-timer-mode" onclick="toggleTimerMode()">🌿 無壓力計時</button>
@@ -1663,6 +1762,7 @@
  <h2 style="text-align:center;">🎯 <ruby>考前<rt>ㄎㄠˇ ㄑㄧㄢˊ</rt></ruby><ruby>特訓營<rt>ㄊㄜˋ ㄒㄩㄣˋ ㄧㄥˊ</rt></ruby></h2>
  <div style="display:flex;flex-direction:column;gap:10px;margin-top:12px;">
  <button class="option-btn" style="font-size:1.1rem;background:#FFF5F5;border-color:#FEB2B2;color:#C53030;" onclick="closeModal('focus-modal');startSubject('zh_tone_drill')">🎵 小一國語《注音第幾聲》聲調專攻（一～八課 87 字）</button>
+ <button class="option-btn" style="font-size:1.1rem;background:#FFF5F5;border-color:#F6AD55;color:#9C4221;" onclick="closeModal('focus-modal');startSubject('zh_connect_words')">🔗 上下注音連線成詞（點上下注音連線配對）</button>
  <button class="option-btn" style="font-size:1.1rem;background:#FFF5F5;border-color:#FEB2B2;color:#C53030;" onclick="closeModal('focus-modal');startSubject('zh_lessons18')">📖 小一國語《本冊習寫字 1～8 課》＋首冊注音考前特訓</button>
  <button class="option-btn" style="font-size:1.1rem;background:#FFF5F5;border-color:#FEB2B2;color:#C53030;" onclick="closeModal('focus-modal');startSubject('zh_box4')">🏮 小一國語《語文百寶箱四》部首／國字／注音考前特訓</button>
  <button class="option-btn" style="font-size:1.1rem;background:#EBF8FF;border-color:#63B3ED;color:#2B6CB0;" onclick="closeModal('focus-modal');openAdd20DrillModal()">🔢 小一 20 以內直式／橫式加法專攻（可選＋1～＋10）</button>
@@ -1907,7 +2007,7 @@
 </div>
 
 <script>
-const APP_VERSION = "v5.2.0";
+const APP_VERSION = "v5.3.0";
 const DEFAULT_CLOUD_SYNC_URL = "https://script.google.com/macros/s/AKfycbwl8YbNAndlO-nYaosGZ-kvWZNAKYkr7XcQHwqj2LkpJkkSbWUuxtaahi9j9p4ycIS7sA/exec";
 
 // ==================== 0. 國字直式注音引擎 ====================
@@ -3154,7 +3254,7 @@ function generateRichMathWordProblem(grade) {
 }
 
 
-// ==================== v5.2.0 小一上國語《語文百寶箱四》13字專屬題庫（注音／部首／外筆畫／總筆畫／看注音選國字） ====================
+// ==================== v5.3.0 小一上國語《語文百寶箱四》13字專屬題庫（注音／部首／外筆畫／總筆畫／看注音選國字） ====================
 const ZH_G1_BOX4_CHARS = [
  { char:"請", zy:"ㄑㄧㄥˇ", rad:"言部", ext:8, tot:15, word:"請問", emoji:"🙋",
  zyOpts:["ㄑㄧㄥˇ","ㄑㄧㄥˊ","ㄑㄧㄥˋ","ㄑㄧㄣˇ"],
@@ -3224,7 +3324,7 @@ const ZH_G1_BOX4_CHARS = [
 ];
 
 
-// ==================== v5.2.0 國小一年級上學期詩詞選（五言絕句全 24 首：逐句朗讀＋白話賞析＋詩句接龍測驗） ====================
+// ==================== v5.3.0 國小一年級上學期詩詞選（五言絕句全 24 首：逐句朗讀＋白話賞析＋詩句接龍測驗） ====================
 const G1_SEM1_POEMS = [
  { no: 1, page: 1, title: "答人", dynasty: "唐", author: "太上隱者",
  lines: ["偶來松樹下，", "高枕石頭眠。", "山中無曆日，", "寒盡不知年。"],
@@ -3530,7 +3630,7 @@ function completePoemRecitation() {
  }
 }
 
-// ==================== v5.2.0 Hang Out 1 學校單字庫（1a～5b 全100筆）＋單字卡＆多題型出題引擎 ====================
+// ==================== v5.3.0 Hang Out 1 學校單字庫（1a～5b 全100筆）＋單字卡＆多題型出題引擎 ====================
 const HANGOUT1_WORDS = [
  { u:"1a", en:"backpack", zh:"後背包", emoji:"🎒" },
  { u:"1a", en:"stapler", zh:"釘書機", emoji:"📎" },
@@ -4124,6 +4224,9 @@ function generateChineseQuestion(grade) {
  };
  }
  if (grade === 'low') {
+ if (Math.random() < 0.14) {
+ return generateZhConnectWordsQuestion();
+ }
  if (Math.random() < 0.16) {
  return generateG1PoetryQuestion();
  }
@@ -4289,7 +4392,7 @@ function makeClockSvg(hour, isHalf) {
 }
 
 
-// ==================== v5.2.0 小一上數學作業簿全 9 單元專屬題庫引擎 ====================
+// ==================== v5.3.0 小一上數學作業簿全 9 單元專屬題庫引擎 ====================
 function generateG1Sem1TextbookMath() {
  if (Math.random() < 0.25) {
  return generateG1WorkbookExtraMath();
@@ -4683,7 +4786,7 @@ function generateG1Sem1TextbookMath() {
 }
 
 
-// ==================== v5.2.0 國小一年級 20 以內直式／橫式加減法專攻引擎 ====================
+// ==================== v5.3.0 國小一年級 20 以內直式／橫式加減法專攻引擎 ====================
 let selectedAdd20Style = 'mixed';
 let selectedAdd20Num = 'ALL';
 
@@ -5605,7 +5708,7 @@ function goHome() {
 function playAgain() { startSubject(currentSession.subject); }
 
 
-// ==================== v5.2.0 小一數學段考高頻考點題庫 ====================
+// ==================== v5.3.0 小一數學段考高頻考點題庫 ====================
 const G1_KANG_MATH_BANK = [
  {
  source: "【小一數學段考｜夠不夠與差幾份】",
@@ -5733,6 +5836,9 @@ function buildSingleQuestionRaw() {
 
  if (subj === 'g1_kang_math_exam') {
  return generateG1KangMathExamQuestion();
+ }
+ if (subj === 'zh_connect_words') {
+ return generateZhConnectWordsQuestion();
  }
  if (subj === 'zh_box4') {
  return generateG1Box4ChineseQuestion();
@@ -6050,6 +6156,8 @@ function loadNextQuestion() {
  } else if (q.type === 'en_spelling') {
  currentSession.filledLetters = [];
  renderSpellingUI();
+ } else if (q.type === 'zh_connect') {
+ renderZhConnectUI(q);
  } else if (q.type === 'sentence') {
  currentSession.filledLetters = [];
  renderSentenceUI();
@@ -7075,7 +7183,7 @@ function dismissWelcomeModal() {
 
 
 
-// ==================== v5.2.0 課本大綱自動上傳（照片／文字）＋雲端題庫自動載入 ====================
+// ==================== v5.3.0 課本大綱自動上傳（照片／文字）＋雲端題庫自動載入 ====================
 let cloudDynamicBank = [];
 let pendingSyllabusImageBase64 = "";
 let pendingSyllabusImageMime = "";
@@ -7231,7 +7339,7 @@ function fetchCloudQuestionBank(showAlert = false) {
 
  
 
-// ==================== v5.2.0 專業迎賓彈窗流程與多層節日 Canvas 動畫 ====================
+// ==================== v5.3.0 專業迎賓彈窗流程與多層節日 Canvas 動畫 ====================
 const DAILY_WELCOME_LINES_LOW = [
  "早安／你好呀！今天新的一天開始了，我們一起慢慢闖關、開心學國文、英文和數學吧！",
  "歡迎回來！今天只要一步一步來，答對答錯都沒關係，我們一起加油喔！",
@@ -7493,6 +7601,240 @@ function finishWelcomeAndStart() {
  if (window.scrollTo) window.scrollTo(0, 0);
 }
 
+
+// ==================== v5.3.0 上下注音連線成詞題型引擎 ====================
+const ZH_CONNECT_WORD_SETS = [
+ {
+ id: "set_1",
+ pairs: [
+ { word: "看書", top: "ㄎㄢˋ", bot: "ㄕㄨ" },
+ { word: "白雲", top: "ㄅㄞˊ", bot: "ㄩㄣˊ" },
+ { word: "口渴", top: "ㄎㄡˇ", bot: "ㄎㄜˇ" },
+ { word: "笑聲", top: "ㄒㄧㄠˋ", bot: "ㄕㄥ" },
+ { word: "飛高", top: "ㄈㄟ", bot: "ㄍㄠ" }
+ ]
+ },
+ {
+ id: "set_2",
+ pairs: [
+ { word: "小狗", top: "ㄒㄧㄠˇ", bot: "ㄍㄡˇ" },
+ { word: "花朵", top: "ㄏㄨㄚ", bot: "ㄉㄨㄛˇ" },
+ { word: "太陽", top: "ㄊㄞˋ", bot: "ㄧㄤˊ" },
+ { word: "雨傘", top: "ㄩˇ", bot: "ㄙㄢˇ" },
+ { word: "唱歌", top: "ㄔㄤˋ", bot: "ㄍㄜ" }
+ ]
+ },
+ {
+ id: "set_3",
+ pairs: [
+ { word: "星星", top: "ㄒㄧㄥ", bot: "ㄒㄧㄥ" },
+ { word: "青蛙", top: "ㄑㄧㄥ", bot: "ㄨㄚ" },
+ { word: "跑步", top: "ㄆㄠˇ", bot: "ㄅㄨˋ" },
+ { word: "書包", top: "ㄕㄨ", bot: "ㄅㄠ" },
+ { word: "回家", top: "ㄏㄨㄟˊ", bot: "ㄐㄧㄚ" }
+ ]
+ },
+ {
+ id: "set_4",
+ pairs: [
+ { word: "大象", top: "ㄉㄚˋ", bot: "ㄒㄧㄤˋ" },
+ { word: "西瓜", top: "ㄒㄧ", bot: "ㄍㄨㄚ" },
+ { word: "彩虹", top: "ㄘㄞˇ", bot: "ㄏㄨㄥˊ" },
+ { word: "快樂", top: "ㄎㄨㄞˋ", bot: "ㄌㄜˋ" },
+ { word: "水池", top: "ㄕㄨㄟˇ", bot: "ㄔˊ" }
+ ]
+ }
+];
+
+let zyConnectState = {
+ selectedTopId: null,
+ selectedBotId: null,
+ matchedPairIds: new Set(),
+ lineColors: ["#3182CE", "#38A169", "#D69E2E", "#805AD5", "#DD6B20"]
+};
+
+function generateZhConnectWordsQuestion() {
+ const setObj = pickNoRepeat("zh_connect_word_sets", ZH_CONNECT_WORD_SETS, x => x.id);
+ const topItems = shuffle(setObj.pairs.map((p, i) => ({
+ id: `top_${i}`,
+ pairId: i,
+ text: p.top,
+ word: p.word
+ })));
+ const botItems = shuffle(setObj.pairs.map((p, i) => ({
+ id: `bot_${i}`,
+ pairId: i,
+ text: p.bot,
+ word: p.word
+ })));
+
+ return {
+ type: "zh_connect",
+ subjectTag: "zh",
+ source: "【小一國語｜上下注音連線成一個詞】",
+ note: "考點註解：先點選上方注音，再點選下方對應的注音，連成一個正確詞語。",
+ prompt: "上下注音連線成一個詞（先點上方注音，再點下方注音）：",
+ speak: "上下注音連線成一個詞，先點上方注音，再點下方注音。",
+ tip: `本組詞語為：${setObj.pairs.map(p => `${p.word}（${p.top} ${p.bot}）`).join("、")}。`,
+ topItems,
+ botItems,
+ totalPairs: setObj.pairs.length,
+ ans: setObj.pairs.map(p => p.word).join("、")
+ };
+}
+
+function renderZhConnectUI(q) {
+ const area = document.getElementById("answer-area");
+ zyConnectState.selectedTopId = null;
+ zyConnectState.selectedBotId = null;
+ zyConnectState.matchedPairIds = new Set();
+
+ area.innerHTML = `
+ <div class="zy-connect-stage" id="zy-connect-stage">
+ <svg class="zy-connect-svg" id="zy-connect-svg"></svg>
+ <div class="zy-connect-row top-row" id="zy-top-row">
+ ${q.topItems.map(item => `
+ <div class="zy-tile-box top-tile" id="${item.id}" data-side="top" data-pair="${item.pairId}" onclick="onSelectConnectTile('top', ${item.pairId}, '${item.id}')">
+ <div class="zy-vert-phonetic">${item.text}</div>
+ <span class="zy-port-dot"></span>
+ </div>
+ `).join("")}
+ </div>
+ <div class="zy-connect-row bot-row" id="zy-bot-row">
+ ${q.botItems.map(item => `
+ <div class="zy-tile-box bot-tile" id="${item.id}" data-side="bot" data-pair="${item.pairId}" onclick="onSelectConnectTile('bot', ${item.pairId}, '${item.id}')">
+ <span class="zy-port-dot"></span>
+ <div class="zy-vert-phonetic">${item.text}</div>
+ </div>
+ `).join("")}
+ </div>
+ </div>
+ <div style="display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:8px;">
+ <span id="zy-connect-progress" style="font-weight:900;color:#2B6CB0;">已連線 0 / ${q.totalPairs} 組</span>
+ <button class="icon-btn" onclick="resetZhConnectRound()">🔄 重新連線</button>
+ </div>
+ `;
+
+ requestAnimationFrame(() => redrawZhConnectLines(q));
+}
+
+function resetZhConnectRound() {
+ if (currentSession.locked) return;
+ SFX.click();
+ renderZhConnectUI(currentSession.currentQ);
+}
+
+function onSelectConnectTile(side, pairId, domId) {
+ if (currentSession.locked) return;
+ const q = currentSession.currentQ;
+ if (!q || q.type !== "zh_connect") return;
+ if (zyConnectState.matchedPairIds.has(pairId)) return;
+
+ SFX.click();
+ const clickedEl = document.getElementById(domId);
+ if (!clickedEl) return;
+
+ if (side === "top") {
+ document.querySelectorAll(".zy-tile-box.top-tile:not(.matched)").forEach(el => el.classList.remove("selected"));
+ if (zyConnectState.selectedTopId === domId) {
+ zyConnectState.selectedTopId = null;
+ return;
+ }
+ zyConnectState.selectedTopId = domId;
+ clickedEl.classList.add("selected");
+ speakText(clickedEl.querySelector(".zy-vert-phonetic").textContent, "zh-TW", 0.9);
+ } else {
+ document.querySelectorAll(".zy-tile-box.bot-tile:not(.matched)").forEach(el => el.classList.remove("selected"));
+ if (zyConnectState.selectedBotId === domId) {
+ zyConnectState.selectedBotId = null;
+ return;
+ }
+ zyConnectState.selectedBotId = domId;
+ clickedEl.classList.add("selected");
+ speakText(clickedEl.querySelector(".zy-vert-phonetic").textContent, "zh-TW", 0.9);
+ }
+
+ if (zyConnectState.selectedTopId && zyConnectState.selectedBotId) {
+ const topEl = document.getElementById(zyConnectState.selectedTopId);
+ const botEl = document.getElementById(zyConnectState.selectedBotId);
+ const topPair = Number(topEl.dataset.pair);
+ const botPair = Number(botEl.dataset.pair);
+
+ if (topPair === botPair) {
+ zyConnectState.matchedPairIds.add(topPair);
+ topEl.classList.remove("selected");
+ botEl.classList.remove("selected");
+ topEl.classList.add("matched");
+ botEl.classList.add("matched");
+
+ const matchedObj = q.topItems.find(x => x.pairId === topPair);
+ if (matchedObj && !botEl.querySelector(".zy-matched-word")) {
+ const badge = document.createElement("div");
+ badge.className = "zy-matched-word";
+ badge.textContent = matchedObj.word;
+ botEl.appendChild(badge);
+ }
+ speakText(matchedObj ? matchedObj.word : "", "zh-TW", 0.95);
+
+ zyConnectState.selectedTopId = null;
+ zyConnectState.selectedBotId = null;
+ redrawZhConnectLines(q);
+
+ const progEl = document.getElementById("zy-connect-progress");
+ if (progEl) progEl.textContent = `已連線 ${zyConnectState.matchedPairIds.size} / ${q.totalPairs} 組`;
+
+ if (zyConnectState.matchedPairIds.size >= q.totalPairs) {
+ handleCorrectAnswer(document.getElementById("zy-connect-stage"), q.ans);
+ }
+ } else {
+ SFX.wrong();
+ topEl.classList.add("wrong-flash");
+ botEl.classList.add("wrong-flash");
+ setTimeout(() => {
+ topEl.classList.remove("wrong-flash", "selected");
+ botEl.classList.remove("wrong-flash", "selected");
+ zyConnectState.selectedTopId = null;
+ zyConnectState.selectedBotId = null;
+ }, 380);
+ }
+ }
+}
+
+function redrawZhConnectLines(q) {
+ const stage = document.getElementById("zy-connect-stage");
+ const svg = document.getElementById("zy-connect-svg");
+ if (!stage || !svg || !q) return;
+ const stageRect = stage.getBoundingClientRect();
+ if (!stageRect.width || !stageRect.height) return;
+
+ let pathsHtml = "";
+ Array.from(zyConnectState.matchedPairIds).forEach((pairId, idx) => {
+ const topItem = q.topItems.find(x => x.pairId === pairId);
+ const botItem = q.botItems.find(x => x.pairId === pairId);
+ if (!topItem || !botItem) return;
+ const topDot = document.querySelector(`#${topItem.id} .zy-port-dot`);
+ const botDot = document.querySelector(`#${botItem.id} .zy-port-dot`);
+ if (!topDot || !botDot) return;
+
+ const r1 = topDot.getBoundingClientRect();
+ const r2 = botDot.getBoundingClientRect();
+ const x1 = r1.left + r1.width / 2 - stageRect.left;
+ const y1 = r1.top + r1.height / 2 - stageRect.top;
+ const x2 = r2.left + r2.width / 2 - stageRect.left;
+ const y2 = r2.top + r2.height / 2 - stageRect.top;
+ const midY = (y1 + y2) / 2;
+ const col = zyConnectState.lineColors[idx % zyConnectState.lineColors.length];
+ pathsHtml += `<path d="M ${x1} ${y1} C ${x1} ${midY}, ${x2} ${midY}, ${x2} ${y2}" fill="none" stroke="${col}" stroke-width="4" stroke-linecap="round"/>`;
+ });
+ svg.innerHTML = pathsHtml;
+}
+
+window.addEventListener("resize", () => {
+ if (currentSession && currentSession.currentQ && currentSession.currentQ.type === "zh_connect") {
+ redrawZhConnectLines(currentSession.currentQ);
+ }
+});
+
 // Boot
 try {
  loadState();
@@ -7521,7 +7863,7 @@ try { showWelcomeGateModal(); } catch (e) {}
 
 
 
-<!-- MODAL: v5.2.0 專業迎賓彈窗（先跳出 → 播歡迎語音 → 點擊「結束歡迎，開始闖關」才開始遊戲） -->
+<!-- MODAL: v5.3.0 專業迎賓彈窗（先跳出 → 播歡迎語音 → 點擊「結束歡迎，開始闖關」才開始遊戲） -->
 <div class="modal-backdrop active" id="hero-gate-modal" style="display:flex;z-index:260;background:rgba(15,23,42,0.62);backdrop-filter:blur(7px);">
  <div class="modal-card" style="max-width:500px;text-align:center;border:4px solid #F6E05E;box-shadow:0 24px 54px rgba(15,23,42,0.36);background:linear-gradient(180deg,#FFFDF5 0%,#FFFFFF 100%);">
  <div style="display:inline-flex;align-items:center;gap:6px;background:#FEFCBF;color:#975A16;border:2px solid #F6E05E;border-radius:999px;padding:4px 14px;font-size:0.84rem;font-weight:900;margin-bottom:8px;" id="hero-gate-fest-badge">
