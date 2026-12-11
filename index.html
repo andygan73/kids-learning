@@ -7840,6 +7840,21 @@ function resetZhConnectBoard() {
  renderZhConnectUI(currentSession.currentQ);
 }
 
+
+(function syncVersionBadgeOnLoad() {
+  function applyVer() {
+    var b = document.getElementById('app-version-badge');
+    if (b) b.textContent = APP_VERSION;
+    var m = document.querySelector('meta[name="app-version"]');
+    if (m) m.setAttribute('content', APP_VERSION);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', applyVer);
+  } else {
+    applyVer();
+  }
+})();
+
 // Boot
 try {
  loadState();
