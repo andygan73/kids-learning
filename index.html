@@ -246,31 +246,54 @@ rt { font-size: 0.68em; color: #C53030; font-weight: 800; }
 <div class="modal-backdrop" id="focus-modal">
   <div class="modal-card">
     <button type="button" class="close-modal" onclick="closeModalById('focus-modal')">✕</button>
-    <h2 style="margin-top:0;text-align:center;">🎯 <span class="zy-text">考前特訓營</span></h2>
-    <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;">
-      <button type="button" class="option-btn" style="width:100%;text-align:left;background:#FFF5F5;border-color:#FEB2B2;color:#C53030;" onclick="closeModalById('focus-modal');startQuiz('zh_tone')">🎵 <span class="zy-text">小一國語《注音第幾聲》聲調專攻（一～八課 87 字）</span></button>
-      <button type="button" class="option-btn" style="width:100%;text-align:left;background:#EBF8FF;border-color:#63B3ED;color:#1A365D;" onclick="closeModalById('focus-modal');startQuiz('zh_grand_exam')">🏆 <span class="zy-text">注音大會考 9 大題型綜合特訓</span></button>
-      <button type="button" class="option-btn" style="width:100%;text-align:left;" onclick="closeModalById('focus-modal');startQuiz('zh_rhyme')">⭕ <span class="zy-text">韻母圈一圈</span></button>
-      <button type="button" class="option-btn" style="width:100%;text-align:left;" onclick="closeModalById('focus-modal');startQuiz('zh_tone_judge')">🎵 <span class="zy-text">聲調判斷</span></button>
-      <button type="button" class="option-btn" style="width:100%;text-align:left;" onclick="closeModalById('focus-modal');startQuiz('zh_sent_read')">💬 <span class="zy-text">句型圈讀音</span></button>
-      <button type="button" class="option-btn" style="width:100%;text-align:left;" onclick="closeModalById('focus-modal');startQuiz('zh_reading')">📖 <span class="zy-text">閱讀理解</span></button>
-      <button type="button" class="option-btn" style="width:100%;text-align:left;" onclick="closeModalById('focus-modal');startQuiz('zh_pic_tap')">🖼️ <span class="zy-text">看圖點一點</span></button>
-      <button type="button" class="option-btn" style="width:100%;text-align:left;" onclick="closeModalById('focus-modal');startQuiz('zh_make_word')">🧩 <span class="zy-text">造詞測驗</span></button>
-      <button type="button" class="option-btn" style="width:100%;text-align:left;" onclick="closeModalById('focus-modal');startQuiz('zh_pic_spell')">🔡 <span class="zy-text">看圖拼一拼</span></button>
-      <button type="button" class="option-btn" style="width:100%;text-align:left;" onclick="closeModalById('focus-modal');startQuiz('zh_find_err')">🔍 <span class="zy-text">找錯誤注音</span></button>
-      <button type="button" class="option-btn" style="width:100%;text-align:left;" onclick="closeModalById('focus-modal');startQuiz('zh_connect')">🔗 <span class="zy-text">上下注音連線成詞</span></button>
-      <button type="button" class="option-btn" style="width:100%;text-align:left;" onclick="closeModalById('focus-modal');startQuiz('zh_lessons18')">📖 <span class="zy-text">小一國語《本冊習寫字 1～8 課》＋首冊注音考前特訓</span></button>
-      <button type="button" class="option-btn" style="width:100%;text-align:left;" onclick="closeModalById('focus-modal');startQuiz('zh_box4')">🏮 <span class="zy-text">小一國語《語文百寶箱四》部首／國字／注音考前特訓</span></button>
-      <button type="button" class="option-btn" style="width:100%;text-align:left;background:#EBF8FF;border-color:#90CDF4;color:#2B6CB0;" onclick="closeModalById('focus-modal');startQuiz('math_add20')">🔢 <span class="zy-text">小一 20 以內直式／橫式加減法專攻</span></button>
-      <button type="button" class="option-btn" style="width:100%;text-align:left;background:#F0FFF4;border-color:#68D391;color:#22543D;" onclick="closeModalById('focus-modal');startQuiz('math_exam')">📝 <span class="zy-text">小一數學段考高頻特訓（夠不夠／比多少／先後順序／時鐘）</span></button>
-      <button type="button" class="option-btn" style="width:100%;text-align:left;" onclick="closeModalById('focus-modal');startQuiz('math_lineup')">🐾 <span class="zy-text">數學排隊前後左右第幾個</span></button>
-      <button type="button" class="option-btn" style="width:100%;text-align:left;" onclick="closeModalById('focus-modal');startQuiz('math_clock')">🕒 <span class="zy-text">數學認識時鐘（整點／半點）</span></button>
-      <button type="button" class="option-btn" style="width:100%;text-align:left;" onclick="closeModalById('focus-modal');startQuiz('math_shape')">🔺 <span class="zy-text">數學形狀魔法師</span></button>
-      <button type="button" class="option-btn" style="width:100%;text-align:left;" onclick="closeModalById('focus-modal');startQuiz('en_ho1')">🔤 <span class="zy-text">Hang Out 1 學校單字與多題型特訓</span></button>
-      <button type="button" class="option-btn" style="width:100%;text-align:left;" onclick="closeModalById('focus-modal');startQuiz('en_blank')">✍️ <span class="zy-text">英文長單字缺字填空</span></button>
-      <button type="button" class="option-btn" style="width:100%;text-align:left;" onclick="closeModalById('focus-modal');openPoetryModal()">📜 <span class="zy-text">國小一年級上學期詩詞選（24首五言絕句朗讀＋測驗）</span></button>
-      <button type="button" class="option-btn" style="width:100%;text-align:left;" onclick="closeModalById('focus-modal');startQuiz('custom')">⭐ <span class="zy-text">家長匯入的本週新題庫</span> (<span id="custom-num">0</span>)</button>
-      <button type="button" class="option-btn" style="width:100%;text-align:left;" onclick="closeModalById('focus-modal');startQuiz('mistakes')">👾 <span class="zy-text">魔王錯題本特訓</span> (<span id="mistake-num">0</span>)</button>
+    <h2 style="margin-top:0;text-align:center;">🎯 考前特訓營</h2>
+    <div style="background:#FFF5F5;border:2px solid #FEB2B2;border-radius:16px;padding:11px;margin-bottom:11px;">
+      <div style="font-size:1rem;font-weight:900;color:#C53030;padding-bottom:6px;margin-bottom:8px;border-bottom:2px dashed #FEB2B2;">🎵 一、注音與聲調專攻</div>
+      <div style="display:flex;flex-direction:column;gap:7px;">
+        <button type="button" class="option-btn" style="width:100%;text-align:left;background:#FFF;border-color:#FEB2B2;color:#C53030;" onclick="closeModalById('focus-modal');startQuiz('zh_tone')">🎵 《注音第幾聲》聲調專攻（一～八課 87 字）</button>
+        <button type="button" class="option-btn" style="width:100%;text-align:left;" onclick="closeModalById('focus-modal');startQuiz('zh_lessons18')">📖 本冊習寫字 1～8 課＋首冊注音</button>
+        <button type="button" class="option-btn" style="width:100%;text-align:left;" onclick="closeModalById('focus-modal');startQuiz('zh_box4')">🏮 語文百寶箱四（部首／筆畫／國字）</button>
+      </div>
+    </div>
+    <div style="background:#EBF8FF;border:2px solid #90CDF4;border-radius:16px;padding:11px;margin-bottom:11px;">
+      <div style="font-size:1rem;font-weight:900;color:#1A365D;padding-bottom:6px;margin-bottom:8px;border-bottom:2px dashed #90CDF4;">🏆 二、注音大會考 9 大題型分類</div>
+      <div style="display:flex;flex-direction:column;gap:7px;">
+        <button type="button" class="option-btn" style="width:100%;text-align:left;background:#BEE3F8;border-color:#63B3ED;color:#1A365D;" onclick="closeModalById('focus-modal');startQuiz('zh_grand_exam')">🏆 注音大會考 9 大題型綜合特訓</button>
+        <button type="button" class="option-btn" style="width:100%;text-align:left;" onclick="closeModalById('focus-modal');startQuiz('zh_rhyme')">⭕ 韻母圈一圈</button>
+        <button type="button" class="option-btn" style="width:100%;text-align:left;" onclick="closeModalById('focus-modal');startQuiz('zh_tone_judge')">🎵 聲調判斷</button>
+        <button type="button" class="option-btn" style="width:100%;text-align:left;" onclick="closeModalById('focus-modal');startQuiz('zh_sent_read')">💬 句型圈讀音</button>
+        <button type="button" class="option-btn" style="width:100%;text-align:left;" onclick="closeModalById('focus-modal');startQuiz('zh_reading')">📖 閱讀理解</button>
+        <button type="button" class="option-btn" style="width:100%;text-align:left;" onclick="closeModalById('focus-modal');startQuiz('zh_pic_tap')">🖼️ 看圖點一點</button>
+        <button type="button" class="option-btn" style="width:100%;text-align:left;" onclick="closeModalById('focus-modal');startQuiz('zh_make_word')">🧩 造詞測驗</button>
+        <button type="button" class="option-btn" style="width:100%;text-align:left;" onclick="closeModalById('focus-modal');startQuiz('zh_pic_spell')">🔡 看圖拼一拼</button>
+        <button type="button" class="option-btn" style="width:100%;text-align:left;" onclick="closeModalById('focus-modal');startQuiz('zh_find_err')">🔍 找錯誤注音</button>
+        <button type="button" class="option-btn" style="width:100%;text-align:left;" onclick="closeModalById('focus-modal');startQuiz('zh_connect')">🔗 上下注音連線成詞</button>
+      </div>
+    </div>
+    <div style="background:#F0FFF4;border:2px solid #9AE6B4;border-radius:16px;padding:11px;margin-bottom:11px;">
+      <div style="font-size:1rem;font-weight:900;color:#22543D;padding-bottom:6px;margin-bottom:8px;border-bottom:2px dashed #9AE6B4;">🔢 三、數學段考與生活應用</div>
+      <div style="display:flex;flex-direction:column;gap:7px;">
+        <button type="button" class="option-btn" style="width:100%;text-align:left;" onclick="closeModalById('focus-modal');startQuiz('math_add20')">🔢 20 以內直式／橫式加減法</button>
+        <button type="button" class="option-btn" style="width:100%;text-align:left;" onclick="closeModalById('focus-modal');startQuiz('math_exam')">📝 小一數學段考高頻特訓</button>
+        <button type="button" class="option-btn" style="width:100%;text-align:left;" onclick="closeModalById('focus-modal');startQuiz('math_lineup')">🐾 排隊前後左右第幾個</button>
+        <button type="button" class="option-btn" style="width:100%;text-align:left;" onclick="closeModalById('focus-modal');startQuiz('math_clock')">🕒 認識時鐘（整點／半點）</button>
+        <button type="button" class="option-btn" style="width:100%;text-align:left;" onclick="closeModalById('focus-modal');startQuiz('math_shape')">🔺 形狀魔法師</button>
+      </div>
+    </div>
+    <div style="background:#FAF5FF;border:2px solid #D6BCFA;border-radius:16px;padding:11px;margin-bottom:11px;">
+      <div style="font-size:1rem;font-weight:900;color:#553C9A;padding-bottom:6px;margin-bottom:8px;border-bottom:2px dashed #D6BCFA;">🔤 四、英文單字與拼字特訓</div>
+      <div style="display:flex;flex-direction:column;gap:7px;">
+        <button type="button" class="option-btn" style="width:100%;text-align:left;" onclick="closeModalById('focus-modal');startQuiz('en_ho1')">🔤 Hang Out 1 單字特訓</button>
+        <button type="button" class="option-btn" style="width:100%;text-align:left;" onclick="closeModalById('focus-modal');startQuiz('en_blank')">✍️ 英文長單字缺字填空</button>
+      </div>
+    </div>
+    <div style="background:#FFFBEB;border:2px solid #FBD38D;">
+      <div style="font-size:1rem;font-weight:900;color:#975A16;padding-bottom:6px;margin-bottom:8px;border-bottom:2px dashed #FBD38D;">📜 五、詩詞、自訂單字與錯題本</div>
+      <div style="display:flex;flex-direction:column;gap:7px;">
+        <button type="button" class="option-btn" style="width:100%;text-align:left;" onclick="closeModalById('focus-modal');openPoetryModal()">📜 國小一年級上學期詩詞選（24首五言絕句）</button>
+        <button type="button" class="option-btn" style="width:100%;text-align:left;" onclick="closeModalById('focus-modal');startQuiz('custom')">⭐ 自訂單字特訓 (<span id="custom-num">0</span>)</button>
+        <button type="button" class="option-btn" style="width:100%;text-align:left;" onclick="closeModalById('focus-modal');startQuiz('mistakes')">👾 魔王錯題本 (<span id="mistake-num">0</span>)</button>
+      </div>
     </div>
   </div>
 </div>
@@ -278,13 +301,13 @@ rt { font-size: 0.68em; color: #C53030; font-weight: 800; }
 <div class="modal-backdrop" id="poetry-modal">
   <div class="modal-card">
     <button type="button" class="close-modal" onclick="closeModalById('poetry-modal')">✕</button>
-    <h2 style="margin-top:0;text-align:center;">📜 <span class="zy-text">詩詞朗讀館</span></h2>
+    <h2 style="margin-top:0;text-align:center;">📜 詩詞朗讀館</h2>
     <div id="poem-box" style="text-align:center;background:#FFFDF5;border:2px solid #F6E05E;border-radius:16px;padding:14px;margin-bottom:12px;"></div>
     <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
-      <button type="button" class="icon-btn" onclick="switchPoem(-1)">⬅️ <span class="zy-text">上一首</span></button>
-      <button type="button" class="btn-secondary" onclick="readCurrentPoem()">🔊 <span class="zy-text">朗讀本首</span></button>
-      <button type="button" class="icon-btn" onclick="switchPoem(1)"><span class="zy-text">下一首</span> ➡️</button>
-      <button type="button" class="btn-primary" onclick="closeModalById('poetry-modal');startQuiz('zh')">🎯 <span class="zy-text">開始國文測驗</span></button>
+      <button type="button" class="icon-btn" onclick="switchPoem(-1)">⬅️ 上一首</button>
+      <button type="button" class="btn-secondary" onclick="readCurrentPoem()">🔊 朗讀本首</button>
+      <button type="button" class="icon-btn" onclick="switchPoem(1)">下一首 ➡️</button>
+      <button type="button" class="btn-primary" onclick="closeModalById('poetry-modal');startQuiz('zh')">🎯 開始國文測驗</button>
     </div>
   </div>
 </div>
@@ -292,10 +315,10 @@ rt { font-size: 0.68em; color: #C53030; font-weight: 800; }
 <div class="modal-backdrop" id="gacha-modal">
   <div class="modal-card" style="text-align:center;">
     <button type="button" class="close-modal" onclick="closeModalById('gacha-modal')">✕</button>
-    <h2 style="margin-top:0;">🎰 <span class="zy-text">萌寵扭蛋機</span></h2>
-    <p><span class="zy-text">花費</span> <b>30 🪙</b> <span class="zy-text">抽新夥伴（目前金幣：</span><b id="gacha-coins">60</b>）</p>
+    <h2 style="margin-top:0;">🎰 萌寵扭蛋機</h2>
+    <p>花費 <b>30 🪙</b> 抽新夥伴（目前金幣：<b id="gacha-coins">60</b>）</p>
     <div id="gacha-result" style="font-size:3.2rem;margin:10px 0;">🔮</div>
-    <button type="button" class="btn-primary" onclick="doGachaPull()">✨ <span class="zy-text">轉動扭蛋</span> (30 🪙)</button>
+    <button type="button" class="btn-primary" onclick="doGachaPull()">✨ 轉動扭蛋 (30 🪙)</button>
     <div id="pet-grid" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px;"></div>
   </div>
 </div>
@@ -303,8 +326,8 @@ rt { font-size: 0.68em; color: #C53030; font-weight: 800; }
 <div class="modal-backdrop" id="reward-modal">
   <div class="modal-card">
     <button type="button" class="close-modal" onclick="closeModalById('reward-modal')">✕</button>
-    <h2 style="margin-top:0;text-align:center;">🎁 <span class="zy-text">星星兌換券</span></h2>
-    <p style="text-align:center;color:#718096;"><span class="zy-text">目前星星：</span><b id="reward-stars">0</b> ⭐</p>
+    <h2 style="margin-top:0;text-align:center;">🎁 星星兌換券</h2>
+    <p style="text-align:center;color:#718096;">目前星星：<b id="reward-stars">0</b> ⭐</p>
     <div id="reward-items" style="display:flex;flex-direction:column;gap:10px;"></div>
     <div id="reward-history" style="margin-top:14px;font-size:0.88rem;color:#4A5568;"></div>
   </div>
@@ -313,11 +336,12 @@ rt { font-size: 0.68em; color: #C53030; font-weight: 800; }
 <div class="modal-backdrop" id="stats-modal">
   <div class="modal-card">
     <button type="button" class="close-modal" onclick="closeModalById('stats-modal')">✕</button>
-    <h2 style="margin-top:0;text-align:center;">📊 <span class="zy-text">學習成長戰情室</span></h2>
-    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:12px;">
-      <button type="button" class="icon-btn active" id="tab-day" onclick="renderStatsTab('day')">📅 <span class="zy-text">今日成果</span></button>
-      <button type="button" class="icon-btn" id="tab-week" onclick="renderStatsTab('week')">📈 <span class="zy-text">本週趨勢</span></button>
-      <button type="button" class="icon-btn" id="tab-month" onclick="renderStatsTab('month')">🗓️ <span class="zy-text">月曆與弱點</span></button>
+    <h2 style="margin-top:0;text-align:center;">📊 學習成長戰情室</h2>
+    <div id="stats-summary" style="display:none;background:#FEFCBF;border:2px solid #F6E05E;border-radius:14px;padding:10px;margin-bottom:10px;text-align:center;font-weight:800;color:#744210;"></div>
+    <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:12px;">
+      <button type="button" class="icon-btn active" id="tab-day" onclick="renderStatsTab('day')">📅 今日成果</button>
+      <button type="button" class="icon-btn" id="tab-week" onclick="renderStatsTab('week')">📈 本週趨勢</button>
+      <button type="button" class="icon-btn" id="tab-month" onclick="renderStatsTab('month')">🗓️ 月曆與弱點</button>
     </div>
     <div id="stats-body"></div>
   </div>
@@ -326,7 +350,7 @@ rt { font-size: 0.68em; color: #C53030; font-weight: 800; }
 <div class="modal-backdrop" id="account-modal">
   <div class="modal-card">
     <button type="button" class="close-modal" onclick="closeModalById('account-modal')">✕</button>
-    <h2 style="margin-top:0;text-align:center;">👤 <span class="zy-text">玩家切換</span></h2>
+    <h2 style="margin-top:0;text-align:center;">👤 玩家切換</h2>
     <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
       <button type="button" class="btn-secondary" onclick="switchPlayer('妹妹 (小一)', '👧', 'g1');closeModalById('account-modal')">👧 妹妹 (小一)</button>
       <button type="button" class="btn-secondary" onclick="switchPlayer('哥哥 (小三)', '👦', 'g3');closeModalById('account-modal')">👦 哥哥 (小三)</button>
@@ -337,25 +361,25 @@ rt { font-size: 0.68em; color: #C53030; font-weight: 800; }
 <div class="modal-backdrop" id="parent-modal">
   <div class="modal-card">
     <button type="button" class="close-modal" onclick="closeModalById('parent-modal')">✕</button>
-    <h2 style="margin-top:0;">⚙️ <span class="zy-text">家長設定與題庫</span></h2>
+    <h2 style="margin-top:0;">⚙️ 家長設定與題庫</h2>
     <div style="background:#EBF8FF;border:2px solid #90CDF4;border-radius:16px;padding:12px;margin-bottom:12px;">
-      <b>📥 <span class="zy-text">匯入本週新英文單字</span></b>
-      <textarea id="custom-words-input" rows="2" style="width:100%;margin-top:6px;border:2px solid #CBD5E0;border-radius:12px;padding:8px;" placeholder="例如：backpack=背包, ruler=尺, cupboard=櫥櫃"></textarea>
+      <b>📥 匯入本週新英文單字</b>
+      <textarea id="custom-words-input" rows="2" placeholder="例如：backpack=背包, ruler=尺, cupboard=櫥櫃"></textarea>
       <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;">
         <button type="button" class="btn-secondary" onclick="saveCustomWords()">✨ 儲存單字</button>
         <button type="button" class="icon-btn" onclick="clearCustomWords()">🗑️ 清空單字</button>
       </div>
     </div>
     <div style="background:#FFFBEB;border:2px solid #F6E05E;border-radius:16px;padding:12px;margin-bottom:12px;">
-      <b>🎁 <span class="zy-text">新增真實獎勵兌換項目</span></b>
+      <b>🎁 新增真實獎勵兌換項目</b>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;">
-        <input type="text" id="new-reward-title" placeholder="例如：週末露營烤棉花糖" style="flex:2;min-width:150px;padding:8px;border:2px solid #CBD5E0;border-radius:12px;">
-        <input type="number" id="new-reward-cost" placeholder="星星數" min="1" style="width:90px;padding:8px;border:2px solid #CBD5E0;border-radius:12px;">
+        <input type="text" id="new-reward-title" placeholder="例如：週末露營烤棉花糖" style="flex:2;min-width:150px;">
+        <input type="number" id="new-reward-cost" placeholder="星星數" min="1" style="width:90px;">
         <button type="button" class="btn-primary" onclick="addCustomReward()">新增</button>
       </div>
     </div>
     <div style="background:#FFF5F5;border:2px solid #FEB2B2;border-radius:16px;padding:12px;">
-      <b>🔄 <span class="zy-text">本機紀錄管理</span></b>
+      <b>🔄 本機紀錄管理</b>
       <p style="margin:6px 0;font-size:0.9rem;">資料皆儲存在此裝置瀏覽器中；若需重新開始可重置進度。</p>
       <button type="button" class="btn-primary" onclick="resetProgress()">🔄 重置本機進度</button>
     </div>
@@ -363,20 +387,18 @@ rt { font-size: 0.68em; color: #C53030; font-weight: 800; }
 </div>
 
 <div class="modal-backdrop active" id="hero-gate-modal" style="display:flex;z-index:260;background:rgba(15,23,42,0.62);backdrop-filter:blur(7px);">
-  <div class="modal-card" style="max-width:500px;text-align:center;border:4px solid #F6E05E;box-shadow:0 24px 54px rgba(15,23,42,0.36);background:linear-gradient(180deg,#FFFDF5 0%,#FFFFFF 100%);">
-    <div style="display:inline-flex;align-items:center;gap:6px;background:#FEFCBF;color:#975A16;border:2px solid #F6E05E;border-radius:999px;padding:4px 14px;font-size:0.84rem;font-weight:900;margin-bottom:8px;" id="hero-gate-fest-badge">
-      <span class="zy-text">歡樂學習迎賓</span>
+  <div class="modal-card" style="max-width:480px;text-align:center;border:4px solid #F6E05E;box-shadow:0 24px 54px rgba(15,23,42,0.36);background:linear-gradient(180deg,#FFFDF5 0%,#FFFFFF 100%);">
+    <div style="display:inline-flex;align-items:center;gap:6px;background:#FEFCBF;color:#975A16;border:2px solid #F6E05E;border-radius:999px;padding:4px 14px;font-size:0.84rem;font-weight:900;margin-bottom:8px;">
+      歡樂學習迎賓
     </div>
-    <div style="font-size:3.5rem;line-height:1.15;margin-bottom:6px;" id="hero-gate-icon">🌟</div>
-    <h2 style="margin:4px 0 8px;color:#744210;font-size:1.55rem;line-height:1.85;" id="hero-gate-title"><span class="zy-text">歡迎小勇士！</span></h2>
-    <p style="color:#4A5568;font-size:1.05rem;font-weight:700;line-height:2.0;margin:0 0 16px;background:#FFFBEB;border:2px solid #FDE68A;border-radius:18px;padding:14px 16px;" id="hero-gate-sub"><span class="zy-text">早安／你好呀！今天新的一天開始了，我們一起慢慢闖關、開心學國文、英文和數學吧！</span></p>
-    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:14px;">
-      <button type="button" class="speak-btn" style="margin-bottom:0;font-size:1.02rem;padding:10px 18px;" onclick="replayDailyWelcomeVoice()">
-        🔊 <span class="zy-text">再聽一次歡迎語音</span>
-      </button>
+    <div style="font-size:3.3rem;line-height:1.15;margin-bottom:6px;">🌟</div>
+    <h2 style="margin:4px 0 8px;color:#744210;font-size:1.5rem;line-height:1.9;">歡迎小勇士！</h2>
+    <p style="color:#4A5568;font-size:1.02rem;font-weight:700;line-height:2.1;margin:0 0 14px;background:#FFFBEB;border:2px solid #FDE68A;border-radius:16px;padding:12px 14px;" id="hero-gate-sub">早安／你好呀！今天新的一天開始了，我們一起慢慢闖關、開心學國文、英文和數學吧！</p>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:12px;">
+      <button type="button" class="speak-btn" onclick="replayDailyWelcomeVoice()">🔊 再聽一次歡迎語音</button>
     </div>
-    <button type="button" class="btn-primary" style="width:100%;font-size:1.2rem;padding:14px 20px;border-radius:18px;background:linear-gradient(135deg,#2EC4B6 0%,#20A498 100%);" onclick="finishWelcomeAndStart()">
-      🚀 <span class="zy-text">結束歡迎，開始闖關！</span>
+    <button type="button" class="btn-primary" style="width:100%;font-size:1.15rem;padding:13px 18px;border-radius:16px;background:linear-gradient(135deg,#2EC4B6 0%,#20A498 100%);" onclick="finishWelcomeAndStart()">
+      🚀 結束歡迎，開始闖關！
     </button>
   </div>
 </div>
@@ -1897,7 +1919,12 @@ const ZY_DICT = {
   "前面（左邊）": "後面（右邊）",
   "＋": "－",
   "Content-Type": "text/plain;charset=utf-8",
-  "bot": "ㄍㄨㄚ"
+  "bot": "ㄍㄨㄚ",
+  "類": "ㄌㄟˋ",
+  "綜": "ㄗㄨㄥ",
+  "韻": "ㄩㄣˋ",
+  "冊": "ㄘㄜˋ",
+  "匯": "ㄏㄨㄟˋ"
 };
 const ZH_PHONETIC_LOW = [
  { word:"書包", target:"包", ans:"ㄅㄠ", opts:["ㄅㄠ","ㄆㄠ","ㄅㄠˋ","ㄉㄠ"], v:"🎒" },
@@ -2819,12 +2846,36 @@ function renderZyHtml(text, hideChars) {
     return '<span class="zy-wrap"><span class="zy-char">' + ch + '</span><span class="zy-rt">' + zy + '</span></span>';
   }).join('');
 }
-function applyZhuyinToDom(root) {
-  const scope = root || document;
-  scope.querySelectorAll('.zy-text').forEach(el => {
-    if (!el.dataset.rawText) el.dataset.rawText = el.textContent || '';
-    el.innerHTML = renderZyHtml(el.dataset.rawText);
+function wrapAllChineseTextNodes(root) {
+  if (!root) return;
+  const skipTags = new Set(['SCRIPT', 'STYLE', 'RT', 'TEXTAREA', 'INPUT']);
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+  const nodes = [];
+  let n;
+  while ((n = walker.nextNode())) {
+    const p = n.parentElement;
+    if (!p) continue;
+    if (skipTags.has(p.tagName)) continue;
+    if (p.closest('.zy-wrap, .zy-rt, rt, textarea, input')) continue;
+    if (!/[\u4e00-\u9fff]/.test(n.nodeValue || '')) continue;
+    nodes.push(n);
+  }
+  nodes.forEach(txtNode => {
+    const raw = txtNode.nodeValue;
+    const span = document.createElement('span');
+    span.className = 'zy-auto';
+    span.dataset.rawText = raw;
+    span.innerHTML = renderZyHtml(raw);
+    txtNode.parentNode.replaceChild(span, txtNode);
   });
+}
+function applyZhuyinToDom(root) {
+  const scope = root || document.body;
+  if (!scope) return;
+  scope.querySelectorAll('.zy-auto').forEach(el => {
+    if (el.dataset.rawText) el.innerHTML = renderZyHtml(el.dataset.rawText);
+  });
+  wrapAllChineseTextNodes(scope);
 }
 function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
 function shuffle(arr) { return [...arr].sort(() => Math.random() - 0.5); }
@@ -2867,10 +2918,10 @@ function ensureTodayLog() {
   if (!state.dailyLog[k]) state.dailyLog[k] = { total: 0, correct: 0, zh: 0, math: 0, en: 0 };
   return state.dailyLog[k];
 }
-function saveLocal() { try { localStorage.setItem('kids_learning_v7_final', JSON.stringify(state)); } catch (e) {} }
+function saveLocal() { try { localStorage.setItem('kids_learning_v7_cloud', JSON.stringify(state)); } catch (e) {} }
 function loadLocal() {
   try {
-    const raw = localStorage.getItem('kids_learning_v7_final');
+    const raw = localStorage.getItem('kids_learning_v7_cloud');
     if (!raw) return;
     const parsed = JSON.parse(raw);
     if (parsed && typeof parsed === 'object') {
@@ -2895,7 +2946,8 @@ function renderUI() {
   gradeEl.textContent = GRADE_NAMES[state.grade] || '一年級';
   const petObj = PET_POOL.find(p => p.emoji === state.activePet) || PET_POOL[0];
   document.getElementById('buddy-emoji').textContent = petObj.emoji;
-  document.getElementById('buddy-title').dataset.rawText = petObj.name;
+  const bTitle = document.getElementById('buddy-title');
+  bTitle.textContent = petObj.name;
   document.getElementById('mistake-num').textContent = state.mistakes.length;
   document.getElementById('custom-num').textContent = state.customWords.length;
   document.querySelectorAll('.grade-tab').forEach(el => el.classList.toggle('active', el.getAttribute('data-grade') === state.grade));
@@ -2905,7 +2957,6 @@ function renderUI() {
   document.getElementById('btn-sound').textContent = state.sound ? '🔊 聲音開' : '🔇 靜音';
   document.getElementById('btn-timer').textContent = state.timerMode ? '⏱️ 整輪限時' : '🌿 無壓力計時';
   applyZhuyinToDom(document.body);
-  if (state.bopomofo) gradeEl.innerHTML = renderZyHtml(GRADE_NAMES[state.grade] || '一年級');
 }
 function speakRaw(text) {
   if (!state.sound || !text) return;
@@ -2921,9 +2972,9 @@ function speakRaw(text) {
 function showWelcomeScreen() {
   lastWelcomeLine = WELCOME_LINES[Math.floor(Math.random() * WELCOME_LINES.length)];
   const sub = document.getElementById('hero-gate-sub');
-  if (sub) sub.innerHTML = renderZyHtml(lastWelcomeLine);
+  if (sub) { sub.innerHTML = renderZyHtml(lastWelcomeLine); }
   const modal = document.getElementById('hero-gate-modal');
-  if (modal) { modal.style.display = 'flex'; modal.style.pointerEvents = 'auto'; modal.classList.add('active'); }
+  if (modal) { modal.style.display = 'flex'; modal.style.pointerEvents = 'auto'; modal.classList.add('active'); applyZhuyinToDom(modal); }
 }
 function replayDailyWelcomeVoice() { speakRaw(lastWelcomeLine); }
 function finishWelcomeAndStart() {
@@ -2950,11 +3001,11 @@ function renderPoemView() {
   if (!pool.length) return;
   const pm = pool[poemIdx % pool.length];
   const box = document.getElementById('poem-box');
-  const h1 = '<div style="font-size:0.8rem;color:#975A16;font-weight:800;">第 ' + (pm.no || (poemIdx % pool.length + 1)) + ' / ' + pool.length + ' 首</div>';
-  const h2 = '<div style="font-size:1.35rem;font-weight:900;color:#744210;">' + renderZyHtml(pm.title) + '</div>';
+  const h1 = '<div style="font-size:0.82rem;color:#975A16;font-weight:800;">第 ' + (pm.no || (poemIdx % pool.length + 1)) + ' / ' + pool.length + ' 首</div>';
+  const h2 = '<div style="font-size:1.3rem;font-weight:900;color:#744210;">' + renderZyHtml(pm.title) + '</div>';
   const h3 = '<div style="font-size:0.9rem;color:#975A16;margin:4px 0 10px;">' + renderZyHtml((pm.dynasty ? '（' + pm.dynasty + '）' : '') + pm.author) + '</div>';
-  const h4 = '<div style="font-size:1.25rem;font-weight:800;line-height:2.1;">' + (pm.lines || []).map(l => '<div>' + renderZyHtml(l) + '</div>').join('') + '</div>';
-  const h5 = pm.meaning ? '<div style="margin-top:10px;font-size:0.9rem;color:#2C5282;background:#EBF8FF;padding:8px 10px;border-radius:10px;">' + renderZyHtml(pm.meaning) + '</div>' : '';
+  const h4 = '<div style="font-size:1.2rem;font-weight:800;line-height:2.15;">' + (pm.lines || []).map(l => '<div>' + renderZyHtml(l) + '</div>').join('') + '</div>';
+  const h5 = pm.meaning ? '<div style="margin-top:10px;font-size:0.9rem;color:#2C5282;background:#EBF8FF;padding:8px 10px;border-radius:10px;line-height:1.9;">' + renderZyHtml(pm.meaning) + '</div>' : '';
   box.innerHTML = h1 + h2 + h3 + h4 + h5;
 }
 function switchPoem(delta) {
@@ -2973,7 +3024,6 @@ function cheerBuddy() {
   const msgs = ['加油！你最棒了！', '仔細看題目，一定會答對！', '一起賺金幣、抽新夥伴吧！'];
   const msg = msgs[Math.floor(Math.random() * msgs.length)];
   const sayEl = document.getElementById('buddy-say');
-  sayEl.dataset.rawText = msg;
   sayEl.innerHTML = renderZyHtml(msg);
   speakRaw(msg);
 }
@@ -2983,7 +3033,7 @@ function openGacha() {
     const owned = state.pets.includes(pet.emoji);
     const sel = state.activePet === pet.emoji;
     const cls = 'pet-mini-card ' + (owned ? 'owned ' : '') + (sel ? 'selected' : '');
-    return '<div class="' + cls + '" onclick="choosePet(\'' + pet.emoji + '\')"><div style="font-size:1.8rem;">' + (owned ? pet.emoji : '❓') + '</div><div>' + (owned ? renderZyHtml(pet.name) : renderZyHtml('未解鎖')) + '</div></div>';
+    return '<div class="' + cls + '" onclick="choosePet(\'' + pet.emoji + '\')"><div style="font-size:1.7rem;">' + (owned ? pet.emoji : '❓') + '</div><div>' + (owned ? renderZyHtml(pet.name) : renderZyHtml('未解鎖')) + '</div></div>';
   }).join('');
   openModalById('gacha-modal');
 }
@@ -2999,7 +3049,7 @@ function doGachaPull() {
 }
 function openRewards() {
   document.getElementById('reward-stars').textContent = state.stars;
-  document.getElementById('reward-items').innerHTML = state.rewards.map((r, i) => '<div style="display:flex;justify-content:space-between;align-items:center;padding:10px;border:2px solid #F6E05E;border-radius:14px;background:#FFFBEB;"><span><b>' + renderZyHtml(r.title) + '</b>（需 ' + r.cost + ' ⭐）</span><button type="button" class="btn-primary" onclick="claimReward(' + i + ')">' + renderZyHtml('兌換') + '</button></div>').join('');
+  document.getElementById('reward-items').innerHTML = state.rewards.map((r, i) => '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px;border:2px solid #F6E05E;border-radius:14px;background:#FFFBEB;"><span><b>' + renderZyHtml(r.title) + '</b>（需 ' + r.cost + ' ⭐）</span><button type="button" class="btn-primary" onclick="claimReward(' + i + ')">' + renderZyHtml('兌換') + '</button></div>').join('');
   document.getElementById('reward-history').innerHTML = state.redeemed.length ? '<b>已兌換紀錄：</b>' + state.redeemed.slice(-5).map(x => '<br>• ' + x.title + '（-' + x.cost + '⭐）').join('') : '';
   openModalById('reward-modal');
 }
@@ -3018,29 +3068,40 @@ function renderStatsTab(tab) {
   const body = document.getElementById('stats-body');
   if (tab === 'day') {
     const acc = log.total > 0 ? Math.round((log.correct / log.total) * 100) : 0;
-    body.innerHTML = '<div style="background:#F0FFF4;border:2px solid #9AE6B4;border-radius:16px;padding:14px;text-align:center;"><div style="font-size:2.4rem;">🌟</div><p style="font-size:1.05rem;font-weight:800;">' + renderZyHtml('今日答題') + '：<b>' + log.total + '</b> <span class="zy-text">題</span> ｜ ' + renderZyHtml('正確率') + '：<b>' + acc + '%</b> ｜ ' + renderZyHtml('累計星星') + '：<b>' + state.stars + '</b> ⭐</p><div style="display:flex;justify-content:space-around;font-weight:800;margin-top:8px;"><span>🏮 ' + renderZyHtml('國文') + '：' + (log.zh || 0) + '</span><span>🚀 ' + renderZyHtml('數學') + '：' + (log.math || 0) + '</span><span>🦄 ' + renderZyHtml('英文') + '：' + (log.en || 0) + '</span></div></div>';
+    body.innerHTML = '<div style="background:#F0FFF4;border:2px solid #9AE6B4;border-radius:16px;padding:14px;text-align:center;">' +
+      '<div style="font-size:2.2rem;">🌟</div>' +
+      '<div style="font-size:1rem;font-weight:800;line-height:2.0;margin-top:6px;">' +
+        '<div>' + renderZyHtml('今日答題') + '：<b>' + log.total + '</b> ' + renderZyHtml('題') + ' ｜ ' + renderZyHtml('正確率') + '：<b>' + acc + '%</b></div>' +
+        '<div>' + renderZyHtml('累計星星') + '：<b>' + state.stars + '</b> ⭐ ｜ ' + renderZyHtml('目前金幣') + '：<b>' + state.coins + '</b> 🪙 ｜ ' + renderZyHtml('連續答對') + '：<b>' + state.streak + '</b> 🔥</div>' +
+      '</div>' +
+      '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-weight:800;margin-top:10px;background:#FFF;padding:8px;border-radius:12px;">' +
+        '<div>🏮 ' + renderZyHtml('國文') + '：' + (log.zh || 0) + '</div>' +
+        '<div>🚀 ' + renderZyHtml('數學') + '：' + (log.math || 0) + '</div>' +
+        '<div>🦄 ' + renderZyHtml('英文') + '：' + (log.en || 0) + '</div>' +
+      '</div>' +
+    '</div>';
   } else if (tab === 'week') {
     let bars = '<div class="week-bars">';
     for (let i = 6; i >= 0; i--) {
       const d = new Date(); d.setDate(d.getDate() - i);
       const key = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
       const val = (state.dailyLog[key] && state.dailyLog[key].total) || 0;
-      const h = Math.max(6, Math.min(95, val * 8));
+      const h = Math.max(6, Math.min(90, val * 8));
       bars += '<div class="bar-col"><span style="font-size:0.75rem;font-weight:800;">' + val + '</span><div class="bar-fill" style="height:' + h + 'px;"></div><span style="font-size:0.75rem;color:#718096;">' + (d.getMonth() + 1) + '/' + d.getDate() + '</span></div>';
     }
     bars += '</div>';
-    body.innerHTML = '<div style="text-align:center;font-weight:800;">' + renderZyHtml('近 7 天練習題數趨勢') + '</div>' + bars;
+    body.innerHTML = '<div style="text-align:center;font-weight:800;line-height:1.9;">' + renderZyHtml('近 7 天練習題數趨勢') + '</div>' + bars;
   } else {
     const now = new Date(); const y = now.getFullYear(); const m = now.getMonth(); const days = new Date(y, m + 1, 0).getDate();
-    let cal = '<div style="text-align:center;font-weight:800;">' + y + ' 年 ' + (m + 1) + ' 月 ' + renderZyHtml('打卡月曆') + '</div><div class="calendar-grid">';
+    let cal = '<div style="text-align:center;font-weight:800;line-height:1.9;">' + y + ' 年 ' + (m + 1) + ' 月 ' + renderZyHtml('打卡月曆') + '</div><div class="calendar-grid">';
     for (let day = 1; day <= days; day++) {
       const key = y + '-' + String(m + 1).padStart(2, '0') + '-' + String(day).padStart(2, '0');
       const stamped = state.dailyLog[key] && state.dailyLog[key].total > 0;
       cal += '<div class="cal-day ' + (stamped ? 'stamped' : '') + '">' + day + '<span>' + (stamped ? '⭐' : '') + '</span></div>';
     }
     cal += '</div>';
-    const topErr = state.mistakes.slice(-5).reverse().map(it => '<li>' + renderZyHtml(it.prompt) + ' ➔ <b>' + renderZyHtml(it.ans) + '</b></li>').join('');
-    body.innerHTML = cal + '<div style="margin-top:12px;background:#FFF5F5;padding:12px;border-radius:14px;"><b>👾 ' + renderZyHtml('近期錯題弱點') + '：</b><ul style="margin:6px 0;padding-left:20px;">' + (topErr || '<li>' + renderZyHtml('目前沒有錯題，繼續保持！') + '</li>') + '</ul></div>';
+    const topErr = state.mistakes.slice(-5).reverse().map(it => '<li style="margin-bottom:4px;">' + renderZyHtml(it.prompt) + ' ➔ <b>' + renderZyHtml(it.ans) + '</b></li>').join('');
+    body.innerHTML = cal + '<div style="margin-top:12px;background:#FFF5F5;padding:12px;border-radius:14px;line-height:1.85;"><b>👾 ' + renderZyHtml('近期錯題弱點') + '：</b><ul style="margin:6px 0;padding-left:18px;">' + (topErr || '<li>' + renderZyHtml('目前沒有錯題，繼續保持！') + '</li>') + '</ul></div>';
   }
   applyZhuyinToDom(body);
 }
@@ -3066,7 +3127,7 @@ function addCustomReward() {
   document.getElementById('new-reward-cost').value = '';
   saveLocal(); renderUI(); speakRaw('已新增獎勵兌換券');
 }
-function showScreen(id) { document.querySelectorAll('.screen').forEach(s => s.classList.remove('active')); const t = document.getElementById(id); if (t) t.classList.add('active'); }
+function showScreen(id) { document.querySelectorAll('.screen').forEach(s => s.classList.remove('active')); const t = document.getElementById(id); if (t) { t.classList.add('active'); applyZhuyinToDom(t); } }
 function goHomeScreen() { showScreen('screen-home'); renderUI(); }
 function buildDrillQuestion(mode, gradeKey) {
   if (mode === 'zh_tone' && typeof ZH_G1_TEXTBOOK_LESSONS !== 'undefined' && ZH_G1_TEXTBOOK_LESSONS.length) {
@@ -3114,7 +3175,7 @@ function buildDrillQuestion(mode, gradeKey) {
   if (mode === 'zh_connect' && typeof ZH_CONNECT_WORD_PAIRS !== 'undefined' && ZH_CONNECT_WORD_PAIRS.length) {
     const it = ZH_CONNECT_WORD_PAIRS[randInt(0, ZH_CONNECT_WORD_PAIRS.length - 1)];
     const others = shuffle(ZH_CONNECT_WORD_PAIRS.filter(x => x.word !== it.word)).slice(0, 3).map(x => x.top + ' ＋ ' + x.bot + '（' + x.word + '）');
-    const rightStr = it.top + ' ＋ ' + it.bot + '（' + it.word + '）';
+    const rightStr = it.top + ' ＋ ' + it.bot + '（' + x.word + '）';
     return { prompt: '🔗 上下注音連線成詞：哪一組可以連成詞語？', speak: '哪一組上下注音可以連成詞語？', visual: '上：<b>' + it.top + '</b> ➔ 下：<b>' + it.bot + '</b>', options: shuffle([rightStr, ...others]), ans: rightStr, source: '上下注音連線成詞', tag: 'zh' };
   }
   if (mode === 'zh_grand_exam') {
@@ -3305,12 +3366,15 @@ function checkAnswer(btn, chosen) {
     if (quiz.round >= quiz.maxRounds) {
       state.stars += quiz.correct >= 6 ? 2 : 1; saveLocal(); renderUI();
       const summaryEl = document.getElementById('stats-summary');
-      if (summaryEl) summaryEl.innerHTML = renderZyHtml('本輪答對') + ' <b>' + quiz.correct + ' / ' + quiz.maxRounds + '</b> ' + renderZyHtml('題！目前累積') + ' <b>' + state.stars + '</b> ⭐、<b>' + state.coins + '</b> 🪙';
+      if (summaryEl) {
+        summaryEl.style.display = 'block';
+        summaryEl.innerHTML = renderZyHtml('本輪答對') + ' <b>' + quiz.correct + ' / ' + quiz.maxRounds + '</b> ' + renderZyHtml('題！目前累積') + ' <b>' + state.stars + '</b> ⭐、<b>' + state.coins + '</b> 🪙';
+      }
       openModalById('stats-modal'); goHomeScreen();
     } else { quiz.round += 1; loadQuizRound(); }
   }, 1100);
 }
-function resetProgress() { localStorage.removeItem('kids_learning_v7_final'); location.reload(); }
+function resetProgress() { localStorage.removeItem('kids_learning_v7_cloud'); location.reload(); }
 loadLocal();
 renderUI();
 showWelcomeScreen();
