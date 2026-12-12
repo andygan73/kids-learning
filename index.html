@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="app-version" content="8.0">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>國小全科學習大冒險 9.7</title>
+<title>國小全科學習大冒險 9.9</title>
 <style>
 :root {
   --primary: #FF6B6B;
@@ -322,7 +322,7 @@ body.playing .bottom-nav { display: none; }
     <div class="pill pill-streak">🔥 <span id="stat-streak">0</span></div>
   </div>
   <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">
-    <span class="version-tag">9.7</span>
+    <span class="version-tag">9.9</span>
     <button type="button" class="icon-btn active" id="btn-sound" onclick="toggleSound()">🔊 聲音開</button>
     <button type="button" class="icon-btn active" id="btn-bopomofo" onclick="toggleBopomofo()">ㄅㄆㄇ 開</button>
     <button type="button" class="icon-btn" id="btn-timer" onclick="toggleTimer()">🌿 無壓力計時</button>
@@ -477,6 +477,7 @@ body.playing .bottom-nav { display: none; }
     <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
       <button type="button" class="icon-btn" onclick="switchPoem(-1)">⬅️ 上一首</button>
       <button type="button" class="btn-secondary" onclick="readCurrentPoem()">🔊 朗讀本首</button>
+      <button type="button" class="btn-secondary" onclick="explainPoem()">💡 解釋意思</button>
       <button type="button" class="icon-btn" onclick="switchPoem(1)">下一首 ➡️</button>
       <button type="button" class="btn-primary" onclick="closeModalById('poetry-modal');startQuiz('poem')">🏆 詩詞測驗（背背看）</button>
     </div>
@@ -3215,8 +3216,14 @@ function renderPoemView() {
   const h2 = '<div style="font-size:1.3rem;font-weight:900;color:#744210;">' + renderZyHtml(pm.title) + '</div>';
   const h3 = '<div style="font-size:0.9rem;color:#975A16;margin:4px 0 10px;">' + renderZyHtml((pm.dynasty ? '（' + pm.dynasty + '）' : '') + pm.author) + '</div>';
   const h4 = '<div style="font-size:1.2rem;font-weight:800;line-height:2.15;">' + (pm.lines || []).map(l => '<div>' + renderZyHtml(l) + '</div>').join('') + '</div>';
-  const h5 = pm.meaning ? '<div style="margin-top:10px;font-size:0.9rem;color:#2C5282;background:#EBF8FF;padding:8px 10px;border-radius:10px;line-height:1.9;">' + renderZyHtml(pm.meaning) + '</div>' : '';
+  const h5 = pm.meaning ? '<div id="poem-meaning" style="display:none;margin-top:10px;font-size:0.9rem;color:#2C5282;background:#EBF8FF;padding:8px 10px;border-radius:10px;line-height:1.9;">' + renderZyHtml(pm.meaning) + '</div>' : '';
   box.innerHTML = h1 + h2 + h3 + h4 + h5;
+}
+function explainPoem() {
+  const pm = G1_SEM1_POEMS[poemIdx % G1_SEM1_POEMS.length];
+  const card = document.getElementById('poem-meaning'); if (card) { card.style.display = 'block'; card.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+  if (!state.sound) return;
+  speakRaw('意思是。' + pm.meaning);
 }
 function switchPoem(delta) {
   const pool = (typeof G1_SEM1_POEMS !== 'undefined' && Array.isArray(G1_SEM1_POEMS) && G1_SEM1_POEMS.length) ? G1_SEM1_POEMS : [];
@@ -3658,7 +3665,7 @@ function renderHo1() {
 function ho1Question() {
   const list = ho1List(), w = list[randInt(0, list.length - 1)];
   const pick = f => shuffle([f(w), ...shuffle([...new Set(HANGOUT1_WORDS.filter(x => x.en !== w.en && x.zh !== w.zh).map(f))]).slice(0, 3)]);
-  const mk = (kind, prompt, speak, f) => ({ prompt: prompt, speak: speak, options: pick(f), ans: f(w), source: 'Hang Out 1（' + w.u + '）' + kind, tag: 'en' });
+  const mk = (kind, prompt, speak, f) => ({ zhNote: w.en + '＝' + w.zh, prompt: prompt, speak: speak, options: pick(f), ans: f(w), source: 'Hang Out 1（' + w.u + '）' + kind, tag: 'en' });
   const kinds = [0, 1];                       // 中翻英、英翻中
   if (state.sound) kinds.push(2);             // 聽音辨字要開聲音
   if (/^[a-z]{3,}$/.test(w.en)) kinds.push(3);
@@ -3669,7 +3676,7 @@ function ho1Question() {
   if (k === 2) { const q = mk('聽音辨字', '🎧 聽一聽，選出你聽到的英文', w.en, x => x.en); q.visual = '<span style="font-size:2.4rem" data-w="' + w.en.replace(/[^a-z]/gi, '') + '">🎧</span>'; return q; }
   const at = randInt(1, w.en.length - 1), ans = w.en[at];
   const others = shuffle([...'abcdefghijklmnopqrstuvwxyz'].filter(c => c !== ans)).slice(0, 3);
-  return { prompt: '缺字母：' + w.zh + '　' + w.en.slice(0, at) + '_' + w.en.slice(at + 1), speak: w.en, options: shuffle([ans, ...others]), ans: ans, plain: true, source: 'Hang Out 1（' + w.u + '）拼字', tag: 'en' };
+  return { zhNote: w.en + '＝' + w.zh, prompt: '缺字母：' + w.zh + '　' + w.en.slice(0, at) + '_' + w.en.slice(at + 1), speak: w.en, options: shuffle([ans, ...others]), ans: ans, plain: true, source: 'Hang Out 1（' + w.u + '）拼字', tag: 'en' };
 }
 
 /* ==================== 擴充題庫 ==================== */
@@ -3778,11 +3785,12 @@ function bankEn(g) {
   if (state.sound) kinds.push(2);
   if (/^[a-z]{3,}$/.test(w.en)) kinds.push(3);
   const k = bkOne(kinds), others = pool.filter(x => x.en !== w.en && x.zh !== w.zh);
-  if (k === 0) return bkQ('「' + w.zh + '」的英文是哪一個？', w.en, bkMix(w.en, others.map(x => x.en)), '單字 中翻英', 'en', { speak: w.zh });
-  if (k === 1) return bkQ('「' + w.en + '」是什麼意思？', w.zh, bkMix(w.zh, others.map(x => x.zh)), '單字 英翻中', 'en', { speak: w.en });
-  if (k === 2) return bkQ('🎧 聽一聽，選出你聽到的英文', w.en, bkMix(w.en, others.map(x => x.en)), '單字 聽力', 'en', { speak: w.en, visual: '<span style="font-size:2.4rem" data-w="' + w.en.replace(/[^a-z]/gi, '') + '">🎧</span>' });
+  const bkQ2 = (a, b, c, d, e, f) => Object.assign(bkQ(a, b, c, d, e, f), { zhNote: w.en + '＝' + w.zh });
+  if (k === 0) return bkQ2('「' + w.zh + '」的英文是哪一個？', w.en, bkMix(w.en, others.map(x => x.en)), '單字 中翻英', 'en', { speak: w.zh });
+  if (k === 1) return bkQ2('「' + w.en + '」是什麼意思？', w.zh, bkMix(w.zh, others.map(x => x.zh)), '單字 英翻中', 'en', { speak: w.en });
+  if (k === 2) return bkQ2('🎧 聽一聽，選出你聽到的英文', w.en, bkMix(w.en, others.map(x => x.en)), '單字 聽力', 'en', { speak: w.en, visual: '<span style="font-size:2.4rem" data-w="' + w.en.replace(/[^a-z]/gi, '') + '">🎧</span>' });
   const at = randInt(1, w.en.length - 1), a = w.en[at];
-  return bkQ('缺字母：' + w.zh + '　' + w.en.slice(0, at) + '_' + w.en.slice(at + 1), a, bkMix(a, [...'abcdefghijklmnopqrstuvwxyz']), '單字 拼字', 'en', { speak: w.en });
+  return bkQ2('缺字母：' + w.zh + '　' + w.en.slice(0, at) + '_' + w.en.slice(at + 1), a, bkMix(a, [...'abcdefghijklmnopqrstuvwxyz']), '單字 拼字', 'en', { speak: w.en });
 }
 function bankShape() {
   const S = [['三角形','🔺',3,3],['正方形','🟦',4,4],['長方形','▭',4,4],['五邊形','⬟',5,5],['六邊形','⬢',6,6]];
@@ -3823,6 +3831,13 @@ function bankQuestion(subj, gradeKey) {
   return null;
 }
 
+const EN_ZH = [["How old are you?", "你幾歲？／我七歲。"], ["聽到「How old are you?」", "How old are you?＝你幾歲？"], ["「How are you?」要怎麼回答？", "你好嗎？／我很好。"], ["How are you?", "你好嗎？／我很好，謝謝。"], ["Is it an apple?", "這是蘋果嗎？／是的。"], ["Good morning!", "早安！"], ["What color is the sun?", "太陽是什麼顏色？／黃色。"], ["What's your name?", "你叫什麼名字？／我叫 Leo。"], ["Thank you very much!", "非常謝謝你！／不客氣。"], ["What color is a strawberry?", "草莓是什麼顏色？／紅色。"], ["What color is a banana?", "香蕉是什麼顏色？／黃色。"], ["Open your book.", "打開你的書。"], ["It's raining outside.", "外面在下雨，該帶什麼？／雨傘。"], ["You see your teacher in the morning.", "早上看到老師要說：老師早。"], ["Be quiet, please.", "請安靜。"], ["What color is it? B: It's", "A：它是什麼顏色？B：藍色。"], ["Sit down, please.", "請坐下。"], ["Stand up, please.", "請起立。"], ["Close your book", "Close your book.＝把書合起來。"], ["What is this? B:", "A：這是什麼？B：這是一個橡皮擦。"], ["Good night.", "Good night.＝晚安（睡覺前說）。"], ["This is ___ egg.", "這是一顆蛋。"], ["I ___ seven years old.", "我七歲。"], ["I have two ___.", "我有兩枝鉛筆。"], ["___ you like apples?", "你喜歡蘋果嗎？"], ["He ___ my brother.", "他是我的哥哥（弟弟）。"], ["What ____ you doing now?", "你現在在做什麼？我在看書。"], ["What time ____ you get up?", "你幾點起床？我七點起床。"], ["The cat is ____ the box.", "貓在箱子裡面。"], ["These ___ my books.", "這些是我的書。"], ["What color ___ it?", "它是什麼顏色？"], ["Tom is hungry", "Tom 餓了，所以想吃麵包。"], ["There ____ two apples", "書桌上有兩顆蘋果和一本書。"], ["is the weather today?", "今天天氣如何？晴朗又溫暖。"], ["to school by bike every morning.", "他每天早上騎腳踏車上學。"], ["Can she swim?", "她會游泳嗎？會。"], ["your name? — My name is Lisa.", "你叫什麼名字？我叫 Lisa。"], ["pencils do you have?", "你有幾枝鉛筆？"], ["She ___ a red bag.", "她有一個紅色的包包。"], ["He can ___ a bike.", "他會騎腳踏車。"], ["does he live?", "他住在哪裡？"], ["There ___ a book on the desk.", "書桌上有一本書。"], ["___ you watch TV yesterday?", "你昨天有看電視嗎？"], ["He usually ___ up at six.", "他通常六點起床。"], ["My bag is ___ than yours.", "我的包包比你的大。"], ["Tina was sick", "Tina 生病了，所以今天沒去上學。"], ["She is ___ her homework now.", "她現在正在寫功課。"], ["apples are there in the basket?", "籃子裡有幾顆蘋果？"], ["to the zoo last Sunday.", "我上星期天去了動物園。"], ["Mount Jade", "玉山是台灣最高的山。"], ["milk do we need for the cake?", "做蛋糕需要多少牛奶？"], ["basketball with his friends yesterday afternoon.", "我哥哥昨天下午和朋友打籃球。"], ["happily in the playground.", "看！孩子們正在操場開心地跑。"], ["wear a helmet.", "你一定要戴安全帽，這是規定。"], ["book of all.", "這是所有書裡最有趣的一本。"], ["I was reading when she ___.", "她打電話來的時候，我正在看書。"], ["We are going ___ swim tomorrow.", "我們明天要去游泳。"], ["If it is sunny", "如果天氣晴朗，我們就去健行。"]];
+function zhNote(q) {                       // 作答後才顯示中文，避免洩漏答案
+  if (!q || q.tag !== 'en') return '';
+  if (q.zhNote) return q.zhNote;
+  const hit = EN_ZH.find(p => String(q.prompt).includes(p[0]));
+  return hit ? hit[1] : '';
+}
 function loadQuizRound() {
   quiz.locked = false;
   document.getElementById('q-index').textContent = quiz.round;
@@ -3857,11 +3872,13 @@ function checkAnswer(btn, chosen) {
     if (!state.mistakes.some(m => m.prompt === quiz.current.prompt)) state.mistakes.push(quiz.current);
     fb.className = 'feedback-bar err'; fb.innerHTML = renderZyHtml('💡 正確答案是：') + '<b>' + renderZyHtml(quiz.current.ans) + '</b>'; speakRaw('正確答案是 ' + quiz.current.ans);
   }
+  const note = zhNote(quiz.current);
+  if (note) { const d = document.createElement('div'); d.textContent = '📖 ' + note; fb.appendChild(d); }
   saveLocal(); renderUI();
   nextTimer = setTimeout(() => {
     if (quiz.round >= quiz.maxRounds || (quiz.subject === 'mistakes' && !state.mistakes.length)) finishRound(false);
     else { quiz.round += 1; loadQuizRound(); }
-  }, 1100);
+  }, note ? 2800 : 1100);
 }
 /* ===== 注音補字、多音字詞、整頁標注 ===== */
 '例ㄌㄧˋ 卷ㄐㄩㄢˋ 姓ㄒㄧㄥˋ 鑰ㄧㄠˋ 季ㄐㄧˋ 泡ㄆㄠˋ 洞ㄉㄨㄥˋ 珍ㄓㄣ 溜ㄌㄧㄡ 陪ㄆㄟˊ 谷ㄍㄨˇ 捲ㄐㄩㄢˇ 蝌ㄎㄜ 蚪ㄉㄡˇ 撮ㄘㄨㄛ 茸ㄖㄨㄥˊ 耍ㄕㄨㄚˇ 擠ㄐㄧˇ 伊ㄧ 鴉ㄧㄚ 渴ㄎㄜˇ 銜ㄒㄧㄢˊ 搖ㄧㄠˊ 缸ㄍㄤ 突ㄊㄨˊ 撐ㄔㄥ 咪ㄇㄧ 附ㄈㄨˋ 謝ㄒㄧㄝˋ 飽ㄅㄠˇ 疲ㄆㄧˊ 倦ㄐㄩㄢˋ 譬ㄆㄧˋ 女ㄋㄩˇ 眨ㄓㄚˇ 輩ㄅㄟˋ 署ㄕㄨˇ 亡ㄨㄤˊ 補ㄅㄨˇ 牢ㄌㄠˊ 救ㄐㄧㄡˋ 狹ㄒㄧㄚˊ 恥ㄔˇ 翼ㄧˋ 祈ㄑㄧˊ 綢ㄔㄡˊ 繆ㄇㄡˊ 弓ㄍㄨㄥ 鬼ㄍㄨㄟˇ 嚇ㄒㄧㄚˋ 射ㄕㄜˋ 箭ㄐㄧㄢˋ 趁ㄔㄣˋ 勁ㄐㄧㄣˋ 莫ㄇㄛˋ 勿ㄨˋ 喧ㄒㄩㄢ 嘩ㄏㄨㄚˊ 繹ㄧˋ 尊ㄗㄨㄣ 禍ㄏㄨㄛˋ 福ㄈㄨˊ 互ㄏㄨˋ 憐ㄌㄧㄢˊ 拋ㄆㄠ 磚ㄓㄨㄢ 賣ㄇㄞˋ 浹ㄐㄧㄚˊ 住ㄓㄨˋ 執ㄓˊ 舍ㄕㄜˋ 護ㄏㄨˋ 奉ㄈㄥˋ 獻ㄒㄧㄢˋ 競ㄐㄧㄥˋ 爭ㄓㄥ 逃ㄊㄠˊ 檔ㄉㄤˇ 截ㄐㄧㄝˊ 仿ㄈㄤˇ 抄ㄔㄠ 忽ㄏㄨ 略ㄌㄩㄝˋ 欄ㄌㄢˊ 稿ㄍㄠˇ 唸ㄋㄧㄢˋ 洩ㄒㄧㄝˋ 漏ㄌㄡˋ 唯ㄨㄟˊ 插ㄔㄚ 著˙ㄓㄜ 垃ㄌㄜˋ 圾ㄙㄜˋ 播ㄅㄛˋ 儲ㄔㄨˊ 括ㄍㄨㄚ 綜ㄗㄨㄥˋ 數ㄕㄨˋ 樂ㄌㄜˋ'.split(' ').forEach(x => { ZY_DICT[x[0]] = x.slice(1); });
@@ -4355,7 +4372,7 @@ const LINK_KEY = 'kids_learning_links';
 const PET_IDS = { '🐶':'dog', '🐱':'cat', '🐰':'rabbit', '🐼':'panda', '🦊':'fox', '🦁':'lion', '🦄':'unicorn', '🐉':'dragon', '🐻':'bear', '🐨':'koala', '🐯':'tiger', '🐷':'pig', '🐸':'frog', '🐵':'monkey', '🐧':'penguin', '🐥':'chick', '🦉':'owl', '🐹':'hamster', '🐢':'turtle', '🐬':'dolphin', '🐳':'whale', '🦋':'butterfly', '🦒':'giraffe', '🐘':'elephant' };
 function links() { try { return JSON.parse(localStorage.getItem(LINK_KEY)) || {}; } catch (e) { return {}; } }
 function setLink(name, link) { const all = links(); if (link) all[name] = link; else delete all[name]; try { localStorage.setItem(LINK_KEY, JSON.stringify(all)); } catch (e) {} }
-function cloudMsg(t) { const w = document.getElementById('words-msg'); if (w && w.dataset.on) w.textContent = t; const el = document.getElementById('cloud-status'); if (el) el.textContent = t; const tag = document.querySelector('.version-tag'); if (tag) tag.textContent = t.startsWith('☁️') ? '9.7 ☁️' : t.startsWith('⚠️') ? '9.7 ⚠️' : '9.7'; }
+function cloudMsg(t) { const w = document.getElementById('words-msg'); if (w && w.dataset.on) w.textContent = t; const el = document.getElementById('cloud-status'); if (el) el.textContent = t; const tag = document.querySelector('.version-tag'); if (tag) tag.textContent = t.startsWith('☁️') ? '9.9 ☁️' : t.startsWith('⚠️') ? '9.9 ⚠️' : '9.9'; }
 let lastReply = '';
 async function cloudGet(accountId, pin) {
   const res = await fetch(syncUrl() + '?accountId=' + encodeURIComponent(accountId) + '&pin=' + encodeURIComponent(pin) + '&_t=' + Date.now(), { cache: 'no-store' });
@@ -4483,21 +4500,28 @@ async function loginCloud() {
   try { if (url === DEFAULT_SYNC_URL) localStorage.removeItem(SYNC_KEY); else localStorage.setItem(SYNC_KEY, url); } catch (e) {}
   cloudMsg('登入中…');
   try {
-    let save = await cloudGet(id, pin);
+    let save, used = pin;
+    try { save = await cloudGet(id, pin); }
+    catch (err) {
+      if (!/wrong_pin/.test(err.message) || !/^0\d+$/.test(pin)) throw err;
+      used = String(Number(pin)); save = await cloudGet(id, used);
+      if (!save) throw err;
+    }
     if (!save) {
+      if (/^0/.test(pin)) { cloudMsg('⚠️ 找不到帳號；要建立新帳號，密碼第一個數字請不要用 0'); return; }
       if (!/^\d{4}$/.test(pin)) { cloudMsg('⚠️ 找不到帳號；要建立新帳號，密碼請用 4 位數字'); return; }
       if (!confirm('找不到「' + id + '」。要建立新帳號嗎？\n如果帳號早就有了，代表密碼打錯，請按取消。')) { cloudMsg('⚠️ 找不到帳號，沒有建立任何資料'); return; }
-      save = await createCloud(id, pin);
+      save = await createCloud(id, used);
     }
     switchPlayer(id, '👧', 'g1');
-    const link = { id: id, pin: pin };
+    const link = { id: id, pin: used };
     const before = copy(state.shared.questions);
     applyCloud(save, link);
     before.forEach(x => { if (!state.shared.questions.some(y => y.q === x.q && y.grade === x.grade)) state.shared.questions.push(x); });
     setLink(id, link); scheduleSync(); stashProfile(); writeLocal(); renderUI();
     document.getElementById('cloud-pin').value = '';
     cloudMsg('☁️ 已登入 ' + id + '：⭐' + state.stars + '　🪙' + state.coins);
-  } catch (e) { cloudMsg('⚠️ 登入失敗：連不到雲端或回應不正確。請確認網址，以及部署的存取權是「任何人」。（' + e.message + '）'); }
+  } catch (e) { cloudMsg(/wrong_pin/.test(e.message) ? '⚠️ 密碼錯誤：這個帳號已經存在，請確認 4 位數密碼' : '⚠️ 登入失敗：連不到雲端或回應不正確。請確認網址，以及部署的存取權是「任何人」。（' + e.message + '）'); }
 }
 function logoutCloud() { setLink(state.name, null); cloudMsg('已取消這位玩家的雲端同步'); }
 
