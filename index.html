@@ -9141,65 +9141,180 @@ try { showWelcomeGateModal(); } catch (e) {}
 
 <script>
 (function() {
-  function forceHideWelcomeOverlay() {
-    ['hero-gate-modal', 'welcome-modal'].forEach(function(id) {
-      var el = document.getElementById(id);
-      if (el) {
-        el.classList.remove('active');
-        el.style.setProperty('display', 'none', 'important');
-        el.style.setProperty('pointer-events', 'none', 'important');
-        el.style.setProperty('visibility', 'hidden', 'important');
-        el.style.setProperty('opacity', '0', 'important');
+ function forceHideWelcomeOverlay() {
+ ['hero-gate-modal', 'welcome-modal'].forEach(function(id) {
+ var el = document.getElementById(id);
+ if (el) {
+ el.classList.remove('active');
+ el.style.setProperty('display', 'none', 'important');
+ el.style.setProperty('pointer-events', 'none', 'important');
+ el.style.setProperty('visibility', 'hidden', 'important');
+ el.style.setProperty('opacity', '0', 'important');
+ }
+ });
+ document.querySelectorAll('.screen').forEach(function(sc) {
+ sc.classList.remove('active');
+ sc.style.setProperty('display', 'none', 'important');
+ });
+ var home = document.getElementById('screen-home');
+ if (home) {
+ home.classList.add('active');
+ home.style.setProperty('display', 'block', 'important');
+ }
+ document.body.classList.remove('playing-mode');
+ try { window.scrollTo(0, 0); } catch (e) {}
+ }
+
+ // Wrap or provide finishWelcomeAndStart and dismissWelcomeModal reliably
+ var prevFinish = window.finishWelcomeAndStart;
+ window.finishWelcomeAndStart = function() {
+ try { if (typeof prevFinish === 'function') prevFinish(); } catch (e) {}
+ forceHideWelcomeOverlay();
+ };
+
+ var prevDismiss = window.dismissWelcomeModal;
+ window.dismissWelcomeModal = function() {
+ try { if (typeof prevDismiss === 'function') prevDismiss(); } catch (e) {}
+ forceHideWelcomeOverlay();
+ };
+
+ function bindDirectHandlers() {
+ var gate = document.getElementById('hero-gate-modal');
+ if (gate) {
+ var btns = gate.querySelectorAll('button');
+ btns.forEach(function(btn) {
+ if (/結束歡迎|開始闖關/.test(btn.textContent || '')) {
+ btn.addEventListener('click', function(ev) {
+ ev.preventDefault();
+ ev.stopPropagation();
+ window.finishWelcomeAndStart();
+ }, true);
+ }
+ });
+ }
+ }
+
+ if (document.readyState === 'loading') {
+ document.addEventListener('DOMContentLoaded', bindDirectHandlers);
+ } else {
+ bindDirectHandlers();
+ }
+ setTimeout(bindDirectHandlers, 200);
+})();
+</script>
+
+
+<script>
+(function() {
+ function fixGradeGridLayout() {
+ var tabs = document.getElementById('grade-tabs-6');
+ if (tabs) {
+ tabs.style.setProperty('display', 'grid', 'important');
+ tabs.style.setProperty('grid-template-columns', 'repeat(3, minmax(0, 1fr))', 'important');
+ tabs.style.setProperty('gap', '8px', 'important');
+ tabs.style.setProperty('width', '100%', 'important');
+ tabs.style.setProperty('max-width', '100%', 'important');
+ tabs.style.setProperty('overflow-x', 'hidden', 'important');
+ }
+ var statusBar = document.getElementById('grade-exact-status-bar');
+ if (statusBar && statusBar.querySelector('button')) {
+ // Make sure clicking any grade card works smoothly and doesn't hide or lock the grid
+ var btns = statusBar.querySelectorAll('button');
+ btns.forEach(function(b) {
+ if (/收合年級/.test(b.textContent || '')) {
+ b.textContent = '切換年級（1～6）';
+ }
+ });
+ }
+ }
+
+ if (document.readyState === 'loading') {
+ document.addEventListener('DOMContentLoaded', fixGradeGridLayout);
+ } else {
+ fixGradeGridLayout();
+ }
+ setInterval(fixGradeGridLayout, 400);
+})();
+</script>
+
+
+<script>
+(function() {
+  function unlockAllModalsAndOverlays() {
+    document.querySelectorAll('.modal-backdrop').forEach(function(m) {
+      if (!m.classList.contains('active')) {
+        m.style.setProperty('display', 'none', 'important');
+        m.style.setProperty('pointer-events', 'none', 'important');
+      } else {
+        m.style.setProperty('display', 'flex', 'important');
+        m.style.setProperty('pointer-events', 'auto', 'important');
+        m.style.setProperty('z-index', '9990', 'important');
       }
     });
-    document.querySelectorAll('.screen').forEach(function(sc) {
-      sc.classList.remove('active');
-      sc.style.setProperty('display', 'none', 'important');
+    ['festival-bg-canvas', 'confetti-canvas', 'festival-garland'].forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el) {
+        el.style.setProperty('pointer-events', 'none', 'important');
+      }
     });
-    var home = document.getElementById('screen-home');
-    if (home) {
-      home.classList.add('active');
-      home.style.setProperty('display', 'block', 'important');
+    var topBar = document.querySelector('.top-bar');
+    if (topBar) {
+      topBar.style.setProperty('pointer-events', 'auto', 'important');
+      topBar.style.setProperty('z-index', '500', 'important');
     }
-    document.body.classList.remove('playing-mode');
-    try { window.scrollTo(0, 0); } catch (e) {}
+    var container = document.querySelector('.container');
+    if (container) {
+      container.style.setProperty('pointer-events', 'auto', 'important');
+      container.style.setProperty('z-index', '50', 'important');
+    }
   }
 
-  // Wrap or provide finishWelcomeAndStart and dismissWelcomeModal reliably
-  var prevFinish = window.finishWelcomeAndStart;
-  window.finishWelcomeAndStart = function() {
-    try { if (typeof prevFinish === 'function') prevFinish(); } catch (e) {}
-    forceHideWelcomeOverlay();
-  };
-
-  var prevDismiss = window.dismissWelcomeModal;
-  window.dismissWelcomeModal = function() {
-    try { if (typeof prevDismiss === 'function') prevDismiss(); } catch (e) {}
-    forceHideWelcomeOverlay();
-  };
-
-  function bindDirectHandlers() {
-    var gate = document.getElementById('hero-gate-modal');
-    if (gate) {
-      var btns = gate.querySelectorAll('button');
-      btns.forEach(function(btn) {
-        if (/結束歡迎|開始闖關/.test(btn.textContent || '')) {
-          btn.addEventListener('click', function(ev) {
-            ev.preventDefault();
-            ev.stopPropagation();
-            window.finishWelcomeAndStart();
-          }, true);
-        }
+  // Fallback grade setter in case setGrade had any issue
+  var origSetGrade = window.setGrade;
+  window.setGrade = function(g) {
+    try {
+      if (typeof origSetGrade === 'function') {
+        origSetGrade(g);
+      }
+    } catch (e) {}
+    try {
+      var map = { g1: '一年級', g2: '二年級', g3: '三年級', g4: '四年級', g5: '五年級', g6: '六年級', low: '一年級', mid: '三年級', high: '五年級' };
+      var label = map[String(g || 'g1').toLowerCase()] || '一年級';
+      var p = (typeof getProfile === 'function') ? getProfile() : null;
+      if (p) { p.grade = g; }
+      if (typeof saveState === 'function') saveState();
+      var bar = document.getElementById('grade-exact-status-bar');
+      if (bar) {
+        var spans = bar.querySelectorAll('span');
+        if (spans.length >= 2) spans[1].textContent = label;
+      }
+      document.querySelectorAll('.grade-tab').forEach(function(tab) {
+        tab.classList.toggle('active', tab.getAttribute('data-grade') === g);
       });
+    } catch (err) {}
+  };
+
+  // Delegate clicks on interactive items so taps always register reliably on mobile & desktop
+  document.addEventListener('click', function(e) {
+    unlockAllModalsAndOverlays();
+    var target = e.target;
+    if (!target) return;
+
+    var gradeTab = target.closest('.grade-tab');
+    if (gradeTab) {
+      var gVal = gradeTab.getAttribute('data-grade');
+      if (gVal) {
+        window.setGrade(gVal);
+      }
     }
-  }
+  }, true);
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', bindDirectHandlers);
+    document.addEventListener('DOMContentLoaded', unlockAllModalsAndOverlays);
   } else {
-    bindDirectHandlers();
+    unlockAllModalsAndOverlays();
   }
-  setTimeout(bindDirectHandlers, 200);
+  setInterval(unlockAllModalsAndOverlays, 500);
 })();
 </script>
 
