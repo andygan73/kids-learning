@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="app-version" content="8.0">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>國小全科學習大冒險 9.2</title>
+<title>國小全科學習大冒險 9.3</title>
 <style>
 :root {
   --primary: #FF6B6B;
@@ -315,7 +315,7 @@ body.playing .bottom-nav { display: none; }
     <div class="pill pill-streak">🔥 <span id="stat-streak">0</span></div>
   </div>
   <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">
-    <span class="version-tag">9.2</span>
+    <span class="version-tag">9.3</span>
     <button type="button" class="icon-btn active" id="btn-sound" onclick="toggleSound()">🔊 聲音開</button>
     <button type="button" class="icon-btn active" id="btn-bopomofo" onclick="toggleBopomofo()">ㄅㄆㄇ 開</button>
     <button type="button" class="icon-btn" id="btn-timer" onclick="toggleTimer()">🌿 無壓力計時</button>
@@ -578,9 +578,9 @@ body.playing .bottom-nav { display: none; }
     </div>
     <div style="background:#F7FAFC;border:2px solid #CBD5E0;border-radius:16px;padding:12px;margin-bottom:12px;">
       <b>☁️ 登入原本的雲端帳號</b>
-      <input type="password" id="cloud-url" placeholder="Google 指令碼網址（每台裝置貼一次）" autocomplete="off">
-      <input type="text" id="cloud-id" placeholder="玩家代號" autocomplete="off">
-      <input type="text" id="cloud-pin" placeholder="4 位數密碼" inputmode="numeric" autocomplete="off">
+      <input type="text" id="cloud-url" style="width:100%;box-sizing:border-box;margin:6px 0;" placeholder="① 貼上 Google 指令碼網址（/exec 結尾）" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+      <input type="text" id="cloud-id" placeholder="② 玩家代號" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+      <input type="text" id="cloud-pin" placeholder="③ 4 位數密碼" inputmode="numeric" autocomplete="off">
       <button type="button" class="btn-secondary" onclick="loginCloud()">登入並同步</button>
       <button type="button" class="icon-btn" onclick="logoutCloud()">取消同步</button>
       <div id="cloud-status" style="font-size:0.9rem;"></div>
@@ -4117,7 +4117,7 @@ const LINK_KEY = 'kids_learning_links';
 const PET_IDS = { '🐶':'dog', '🐱':'cat', '🐰':'rabbit', '🐼':'panda', '🦊':'fox', '🦁':'lion', '🦄':'unicorn', '🐉':'dragon', '🐻':'bear', '🐨':'koala', '🐯':'tiger', '🐷':'pig', '🐸':'frog', '🐵':'monkey', '🐧':'penguin', '🐥':'chick', '🦉':'owl', '🐹':'hamster', '🐢':'turtle', '🐬':'dolphin', '🐳':'whale', '🦋':'butterfly', '🦒':'giraffe', '🐘':'elephant' };
 function links() { try { return JSON.parse(localStorage.getItem(LINK_KEY)) || {}; } catch (e) { return {}; } }
 function setLink(name, link) { const all = links(); if (link) all[name] = link; else delete all[name]; try { localStorage.setItem(LINK_KEY, JSON.stringify(all)); } catch (e) {} }
-function cloudMsg(t) { const w = document.getElementById('words-msg'); if (w && w.dataset.on) w.textContent = t; const el = document.getElementById('cloud-status'); if (el) el.textContent = t; const tag = document.querySelector('.version-tag'); if (tag) tag.textContent = t.startsWith('☁️') ? '9.2 ☁️' : t.startsWith('⚠️') ? '9.2 ⚠️' : '9.2'; }
+function cloudMsg(t) { const w = document.getElementById('words-msg'); if (w && w.dataset.on) w.textContent = t; const el = document.getElementById('cloud-status'); if (el) el.textContent = t; const tag = document.querySelector('.version-tag'); if (tag) tag.textContent = t.startsWith('☁️') ? '9.3 ☁️' : t.startsWith('⚠️') ? '9.3 ⚠️' : '9.3'; }
 async function cloudGet(accountId, pin) {
   const res = await fetch(syncUrl() + '?accountId=' + encodeURIComponent(accountId) + '&pin=' + encodeURIComponent(pin) + '&_t=' + Date.now(), { cache: 'no-store' });
   const out = await res.json();
@@ -4218,8 +4218,11 @@ async function createCloud(id, pin) {
 async function loginCloud() {
   const id = document.getElementById('cloud-id').value.trim(), pin = document.getElementById('cloud-pin').value.trim();
   if (!id || !pin || id === '__proto__') { cloudMsg('⚠️ 請輸入玩家代號和密碼'); return; }
-  const url = document.getElementById('cloud-url').value.trim();
-  if (!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(url)) { cloudMsg('⚠️ 請貼上您的 Google 指令碼網址（/exec 結尾）'); return; }
+  // 容許貼上整行程式碼、引號或多餘的空白
+  const raw = document.getElementById('cloud-url').value.replace(/\s+/g, '');
+  const url = (raw.match(/https:\/\/script\.google\.com\/(?:a\/macros\/[\w.-]+|macros)\/s\/[\w-]+\/exec/) || [])[0];
+  if (!url) { cloudMsg(raw ? '⚠️ 網址不對：要以 https://script.google.com/ 開頭、/exec 結尾（不是試算表網址）' : '⚠️ 還沒貼 Google 指令碼網址（最上面那一格）'); return; }
+  document.getElementById('cloud-url').value = url;
   try { localStorage.setItem(SYNC_KEY, url); } catch (e) {}
   cloudMsg('登入中…');
   try {
@@ -4237,7 +4240,7 @@ async function loginCloud() {
     setLink(id, link); scheduleSync(); stashProfile(); writeLocal(); renderUI();
     document.getElementById('cloud-pin').value = '';
     cloudMsg('☁️ 已登入 ' + id + '：⭐' + state.stars + '　🪙' + state.coins);
-  } catch (e) { cloudMsg('⚠️ 登入失敗：' + e.message); }
+  } catch (e) { cloudMsg('⚠️ 登入失敗：連不到雲端或回應不正確。請確認網址，以及部署的存取權是「任何人」。（' + e.message + '）'); }
 }
 function logoutCloud() { setLink(state.name, null); cloudMsg('已取消這位玩家的雲端同步'); }
 
