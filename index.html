@@ -7,34 +7,34 @@
 <title>國小全科學習大冒險 7.0</title>
 <style>
 :root {
-  --primary: #FF6B6B;
-  --secondary: #4ECDC4;
-  --accent: #FFE66D;
-  --bg-grad: linear-gradient(135deg, #FFF5F7 0%, #EBF8FF 50%, #F0FFF4 100%);
-  --text-main: #2D3748;
-  --text-muted: #718096;
-  --shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+ --primary: #FF6B6B;
+ --secondary: #4ECDC4;
+ --accent: #FFE66D;
+ --bg-grad: linear-gradient(135deg, #FFF5F7 0%, #EBF8FF 50%, #F0FFF4 100%);
+ --text-main: #2D3748;
+ --text-muted: #718096;
+ --shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 body {
-  margin: 0; padding: 0;
-  font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
-  background: var(--bg-grad);
-  color: var(--text-main);
-  min-height: 100vh;
+ margin: 0; padding: 0;
+ font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+ background: var(--bg-grad);
+ color: var(--text-main);
+ min-height: 100vh;
 }
 body.hide-bopomofo rt { display: none; }
 ruby { ruby-align: center; }
 rt { font-size: 0.68em; color: #C53030; font-weight: 800; }
 
 .top-bar {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-  padding: 10px 14px; background: rgba(255,255,255,0.95);
-  box-shadow: 0 4px 12px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 100; gap: 8px;
+ display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+ padding: 10px 14px; background: rgba(255,255,255,0.95);
+ box-shadow: 0 4px 12px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 100; gap: 8px;
 }
 .profile-selector {
-  display: flex; align-items: center; gap: 6px; background: #EDF2F7;
-  padding: 5px 12px; border-radius: 999px; cursor: pointer; font-weight: 800; border: 2px solid #CBD5E0;
+ display: flex; align-items: center; gap: 6px; background: #EDF2F7;
+ padding: 5px 12px; border-radius: 999px; cursor: pointer; font-weight: 800; border: 2px solid #CBD5E0;
 }
 .stats-pills { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .pill { padding: 5px 10px; border-radius: 999px; font-weight: 800; font-size: 0.9rem; }
@@ -43,8 +43,8 @@ rt { font-size: 0.68em; color: #C53030; font-weight: 800; }
 .pill-streak { background: #FED7D7; color: #C53030; border: 2px solid #FEB2B2; }
 .version-tag { font-size: 0.75rem; font-weight: 800; background: #EDF2F7; padding: 3px 8px; border-radius: 999px; border: 1.5px solid #CBD5E0; }
 .icon-btn {
-  background: #FFF; border: 2px solid #CBD5E0; border-radius: 12px;
-  padding: 6px 10px; font-size: 0.88rem; font-weight: 700; cursor: pointer;
+ background: #FFF; border: 2px solid #CBD5E0; border-radius: 12px;
+ padding: 6px 10px; font-size: 0.88rem; font-weight: 700; cursor: pointer;
 }
 .icon-btn.active { background: #4ECDC4; color: #FFF; border-color: #319795; }
 
@@ -53,25 +53,25 @@ rt { font-size: 0.68em; color: #C53030; font-weight: 800; }
 .screen.active { display: block; }
 
 .grade-status-bar {
-  background: #FFF; border: 2.5px solid #90CDF4; border-radius: 16px;
-  padding: 10px 14px; margin-bottom: 12px; font-weight: 900;
-  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+ background: #FFF; border: 2.5px solid #90CDF4; border-radius: 16px;
+ padding: 10px 14px; margin-bottom: 12px; font-weight: 900;
+ display: flex; align-items: center; justify-content: space-between; gap: 8px;
 }
 .grade-tabs {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 16px;
+ display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 16px;
 }
 .grade-tab {
-  background: #FFF; border: 3px solid #E2E8F0; border-radius: 16px;
-  padding: 10px 6px; text-align: center; font-weight: 800; cursor: pointer;
+ background: #FFF; border: 3px solid #E2E8F0; border-radius: 16px;
+ padding: 10px 6px; text-align: center; font-weight: 800; cursor: pointer;
 }
 .grade-tab.active { border-color: #FF6B6B; background: #FFF5F5; color: #C53030; }
 
 .subjects-grid {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin-bottom: 16px;
+ display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin-bottom: 16px;
 }
 .subject-card {
-  background: #FFF; border-radius: 22px; padding: 18px; text-align: center;
-  box-shadow: var(--shadow); border: 4px solid #E2E8F0; cursor: pointer;
+ background: #FFF; border-radius: 22px; padding: 18px; text-align: center;
+ box-shadow: var(--shadow); border: 4px solid #E2E8F0; cursor: pointer;
 }
 .subject-card.zh { border-color: #FEB2B2; }
 .subject-card.math { border-color: #90CDF4; }
@@ -84,31 +84,31 @@ rt { font-size: 0.68em; color: #C53030; font-weight: 800; }
 
 .nav-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .nav-card-btn {
-  background: #FFF; border: 3px solid #E2E8F0; border-radius: 18px;
-  padding: 14px 10px; text-align: center; font-weight: 800; font-size: 1.05rem; cursor: pointer;
+ background: #FFF; border: 3px solid #E2E8F0; border-radius: 18px;
+ padding: 14px 10px; text-align: center; font-weight: 800; font-size: 1.05rem; cursor: pointer;
 }
 
 .game-header {
-  display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px;
+ display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px;
 }
 .btn-back-fun {
-  background: linear-gradient(180deg, #FFBE0B 0%, #FB8500 100%);
-  color: #FFF; border: 2px solid #FFF; border-radius: 999px;
-  padding: 8px 14px; font-weight: 900; cursor: pointer;
+ background: linear-gradient(180deg, #FFBE0B 0%, #FB8500 100%);
+ color: #FFF; border: 2px solid #FFF; border-radius: 999px;
+ padding: 8px 14px; font-weight: 900; cursor: pointer;
 }
 .round-timer-pill {
-  background: #FFF; border: 2px solid #90CDF4; border-radius: 999px;
-  padding: 6px 12px; font-weight: 800; color: #2B6CB0;
+ background: #FFF; border: 2px solid #90CDF4; border-radius: 999px;
+ padding: 6px 12px; font-weight: 800; color: #2B6CB0;
 }
 .question-box {
-  background: #FFF; border-radius: 24px; padding: 20px; box-shadow: var(--shadow);
-  text-align: center; border: 3px solid #E2E8F0;
+ background: #FFF; border-radius: 24px; padding: 20px; box-shadow: var(--shadow);
+ text-align: center; border: 3px solid #E2E8F0;
 }
 .q-prompt { font-size: 1.4rem; font-weight: 900; line-height: 1.9; margin: 12px 0; }
 .options-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
 .option-btn {
-  background: #FFF; border: 3px solid #CBD5E0; border-radius: 16px;
-  padding: 14px 10px; font-size: 1.2rem; font-weight: 800; cursor: pointer; min-height: 60px;
+ background: #FFF; border: 3px solid #CBD5E0; border-radius: 16px;
+ padding: 14px 10px; font-size: 1.2rem; font-weight: 800; cursor: pointer; min-height: 60px;
 }
 .option-btn.correct { background: #C6F6D5; border-color: #38A169; color: #22543D; }
 .option-btn.wrong { background: #FED7D7; border-color: #E53E3E; color: #742A2A; }
@@ -117,1814 +117,1830 @@ rt { font-size: 0.68em; color: #C53030; font-weight: 800; }
 .feedback-bar.err { display: block; background: #FED7D7; color: #742A2A; }
 
 .buddy-widget {
-  position: fixed; bottom: 12px; left: 12px; background: #FFF; border: 3px solid #F6E05E;
-  border-radius: 999px; padding: 6px 14px; display: flex; align-items: center; gap: 8px;
-  box-shadow: 0 6px 18px rgba(0,0,0,0.12); cursor: pointer; z-index: 90;
+ position: fixed; bottom: 12px; left: 12px; background: #FFF; border: 3px solid #F6E05E;
+ border-radius: 999px; padding: 6px 14px; display: flex; align-items: center; gap: 8px;
+ box-shadow: 0 6px 18px rgba(0,0,0,0.12); cursor: pointer; z-index: 90;
 }
 
 .modal-backdrop {
-  display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55);
-  z-index: 200; align-items: center; justify-content: center; padding: 16px;
+ display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55);
+ z-index: 200; align-items: center; justify-content: center; padding: 16px;
 }
 .modal-backdrop.active { display: flex; }
 .modal-card {
-  background: #FFF; border-radius: 24px; max-width: 560px; width: 100%;
-  max-height: 85vh; overflow-y: auto; padding: 20px; position: relative;
+ background: #FFF; border-radius: 24px; max-width: 560px; width: 100%;
+ max-height: 85vh; overflow-y: auto; padding: 20px; position: relative;
 }
 .close-modal {
-  position: absolute; top: 12px; right: 12px; width: 38px; height: 38px;
-  border-radius: 50%; border: none; background: #FF4D6D; color: #FFF;
-  font-weight: 900; font-size: 1.1rem; cursor: pointer;
+ position: absolute; top: 12px; right: 12px; width: 38px; height: 38px;
+ border-radius: 50%; border: none; background: #FF4D6D; color: #FFF;
+ font-weight: 900; font-size: 1.1rem; cursor: pointer;
 }
 .btn-primary {
-  background: linear-gradient(135deg, #FF6B6B, #EE5253); color: #FFF;
-  border: none; border-radius: 14px; padding: 10px 18px; font-weight: 800; cursor: pointer;
+ background: linear-gradient(135deg, #FF6B6B, #EE5253); color: #FFF;
+ border: none; border-radius: 14px; padding: 10px 18px; font-weight: 800; cursor: pointer;
 }
 .btn-secondary {
-  background: #4ECDC4; color: #FFF; border: none; border-radius: 14px;
-  padding: 10px 16px; font-weight: 800; cursor: pointer;
+ background: #4ECDC4; color: #FFF; border: none; border-radius: 14px;
+ padding: 10px 16px; font-weight: 800; cursor: pointer;
 }
+
+body.hide-bopomofo rt,
+body.hide-bopomofo .zy-rt,
+body.hide-bopomofo .zy-auto rt,
+body.hide-bopomofo .zy-wrap .zy-rt,
+body.hide-bopomofo [data-zy-rt] {
+  display: none !important;
+  visibility: hidden !important;
+  width: 0 !important;
+  height: 0 !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
 </style>
 </head>
 <body>
 
 <header class="top-bar">
-  <div class="profile-selector" onclick="openModalById('account-modal')">
-    <span id="active-avatar">👧</span>
-    <span id="active-name">妹妹 (小一)</span>
-  </div>
-  <div class="stats-pills">
-    <div class="pill pill-coins">🪙 <span id="stat-coins">60</span></div>
-    <div class="pill pill-stars">⭐ <span id="stat-stars">0</span></div>
-    <div class="pill pill-streak">🔥 <span id="stat-streak">0</span></div>
-  </div>
-  <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
-    <span class="version-tag">7.0</span>
-    <button type="button" class="icon-btn active" id="btn-sound" onclick="toggleSound()">🔊 聲音開</button>
-    <button type="button" class="icon-btn active" id="btn-bopomofo" onclick="toggleBopomofo()">ㄅㄆㄇ</button>
-    <button type="button" class="icon-btn" id="btn-timer" onclick="toggleTimer()">🌿 無壓力計時</button>
-    <button type="button" class="icon-btn" onclick="openModalById('stats-modal')">📊</button>
-    <button type="button" class="icon-btn" onclick="openModalById('parent-modal')">⚙️</button>
-  </div>
+ <div class="profile-selector" onclick="openModalById('account-modal')">
+ <span id="active-avatar">👧</span>
+ <span id="active-name">妹妹 (小一)</span>
+ </div>
+ <div class="stats-pills">
+ <div class="pill pill-coins">🪙 <span id="stat-coins">60</span></div>
+ <div class="pill pill-stars">⭐ <span id="stat-stars">0</span></div>
+ <div class="pill pill-streak">🔥 <span id="stat-streak">0</span></div>
+ </div>
+ <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+ <span class="version-tag">7.0</span>
+ <button type="button" class="icon-btn active" id="btn-sound" onclick="toggleSound()">🔊 聲音開</button>
+ <button type="button" class="icon-btn active" id="btn-bopomofo" onclick="toggleBopomofo()">ㄅㄆㄇ</button>
+ <button type="button" class="icon-btn" id="btn-timer" onclick="toggleTimer()">🌿 無壓力計時</button>
+ <button type="button" class="icon-btn" onclick="openModalById('stats-modal')">📊</button>
+ <button type="button" class="icon-btn" onclick="openModalById('parent-modal')">⚙️</button>
+ </div>
 </header>
 
 <div class="container">
-  <div id="screen-home" class="screen active">
-    <div class="grade-status-bar">
-      <span>🎯 目前年級：<span id="current-grade-label" style="color:#2B6CB0;">一年級</span></span>
-      <button type="button" class="icon-btn" onclick="toggleGradeGrid()">切換年級（1～6）</button>
-    </div>
+ <div id="screen-home" class="screen active">
+ <div class="grade-status-bar">
+ <span>🎯 目前年級：<span id="current-grade-label" style="color:#2B6CB0;">一年級</span></span>
+ <button type="button" class="icon-btn" onclick="toggleGradeGrid()">切換年級（1～6）</button>
+ </div>
 
-    <div class="grade-tabs" id="grade-tabs">
-      <div class="grade-tab active" data-grade="g1" onclick="selectGrade('g1')">🌱 一年級<br><small>小一精準版</small></div>
-      <div class="grade-tab" data-grade="g2" onclick="selectGrade('g2')">🌿 二年級<br><small>小二題庫</small></div>
-      <div class="grade-tab" data-grade="g3" onclick="selectGrade('g3')">🌳 三年級<br><small>小三題庫</small></div>
-      <div class="grade-tab" data-grade="g4" onclick="selectGrade('g4')">🏔️ 四年級<br><small>小四題庫</small></div>
-      <div class="grade-tab" data-grade="g5" onclick="selectGrade('g5')">🚀 五年級<br><small>小五題庫</small></div>
-      <div class="grade-tab" data-grade="g6" onclick="selectGrade('g6')">🏆 六年級<br><small>小六題庫</small></div>
-    </div>
+ <div class="grade-tabs" id="grade-tabs">
+ <div class="grade-tab active" data-grade="g1" onclick="selectGrade('g1')">🌱 一年級<br><small>小一精準版</small></div>
+ <div class="grade-tab" data-grade="g2" onclick="selectGrade('g2')">🌿 二年級<br><small>小二題庫</small></div>
+ <div class="grade-tab" data-grade="g3" onclick="selectGrade('g3')">🌳 三年級<br><small>小三題庫</small></div>
+ <div class="grade-tab" data-grade="g4" onclick="selectGrade('g4')">🏔️ 四年級<br><small>小四題庫</small></div>
+ <div class="grade-tab" data-grade="g5" onclick="selectGrade('g5')">🚀 五年級<br><small>小五題庫</small></div>
+ <div class="grade-tab" data-grade="g6" onclick="selectGrade('g6')">🏆 六年級<br><small>小六題庫</small></div>
+ </div>
 
-    <div class="subjects-grid">
-      <div class="subject-card zh" onclick="startQuiz('zh')">
-        <span class="subject-emoji">🏮</span>
-        <div class="subject-title">國文魔法館</div>
-        <div class="subject-desc">注音量詞、部首修辭、成語詩詞與閱讀聽力</div>
-      </div>
-      <div class="subject-card math" onclick="startQuiz('math')">
-        <span class="subject-emoji">🚀</span>
-        <div class="subject-title">數學冒險島</div>
-        <div class="subject-desc">加減乘除、時鐘錢幣、周長面積與應用題</div>
-      </div>
-      <div class="subject-card en" onclick="startQuiz('en')">
-        <span class="subject-emoji">🦄</span>
-        <div class="subject-title">ABC 雙語探險家</div>
-        <div class="subject-desc">字母拼讀、生活對話、文法時態與聽力</div>
-      </div>
-      <div class="subject-card focus" onclick="openModalById('focus-modal')">
-        <span class="subject-emoji">🎯</span>
-        <div class="subject-title">考前特訓營</div>
-        <div class="subject-desc">專攻注音、數學段考、英文單字與錯題本</div>
-      </div>
-      <div class="subject-card poetry" onclick="openModalById('poetry-modal')">
-        <span class="subject-emoji">📜</span>
-        <div class="subject-title">詩詞朗讀館</div>
-        <div class="subject-desc">國小一年級上學期五言絕句朗讀與測驗</div>
-      </div>
-    </div>
+ <div class="subjects-grid">
+ <div class="subject-card zh" onclick="startQuiz('zh')">
+ <span class="subject-emoji">🏮</span>
+ <div class="subject-title">國文魔法館</div>
+ <div class="subject-desc">注音量詞、部首修辭、成語詩詞與閱讀聽力</div>
+ </div>
+ <div class="subject-card math" onclick="startQuiz('math')">
+ <span class="subject-emoji">🚀</span>
+ <div class="subject-title">數學冒險島</div>
+ <div class="subject-desc">加減乘除、時鐘錢幣、周長面積與應用題</div>
+ </div>
+ <div class="subject-card en" onclick="startQuiz('en')">
+ <span class="subject-emoji">🦄</span>
+ <div class="subject-title">ABC 雙語探險家</div>
+ <div class="subject-desc">字母拼讀、生活對話、文法時態與聽力</div>
+ </div>
+ <div class="subject-card focus" onclick="openModalById('focus-modal')">
+ <span class="subject-emoji">🎯</span>
+ <div class="subject-title">考前特訓營</div>
+ <div class="subject-desc">專攻注音、數學段考、英文單字與錯題本</div>
+ </div>
+ <div class="subject-card poetry" onclick="openModalById('poetry-modal')">
+ <span class="subject-emoji">📜</span>
+ <div class="subject-title">詩詞朗讀館</div>
+ <div class="subject-desc">國小一年級上學期五言絕句朗讀與測驗</div>
+ </div>
+ </div>
 
-    <div class="nav-cards">
-      <div class="nav-card-btn" onclick="openGacha()">🎰 萌寵扭蛋機</div>
-      <div class="nav-card-btn" onclick="openRewards()">🎁 星星兌換券</div>
-    </div>
-  </div>
+ <div class="nav-cards">
+ <div class="nav-card-btn" onclick="openGacha()">🎰 萌寵扭蛋機</div>
+ <div class="nav-card-btn" onclick="openRewards()">🎁 星星兌換券</div>
+ </div>
+ </div>
 
-  <div id="screen-play" class="screen">
-    <div class="game-header">
-      <button type="button" class="btn-back-fun" onclick="goHomeScreen()">🏠 返回首頁</button>
-      <div class="round-timer-pill" id="timer-text">⏱️ 第 <span id="q-index">1</span> / 10 題</div>
-    </div>
-    <div class="question-box">
-      <button type="button" class="icon-btn" onclick="speakPrompt()">🔊 聽題目發音</button>
-      <div id="q-source" style="display:none;background:#EDF2F7;border-radius:999px;padding:4px 12px;font-size:0.82rem;font-weight:800;margin-top:8px;"></div>
-      <div class="q-prompt" id="q-prompt">題目載入中...</div>
-      <div id="q-visual" style="display:none;margin:10px auto;padding:12px;background:#F7FAFC;border:2px dashed #CBD5E0;border-radius:16px;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;"></div>
-      <div class="options-grid" id="q-options"></div>
-      <div class="feedback-bar" id="q-feedback"></div>
-    </div>
-  </div>
+ <div id="screen-play" class="screen">
+ <div class="game-header">
+ <button type="button" class="btn-back-fun" onclick="goHomeScreen()">🏠 返回首頁</button>
+ <div class="round-timer-pill" id="timer-text">⏱️ 第 <span id="q-index">1</span> / 10 題</div>
+ </div>
+ <div class="question-box">
+ <button type="button" class="icon-btn" onclick="speakPrompt()">🔊 聽題目發音</button>
+ <div id="q-source" style="display:none;background:#EDF2F7;border-radius:999px;padding:4px 12px;font-size:0.82rem;font-weight:800;margin-top:8px;"></div>
+ <div class="q-prompt" id="q-prompt">題目載入中...</div>
+ <div id="q-visual" style="display:none;margin:10px auto;padding:12px;background:#F7FAFC;border:2px dashed #CBD5E0;border-radius:16px;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;"></div>
+ <div class="options-grid" id="q-options"></div>
+ <div class="feedback-bar" id="q-feedback"></div>
+ </div>
+ </div>
 </div>
 
 <div class="buddy-widget" onclick="cheerBuddy()">
-  <span style="font-size:1.8rem;" id="buddy-emoji">🐶</span>
-  <div>
-    <div style="font-weight:900;font-size:0.85rem;" id="buddy-title">旺旺小狗</div>
-    <div style="font-size:0.75rem;color:#718096;" id="buddy-say">點我加油！</div>
-  </div>
+ <span style="font-size:1.8rem;" id="buddy-emoji">🐶</span>
+ <div>
+ <div style="font-weight:900;font-size:0.85rem;" id="buddy-title">旺旺小狗</div>
+ <div style="font-size:0.75rem;color:#718096;" id="buddy-say">點我加油！</div>
+ </div>
 </div>
 
 <!-- Modals -->
 <div class="modal-backdrop" id="focus-modal">
-  <div class="modal-card">
-    <button type="button" class="close-modal" onclick="closeModalById('focus-modal')">✕</button>
-    <h2 style="margin-top:0;text-align:center;">🎯 考前特訓營</h2>
-    <div style="background:#FFF5F5;border:2px solid #FEB2B2;border-radius:16px;padding:11px;margin-bottom:11px;">
-      <div style="font-size:1rem;font-weight:900;color:#C53030;padding-bottom:6px;margin-bottom:8px;border-bottom:2px dashed #FEB2B2;">🎵 一、注音與聲調專攻</div>
-      <div style="display:flex;flex-direction:column;gap:7px;">
-        <button type="button" class="option-btn" style="width:100%;text-align:left;background:#FFF;border-color:#FEB2B2;color:#C53030;" onclick="closeModalById('focus-modal');startQuiz('zh_tone')">🎵 《注音第幾聲》聲調專攻（一～八課 87 字）</button>
-        <button type="button" class="option-btn" style="width:100%;text-align:left;" onclick="closeModalById('focus-modal');startQuiz('zh_lessons18')">📖 本冊習寫字 1～8 課＋首冊注音</button>
-        <button type="button" class="option-btn" style="width:100%;text-align:left;" onclick="closeModalById('focus-modal');startQuiz('zh_box4')">🏮 語文百寶箱四（部首／筆畫／國字）</button>
-      </div>
-    </div>
-    <div style="background:#EBF8FF;border:2px solid #90CDF4;border-radius:16px;padding:11px;margin-bottom:11px;">
-      <div style="font-size:1rem;font-weight:900;color:#1A365D;padding-bottom:6px;margin-bottom:8px;border-bottom:2px dashed #90CDF4;">🏆 二、注音大會考 9 大題型分類</div>
-      <div style="display:flex;flex-direction:column;gap:7px;">
-        <button type="button" class="option-btn" style="width:100%;text-align:left;background:#BEE3F8;border-color:#63B3ED;color:#1A365D;" onclick="closeModalById('focus-modal');startQuiz('zh_grand_exam')">🏆 注音大會考 9 大題型綜合特訓</button>
-        <button type="button" class="option-btn" style="width:100%;text-align:left;" onclick="closeModalById('focus-modal');startQuiz('zh_rhyme')">⭕ 韻母圈一圈</button>
-        <button type="button" class="option-btn" style="width:100%;text-align:left;" onclick="closeModalById('focus-modal');startQuiz('zh_tone_judge')">🎵 聲調判斷</button>
-        <button type="button" class="option-btn" style="width:100%;text-align:left;" onclick="closeModalById('focus-modal');startQuiz('zh_sent_read')">💬 句型圈讀音</button>
-        <button type="button" class="option-btn" style="width:100%;text-align:left;" onclick="closeModalById('focus-modal');startQuiz('zh_reading')">📖 閱讀理解</button>
-        <button type="button" class="option-btn" style="width:100%;text-align:left;" onclick="closeModalById('focus-modal');startQuiz('zh_pic_tap')">🖼️ 看圖點一點</button>
-        <button type="button" class="option-btn" style="width:100%;text-align:left;" onclick="closeModalById('focus-modal');startQuiz('zh_make_word')">🧩 造詞測驗</button>
-        <button type="button" class="option-btn" style="width:100%;text-align:left;" onclick="closeModalById('focus-modal');startQuiz('zh_pic_spell')">🔡 看圖拼一拼</button>
-        <button type="button" class="option-btn" style="width:100%;text-align:left;" onclick="closeModalById('focus-modal');startQuiz('zh_find_err')">🔍 找錯誤注音</button>
-        <button type="button" class="option-btn" style="width:100%;text-align:left;" onclick="closeModalById('focus-modal');startQuiz('zh_connect')">🔗 上下注音連線成詞</button>
-      </div>
-    </div>
-    <div style="background:#F0FFF4;border:2px solid #9AE6B4;border-radius:16px;padding:11px;margin-bottom:11px;">
-      <div style="font-size:1rem;font-weight:900;color:#22543D;padding-bottom:6px;margin-bottom:8px;border-bottom:2px dashed #9AE6B4;">🔢 三、數學段考與生活應用</div>
-      <div style="display:flex;flex-direction:column;gap:7px;">
-        <button type="button" class="option-btn" style="width:100%;text-align:left;" onclick="closeModalById('focus-modal');startQuiz('math_add20')">🔢 20 以內直式／橫式加減法</button>
-        <button type="button" class="option-btn" style="width:100%;text-align:left;" onclick="closeModalById('focus-modal');startQuiz('math_exam')">📝 小一數學段考高頻特訓</button>
-        <button type="button" class="option-btn" style="width:100%;text-align:left;" onclick="closeModalById('focus-modal');startQuiz('math_lineup')">🐾 排隊前後左右第幾個</button>
-        <button type="button" class="option-btn" style="width:100%;text-align:left;" onclick="closeModalById('focus-modal');startQuiz('math_clock')">🕒 認識時鐘（整點／半點）</button>
-        <button type="button" class="option-btn" style="width:100%;text-align:left;" onclick="closeModalById('focus-modal');startQuiz('math_shape')">🔺 形狀魔法師</button>
-      </div>
-    </div>
-    <div style="background:#FAF5FF;border:2px solid #D6BCFA;border-radius:16px;padding:11px;margin-bottom:11px;">
-      <div style="font-size:1rem;font-weight:900;color:#553C9A;padding-bottom:6px;margin-bottom:8px;border-bottom:2px dashed #D6BCFA;">🔤 四、英文單字與拼字特訓</div>
-      <div style="display:flex;flex-direction:column;gap:7px;">
-        <button type="button" class="option-btn" style="width:100%;text-align:left;" onclick="closeModalById('focus-modal');startQuiz('en_ho1')">🔤 Hang Out 1 單字特訓</button>
-        <button type="button" class="option-btn" style="width:100%;text-align:left;" onclick="closeModalById('focus-modal');startQuiz('en_blank')">✍️ 英文長單字缺字填空</button>
-      </div>
-    </div>
-    <div style="background:#FFFBEB;border:2px solid #FBD38D;">
-      <div style="font-size:1rem;font-weight:900;color:#975A16;padding-bottom:6px;margin-bottom:8px;border-bottom:2px dashed #FBD38D;">📜 五、詩詞、自訂單字與錯題本</div>
-      <div style="display:flex;flex-direction:column;gap:7px;">
-        <button type="button" class="option-btn" style="width:100%;text-align:left;" onclick="closeModalById('focus-modal');openPoetryModal()">📜 國小一年級上學期詩詞選（24首五言絕句）</button>
-        <button type="button" class="option-btn" style="width:100%;text-align:left;" onclick="closeModalById('focus-modal');startQuiz('custom')">⭐ 自訂單字特訓 (<span id="custom-num">0</span>)</button>
-        <button type="button" class="option-btn" style="width:100%;text-align:left;" onclick="closeModalById('focus-modal');startQuiz('mistakes')">👾 魔王錯題本 (<span id="mistake-num">0</span>)</button>
-      </div>
-    </div>
-  </div>
+ <div class="modal-card">
+ <button type="button" class="close-modal" onclick="closeModalById('focus-modal')">✕</button>
+ <h2 style="margin-top:0;text-align:center;">🎯 考前特訓營</h2>
+ <div style="background:#FFF5F5;border:2px solid #FEB2B2;border-radius:16px;padding:11px;margin-bottom:11px;">
+ <div style="font-size:1rem;font-weight:900;color:#C53030;padding-bottom:6px;margin-bottom:8px;border-bottom:2px dashed #FEB2B2;">🎵 一、注音與聲調專攻</div>
+ <div style="display:flex;flex-direction:column;gap:7px;">
+ <button type="button" class="option-btn" style="width:100%;text-align:left;background:#FFF;border-color:#FEB2B2;color:#C53030;" onclick="closeModalById('focus-modal');startQuiz('zh_tone')">🎵 《注音第幾聲》聲調專攻（一～八課 87 字）</button>
+ <button type="button" class="option-btn" style="width:100%;text-align:left;" onclick="closeModalById('focus-modal');startQuiz('zh_lessons18')">📖 本冊習寫字 1～8 課＋首冊注音</button>
+ <button type="button" class="option-btn" style="width:100%;text-align:left;" onclick="closeModalById('focus-modal');startQuiz('zh_box4')">🏮 語文百寶箱四（部首／筆畫／國字）</button>
+ </div>
+ </div>
+ <div style="background:#EBF8FF;border:2px solid #90CDF4;border-radius:16px;padding:11px;margin-bottom:11px;">
+ <div style="font-size:1rem;font-weight:900;color:#1A365D;padding-bottom:6px;margin-bottom:8px;border-bottom:2px dashed #90CDF4;">🏆 二、注音大會考 9 大題型分類</div>
+ <div style="display:flex;flex-direction:column;gap:7px;">
+ <button type="button" class="option-btn" style="width:100%;text-align:left;background:#BEE3F8;border-color:#63B3ED;color:#1A365D;" onclick="closeModalById('focus-modal');startQuiz('zh_grand_exam')">🏆 注音大會考 9 大題型綜合特訓</button>
+ <button type="button" class="option-btn" style="width:100%;text-align:left;" onclick="closeModalById('focus-modal');startQuiz('zh_rhyme')">⭕ 韻母圈一圈</button>
+ <button type="button" class="option-btn" style="width:100%;text-align:left;" onclick="closeModalById('focus-modal');startQuiz('zh_tone_judge')">🎵 聲調判斷</button>
+ <button type="button" class="option-btn" style="width:100%;text-align:left;" onclick="closeModalById('focus-modal');startQuiz('zh_sent_read')">💬 句型圈讀音</button>
+ <button type="button" class="option-btn" style="width:100%;text-align:left;" onclick="closeModalById('focus-modal');startQuiz('zh_reading')">📖 閱讀理解</button>
+ <button type="button" class="option-btn" style="width:100%;text-align:left;" onclick="closeModalById('focus-modal');startQuiz('zh_pic_tap')">🖼️ 看圖點一點</button>
+ <button type="button" class="option-btn" style="width:100%;text-align:left;" onclick="closeModalById('focus-modal');startQuiz('zh_make_word')">🧩 造詞測驗</button>
+ <button type="button" class="option-btn" style="width:100%;text-align:left;" onclick="closeModalById('focus-modal');startQuiz('zh_pic_spell')">🔡 看圖拼一拼</button>
+ <button type="button" class="option-btn" style="width:100%;text-align:left;" onclick="closeModalById('focus-modal');startQuiz('zh_find_err')">🔍 找錯誤注音</button>
+ <button type="button" class="option-btn" style="width:100%;text-align:left;" onclick="closeModalById('focus-modal');startQuiz('zh_connect')">🔗 上下注音連線成詞</button>
+ </div>
+ </div>
+ <div style="background:#F0FFF4;border:2px solid #9AE6B4;border-radius:16px;padding:11px;margin-bottom:11px;">
+ <div style="font-size:1rem;font-weight:900;color:#22543D;padding-bottom:6px;margin-bottom:8px;border-bottom:2px dashed #9AE6B4;">🔢 三、數學段考與生活應用</div>
+ <div style="display:flex;flex-direction:column;gap:7px;">
+ <button type="button" class="option-btn" style="width:100%;text-align:left;" onclick="closeModalById('focus-modal');startQuiz('math_add20')">🔢 20 以內直式／橫式加減法</button>
+ <button type="button" class="option-btn" style="width:100%;text-align:left;" onclick="closeModalById('focus-modal');startQuiz('math_exam')">📝 小一數學段考高頻特訓</button>
+ <button type="button" class="option-btn" style="width:100%;text-align:left;" onclick="closeModalById('focus-modal');startQuiz('math_lineup')">🐾 排隊前後左右第幾個</button>
+ <button type="button" class="option-btn" style="width:100%;text-align:left;" onclick="closeModalById('focus-modal');startQuiz('math_clock')">🕒 認識時鐘（整點／半點）</button>
+ <button type="button" class="option-btn" style="width:100%;text-align:left;" onclick="closeModalById('focus-modal');startQuiz('math_shape')">🔺 形狀魔法師</button>
+ </div>
+ </div>
+ <div style="background:#FAF5FF;border:2px solid #D6BCFA;border-radius:16px;padding:11px;margin-bottom:11px;">
+ <div style="font-size:1rem;font-weight:900;color:#553C9A;padding-bottom:6px;margin-bottom:8px;border-bottom:2px dashed #D6BCFA;">🔤 四、英文單字與拼字特訓</div>
+ <div style="display:flex;flex-direction:column;gap:7px;">
+ <button type="button" class="option-btn" style="width:100%;text-align:left;" onclick="closeModalById('focus-modal');startQuiz('en_ho1')">🔤 Hang Out 1 單字特訓</button>
+ <button type="button" class="option-btn" style="width:100%;text-align:left;" onclick="closeModalById('focus-modal');startQuiz('en_blank')">✍️ 英文長單字缺字填空</button>
+ </div>
+ </div>
+ <div style="background:#FFFBEB;border:2px solid #FBD38D;">
+ <div style="font-size:1rem;font-weight:900;color:#975A16;padding-bottom:6px;margin-bottom:8px;border-bottom:2px dashed #FBD38D;">📜 五、詩詞、自訂單字與錯題本</div>
+ <div style="display:flex;flex-direction:column;gap:7px;">
+ <button type="button" class="option-btn" style="width:100%;text-align:left;" onclick="closeModalById('focus-modal');openPoetryModal()">📜 國小一年級上學期詩詞選（24首五言絕句）</button>
+ <button type="button" class="option-btn" style="width:100%;text-align:left;" onclick="closeModalById('focus-modal');startQuiz('custom')">⭐ 自訂單字特訓 (<span id="custom-num">0</span>)</button>
+ <button type="button" class="option-btn" style="width:100%;text-align:left;" onclick="closeModalById('focus-modal');startQuiz('mistakes')">👾 魔王錯題本 (<span id="mistake-num">0</span>)</button>
+ </div>
+ </div>
+ </div>
 </div>
 
 <div class="modal-backdrop" id="poetry-modal">
-  <div class="modal-card">
-    <button type="button" class="close-modal" onclick="closeModalById('poetry-modal')">✕</button>
-    <h2 style="margin-top:0;text-align:center;">📜 詩詞朗讀館</h2>
-    <div id="poem-box" style="text-align:center;background:#FFFDF5;border:2px solid #F6E05E;border-radius:16px;padding:14px;margin-bottom:12px;"></div>
-    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
-      <button type="button" class="icon-btn" onclick="switchPoem(-1)">⬅️ 上一首</button>
-      <button type="button" class="btn-secondary" onclick="readCurrentPoem()">🔊 朗讀本首</button>
-      <button type="button" class="icon-btn" onclick="switchPoem(1)">下一首 ➡️</button>
-      <button type="button" class="btn-primary" onclick="closeModalById('poetry-modal');startQuiz('zh')">🎯 開始國文測驗</button>
-    </div>
-  </div>
+ <div class="modal-card">
+ <button type="button" class="close-modal" onclick="closeModalById('poetry-modal')">✕</button>
+ <h2 style="margin-top:0;text-align:center;">📜 詩詞朗讀館</h2>
+ <div id="poem-box" style="text-align:center;background:#FFFDF5;border:2px solid #F6E05E;border-radius:16px;padding:14px;margin-bottom:12px;"></div>
+ <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+ <button type="button" class="icon-btn" onclick="switchPoem(-1)">⬅️ 上一首</button>
+ <button type="button" class="btn-secondary" onclick="readCurrentPoem()">🔊 朗讀本首</button>
+ <button type="button" class="icon-btn" onclick="switchPoem(1)">下一首 ➡️</button>
+ <button type="button" class="btn-primary" onclick="closeModalById('poetry-modal');startQuiz('zh')">🎯 開始國文測驗</button>
+ </div>
+ </div>
 </div>
 
 <div class="modal-backdrop" id="gacha-modal">
-  <div class="modal-card" style="text-align:center;">
-    <button type="button" class="close-modal" onclick="closeModalById('gacha-modal')">✕</button>
-    <h2 style="margin-top:0;">🎰 萌寵扭蛋機</h2>
-    <p>花費 <b>30 🪙</b> 抽新夥伴（目前金幣：<b id="gacha-coins">60</b>）</p>
-    <div id="gacha-result" style="font-size:3.2rem;margin:10px 0;">🔮</div>
-    <button type="button" class="btn-primary" onclick="doGachaPull()">✨ 轉動扭蛋 (30 🪙)</button>
-    <div id="pet-grid" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px;"></div>
-  </div>
+ <div class="modal-card" style="text-align:center;">
+ <button type="button" class="close-modal" onclick="closeModalById('gacha-modal')">✕</button>
+ <h2 style="margin-top:0;">🎰 萌寵扭蛋機</h2>
+ <p>花費 <b>30 🪙</b> 抽新夥伴（目前金幣：<b id="gacha-coins">60</b>）</p>
+ <div id="gacha-result" style="font-size:3.2rem;margin:10px 0;">🔮</div>
+ <button type="button" class="btn-primary" onclick="doGachaPull()">✨ 轉動扭蛋 (30 🪙)</button>
+ <div id="pet-grid" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px;"></div>
+ </div>
 </div>
 
 <div class="modal-backdrop" id="reward-modal">
-  <div class="modal-card">
-    <button type="button" class="close-modal" onclick="closeModalById('reward-modal')">✕</button>
-    <h2 style="margin-top:0;text-align:center;">🎁 星星兌換券</h2>
-    <p style="text-align:center;color:#718096;">目前星星：<b id="reward-stars">0</b> ⭐</p>
-    <div id="reward-items" style="display:flex;flex-direction:column;gap:10px;"></div>
-    <div id="reward-history" style="margin-top:14px;font-size:0.88rem;color:#4A5568;"></div>
-  </div>
+ <div class="modal-card">
+ <button type="button" class="close-modal" onclick="closeModalById('reward-modal')">✕</button>
+ <h2 style="margin-top:0;text-align:center;">🎁 星星兌換券</h2>
+ <p style="text-align:center;color:#718096;">目前星星：<b id="reward-stars">0</b> ⭐</p>
+ <div id="reward-items" style="display:flex;flex-direction:column;gap:10px;"></div>
+ <div id="reward-history" style="margin-top:14px;font-size:0.88rem;color:#4A5568;"></div>
+ </div>
 </div>
 
 <div class="modal-backdrop" id="stats-modal">
-  <div class="modal-card">
-    <button type="button" class="close-modal" onclick="closeModalById('stats-modal')">✕</button>
-    <h2 style="margin-top:0;text-align:center;">📊 學習成長戰情室</h2>
-    <div id="stats-summary" style="display:none;background:#FEFCBF;border:2px solid #F6E05E;border-radius:14px;padding:10px;margin-bottom:10px;text-align:center;font-weight:800;color:#744210;"></div>
-    <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:12px;">
-      <button type="button" class="icon-btn active" id="tab-day" onclick="renderStatsTab('day')">📅 今日成果</button>
-      <button type="button" class="icon-btn" id="tab-week" onclick="renderStatsTab('week')">📈 本週趨勢</button>
-      <button type="button" class="icon-btn" id="tab-month" onclick="renderStatsTab('month')">🗓️ 月曆與弱點</button>
-    </div>
-    <div id="stats-body"></div>
-  </div>
+ <div class="modal-card">
+ <button type="button" class="close-modal" onclick="closeModalById('stats-modal')">✕</button>
+ <h2 style="margin-top:0;text-align:center;">📊 學習成長戰情室</h2>
+ <div id="stats-summary" style="display:none;background:#FEFCBF;border:2px solid #F6E05E;border-radius:14px;padding:10px;margin-bottom:10px;text-align:center;font-weight:800;color:#744210;"></div>
+ <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:12px;">
+ <button type="button" class="icon-btn active" id="tab-day" onclick="renderStatsTab('day')">📅 今日成果</button>
+ <button type="button" class="icon-btn" id="tab-week" onclick="renderStatsTab('week')">📈 本週趨勢</button>
+ <button type="button" class="icon-btn" id="tab-month" onclick="renderStatsTab('month')">🗓️ 月曆與弱點</button>
+ </div>
+ <div id="stats-body"></div>
+ </div>
 </div>
 
 <div class="modal-backdrop" id="account-modal">
-  <div class="modal-card">
-    <button type="button" class="close-modal" onclick="closeModalById('account-modal')">✕</button>
-    <h2 style="margin-top:0;text-align:center;">👤 玩家切換</h2>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
-      <button type="button" class="btn-secondary" onclick="switchPlayer('妹妹 (小一)', '👧', 'g1');closeModalById('account-modal')">👧 妹妹 (小一)</button>
-      <button type="button" class="btn-secondary" onclick="switchPlayer('哥哥 (小三)', '👦', 'g3');closeModalById('account-modal')">👦 哥哥 (小三)</button>
-    </div>
-  </div>
+ <div class="modal-card">
+ <button type="button" class="close-modal" onclick="closeModalById('account-modal')">✕</button>
+ <h2 style="margin-top:0;text-align:center;">👤 玩家切換</h2>
+ <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
+ <button type="button" class="btn-secondary" onclick="switchPlayer('妹妹 (小一)', '👧', 'g1');closeModalById('account-modal')">👧 妹妹 (小一)</button>
+ <button type="button" class="btn-secondary" onclick="switchPlayer('哥哥 (小三)', '👦', 'g3');closeModalById('account-modal')">👦 哥哥 (小三)</button>
+ </div>
+ </div>
 </div>
 
 <div class="modal-backdrop" id="parent-modal">
-  <div class="modal-card">
-    <button type="button" class="close-modal" onclick="closeModalById('parent-modal')">✕</button>
-    <h2 style="margin-top:0;">⚙️ 家長設定與題庫</h2>
-    <div style="background:#EBF8FF;border:2px solid #90CDF4;border-radius:16px;padding:12px;margin-bottom:12px;">
-      <b>📥 匯入本週新英文單字</b>
-      <textarea id="custom-words-input" rows="2" placeholder="例如：backpack=背包, ruler=尺, cupboard=櫥櫃"></textarea>
-      <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;">
-        <button type="button" class="btn-secondary" onclick="saveCustomWords()">✨ 儲存單字</button>
-        <button type="button" class="icon-btn" onclick="clearCustomWords()">🗑️ 清空單字</button>
-      </div>
-    </div>
-    <div style="background:#FFFBEB;border:2px solid #F6E05E;border-radius:16px;padding:12px;margin-bottom:12px;">
-      <b>🎁 新增真實獎勵兌換項目</b>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;">
-        <input type="text" id="new-reward-title" placeholder="例如：週末露營烤棉花糖" style="flex:2;min-width:150px;">
-        <input type="number" id="new-reward-cost" placeholder="星星數" min="1" style="width:90px;">
-        <button type="button" class="btn-primary" onclick="addCustomReward()">新增</button>
-      </div>
-    </div>
-    <div style="background:#FFF5F5;border:2px solid #FEB2B2;border-radius:16px;padding:12px;">
-      <b>🔄 本機紀錄管理</b>
-      <p style="margin:6px 0;font-size:0.9rem;">資料皆儲存在此裝置瀏覽器中；若需重新開始可重置進度。</p>
-      <button type="button" class="btn-primary" onclick="resetProgress()">🔄 重置本機進度</button>
-    </div>
-  </div>
+ <div class="modal-card">
+ <button type="button" class="close-modal" onclick="closeModalById('parent-modal')">✕</button>
+ <h2 style="margin-top:0;">⚙️ 家長設定與題庫</h2>
+ <div style="background:#EBF8FF;border:2px solid #90CDF4;border-radius:16px;padding:12px;margin-bottom:12px;">
+ <b>📥 匯入本週新英文單字</b>
+ <textarea id="custom-words-input" rows="2" placeholder="例如：backpack=背包, ruler=尺, cupboard=櫥櫃"></textarea>
+ <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;">
+ <button type="button" class="btn-secondary" onclick="saveCustomWords()">✨ 儲存單字</button>
+ <button type="button" class="icon-btn" onclick="clearCustomWords()">🗑️ 清空單字</button>
+ </div>
+ </div>
+ <div style="background:#FFFBEB;border:2px solid #F6E05E;border-radius:16px;padding:12px;margin-bottom:12px;">
+ <b>🎁 新增真實獎勵兌換項目</b>
+ <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;">
+ <input type="text" id="new-reward-title" placeholder="例如：週末露營烤棉花糖" style="flex:2;min-width:150px;">
+ <input type="number" id="new-reward-cost" placeholder="星星數" min="1" style="width:90px;">
+ <button type="button" class="btn-primary" onclick="addCustomReward()">新增</button>
+ </div>
+ </div>
+ <div style="background:#FFF5F5;border:2px solid #FEB2B2;border-radius:16px;padding:12px;">
+ <b>🔄 本機紀錄管理</b>
+ <p style="margin:6px 0;font-size:0.9rem;">資料皆儲存在此裝置瀏覽器中；若需重新開始可重置進度。</p>
+ <button type="button" class="btn-primary" onclick="resetProgress()">🔄 重置本機進度</button>
+ </div>
+ </div>
 </div>
 
 <div class="modal-backdrop active" id="hero-gate-modal" style="display:flex;z-index:260;background:rgba(15,23,42,0.62);backdrop-filter:blur(7px);">
-  <div class="modal-card" style="max-width:480px;text-align:center;border:4px solid #F6E05E;box-shadow:0 24px 54px rgba(15,23,42,0.36);background:linear-gradient(180deg,#FFFDF5 0%,#FFFFFF 100%);">
-    <div style="display:inline-flex;align-items:center;gap:6px;background:#FEFCBF;color:#975A16;border:2px solid #F6E05E;border-radius:999px;padding:4px 14px;font-size:0.84rem;font-weight:900;margin-bottom:8px;">
-      歡樂學習迎賓
-    </div>
-    <div style="font-size:3.3rem;line-height:1.15;margin-bottom:6px;">🌟</div>
-    <h2 style="margin:4px 0 8px;color:#744210;font-size:1.5rem;line-height:1.9;">歡迎小勇士！</h2>
-    <p style="color:#4A5568;font-size:1.02rem;font-weight:700;line-height:2.1;margin:0 0 14px;background:#FFFBEB;border:2px solid #FDE68A;border-radius:16px;padding:12px 14px;" id="hero-gate-sub">早安／你好呀！今天新的一天開始了，我們一起慢慢闖關、開心學國文、英文和數學吧！</p>
-    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:12px;">
-      <button type="button" class="speak-btn" onclick="replayDailyWelcomeVoice()">🔊 再聽一次歡迎語音</button>
-    </div>
-    <button type="button" class="btn-primary" style="width:100%;font-size:1.15rem;padding:13px 18px;border-radius:16px;background:linear-gradient(135deg,#2EC4B6 0%,#20A498 100%);" onclick="finishWelcomeAndStart()">
-      🚀 結束歡迎，開始闖關！
-    </button>
-  </div>
+ <div class="modal-card" style="max-width:480px;text-align:center;border:4px solid #F6E05E;box-shadow:0 24px 54px rgba(15,23,42,0.36);background:linear-gradient(180deg,#FFFDF5 0%,#FFFFFF 100%);">
+ <div style="display:inline-flex;align-items:center;gap:6px;background:#FEFCBF;color:#975A16;border:2px solid #F6E05E;border-radius:999px;padding:4px 14px;font-size:0.84rem;font-weight:900;margin-bottom:8px;">
+ 歡樂學習迎賓
+ </div>
+ <div style="font-size:3.3rem;line-height:1.15;margin-bottom:6px;">🌟</div>
+ <h2 style="margin:4px 0 8px;color:#744210;font-size:1.5rem;line-height:1.9;">歡迎小勇士！</h2>
+ <p style="color:#4A5568;font-size:1.02rem;font-weight:700;line-height:2.1;margin:0 0 14px;background:#FFFBEB;border:2px solid #FDE68A;border-radius:16px;padding:12px 14px;" id="hero-gate-sub">早安／你好呀！今天新的一天開始了，我們一起慢慢闖關、開心學國文、英文和數學吧！</p>
+ <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:12px;">
+ <button type="button" class="speak-btn" onclick="replayDailyWelcomeVoice()">🔊 再聽一次歡迎語音</button>
+ </div>
+ <button type="button" class="btn-primary" style="width:100%;font-size:1.15rem;padding:13px 18px;border-radius:16px;background:linear-gradient(135deg,#2EC4B6 0%,#20A498 100%);" onclick="finishWelcomeAndStart()">
+ 🚀 結束歡迎，開始闖關！
+ </button>
+ </div>
 </div>
 
 <script>
 const ZY_DICT = {
-  "書": "ㄕㄨ",
-  "包": "ㄅㄠ",
-  "的": "˙ㄉㄜ",
-  "注": "ㄓㄨˋ",
-  "音": "ㄧㄣ",
-  "是": "ㄕˋ",
-  "哪": "ㄋㄚˇ",
-  "一": "ㄧ",
-  "個": "˙ㄍㄜ",
-  "老": "ㄌㄠˇ",
-  "師": "ㄕ",
-  "蘋": "ㄆㄧㄥˊ",
-  "果": "ㄍㄨㄛˇ",
-  "蝴": "ㄏㄨˊ",
-  "蝶": "ㄉㄧㄝˊ",
-  "在": "ㄗㄞˋ",
-  "花": "ㄏㄨㄚ",
-  "叢": "ㄘㄨㄥˊ",
-  "飛": "ㄈㄟ",
-  "怎": "ㄗㄣˇ",
-  "麼": "˙ㄇㄜ",
-  "寫": "ㄒㄧㄝˇ",
-  "早": "ㄗㄠˇ",
-  "上": "ㄕㄤˋ",
-  "起": "ㄑㄧˇ",
-  "床": "ㄔㄨㄤˊ",
-  "要": "ㄧㄠˋ",
-  "刷": "ㄕㄨㄚ",
-  "牙": "ㄧㄚˊ",
-  "天": "ㄊㄧㄢ",
-  "空": "ㄎㄨㄥ",
-  "下": "ㄒㄧㄚˋ",
-  "大": "ㄉㄚˋ",
-  "雨": "ㄩˇ",
-  "記": "ㄐㄧˋ",
-  "得": "ㄉㄜˊ",
-  "帶": "ㄉㄞˋ",
-  "傘": "ㄙㄢˇ",
-  "春": "ㄔㄨㄣ",
-  "朵": "ㄉㄨㄛˇ",
-  "開": "ㄎㄞ",
-  "了": "˙ㄌㄜ",
-  "星": "ㄒㄧㄥ",
-  "夜": "ㄧㄝˋ",
-  "閃": "ㄕㄢˇ",
-  "亮": "ㄌㄧㄤˋ",
-  "鉛": "ㄑㄧㄢ",
-  "筆": "ㄅㄧˇ",
-  "盒": "ㄏㄜˊ",
-  "裡": "ㄌㄧˇ",
-  "有": "ㄧㄡˇ",
-  "橡": "ㄒㄧㄤˋ",
-  "皮": "ㄆㄧˊ",
-  "擦": "ㄘㄚ",
-  "象": "ㄒㄧㄤˋ",
-  "鼻": "ㄅㄧˊ",
-  "子": "˙ㄗ",
-  "長": "ㄔㄤˊ",
-  "小": "ㄒㄧㄠˇ",
-  "狗": "ㄍㄡˇ",
-  "草": "ㄘㄠˇ",
-  "地": "ㄉㄧˋ",
-  "跑": "ㄆㄠˇ",
-  "隻": "ㄓ",
-  "把": "ㄅㄚˇ",
-  "張": "ㄓㄤ",
-  "顆": "ㄎㄜ",
-  "本": "ㄅㄣˇ",
-  "棵": "ㄎㄜ",
-  "相": "ㄒㄧㄤ",
-  "反": "ㄈㄢˇ",
-  "詞": "ㄘˊ",
-  "高": "ㄍㄠ",
-  "矮": "ㄞˇ",
-  "快": "ㄎㄨㄞˋ",
-  "慢": "ㄇㄢˋ",
-  "冷": "ㄌㄥˇ",
-  "熱": "ㄖㄜˋ",
-  "多": "ㄉㄨㄛ",
-  "少": "ㄕㄠˇ",
-  "進": "ㄐㄧㄣˋ",
-  "出": "ㄔㄨ",
-  "從": "ㄘㄨㄥˊ",
-  "左": "ㄗㄨㄛˇ",
-  "邊": "ㄅㄧㄢ",
-  "右": "ㄧㄡˋ",
-  "數": "ㄕㄨˇ",
-  "第": "ㄉㄧˋ",
-  "動": "ㄉㄨㄥˋ",
-  "物": "ㄨˋ",
-  "請": "ㄑㄧㄥˇ",
-  "直": "ㄓˊ",
-  "接": "ㄐㄧㄝ",
-  "點": "ㄉㄧㄢˇ",
-  "選": "ㄒㄩㄢˇ",
-  "排": "ㄆㄞˊ",
-  "前": "ㄑㄧㄢˊ",
-  "面": "ㄇㄧㄢˋ",
-  "後": "ㄏㄡˋ",
-  "緊": "ㄐㄧㄣˇ",
-  "鄰": "ㄌㄧㄣˊ",
-  "誰": "ㄕㄟˊ",
-  "共": "ㄍㄨㄥˋ",
-  "幾": "ㄐㄧˇ",
-  "看": "ㄎㄢˋ",
-  "方": "ㄈㄤ",
-  "圖": "ㄊㄨˊ",
-  "形": "ㄒㄧㄥˊ",
-  "它": "ㄊㄚ",
-  "什": "ㄕㄣˊ",
-  "狀": "ㄓㄨㄤˋ",
-  "三": "ㄙㄢ",
-  "角": "ㄐㄧㄠˇ",
-  "圓": "ㄩㄢˊ",
-  "正": "ㄓㄥˋ",
-  "買": "ㄇㄞˇ",
-  "魔": "ㄇㄛˊ",
-  "法": "ㄈㄚˇ",
-  "糖": "ㄊㄤˊ",
-  "需": "ㄒㄩ",
-  "元": "ㄩㄢˊ",
-  "擊": "ㄐㄧˊ",
-  "硬": "ㄧㄥˋ",
-  "幣": "ㄅㄧˋ",
-  "湊": "ㄘㄡˋ",
-  "剛": "ㄍㄤ",
-  "好": "ㄏㄠˇ",
-  "金": "ㄐㄧㄣ",
-  "額": "ㄜˊ",
-  "算": "ㄙㄨㄢˋ",
-  "比": "ㄅㄧˇ",
-  "較": "ㄐㄧㄠˋ",
-  "關": "ㄍㄨㄢ",
-  "係": "ㄒㄧˋ",
-  "確": "ㄑㄩㄝˋ",
-  "時": "ㄕˊ",
-  "鐘": "ㄓㄨㄥ",
-  "現": "ㄒㄧㄢˋ",
-  "半": "ㄅㄢˋ",
-  "聽": "ㄊㄧㄥ",
-  "發": "ㄈㄚ",
-  "並": "ㄅㄧㄥˋ",
-  "拼": "ㄆㄧㄣ",
-  "單": "ㄉㄢ",
-  "字": "ㄗˋ",
-  "中": "ㄓㄨㄥ",
-  "間": "ㄐㄧㄢ",
-  "應": "ㄧㄥ",
-  "該": "ㄍㄞ",
-  "填": "ㄊㄧㄢˊ",
-  "符": "ㄈㄨˊ",
-  "號": "ㄏㄠˋ",
-  "母": "ㄇㄨˇ",
-  "門": "ㄇㄣˊ",
-  "部": "ㄅㄨˋ",
-  "首": "ㄕㄡˇ",
-  "合": "ㄏㄜˊ",
-  "體": "ㄊㄧˇ",
-  "成": "ㄔㄥˊ",
-  "語": "ㄩˇ",
-  "挑": "ㄊㄧㄠ",
-  "錯": "ㄘㄨㄛˋ",
-  "貓": "ㄇㄠ",
-  "兔": "ㄊㄨˋ",
-  "熊": "ㄒㄩㄥˊ",
-  "狐": "ㄏㄨˊ",
-  "狸": "ㄌㄧˊ",
-  "青": "ㄑㄧㄥ",
-  "蛙": "ㄨㄚ",
-  "獅": "ㄕ",
-  "桌": "ㄓㄨㄛ",
-  "椅": "ㄧˇ",
-  "故": "ㄍㄨˋ",
-  "事": "ㄕˋ",
-  "園": "ㄩㄢˊ",
-  "太": "ㄊㄞˋ",
-  "陽": "ㄧㄤˊ",
-  "月": "ㄩㄝˋ",
-  "雲": "ㄩㄣˊ",
-  "風": "ㄈㄥ",
-  "水": "ㄕㄨㄟˇ",
-  "火": "ㄏㄨㄛˇ",
-  "山": "ㄕㄢ",
-  "石": "ㄕˊ",
-  "田": "ㄊㄧㄢˊ",
-  "手": "ㄕㄡˇ",
-  "足": "ㄗㄨˊ",
-  "口": "ㄎㄡˇ",
-  "耳": "ㄦˇ",
-  "目": "ㄇㄨˋ",
-  "心": "ㄒㄧㄣ",
-  "爸": "ㄅㄚˋ",
-  "媽": "ㄇㄚ",
-  "哥": "ㄍㄜ",
-  "姊": "ㄗˇ",
-  "妹": "ㄇㄟˋ",
-  "弟": "ㄉㄧˋ",
-  "同": "ㄊㄨㄥˊ",
-  "學": "ㄒㄩㄝˊ",
-  "校": "ㄒㄧㄠˋ",
-  "操": "ㄘㄠ",
-  "場": "ㄔㄤˇ",
-  "教": "ㄐㄧㄠˋ",
-  "室": "ㄕˋ",
-  "黑": "ㄏㄟ",
-  "板": "ㄅㄢˇ",
-  "紅": "ㄏㄨㄥˊ",
-  "黃": "ㄏㄨㄤˊ",
-  "藍": "ㄌㄢˊ",
-  "綠": "ㄌㄩˋ",
-  "白": "ㄅㄞˊ",
-  "鳥": "ㄋㄧㄠˇ",
-  "魚": "ㄩˊ",
-  "鴨": "ㄧㄚ",
-  "雞": "ㄐㄧ",
-  "牛": "ㄋㄧㄡˊ",
-  "羊": "ㄧㄤˊ",
-  "馬": "ㄇㄚˇ",
-  "豬": "ㄓㄨ",
-  "猴": "ㄏㄡˊ",
-  "樹": "ㄕㄨˋ",
-  "木": "ㄇㄨˋ",
-  "林": "ㄌㄧㄣˊ",
-  "森": "ㄙㄣ",
-  "葉": "ㄧㄝˋ",
-  "瓜": "ㄍㄨㄚ",
-  "西": "ㄒㄧ",
-  "香": "ㄒㄧㄤ",
-  "蕉": "ㄐㄧㄠ",
-  "葡": "ㄆㄨˊ",
-  "萄": "ㄊㄠˊ",
-  "莓": "ㄇㄟˊ",
-  "蛋": "ㄉㄢˋ",
-  "糕": "ㄍㄠ",
-  "麵": "ㄇㄧㄢˋ",
-  "飯": "ㄈㄢˋ",
-  "菜": "ㄘㄞˋ",
-  "湯": "ㄊㄤ",
-  "奶": "ㄋㄞˇ",
-  "茶": "ㄔㄚˊ",
-  "杯": "ㄅㄟ",
-  "碗": "ㄨㄢˇ",
-  "雙": "ㄕㄨㄤ",
-  "鞋": "ㄒㄧㄝˊ",
-  "衣": "ㄧ",
-  "服": "ㄈㄨˊ",
-  "件": "ㄐㄧㄢˋ",
-  "條": "ㄊㄧㄠˊ",
-  "輛": "ㄌㄧㄤˋ",
-  "車": "ㄔㄜ",
-  "公": "ㄍㄨㄥ",
-  "架": "ㄐㄧㄚˋ",
-  "機": "ㄐㄧ",
-  "船": "ㄔㄨㄢˊ",
-  "枝": "ㄓ",
-  "塊": "ㄎㄨㄞˋ",
-  "胖": "ㄆㄤˋ",
-  "瘦": "ㄕㄡˋ",
-  "輕": "ㄑㄧㄥ",
-  "重": "ㄓㄨㄥˋ",
-  "新": "ㄒㄧㄣ",
-  "舊": "ㄐㄧㄡˋ",
-  "明": "ㄇㄧㄥˊ",
-  "暗": "ㄢˋ",
-  "乾": "ㄍㄢ",
-  "濕": "ㄕ",
-  "甜": "ㄊㄧㄢˊ",
-  "苦": "ㄎㄨˇ",
-  "笑": "ㄒㄧㄠˋ",
-  "哭": "ㄎㄨ",
-  "來": "ㄌㄞˊ",
-  "去": "ㄑㄩˋ",
-  "遠": "ㄩㄢˇ",
-  "近": "ㄐㄧㄣˋ",
-  "深": "ㄕㄣ",
-  "淺": "ㄑㄧㄢˇ",
-  "寬": "ㄎㄨㄢ",
-  "窄": "ㄓㄞˇ",
-  "厚": "ㄏㄡˋ",
-  "薄": "ㄅㄠˊ",
-  "軟": "ㄖㄨㄢˇ",
-  "強": "ㄑㄧㄤˊ",
-  "弱": "ㄖㄨㄛˋ",
-  "美": "ㄇㄟˇ",
-  "醜": "ㄔㄡˇ",
-  "真": "ㄓㄣ",
-  "假": "ㄐㄧㄚˇ",
-  "對": "ㄉㄨㄟˋ",
-  "勝": "ㄕㄥˋ",
-  "敗": "ㄅㄞˋ",
-  "給": "ㄍㄟˇ",
-  "又": "ㄧㄡˋ",
-  "吃": "ㄔ",
-  "掉": "ㄉㄧㄠˋ",
-  "剩": "ㄕㄥˋ",
-  "還": "ㄏㄞˊ",
-  "朋": "ㄆㄥˊ",
-  "友": "ㄧㄡˇ",
-  "原": "ㄩㄢˊ",
-  "每": "ㄇㄟˇ",
-  "英": "ㄧㄥ",
-  "文": "ㄨㄣˊ",
-  "意": "ㄧˋ",
-  "思": "ㄙ",
-  "背": "ㄅㄟ",
-  "櫥": "ㄔㄨˊ",
-  "櫃": "ㄍㄨㄟˋ",
-  "窗": "ㄔㄨㄤ",
-  "戶": "ㄏㄨˋ",
-  "毛": "ㄇㄠˊ",
-  "毯": "ㄊㄢˇ",
-  "電": "ㄉㄧㄢˋ",
-  "腦": "ㄋㄠˇ",
-  "冰": "ㄅㄧㄥ",
-  "箱": "ㄒㄧㄤ",
-  "治": "ㄓˋ",
-  "尺": "ㄔˇ",
-  "剪": "ㄐㄧㄢˇ",
-  "刀": "ㄉㄠ",
-  "球": "ㄑㄧㄡˊ",
-  "帽": "ㄇㄠˋ",
-  "襪": "ㄨㄚˋ",
-  "眼": "ㄧㄢˇ",
-  "鏡": "ㄐㄧㄥˋ",
-  "燈": "ㄉㄥ",
-  "家": "ㄐㄧㄚ",
-  "房": "ㄈㄤˊ",
-  "廚": "ㄔㄨˊ",
-  "浴": "ㄩˋ",
-  "河": "ㄏㄜˊ",
-  "海": "ㄏㄞˇ",
-  "雪": "ㄒㄩㄝˇ",
-  "彩": "ㄘㄞˇ",
-  "虹": "ㄏㄨㄥˊ",
-  "蜜": "ㄇㄧˋ",
-  "蜂": "ㄈㄥ",
-  "螞": "ㄇㄚˇ",
-  "蟻": "ㄧˇ",
-  "烏": "ㄨ",
-  "龜": "ㄍㄨㄟ",
-  "虎": "ㄏㄨˇ",
-  "頸": "ㄐㄧㄥˇ",
-  "鹿": "ㄌㄨˋ",
-  "企": "ㄑㄧˋ",
-  "鵝": "ㄜˊ",
-  "豚": "ㄊㄨㄣˊ",
-  "恐": "ㄎㄨㄥˇ",
-  "龍": "ㄌㄨㄥˊ",
-  "橘": "ㄐㄩˊ",
-  "檸": "ㄋㄧㄥˊ",
-  "檬": "ㄇㄥˊ",
-  "漢": "ㄏㄢˋ",
-  "堡": "ㄅㄠˇ",
-  "披": "ㄆㄧ",
-  "薩": "ㄙㄚˋ",
-  "餅": "ㄅㄧㄥˇ",
-  "汁": "ㄓ",
-  "休": "ㄒㄧㄡ",
-  "息": "ㄒㄧˊ",
-  "晴": "ㄑㄧㄥˊ",
-  "情": "ㄑㄧㄥˊ",
-  "清": "ㄑㄧㄥ",
-  "睛": "ㄐㄧㄥ",
-  "精": "ㄐㄧㄥ",
-  "梅": "ㄇㄟˊ",
-  "樂": "ㄩㄝˋ",
-  "曲": "ㄑㄩˇ",
-  "讀": "ㄉㄨˊ",
-  "作": "ㄗㄨㄛˋ",
-  "這": "ㄓㄜˋ",
-  "做": "ㄗㄨㄛˋ",
-  "不": "ㄅㄨˋ",
-  "可": "ㄎㄜˇ",
-  "急": "ㄐㄧˊ",
-  "躁": "ㄗㄠˋ",
-  "畫": "ㄏㄨㄚˋ",
-  "遇": "ㄩˋ",
-  "到": "ㄉㄠˋ",
-  "困": "ㄎㄨㄣˋ",
-  "難": "ㄋㄢˊ",
-  "能": "ㄋㄥˊ",
-  "而": "ㄦˊ",
-  "廢": "ㄈㄟˋ",
-  "你": "ㄋㄧˇ",
-  "答": "ㄉㄚˊ",
-  "案": "ㄢˋ",
-  "缺": "ㄑㄩㄝ",
-  "入": "ㄖㄨˋ",
-  "加": "ㄐㄧㄚ",
-  "減": "ㄐㄧㄢˇ",
-  "乘": "ㄔㄥˊ",
-  "除": "ㄔㄨˊ",
-  "等": "ㄉㄥˇ",
-  "於": "ㄩˊ",
-  "分": "ㄈㄣ",
-  "之": "ㄓ",
-  "周": "ㄓㄡ",
-  "積": "ㄐㄧ",
-  "平": "ㄆㄧㄥˊ",
-  "均": "ㄐㄩㄣ",
-  "九": "ㄐㄧㄡˇ",
-  "戰": "ㄓㄢˋ",
-  "先": "ㄒㄧㄢ",
-  "最": "ㄗㄨㄟˋ",
-  "句": "ㄐㄩˋ",
-  "搭": "ㄉㄚ",
-  "我": "ㄨㄛˇ",
-  "許": "ㄒㄩˇ",
-  "他": "ㄊㄚ",
-  "她": "ㄊㄚ",
-  "串": "ㄔㄨㄢˋ",
-  "二": "ㄦˋ",
-  "五": "ㄨˇ",
-  "人": "ㄖㄣˊ",
-  "今": "ㄐㄧㄣ",
-  "仔": "ㄗˇ",
-  "付": "ㄈㄨˋ",
-  "代": "ㄉㄞˋ",
-  "以": "ㄧˇ",
-  "位": "ㄨㄟˋ",
-  "低": "ㄉㄧ",
-  "使": "ㄕˇ",
-  "保": "ㄅㄠˇ",
-  "倍": "ㄅㄟˋ",
-  "們": "˙ㄇㄣ",
-  "傳": "ㄔㄨㄢˊ",
-  "像": "ㄒㄧㄤˋ",
-  "儲": "ㄔㄨˇ",
-  "兌": "ㄉㄨㄟˋ",
-  "兒": "ㄦˊ",
-  "全": "ㄑㄩㄢˊ",
-  "再": "ㄗㄞˋ",
-  "利": "ㄌㄧˋ",
-  "券": "ㄑㄩㄢˋ",
-  "力": "ㄌㄧˋ",
-  "功": "ㄍㄨㄥ",
-  "勇": "ㄩㄥˇ",
-  "勢": "ㄕˋ",
-  "勵": "ㄌㄧˋ",
-  "勾": "ㄍㄡ",
-  "化": "ㄏㄨㄚˋ",
-  "午": "ㄨˇ",
-  "卡": "ㄎㄚˇ",
-  "即": "ㄐㄧˊ",
-  "厲": "ㄌㄧˋ",
-  "及": "ㄐㄧˊ",
-  "取": "ㄑㄩˇ",
-  "只": "ㄓˇ",
-  "叫": "ㄐㄧㄠˋ",
-  "台": "ㄊㄞˊ",
-  "向": "ㄒㄧㄤˋ",
-  "吞": "ㄊㄨㄣ",
-  "吧": "˙ㄅㄚ",
-  "和": "ㄏㄢˋ",
-  "唱": "ㄔㄤˋ",
-  "問": "ㄨㄣˋ",
-  "喔": "ㄛ",
-  "喜": "ㄒㄧˇ",
-  "喵": "ㄇㄧㄠ",
-  "嗎": "˙ㄇㄚ",
-  "囉": "˙ㄌㄨㄛ",
-  "四": "ㄙˋ",
-  "回": "ㄏㄨㄟˊ",
-  "國": "ㄍㄨㄛˊ",
-  "址": "ㄓˇ",
-  "型": "ㄒㄧㄥˊ",
-  "塗": "ㄊㄨˊ",
-  "增": "ㄗㄥ",
-  "墨": "ㄇㄛˋ",
-  "壓": "ㄧㄚ",
-  "夠": "ㄍㄡˋ",
-  "如": "ㄖㄨˊ",
-  "存": "ㄘㄨㄣˊ",
-  "完": "ㄨㄢˊ",
-  "定": "ㄉㄧㄥˋ",
-  "害": "ㄏㄞˋ",
-  "密": "ㄇㄧˋ",
-  "實": "ㄕˊ",
-  "專": "ㄓㄨㄢ",
-  "尚": "ㄕㄤˋ",
-  "就": "ㄐㄧㄡˋ",
-  "島": "ㄉㄠˇ",
-  "差": "ㄔㄚ",
-  "已": "ㄧˇ",
-  "巴": "ㄅㄚ",
-  "布": "ㄅㄨˋ",
-  "帳": "ㄓㄤˋ",
-  "常": "ㄔㄤˊ",
-  "年": "ㄋㄧㄢˊ",
-  "序": "ㄒㄩˋ",
-  "底": "ㄉㄧˇ",
-  "店": "ㄉㄧㄢˋ",
-  "度": "ㄉㄨˋ",
-  "座": "ㄗㄨㄛˋ",
-  "庫": "ㄎㄨˋ",
-  "建": "ㄐㄧㄢˋ",
-  "式": "ㄕˋ",
-  "引": "ㄧㄣˇ",
-  "待": "ㄉㄞˋ",
-  "很": "ㄏㄣˇ",
-  "徒": "ㄊㄨˊ",
-  "忘": "ㄨㄤˋ",
-  "恆": "ㄏㄥˊ",
-  "恭": "ㄍㄨㄥ",
-  "悔": "ㄏㄨㄟˇ",
-  "您": "ㄋㄧㄣˊ",
-  "想": "ㄒㄧㄤˇ",
-  "愛": "ㄞˋ",
-  "態": "ㄊㄞˋ",
-  "慧": "ㄏㄨㄟˋ",
-  "所": "ㄙㄨㄛˇ",
-  "才": "ㄘㄞˊ",
-  "打": "ㄉㄚˇ",
-  "扭": "ㄋㄧㄡˇ",
-  "找": "ㄓㄠˇ",
-  "抽": "ㄔㄡ",
-  "括": "ㄎㄨㄛˋ",
-  "拿": "ㄋㄚˊ",
-  "按": "ㄢˋ",
-  "提": "ㄊㄧˊ",
-  "換": "ㄏㄨㄢˋ",
-  "摘": "ㄓㄞ",
-  "擎": "ㄑㄧㄥˊ",
-  "政": "ㄓㄥˋ",
-  "散": "ㄙㄢˋ",
-  "整": "ㄓㄥˇ",
-  "敵": "ㄉㄧˊ",
-  "料": "ㄌㄧㄠˋ",
-  "斯": "ㄙ",
-  "旁": "ㄆㄤˊ",
-  "日": "ㄖˋ",
-  "旺": "ㄨㄤˋ",
-  "普": "ㄆㄨˇ",
-  "景": "ㄐㄧㄥˇ",
-  "晶": "ㄐㄧㄥ",
-  "智": "ㄓˋ",
-  "曆": "ㄌㄧˋ",
-  "更": "ㄍㄥˋ",
-  "會": "ㄏㄨㄟˋ",
-  "未": "ㄨㄟˋ",
-  "末": "ㄇㄛˋ",
-  "枚": "ㄇㄟˊ",
-  "栩": "ㄒㄩˇ",
-  "棉": "ㄇㄧㄢˊ",
-  "棒": "ㄅㄤˋ",
-  "棗": "ㄗㄠˇ",
-  "極": "ㄐㄧˊ",
-  "榮": "ㄖㄨㄥˊ",
-  "模": "ㄇㄛˊ",
-  "次": "ㄘˋ",
-  "款": "ㄎㄨㄢˇ",
-  "歌": "ㄍㄜ",
-  "歡": "ㄏㄨㄢ",
-  "步": "ㄅㄨˋ",
-  "歷": "ㄌㄧˋ",
-  "氣": "ㄑㄧˋ",
-  "永": "ㄩㄥˇ",
-  "汪": "ㄨㄤ",
-  "沒": "ㄇㄟˊ",
-  "油": "ㄧㄡˊ",
-  "波": "ㄅㄛ",
-  "泳": "ㄩㄥˇ",
-  "洗": "ㄒㄧˇ",
-  "流": "ㄌㄧㄡˊ",
-  "游": "ㄧㄡˊ",
-  "湖": "ㄏㄨˊ",
-  "滴": "ㄉㄧ",
-  "滿": "ㄇㄢˇ",
-  "漂": "ㄆㄧㄠˋ",
-  "為": "ㄨㄟˊ",
-  "烤": "ㄎㄠˇ",
-  "無": "ㄨˊ",
-  "營": "ㄧㄥˊ",
-  "爬": "ㄆㄚˊ",
-  "牌": "ㄆㄞˊ",
-  "獎": "ㄐㄧㄤˇ",
-  "獨": "ㄉㄨˊ",
-  "獲": "ㄏㄨㄛˋ",
-  "獸": "ㄕㄡˋ",
-  "率": "ㄌㄩˋ",
-  "王": "ㄨㄤˊ",
-  "玩": "ㄨㄢˊ",
-  "班": "ㄅㄢ",
-  "瓶": "ㄆㄧㄥˊ",
-  "生": "ㄕㄥ",
-  "用": "ㄩㄥˋ",
-  "症": "ㄓㄥˋ",
-  "登": "ㄉㄥ",
-  "百": "ㄅㄞˇ",
-  "盃": "ㄅㄟ",
-  "盤": "ㄆㄢˊ",
-  "知": "ㄓ",
-  "短": "ㄉㄨㄢˇ",
-  "碼": "ㄇㄚˇ",
-  "神": "ㄕㄣˊ",
-  "秒": "ㄇㄧㄠˇ",
-  "稀": "ㄒㄧ",
-  "種": "ㄓㄨㄥˇ",
-  "穿": "ㄔㄨㄢ",
-  "立": "ㄌㄧˋ",
-  "端": "ㄉㄨㄢ",
-  "竹": "ㄓㄨˊ",
-  "簿": "ㄅㄨˋ",
-  "糊": "ㄏㄨˊ",
-  "紀": "ㄐㄧˋ",
-  "純": "ㄔㄨㄣˊ",
-  "級": "ㄐㄧˊ",
-  "累": "ㄌㄟˇ",
-  "細": "ㄒㄧˋ",
-  "組": "ㄗㄨˇ",
-  "結": "ㄐㄧㄝˊ",
-  "絲": "ㄙ",
-  "綁": "ㄅㄤˇ",
-  "網": "ㄨㄤˇ",
-  "線": "ㄒㄧㄢˋ",
-  "練": "ㄌㄧㄢˋ",
-  "總": "ㄗㄨㄥˇ",
-  "績": "ㄐㄧ",
-  "繼": "ㄐㄧˋ",
-  "續": "ㄒㄩˋ",
-  "置": "ㄓˋ",
-  "羽": "ㄩˇ",
-  "習": "ㄒㄧˊ",
-  "耗": "ㄏㄠˋ",
-  "聰": "ㄘㄨㄥ",
-  "自": "ㄗˋ",
-  "至": "ㄓˋ",
-  "與": "ㄩˇ",
-  "苟": "ㄍㄡˇ",
-  "華": "ㄏㄨㄚˊ",
-  "著": "ㄓㄜ˙",
-  "藥": "ㄧㄠˋ",
-  "裝": "ㄓㄨㄤ",
-  "複": "ㄈㄨˋ",
-  "解": "ㄐㄧㄝˇ",
-  "言": "ㄧㄢˊ",
-  "訂": "ㄉㄧㄥˋ",
-  "計": "ㄐㄧˋ",
-  "設": "ㄕㄜˋ",
-  "評": "ㄆㄧㄥˊ",
-  "詡": "ㄒㄩˇ",
-  "認": "ㄖㄣˋ",
-  "說": "ㄕㄨㄛ",
-  "證": "ㄓㄥˋ",
-  "譽": "ㄩˋ",
-  "變": "ㄅㄧㄢˋ",
-  "讓": "ㄖㄤˋ",
-  "豎": "ㄕㄨˋ",
-  "販": "ㄈㄢˋ",
-  "費": "ㄈㄟˋ",
-  "資": "ㄗ",
-  "賺": "ㄓㄨㄢˋ",
-  "赤": "ㄔˋ",
-  "超": "ㄔㄠ",
-  "趨": "ㄑㄩ",
-  "路": "ㄌㄨˋ",
-  "跳": "ㄊㄧㄠˋ",
-  "身": "ㄕㄣ",
-  "載": "ㄗㄞˋ",
-  "輪": "ㄌㄨㄣˊ",
-  "輸": "ㄕㄨ",
-  "轉": "ㄓㄨㄢˇ",
-  "辛": "ㄒㄧㄣ",
-  "迎": "ㄧㄥˊ",
-  "返": "ㄈㄢˇ",
-  "迫": "ㄆㄛˋ",
-  "退": "ㄊㄨㄟˋ",
-  "途": "ㄊㄨˊ",
-  "通": "ㄊㄨㄥ",
-  "連": "ㄌㄧㄢˊ",
-  "週": "ㄓㄡ",
-  "遊": "ㄧㄡˊ",
-  "過": "ㄍㄨㄛˋ",
-  "道": "ㄉㄠˋ",
-  "都": "ㄉㄡ",
-  "里": "ㄌㄧˇ",
-  "量": "ㄌㄧㄤˋ",
-  "錄": "ㄌㄨˋ",
-  "錢": "ㄑㄧㄢˊ",
-  "鎖": "ㄙㄨㄛˇ",
-  "鑑": "ㄐㄧㄢˋ",
-  "闖": "ㄔㄨㄤˇ",
-  "防": "ㄈㄤˊ",
-  "限": "ㄒㄧㄢˋ",
-  "露": "ㄌㄨˋ",
-  "非": "ㄈㄟ",
-  "順": "ㄕㄨㄣˋ",
-  "領": "ㄌㄧㄥˇ",
-  "題": "ㄊㄧˊ",
-  "餘": "ㄩˊ",
-  "驗": "ㄧㄢˋ",
-  "髮": "ㄈㄚˇ",
-  "借": "ㄐㄧㄝˋ",
-  "片": "ㄆㄧㄢˋ",
-  "紙": "ㄓˇ",
-  "貼": "ㄊㄧㄝ",
-  "走": "ㄗㄡˇ",
-  "送": "ㄙㄨㄥˋ",
-  "令": "ㄌㄧㄥˋ",
-  "具": "ㄐㄩˋ",
-  "堂": "ㄊㄤˊ",
-  "或": "ㄏㄨㄛˋ",
-  "晚": "ㄨㄢˇ",
-  "格": "ㄍㄜˊ",
-  "由": "ㄧㄡˊ",
-  "聲": "ㄕㄥ",
-  "值": "ㄓˊ",
-  "十": "ㄕˊ",
-  "哈": "ㄏㄚ",
-  "必": "ㄅㄧˋ",
-  "戲": "ㄒㄧˋ",
-  "擇": "ㄗㄜˊ",
-  "改": "ㄍㄞˇ",
-  "段": "ㄉㄨㄢˋ",
-  "活": "ㄏㄨㄛˊ",
-  "然": "ㄖㄢˊ",
-  "疊": "ㄉㄧㄝˊ",
-  "考": "ㄎㄠˇ",
-  "估": "ㄍㄨ",
-  "冠": "ㄍㄨㄢˋ",
-  "冬": "ㄉㄨㄥ",
-  "古": "ㄍㄨˇ",
-  "吵": "ㄔㄠˇ",
-  "呀": "˙ㄧㄚ",
-  "呢": "˙ㄋㄜ",
-  "呼": "ㄏㄨ",
-  "哇": "ㄨㄚ",
-  "喝": "ㄏㄜ",
-  "嘟": "ㄉㄨ",
-  "固": "ㄍㄨˋ",
-  "姑": "ㄍㄨ",
-  "官": "ㄍㄨㄢ",
-  "律": "ㄌㄩˋ",
-  "念": "ㄋㄧㄢˋ",
-  "悄": "ㄑㄧㄠˇ",
-  "昌": "ㄔㄤ",
-  "暖": "ㄋㄨㄢˇ",
-  "朗": "ㄌㄤˇ",
-  "概": "ㄍㄞˋ",
-  "標": "ㄅㄧㄠ",
-  "樣": "ㄧㄤˋ",
-  "添": "ㄊㄧㄢ",
-  "照": "ㄓㄠˋ",
-  "管": "ㄍㄨㄢˇ",
-  "艸": "ㄘㄠˇ",
-  "被": "ㄅㄟˋ",
-  "規": "ㄍㄨㄟ",
-  "觀": "ㄍㄨㄢ",
-  "話": "ㄏㄨㄚˋ",
-  "靜": "ㄐㄧㄥˋ",
-  "頭": "ㄊㄡˊ",
-  "館": "ㄍㄨㄢˇ",
-  "鬧": "ㄋㄠˋ",
-  "伯": "ㄅㄛˊ",
-  "佔": "ㄓㄢˋ",
-  "併": "ㄅㄧㄥˋ",
-  "倉": "ㄘㄤ",
-  "側": "ㄘㄜˋ",
-  "優": "ㄧㄡ",
-  "凰": "ㄏㄨㄤˊ",
-  "博": "ㄅㄛˊ",
-  "史": "ㄕˇ",
-  "墊": "ㄉㄧㄢˋ",
-  "寵": "ㄔㄨㄥˇ",
-  "彎": "ㄨㄢ",
-  "抱": "ㄅㄠˋ",
-  "拉": "ㄌㄚ",
-  "擁": "ㄩㄥˇ",
-  "柔": "ㄖㄡˊ",
-  "柱": "ㄓㄨˋ",
-  "浪": "ㄌㄤˋ",
-  "滾": "ㄍㄨㄣˇ",
-  "烈": "ㄌㄧㄝˋ",
-  "熟": "ㄕㄡˊ",
-  "猜": "ㄘㄞ",
-  "礎": "ㄔㄨˇ",
-  "籃": "ㄌㄢˊ",
-  "粉": "ㄈㄣˇ",
-  "緞": "ㄉㄨㄢˋ",
-  "繩": "ㄕㄥˊ",
-  "罐": "ㄍㄨㄢˋ",
-  "膏": "ㄍㄠ",
-  "膠": "ㄐㄧㄠ",
-  "萌": "ㄇㄥˊ",
-  "攻": "ㄍㄨㄥ",
-  "伍": "ㄨˇ",
-  "嘉": "ㄐㄧㄚ",
-  "廊": "ㄌㄤˊ",
-  "芭": "ㄅㄚ",
-  "雯": "ㄨㄣˊ",
-  "終": "ㄓㄨㄥ",
-  "輔": "ㄈㄨˇ",
-  "丨": "ㄍㄨㄣˇ",
-  "克": "ㄎㄜˋ",
-  "叔": "ㄕㄨˊ",
-  "啦": "˙ㄌㄚ",
-  "圾": "ㄐㄧ",
-  "垃": "ㄌㄚ",
-  "娃": "ㄨㄚˊ",
-  "嬤": "ㄇㄚ",
-  "孩": "ㄏㄞˊ",
-  "屜": "ㄊㄧˋ",
-  "幅": "ㄈㄨˊ",
-  "捺": "ㄋㄚˋ",
-  "攀": "ㄆㄢ",
-  "桶": "ㄊㄨㄥˇ",
-  "楚": "ㄔㄨˇ",
-  "沿": "ㄧㄢˊ",
-  "灰": "ㄏㄨㄟ",
-  "爺": "ㄧㄝˊ",
-  "翅": "ㄔˋ",
-  "翻": "ㄈㄢ",
-  "膀": "ㄅㄤˇ",
-  "舅": "ㄐㄧㄡˋ",
-  "芹": "ㄑㄧㄣˊ",
-  "蠟": "ㄌㄚˋ",
-  "釘": "ㄉㄧㄥ",
-  "靴": "ㄒㄩㄝ",
-  "預": "ㄩˋ",
-  "騎": "ㄑㄧˊ",
-  "麥": "ㄇㄞˋ",
-  "丈": "ㄓㄤˋ",
-  "些": "ㄒㄧㄝ",
-  "仙": "ㄒㄧㄢ",
-  "似": "ㄙˋ",
-  "佩": "ㄆㄟˋ",
-  "偷": "ㄊㄡ",
-  "傍": "ㄅㄤˋ",
-  "初": "ㄔㄨ",
-  "劉": "ㄌㄧㄡˊ",
-  "匹": "ㄆㄧˇ",
-  "印": "ㄧㄣˋ",
-  "危": "ㄨㄟˊ",
-  "厭": "ㄧㄢˋ",
-  "君": "ㄐㄩㄣ",
-  "吳": "ㄨˊ",
-  "唐": "ㄊㄤˊ",
-  "啼": "ㄊㄧˊ",
-  "嘯": "ㄒㄧㄠˋ",
-  "嚐": "ㄔㄤˊ",
-  "失": "ㄕ",
-  "娘": "ㄋㄧㄤˊ",
-  "婆": "ㄆㄛˊ",
-  "嫁": "ㄐㄧㄚˋ",
-  "孤": "ㄍㄨ",
-  "孫": "ㄙㄨㄣ",
-  "宗": "ㄗㄨㄥ",
-  "宿": "ㄙㄨˋ",
-  "寂": "ㄐㄧˋ",
-  "寺": "ㄙˋ",
-  "尋": "ㄒㄩㄣˊ",
-  "居": "ㄐㄩ",
-  "嶺": "ㄌㄧㄥˇ",
-  "巡": "ㄒㄩㄣˊ",
-  "幽": "ㄧㄡ",
-  "彷": "ㄈㄤˇ",
-  "彼": "ㄅㄧˇ",
-  "彿": "ㄈㄛˊ",
-  "徑": "ㄐㄧㄥˋ",
-  "復": "ㄈㄨˋ",
-  "微": "ㄨㄟˊ",
-  "德": "ㄉㄜˊ",
-  "忙": "ㄇㄤˊ",
-  "怕": "ㄆㄚˋ",
-  "怯": "ㄑㄧㄝˋ",
-  "恨": "ㄏㄣˋ",
-  "悉": "ㄒㄧ",
-  "悠": "ㄧㄡ",
-  "悶": "ㄇㄣ",
-  "惱": "ㄋㄠˇ",
-  "愁": "ㄔㄡˊ",
-  "憫": "ㄇㄧㄣˇ",
-  "憾": "ㄏㄢˋ",
-  "懷": "ㄏㄨㄞˊ",
-  "扉": "ㄈㄟ",
-  "抬": "ㄊㄞˊ",
-  "挺": "ㄊㄧㄥˇ",
-  "掛": "ㄍㄨㄚˋ",
-  "掩": "ㄧㄢˇ",
-  "擷": "ㄒㄧㄝˊ",
-  "敬": "ㄐㄧㄥˋ",
-  "斗": "ㄉㄡˇ",
-  "昏": "ㄏㄨㄣ",
-  "易": "ㄧˋ",
-  "映": "ㄧㄥˋ",
-  "暮": "ㄇㄨˋ",
-  "曉": "ㄒㄧㄠˇ",
-  "曠": "ㄎㄨㄤˋ",
-  "李": "ㄌㄧˇ",
-  "杜": "ㄉㄨˋ",
-  "東": "ㄉㄨㄥ",
-  "枕": "ㄓㄣˇ",
-  "染": "ㄖㄢˇ",
-  "柳": "ㄌㄧㄡˇ",
-  "柴": "ㄔㄞˊ",
-  "歸": "ㄍㄨㄟ",
-  "汗": "ㄏㄢˋ",
-  "沖": "ㄔㄨㄥ",
-  "泊": "ㄅㄛˊ",
-  "泥": "ㄋㄧˊ",
-  "洮": "ㄊㄠˊ",
-  "洲": "ㄓㄡ",
-  "浦": "ㄆㄨˇ",
-  "浩": "ㄏㄠˋ",
-  "消": "ㄒㄧㄠ",
-  "涼": "ㄌㄧㄤˊ",
-  "渚": "ㄓㄨˇ",
-  "渡": "ㄉㄨˋ",
-  "湧": "ㄩㄥˇ",
-  "滅": "ㄇㄧㄝˋ",
-  "漁": "ㄩˊ",
-  "演": "ㄧㄢˇ",
-  "濛": "ㄇㄥˊ",
-  "煙": "ㄧㄢ",
-  "煩": "ㄈㄢˊ",
-  "爐": "ㄌㄨˊ",
-  "牧": "ㄇㄨˋ",
-  "琴": "ㄑㄧㄣˊ",
-  "甫": "ㄈㄨˇ",
-  "疆": "ㄐㄧㄤ",
-  "疑": "ㄧˊ",
-  "皆": "ㄐㄧㄝ",
-  "盡": "ㄐㄧㄣˋ",
-  "盯": "ㄉㄧㄥ",
-  "眾": "ㄓㄨㄥˋ",
-  "禁": "ㄐㄧㄣˋ",
-  "秋": "ㄑㄧㄡ",
-  "移": "ㄧˊ",
-  "穩": "ㄨㄣˇ",
-  "窺": "ㄎㄨㄟ",
-  "童": "ㄊㄨㄥˊ",
-  "笠": "ㄌㄧˋ",
-  "篁": "ㄏㄨㄤˊ",
-  "米": "ㄇㄧˇ",
-  "粒": "ㄌㄧˋ",
-  "紳": "ㄕㄣ",
-  "絕": "ㄐㄩㄝˊ",
-  "維": "ㄨㄟˊ",
-  "綺": "ㄑㄧˇ",
-  "緣": "ㄩㄢˊ",
-  "罷": "ㄅㄚˋ",
-  "群": "ㄑㄩㄣˊ",
-  "羹": "ㄍㄥ",
-  "翁": "ㄨㄥ",
-  "翰": "ㄏㄢˋ",
-  "脆": "ㄘㄨㄟˋ",
-  "膩": "ㄋㄧˋ",
-  "膽": "ㄉㄢˇ",
-  "臨": "ㄌㄧㄣˊ",
-  "舒": "ㄕㄨ",
-  "舟": "ㄓㄡ",
-  "艘": "ㄙㄠ",
-  "芽": "ㄧㄚˊ",
-  "苔": "ㄊㄞˊ",
-  "萬": "ㄨㄢˋ",
-  "葛": "ㄍㄜˇ",
-  "蓋": "ㄍㄞˋ",
-  "蓑": "ㄙㄨㄛ",
-  "蜀": "ㄕㄨˇ",
-  "螘": "ㄧˇ",
-  "詠": "ㄩㄥˇ",
-  "諳": "ㄢ",
-  "諸": "ㄓㄨ",
-  "豆": "ㄉㄡˋ",
-  "賈": "ㄐㄧㄚˇ",
-  "蹤": "ㄗㄨㄥ",
-  "軍": "ㄐㄩㄣ",
-  "辰": "ㄔㄣˊ",
-  "迷": "ㄇㄧˊ",
-  "遣": "ㄑㄧㄢˇ",
-  "遺": "ㄧˊ",
-  "邱": "ㄑㄧㄡ",
-  "鄉": "ㄒㄧㄤ",
-  "鄙": "ㄅㄧˇ",
-  "酒": "ㄐㄧㄡˇ",
-  "醅": "ㄆㄟ",
-  "醇": "ㄔㄨㄣˊ",
-  "釀": "ㄋㄧㄤˋ",
-  "采": "ㄘㄞˇ",
-  "釣": "ㄉㄧㄠˋ",
-  "鋤": "ㄔㄨˊ",
-  "鍋": "ㄍㄨㄛ",
-  "閒": "ㄒㄧㄢˊ",
-  "院": "ㄩㄢˋ",
-  "陣": "ㄓㄣˋ",
-  "隱": "ㄧㄣˇ",
-  "雕": "ㄉㄧㄠ",
-  "雜": "ㄗㄚˊ",
-  "霜": "ㄕㄨㄤ",
-  "霧": "ㄨˋ",
-  "韋": "ㄨㄟˊ",
-  "頓": "ㄉㄨㄣˋ",
-  "願": "ㄩㄢˋ",
-  "飄": "ㄆㄧㄠ",
-  "飧": "ㄙㄨㄣ",
-  "飲": "ㄧㄣˇ",
-  "駕": "ㄐㄧㄚˋ",
-  "驅": "ㄑㄩ",
-  "驚": "ㄐㄧㄥ",
-  "魏": "ㄨㄟˋ",
-  "鮮": "ㄒㄧㄢ",
-  "丟": "ㄉㄧㄡ",
-  "丶": "ㄉㄧㄢˇ",
-  "丿": "ㄆㄧㄝˇ",
-  "乙": "ㄧˇ",
-  "亅": "ㄐㄩㄝˊ",
-  "亠": "ㄊㄡˊ",
-  "京": "ㄐㄧㄥ",
-  "亭": "ㄊㄧㄥˊ",
-  "冂": "ㄐㄩㄥ",
-  "厶": "ㄙ",
-  "土": "ㄊㄨˇ",
-  "夕": "ㄒㄧˋ",
-  "察": "ㄔㄚˊ",
-  "寶": "ㄅㄠˇ",
-  "撇": "ㄆㄧㄝˇ",
-  "框": "ㄎㄨㄤ",
-  "橫": "ㄏㄥˊ",
-  "沙": "ㄕㄚ",
-  "犬": "ㄑㄩㄢˇ",
-  "聞": "ㄨㄣˊ",
-  "鉤": "ㄍㄡ",
-  "葵": "ㄎㄨㄟˊ",
-  "術": "ㄕㄨˋ",
-  "衝": "ㄔㄨㄥ",
-  "銀": "ㄧㄣˊ",
-  "錶": "ㄅㄧㄠˇ",
-  "雅": "ㄧㄚˇ",
-  "雷": "ㄌㄟˊ",
-  "骰": "ㄕㄞˇ",
-  "鳳": "ㄈㄥˋ",
-  "七": "ㄑㄧ",
-  "且": "ㄑㄧㄝˇ",
-  "为": "ㄨㄟˋ",
-  "主": "ㄓㄨˇ",
-  "久": "ㄐㄧㄡˇ",
-  "乎": "ㄏㄨ",
-  "也": "ㄧㄝˇ",
-  "予": "ㄩˇ",
-  "井": "ㄐㄧㄥˇ",
-  "交": "ㄐㄧㄠ",
-  "享": "ㄒㄧㄤˇ",
-  "亻": "ㄖㄣˊ",
-  "介": "ㄐㄧㄝˋ",
-  "仍": "ㄖㄥˊ",
-  "任": "ㄖㄣˋ",
-  "份": "ㄈㄣˋ",
-  "伴": "ㄅㄢˋ",
-  "伸": "ㄕㄣ",
-  "但": "ㄉㄢˋ",
-  "何": "ㄏㄜˊ",
-  "佳": "ㄐㄧㄚ",
-  "依": "ㄧ",
-  "便": "ㄅㄧㄢˋ",
-  "促": "ㄘㄨˋ",
-  "信": "ㄒㄧㄣˋ",
-  "修": "ㄒㄧㄡ",
-  "倒": "ㄉㄠˋ",
-  "候": "ㄏㄡˋ",
-  "偉": "ㄨㄟˇ",
-  "停": "ㄊㄧㄥˊ",
-  "偵": "ㄓㄣ",
-  "偶": "ㄡˇ",
-  "傑": "ㄐㄧㄝˊ",
-  "備": "ㄅㄟˋ",
-  "傲": "ㄠˋ",
-  "傷": "ㄕㄤ",
-  "僅": "ㄐㄧㄣˇ",
-  "價": "ㄐㄧㄚˋ",
-  "充": "ㄔㄨㄥ",
-  "光": "ㄍㄨㄤ",
-  "免": "ㄇㄧㄢˇ",
-  "內": "ㄋㄟˋ",
-  "兩": "ㄌㄧㄤˇ",
-  "八": "ㄅㄚ",
-  "六": "ㄌㄧㄡˋ",
-  "其": "ㄑㄧˊ",
-  "典": "ㄉㄧㄢˇ",
-  "冒": "ㄇㄠˋ",
-  "准": "ㄓㄨㄣˇ",
-  "切": "ㄑㄧㄝ",
-  "列": "ㄌㄧㄝˋ",
-  "判": "ㄆㄢˋ",
-  "別": "ㄅㄧㄝˊ",
-  "刪": "ㄕㄢ",
-  "刮": "ㄍㄨㄚ",
-  "制": "ㄓˋ",
-  "刻": "ㄎㄜˋ",
-  "則": "ㄗㄜˊ",
-  "劃": "ㄏㄨㄚˋ",
-  "助": "ㄓㄨˋ",
-  "努": "ㄋㄨˇ",
-  "勉": "ㄇㄧㄢˇ",
-  "勞": "ㄌㄠˊ",
-  "勤": "ㄑㄧㄣˊ",
-  "北": "ㄅㄟˇ",
-  "區": "ㄑㄩ",
-  "千": "ㄑㄧㄢ",
-  "升": "ㄕㄥ",
-  "協": "ㄒㄧㄝˊ",
-  "南": "ㄋㄢˊ",
-  "卻": "ㄑㄩㄝˋ",
-  "參": "ㄘㄢ",
-  "受": "ㄕㄡˋ",
-  "另": "ㄌㄧㄥˋ",
-  "各": "ㄍㄜˋ",
-  "名": "ㄇㄧㄥˊ",
-  "吟": "ㄧㄣˊ",
-  "否": "ㄈㄡˇ",
-  "含": "ㄏㄢˊ",
-  "吸": "ㄒㄧ",
-  "吹": "ㄔㄨㄟ",
-  "告": "ㄍㄠˋ",
-  "味": "ㄨㄟˋ",
-  "品": "ㄆㄧㄣˇ",
-  "員": "ㄩㄢˊ",
-  "售": "ㄕㄡˋ",
-  "商": "ㄕㄤ",
-  "善": "ㄕㄢˋ",
-  "喻": "ㄩˋ",
-  "嗨": "ㄏㄞ",
-  "嘆": "ㄊㄢˋ",
-  "嘴": "ㄗㄨㄟˇ",
-  "器": "ㄑㄧˋ",
-  "噴": "ㄆㄣ",
-  "因": "ㄧㄣ",
-  "圈": "ㄑㄩㄢ",
-  "圍": "ㄨㄟˊ",
-  "坐": "ㄗㄨㄛˋ",
-  "城": "ㄔㄥˊ",
-  "域": "ㄩˋ",
-  "基": "ㄐㄧ",
-  "堅": "ㄐㄧㄢ",
-  "堆": "ㄉㄨㄟ",
-  "報": "ㄅㄠˋ",
-  "塔": "ㄊㄚˇ",
-  "塘": "ㄊㄤˊ",
-  "塞": "ㄙㄞ",
-  "境": "ㄐㄧㄥˋ",
-  "壞": "ㄏㄨㄞˋ",
-  "士": "ㄕˋ",
-  "壺": "ㄏㄨˊ",
-  "备": "ㄅㄟˋ",
-  "外": "ㄨㄞˋ",
-  "夥": "ㄏㄨㄛˇ",
-  "夫": "ㄈㄨ",
-  "夾": "ㄐㄧㄚˊ",
-  "奔": "ㄅㄣ",
-  "套": "ㄊㄠˋ",
-  "始": "ㄕˇ",
-  "姨": "ㄧˊ",
-  "孟": "ㄇㄥˋ",
-  "宇": "ㄩˇ",
-  "守": "ㄕㄡˇ",
-  "安": "ㄢ",
-  "客": "ㄎㄜˋ",
-  "容": "ㄖㄨㄥˊ",
-  "寄": "ㄐㄧˋ",
-  "富": "ㄈㄨˋ",
-  "寒": "ㄏㄢˊ",
-  "寓": "ㄩˋ",
-  "寸": "ㄘㄨㄣˋ",
-  "將": "ㄐㄧㄤ",
-  "導": "ㄉㄠˇ",
-  "尾": "ㄨㄟˇ",
-  "屋": "ㄨ",
-  "展": "ㄓㄢˇ",
-  "層": "ㄘㄥˊ",
-  "屬": "ㄕㄨˇ",
-  "岸": "ㄢˋ",
-  "川": "ㄔㄨㄢ",
-  "工": "ㄍㄨㄥ",
-  "巧": "ㄑㄧㄠˇ",
-  "己": "ㄐㄧˇ",
-  "市": "ㄕˋ",
-  "希": "ㄒㄧ",
-  "帝": "ㄉㄧˋ",
-  "幕": "ㄇㄨˋ",
-  "幫": "ㄅㄤ",
-  "庭": "ㄊㄧㄥˊ",
-  "廣": "ㄍㄨㄤˇ",
-  "廳": "ㄊㄧㄥ",
-  "延": "ㄧㄢˊ",
-  "弄": "ㄋㄨㄥˋ",
-  "彈": "ㄉㄢˋ",
-  "彙": "ㄏㄨㄟˋ",
-  "影": "ㄧㄥˇ",
-  "往": "ㄨㄤˇ",
-  "循": "ㄒㄩㄣˊ",
-  "徵": "ㄓㄥ",
-  "忄": "ㄒㄧㄣ",
-  "性": "ㄒㄧㄥˋ",
-  "恩": "ㄣ",
-  "感": "ㄍㄢˇ",
-  "慣": "ㄍㄨㄢˋ",
-  "慶": "ㄑㄧㄥˋ",
-  "懂": "ㄉㄨㄥˇ",
-  "懈": "ㄒㄧㄝˋ",
-  "戴": "ㄉㄞˋ",
-  "扌": "ㄕㄡˇ",
-  "扣": "ㄎㄡˋ",
-  "批": "ㄆㄧ",
-  "抑": "ㄧˋ",
-  "抓": "ㄓㄨㄚ",
-  "折": "ㄓㄜˊ",
-  "拍": "ㄆㄞ",
-  "拓": "ㄊㄨㄛˋ",
-  "拔": "ㄅㄚˊ",
-  "拙": "ㄓㄨㄛˊ",
-  "招": "ㄓㄠ",
-  "拜": "ㄅㄞˋ",
-  "拾": "ㄕˊ",
-  "持": "ㄔˊ",
-  "指": "ㄓˇ",
-  "捷": "ㄐㄧㄝˊ",
-  "採": "ㄘㄞˇ",
-  "探": "ㄊㄢˋ",
-  "推": "ㄊㄨㄟ",
-  "描": "ㄇㄧㄠˊ",
-  "揚": "ㄧㄤˊ",
-  "揠": "ㄧㄚˋ",
-  "援": "ㄩㄢˊ",
-  "播": "ㄅㄛ",
-  "據": "ㄐㄩˋ",
-  "擬": "ㄋㄧˇ",
-  "擴": "ㄎㄨㄛˋ",
-  "擺": "ㄅㄞˇ",
-  "攜": "ㄒㄧ",
-  "支": "ㄓ",
-  "收": "ㄕㄡ",
-  "放": "ㄈㄤˋ",
-  "效": "ㄒㄧㄠˋ",
-  "敘": "ㄒㄩˋ",
-  "敢": "ㄍㄢˇ",
-  "斷": "ㄉㄨㄢˋ",
-  "族": "ㄗㄨˊ",
-  "旨": "ㄓˇ",
-  "昨": "ㄗㄨㄛˊ",
-  "暉": "ㄏㄨㄟ",
-  "曬": "ㄕㄞˋ",
-  "替": "ㄊㄧˋ",
-  "望": "ㄨㄤˋ",
-  "期": "ㄑㄧˊ",
-  "松": "ㄙㄨㄥ",
-  "析": "ㄒㄧ",
-  "枯": "ㄎㄨ",
-  "柄": "ㄅㄧㄥˇ",
-  "某": "ㄇㄡˇ",
-  "查": "ㄔㄚˊ",
-  "株": "ㄓㄨ",
-  "核": "ㄏㄜˊ",
-  "根": "ㄍㄣ",
-  "梨": "ㄌㄧˊ",
-  "梯": "ㄊㄧ",
-  "棄": "ㄑㄧˋ",
-  "植": "ㄓˊ",
-  "業": "ㄧㄝˋ",
-  "構": "ㄍㄡˋ",
-  "樓": "ㄌㄡˊ",
-  "檢": "ㄐㄧㄢˇ",
-  "檯": "ㄊㄞˊ",
-  "權": "ㄑㄩㄢˊ",
-  "欲": "ㄩˋ",
-  "此": "ㄘˇ",
-  "歲": "ㄙㄨㄟˋ",
-  "死": "ㄙˇ",
-  "毫": "ㄏㄠˊ",
-  "氵": "ㄕㄨㄟˇ",
-  "求": "ㄑㄧㄡˊ",
-  "江": "ㄐㄧㄤ",
-  "池": "ㄔˊ",
-  "決": "ㄐㄩㄝˊ",
-  "汽": "ㄑㄧˋ",
-  "況": "ㄎㄨㄤˋ",
-  "泌": "ㄇㄧˋ",
-  "洋": "ㄧㄤˊ",
-  "淇": "ㄑㄧˊ",
-  "淋": "ㄌㄧㄣˊ",
-  "淨": "ㄐㄧㄥˋ",
-  "淹": "ㄧㄢ",
-  "渙": "ㄏㄨㄢˋ",
-  "測": "ㄘㄜˋ",
-  "準": "ㄓㄨㄣˇ",
-  "溫": "ㄨㄣ",
-  "滑": "ㄏㄨㄚˊ",
-  "滲": "ㄕㄣˋ",
-  "澆": "ㄐㄧㄠ",
-  "澈": "ㄔㄜˋ",
-  "澡": "ㄗㄠˇ",
-  "激": "ㄐㄧ",
-  "濃": "ㄋㄨㄥˊ",
-  "瀏": "ㄌㄧㄡˊ",
-  "灣": "ㄨㄢ",
-  "炭": "ㄊㄢˋ",
-  "焰": "ㄧㄢˋ",
-  "煮": "ㄓㄨˇ",
-  "燙": "ㄊㄤˋ",
-  "父": "ㄈㄨˋ",
-  "版": "ㄅㄢˇ",
-  "牠": "ㄊㄚ",
-  "特": "ㄊㄜˋ",
-  "玉": "ㄩˋ",
-  "珠": "ㄓㄨ",
-  "理": "ㄌㄧˇ",
-  "環": "ㄏㄨㄢˊ",
-  "產": "ㄔㄢˇ",
-  "界": "ㄐㄧㄝˋ",
-  "畏": "ㄨㄟˋ",
-  "留": "ㄌㄧㄡˊ",
-  "當": "ㄉㄤ",
-  "病": "ㄅㄧㄥˋ",
-  "眠": "ㄇㄧㄢˊ",
-  "睡": "ㄕㄨㄟˋ",
-  "破": "ㄆㄛˋ",
-  "磨": "ㄇㄛˊ",
-  "示": "ㄕˋ",
-  "祖": "ㄗㄨˇ",
-  "票": "ㄆㄧㄠˋ",
-  "禮": "ㄌㄧˇ",
-  "禾": "ㄏㄜˊ",
-  "私": "ㄙ",
-  "科": "ㄎㄜ",
-  "程": "ㄔㄥˊ",
-  "稍": "ㄕㄠ",
-  "稱": "ㄔㄥ",
-  "窮": "ㄑㄩㄥˊ",
-  "站": "ㄓㄢˋ",
-  "章": "ㄓㄤ",
-  "策": "ㄘㄜˋ",
-  "箏": "ㄓㄥ",
-  "節": "ㄐㄧㄝˊ",
-  "範": "ㄈㄢˋ",
-  "篩": "ㄕㄞ",
-  "簡": "ㄐㄧㄢˇ",
-  "籠": "ㄌㄨㄥˊ",
-  "粗": "ㄘㄨ",
-  "粹": "ㄘㄨㄟˋ",
-  "糟": "ㄗㄠ",
-  "系": "ㄒㄧˋ",
-  "約": "ㄩㄝ",
-  "納": "ㄋㄚˋ",
-  "素": "ㄙㄨˋ",
-  "索": "ㄙㄨㄛˇ",
-  "紹": "ㄕㄠˋ",
-  "絡": "ㄌㄨㄛˋ",
-  "統": "ㄊㄨㄥˇ",
-  "經": "ㄐㄧㄥ",
-  "綱": "ㄍㄤ",
-  "綿": "ㄇㄧㄢˊ",
-  "縮": "ㄙㄨㄛ",
-  "義": "ㄧˋ",
-  "者": "ㄓㄜˇ",
-  "耐": "ㄋㄞˋ",
-  "耕": "ㄍㄥ",
-  "聯": "ㄌㄧㄢˊ",
-  "職": "ㄓˊ",
-  "肉": "ㄖㄡˋ",
-  "肚": "ㄉㄨˋ",
-  "脈": "ㄇㄞˋ",
-  "腳": "ㄐㄧㄠˇ",
-  "膚": "ㄈㄨ",
-  "臉": "ㄌㄧㄢˇ",
-  "致": "ㄓˋ",
-  "興": "ㄒㄧㄥ",
-  "舉": "ㄐㄩˇ",
-  "舌": "ㄕㄜˊ",
-  "般": "ㄅㄢ",
-  "色": "ㄙㄜˋ",
-  "芸": "ㄩㄣˊ",
-  "苗": "ㄇㄧㄠˊ",
-  "若": "ㄖㄨㄛˋ",
-  "荷": "ㄏㄜˊ",
-  "落": "ㄌㄨㄛˋ",
-  "蓄": "ㄒㄩˋ",
-  "蘊": "ㄩㄣˋ",
-  "處": "ㄔㄨˋ",
-  "虛": "ㄒㄩ",
-  "蛇": "ㄕㄜˊ",
-  "螢": "ㄧㄥˊ",
-  "行": "ㄒㄧㄥˊ",
-  "街": "ㄐㄧㄝ",
-  "表": "ㄅㄧㄠˇ",
-  "袋": "ㄉㄞˋ",
-  "袖": "ㄒㄧㄡˋ",
-  "製": "ㄓˋ",
-  "褒": "ㄅㄠ",
-  "褪": "ㄊㄨㄟˋ",
-  "覆": "ㄈㄨˋ",
-  "見": "ㄐㄧㄢˋ",
-  "視": "ㄕˋ",
-  "親": "ㄑㄧㄣ",
-  "覺": "ㄐㄩㄝˊ",
-  "覽": "ㄌㄢˇ",
-  "訁": "ㄧㄢˊ",
-  "訓": "ㄒㄩㄣˋ",
-  "訪": "ㄈㄤˇ",
-  "訴": "ㄙㄨˋ",
-  "註": "ㄓㄨˋ",
-  "詢": "ㄒㄩㄣˊ",
-  "試": "ㄕˋ",
-  "詩": "ㄕ",
-  "誇": "ㄎㄨㄚ",
-  "誠": "ㄔㄥˊ",
-  "誤": "ㄨˋ",
-  "課": "ㄎㄜˋ",
-  "調": "ㄉㄧㄠˋ",
-  "論": "ㄌㄨㄣˋ",
-  "謂": "ㄨㄟˋ",
-  "謙": "ㄑㄧㄢ",
-  "講": "ㄐㄧㄤˇ",
-  "識": "ㄕˋ",
-  "議": "ㄧˋ",
-  "讚": "ㄗㄢˋ",
-  "豐": "ㄈㄥ",
-  "豪": "ㄏㄠˊ",
-  "貌": "ㄇㄠˋ",
-  "負": "ㄈㄨˋ",
-  "責": "ㄗㄜˊ",
-  "貶": "ㄅㄧㄢˇ",
-  "賓": "ㄅㄧㄣ",
-  "賞": "ㄕㄤˇ",
-  "購": "ㄍㄡˋ",
-  "賽": "ㄙㄞˋ",
-  "越": "ㄩㄝˋ",
-  "趣": "ㄑㄩˋ",
-  "距": "ㄐㄩˋ",
-  "跟": "ㄍㄣ",
-  "跨": "ㄎㄨㄚˋ",
-  "踢": "ㄊㄧ",
-  "躲": "ㄉㄨㄛˇ",
-  "輝": "ㄏㄨㄟ",
-  "辦": "ㄅㄢˋ",
-  "辨": "ㄅㄧㄢˋ",
-  "辭": "ㄘˊ",
-  "辯": "ㄅㄧㄢˋ",
-  "農": "ㄋㄨㄥˊ",
-  "述": "ㄕㄨˋ",
-  "透": "ㄊㄡˋ",
-  "逛": "ㄍㄨㄤˋ",
-  "速": "ㄙㄨˋ",
-  "造": "ㄗㄠˋ",
-  "運": "ㄩㄣˋ",
-  "遍": "ㄅㄧㄢˋ",
-  "達": "ㄉㄚˊ",
-  "違": "ㄨㄟˊ",
-  "適": "ㄕˋ",
-  "遲": "ㄔˊ",
-  "避": "ㄅㄧˋ",
-  "邀": "ㄧㄠ",
-  "那": "ㄋㄚˋ",
-  "郊": "ㄐㄧㄠ",
-  "配": "ㄆㄟˋ",
-  "醒": "ㄒㄧㄥˇ",
-  "醫": "ㄧ",
-  "釋": "ㄕˋ",
-  "野": "ㄧㄝˇ",
-  "釐": "ㄌㄧˊ",
-  "針": "ㄓㄣ",
-  "鈔": "ㄔㄠ",
-  "銳": "ㄖㄨㄟˋ",
-  "銷": "ㄒㄧㄠ",
-  "鋪": "ㄆㄨ",
-  "錦": "ㄐㄧㄣˇ",
-  "鍵": "ㄐㄧㄢˋ",
-  "閱": "ㄩㄝˋ",
-  "阱": "ㄐㄧㄥˇ",
-  "阿": "ㄚ",
-  "降": "ㄐㄧㄤˋ",
-  "陷": "ㄒㄧㄢˋ",
-  "隊": "ㄉㄨㄟˋ",
-  "隔": "ㄍㄜˊ",
-  "際": "ㄐㄧˋ",
-  "隨": "ㄙㄨㄟˊ",
-  "險": "ㄒㄧㄢˇ",
-  "雀": "ㄑㄩㄝˋ",
-  "雄": "ㄒㄩㄥˊ",
-  "集": "ㄐㄧˊ",
-  "雖": "ㄙㄨㄟ",
-  "離": "ㄌㄧˊ",
-  "零": "ㄌㄧㄥˊ",
-  "靠": "ㄎㄠˋ",
-  "響": "ㄒㄧㄤˇ",
-  "頁": "ㄧㄝˋ",
-  "頂": "ㄉㄧㄥˇ",
-  "項": "ㄒㄧㄤˋ",
-  "須": "ㄒㄩ",
-  "頌": "ㄙㄨㄥˋ",
-  "頻": "ㄆㄧㄣˊ",
-  "顏": "ㄧㄢˊ",
-  "顯": "ㄒㄧㄢˇ",
-  "食": "ㄕˊ",
-  "飾": "ㄕˋ",
-  "養": "ㄧㄤˇ",
-  "餐": "ㄘㄢ",
-  "餓": "ㄜˋ",
-  "駛": "ㄕˇ",
-  "驕": "ㄐㄧㄠ",
-  "驟": "ㄓㄡˋ",
-  "鬆": "ㄙㄨㄥ",
-  "鷹": "ㄧㄥ",
-  "鸛": "ㄍㄨㄢˋ",
-  "麗": "ㄌㄧˋ",
-  "鼓": "ㄍㄨˇ",
-  "鼠": "ㄕㄨˇ",
-  "齊": "ㄑㄧˊ",
-  "齡": "ㄌㄧㄥˊ",
-  "藍色鉛筆": "綠色鉛筆",
-  "三枝鉛筆左邊都對齊了，哪一枝「最長」？": "三枝鉛筆左邊都對齊了，哪一枝「最短」？",
-  "三枝鉛筆左邊都對齊了，哪一枝最長？": "三枝鉛筆左邊都對齊了，哪一枝最短？",
-  "＜（小於）": "＝（等於）",
-  "左邊": "右邊",
-  "前面（左邊）": "後面（右邊）",
-  "＋": "－",
-  "Content-Type": "text/plain;charset=utf-8",
-  "bot": "ㄍㄨㄚ",
-  "類": "ㄌㄟˋ",
-  "綜": "ㄗㄨㄥ",
-  "韻": "ㄩㄣˋ",
-  "冊": "ㄘㄜˋ",
-  "匯": "ㄏㄨㄟˋ"
+ "書": "ㄕㄨ",
+ "包": "ㄅㄠ",
+ "的": "˙ㄉㄜ",
+ "注": "ㄓㄨˋ",
+ "音": "ㄧㄣ",
+ "是": "ㄕˋ",
+ "哪": "ㄋㄚˇ",
+ "一": "ㄧ",
+ "個": "˙ㄍㄜ",
+ "老": "ㄌㄠˇ",
+ "師": "ㄕ",
+ "蘋": "ㄆㄧㄥˊ",
+ "果": "ㄍㄨㄛˇ",
+ "蝴": "ㄏㄨˊ",
+ "蝶": "ㄉㄧㄝˊ",
+ "在": "ㄗㄞˋ",
+ "花": "ㄏㄨㄚ",
+ "叢": "ㄘㄨㄥˊ",
+ "飛": "ㄈㄟ",
+ "怎": "ㄗㄣˇ",
+ "麼": "˙ㄇㄜ",
+ "寫": "ㄒㄧㄝˇ",
+ "早": "ㄗㄠˇ",
+ "上": "ㄕㄤˋ",
+ "起": "ㄑㄧˇ",
+ "床": "ㄔㄨㄤˊ",
+ "要": "ㄧㄠˋ",
+ "刷": "ㄕㄨㄚ",
+ "牙": "ㄧㄚˊ",
+ "天": "ㄊㄧㄢ",
+ "空": "ㄎㄨㄥ",
+ "下": "ㄒㄧㄚˋ",
+ "大": "ㄉㄚˋ",
+ "雨": "ㄩˇ",
+ "記": "ㄐㄧˋ",
+ "得": "ㄉㄜˊ",
+ "帶": "ㄉㄞˋ",
+ "傘": "ㄙㄢˇ",
+ "春": "ㄔㄨㄣ",
+ "朵": "ㄉㄨㄛˇ",
+ "開": "ㄎㄞ",
+ "了": "˙ㄌㄜ",
+ "星": "ㄒㄧㄥ",
+ "夜": "ㄧㄝˋ",
+ "閃": "ㄕㄢˇ",
+ "亮": "ㄌㄧㄤˋ",
+ "鉛": "ㄑㄧㄢ",
+ "筆": "ㄅㄧˇ",
+ "盒": "ㄏㄜˊ",
+ "裡": "ㄌㄧˇ",
+ "有": "ㄧㄡˇ",
+ "橡": "ㄒㄧㄤˋ",
+ "皮": "ㄆㄧˊ",
+ "擦": "ㄘㄚ",
+ "象": "ㄒㄧㄤˋ",
+ "鼻": "ㄅㄧˊ",
+ "子": "˙ㄗ",
+ "長": "ㄔㄤˊ",
+ "小": "ㄒㄧㄠˇ",
+ "狗": "ㄍㄡˇ",
+ "草": "ㄘㄠˇ",
+ "地": "ㄉㄧˋ",
+ "跑": "ㄆㄠˇ",
+ "隻": "ㄓ",
+ "把": "ㄅㄚˇ",
+ "張": "ㄓㄤ",
+ "顆": "ㄎㄜ",
+ "本": "ㄅㄣˇ",
+ "棵": "ㄎㄜ",
+ "相": "ㄒㄧㄤ",
+ "反": "ㄈㄢˇ",
+ "詞": "ㄘˊ",
+ "高": "ㄍㄠ",
+ "矮": "ㄞˇ",
+ "快": "ㄎㄨㄞˋ",
+ "慢": "ㄇㄢˋ",
+ "冷": "ㄌㄥˇ",
+ "熱": "ㄖㄜˋ",
+ "多": "ㄉㄨㄛ",
+ "少": "ㄕㄠˇ",
+ "進": "ㄐㄧㄣˋ",
+ "出": "ㄔㄨ",
+ "從": "ㄘㄨㄥˊ",
+ "左": "ㄗㄨㄛˇ",
+ "邊": "ㄅㄧㄢ",
+ "右": "ㄧㄡˋ",
+ "數": "ㄕㄨˇ",
+ "第": "ㄉㄧˋ",
+ "動": "ㄉㄨㄥˋ",
+ "物": "ㄨˋ",
+ "請": "ㄑㄧㄥˇ",
+ "直": "ㄓˊ",
+ "接": "ㄐㄧㄝ",
+ "點": "ㄉㄧㄢˇ",
+ "選": "ㄒㄩㄢˇ",
+ "排": "ㄆㄞˊ",
+ "前": "ㄑㄧㄢˊ",
+ "面": "ㄇㄧㄢˋ",
+ "後": "ㄏㄡˋ",
+ "緊": "ㄐㄧㄣˇ",
+ "鄰": "ㄌㄧㄣˊ",
+ "誰": "ㄕㄟˊ",
+ "共": "ㄍㄨㄥˋ",
+ "幾": "ㄐㄧˇ",
+ "看": "ㄎㄢˋ",
+ "方": "ㄈㄤ",
+ "圖": "ㄊㄨˊ",
+ "形": "ㄒㄧㄥˊ",
+ "它": "ㄊㄚ",
+ "什": "ㄕㄣˊ",
+ "狀": "ㄓㄨㄤˋ",
+ "三": "ㄙㄢ",
+ "角": "ㄐㄧㄠˇ",
+ "圓": "ㄩㄢˊ",
+ "正": "ㄓㄥˋ",
+ "買": "ㄇㄞˇ",
+ "魔": "ㄇㄛˊ",
+ "法": "ㄈㄚˇ",
+ "糖": "ㄊㄤˊ",
+ "需": "ㄒㄩ",
+ "元": "ㄩㄢˊ",
+ "擊": "ㄐㄧˊ",
+ "硬": "ㄧㄥˋ",
+ "幣": "ㄅㄧˋ",
+ "湊": "ㄘㄡˋ",
+ "剛": "ㄍㄤ",
+ "好": "ㄏㄠˇ",
+ "金": "ㄐㄧㄣ",
+ "額": "ㄜˊ",
+ "算": "ㄙㄨㄢˋ",
+ "比": "ㄅㄧˇ",
+ "較": "ㄐㄧㄠˋ",
+ "關": "ㄍㄨㄢ",
+ "係": "ㄒㄧˋ",
+ "確": "ㄑㄩㄝˋ",
+ "時": "ㄕˊ",
+ "鐘": "ㄓㄨㄥ",
+ "現": "ㄒㄧㄢˋ",
+ "半": "ㄅㄢˋ",
+ "聽": "ㄊㄧㄥ",
+ "發": "ㄈㄚ",
+ "並": "ㄅㄧㄥˋ",
+ "拼": "ㄆㄧㄣ",
+ "單": "ㄉㄢ",
+ "字": "ㄗˋ",
+ "中": "ㄓㄨㄥ",
+ "間": "ㄐㄧㄢ",
+ "應": "ㄧㄥ",
+ "該": "ㄍㄞ",
+ "填": "ㄊㄧㄢˊ",
+ "符": "ㄈㄨˊ",
+ "號": "ㄏㄠˋ",
+ "母": "ㄇㄨˇ",
+ "門": "ㄇㄣˊ",
+ "部": "ㄅㄨˋ",
+ "首": "ㄕㄡˇ",
+ "合": "ㄏㄜˊ",
+ "體": "ㄊㄧˇ",
+ "成": "ㄔㄥˊ",
+ "語": "ㄩˇ",
+ "挑": "ㄊㄧㄠ",
+ "錯": "ㄘㄨㄛˋ",
+ "貓": "ㄇㄠ",
+ "兔": "ㄊㄨˋ",
+ "熊": "ㄒㄩㄥˊ",
+ "狐": "ㄏㄨˊ",
+ "狸": "ㄌㄧˊ",
+ "青": "ㄑㄧㄥ",
+ "蛙": "ㄨㄚ",
+ "獅": "ㄕ",
+ "桌": "ㄓㄨㄛ",
+ "椅": "ㄧˇ",
+ "故": "ㄍㄨˋ",
+ "事": "ㄕˋ",
+ "園": "ㄩㄢˊ",
+ "太": "ㄊㄞˋ",
+ "陽": "ㄧㄤˊ",
+ "月": "ㄩㄝˋ",
+ "雲": "ㄩㄣˊ",
+ "風": "ㄈㄥ",
+ "水": "ㄕㄨㄟˇ",
+ "火": "ㄏㄨㄛˇ",
+ "山": "ㄕㄢ",
+ "石": "ㄕˊ",
+ "田": "ㄊㄧㄢˊ",
+ "手": "ㄕㄡˇ",
+ "足": "ㄗㄨˊ",
+ "口": "ㄎㄡˇ",
+ "耳": "ㄦˇ",
+ "目": "ㄇㄨˋ",
+ "心": "ㄒㄧㄣ",
+ "爸": "ㄅㄚˋ",
+ "媽": "ㄇㄚ",
+ "哥": "ㄍㄜ",
+ "姊": "ㄗˇ",
+ "妹": "ㄇㄟˋ",
+ "弟": "ㄉㄧˋ",
+ "同": "ㄊㄨㄥˊ",
+ "學": "ㄒㄩㄝˊ",
+ "校": "ㄒㄧㄠˋ",
+ "操": "ㄘㄠ",
+ "場": "ㄔㄤˇ",
+ "教": "ㄐㄧㄠˋ",
+ "室": "ㄕˋ",
+ "黑": "ㄏㄟ",
+ "板": "ㄅㄢˇ",
+ "紅": "ㄏㄨㄥˊ",
+ "黃": "ㄏㄨㄤˊ",
+ "藍": "ㄌㄢˊ",
+ "綠": "ㄌㄩˋ",
+ "白": "ㄅㄞˊ",
+ "鳥": "ㄋㄧㄠˇ",
+ "魚": "ㄩˊ",
+ "鴨": "ㄧㄚ",
+ "雞": "ㄐㄧ",
+ "牛": "ㄋㄧㄡˊ",
+ "羊": "ㄧㄤˊ",
+ "馬": "ㄇㄚˇ",
+ "豬": "ㄓㄨ",
+ "猴": "ㄏㄡˊ",
+ "樹": "ㄕㄨˋ",
+ "木": "ㄇㄨˋ",
+ "林": "ㄌㄧㄣˊ",
+ "森": "ㄙㄣ",
+ "葉": "ㄧㄝˋ",
+ "瓜": "ㄍㄨㄚ",
+ "西": "ㄒㄧ",
+ "香": "ㄒㄧㄤ",
+ "蕉": "ㄐㄧㄠ",
+ "葡": "ㄆㄨˊ",
+ "萄": "ㄊㄠˊ",
+ "莓": "ㄇㄟˊ",
+ "蛋": "ㄉㄢˋ",
+ "糕": "ㄍㄠ",
+ "麵": "ㄇㄧㄢˋ",
+ "飯": "ㄈㄢˋ",
+ "菜": "ㄘㄞˋ",
+ "湯": "ㄊㄤ",
+ "奶": "ㄋㄞˇ",
+ "茶": "ㄔㄚˊ",
+ "杯": "ㄅㄟ",
+ "碗": "ㄨㄢˇ",
+ "雙": "ㄕㄨㄤ",
+ "鞋": "ㄒㄧㄝˊ",
+ "衣": "ㄧ",
+ "服": "ㄈㄨˊ",
+ "件": "ㄐㄧㄢˋ",
+ "條": "ㄊㄧㄠˊ",
+ "輛": "ㄌㄧㄤˋ",
+ "車": "ㄔㄜ",
+ "公": "ㄍㄨㄥ",
+ "架": "ㄐㄧㄚˋ",
+ "機": "ㄐㄧ",
+ "船": "ㄔㄨㄢˊ",
+ "枝": "ㄓ",
+ "塊": "ㄎㄨㄞˋ",
+ "胖": "ㄆㄤˋ",
+ "瘦": "ㄕㄡˋ",
+ "輕": "ㄑㄧㄥ",
+ "重": "ㄓㄨㄥˋ",
+ "新": "ㄒㄧㄣ",
+ "舊": "ㄐㄧㄡˋ",
+ "明": "ㄇㄧㄥˊ",
+ "暗": "ㄢˋ",
+ "乾": "ㄍㄢ",
+ "濕": "ㄕ",
+ "甜": "ㄊㄧㄢˊ",
+ "苦": "ㄎㄨˇ",
+ "笑": "ㄒㄧㄠˋ",
+ "哭": "ㄎㄨ",
+ "來": "ㄌㄞˊ",
+ "去": "ㄑㄩˋ",
+ "遠": "ㄩㄢˇ",
+ "近": "ㄐㄧㄣˋ",
+ "深": "ㄕㄣ",
+ "淺": "ㄑㄧㄢˇ",
+ "寬": "ㄎㄨㄢ",
+ "窄": "ㄓㄞˇ",
+ "厚": "ㄏㄡˋ",
+ "薄": "ㄅㄠˊ",
+ "軟": "ㄖㄨㄢˇ",
+ "強": "ㄑㄧㄤˊ",
+ "弱": "ㄖㄨㄛˋ",
+ "美": "ㄇㄟˇ",
+ "醜": "ㄔㄡˇ",
+ "真": "ㄓㄣ",
+ "假": "ㄐㄧㄚˇ",
+ "對": "ㄉㄨㄟˋ",
+ "勝": "ㄕㄥˋ",
+ "敗": "ㄅㄞˋ",
+ "給": "ㄍㄟˇ",
+ "又": "ㄧㄡˋ",
+ "吃": "ㄔ",
+ "掉": "ㄉㄧㄠˋ",
+ "剩": "ㄕㄥˋ",
+ "還": "ㄏㄞˊ",
+ "朋": "ㄆㄥˊ",
+ "友": "ㄧㄡˇ",
+ "原": "ㄩㄢˊ",
+ "每": "ㄇㄟˇ",
+ "英": "ㄧㄥ",
+ "文": "ㄨㄣˊ",
+ "意": "ㄧˋ",
+ "思": "ㄙ",
+ "背": "ㄅㄟ",
+ "櫥": "ㄔㄨˊ",
+ "櫃": "ㄍㄨㄟˋ",
+ "窗": "ㄔㄨㄤ",
+ "戶": "ㄏㄨˋ",
+ "毛": "ㄇㄠˊ",
+ "毯": "ㄊㄢˇ",
+ "電": "ㄉㄧㄢˋ",
+ "腦": "ㄋㄠˇ",
+ "冰": "ㄅㄧㄥ",
+ "箱": "ㄒㄧㄤ",
+ "治": "ㄓˋ",
+ "尺": "ㄔˇ",
+ "剪": "ㄐㄧㄢˇ",
+ "刀": "ㄉㄠ",
+ "球": "ㄑㄧㄡˊ",
+ "帽": "ㄇㄠˋ",
+ "襪": "ㄨㄚˋ",
+ "眼": "ㄧㄢˇ",
+ "鏡": "ㄐㄧㄥˋ",
+ "燈": "ㄉㄥ",
+ "家": "ㄐㄧㄚ",
+ "房": "ㄈㄤˊ",
+ "廚": "ㄔㄨˊ",
+ "浴": "ㄩˋ",
+ "河": "ㄏㄜˊ",
+ "海": "ㄏㄞˇ",
+ "雪": "ㄒㄩㄝˇ",
+ "彩": "ㄘㄞˇ",
+ "虹": "ㄏㄨㄥˊ",
+ "蜜": "ㄇㄧˋ",
+ "蜂": "ㄈㄥ",
+ "螞": "ㄇㄚˇ",
+ "蟻": "ㄧˇ",
+ "烏": "ㄨ",
+ "龜": "ㄍㄨㄟ",
+ "虎": "ㄏㄨˇ",
+ "頸": "ㄐㄧㄥˇ",
+ "鹿": "ㄌㄨˋ",
+ "企": "ㄑㄧˋ",
+ "鵝": "ㄜˊ",
+ "豚": "ㄊㄨㄣˊ",
+ "恐": "ㄎㄨㄥˇ",
+ "龍": "ㄌㄨㄥˊ",
+ "橘": "ㄐㄩˊ",
+ "檸": "ㄋㄧㄥˊ",
+ "檬": "ㄇㄥˊ",
+ "漢": "ㄏㄢˋ",
+ "堡": "ㄅㄠˇ",
+ "披": "ㄆㄧ",
+ "薩": "ㄙㄚˋ",
+ "餅": "ㄅㄧㄥˇ",
+ "汁": "ㄓ",
+ "休": "ㄒㄧㄡ",
+ "息": "ㄒㄧˊ",
+ "晴": "ㄑㄧㄥˊ",
+ "情": "ㄑㄧㄥˊ",
+ "清": "ㄑㄧㄥ",
+ "睛": "ㄐㄧㄥ",
+ "精": "ㄐㄧㄥ",
+ "梅": "ㄇㄟˊ",
+ "樂": "ㄩㄝˋ",
+ "曲": "ㄑㄩˇ",
+ "讀": "ㄉㄨˊ",
+ "作": "ㄗㄨㄛˋ",
+ "這": "ㄓㄜˋ",
+ "做": "ㄗㄨㄛˋ",
+ "不": "ㄅㄨˋ",
+ "可": "ㄎㄜˇ",
+ "急": "ㄐㄧˊ",
+ "躁": "ㄗㄠˋ",
+ "畫": "ㄏㄨㄚˋ",
+ "遇": "ㄩˋ",
+ "到": "ㄉㄠˋ",
+ "困": "ㄎㄨㄣˋ",
+ "難": "ㄋㄢˊ",
+ "能": "ㄋㄥˊ",
+ "而": "ㄦˊ",
+ "廢": "ㄈㄟˋ",
+ "你": "ㄋㄧˇ",
+ "答": "ㄉㄚˊ",
+ "案": "ㄢˋ",
+ "缺": "ㄑㄩㄝ",
+ "入": "ㄖㄨˋ",
+ "加": "ㄐㄧㄚ",
+ "減": "ㄐㄧㄢˇ",
+ "乘": "ㄔㄥˊ",
+ "除": "ㄔㄨˊ",
+ "等": "ㄉㄥˇ",
+ "於": "ㄩˊ",
+ "分": "ㄈㄣ",
+ "之": "ㄓ",
+ "周": "ㄓㄡ",
+ "積": "ㄐㄧ",
+ "平": "ㄆㄧㄥˊ",
+ "均": "ㄐㄩㄣ",
+ "九": "ㄐㄧㄡˇ",
+ "戰": "ㄓㄢˋ",
+ "先": "ㄒㄧㄢ",
+ "最": "ㄗㄨㄟˋ",
+ "句": "ㄐㄩˋ",
+ "搭": "ㄉㄚ",
+ "我": "ㄨㄛˇ",
+ "許": "ㄒㄩˇ",
+ "他": "ㄊㄚ",
+ "她": "ㄊㄚ",
+ "串": "ㄔㄨㄢˋ",
+ "二": "ㄦˋ",
+ "五": "ㄨˇ",
+ "人": "ㄖㄣˊ",
+ "今": "ㄐㄧㄣ",
+ "仔": "ㄗˇ",
+ "付": "ㄈㄨˋ",
+ "代": "ㄉㄞˋ",
+ "以": "ㄧˇ",
+ "位": "ㄨㄟˋ",
+ "低": "ㄉㄧ",
+ "使": "ㄕˇ",
+ "保": "ㄅㄠˇ",
+ "倍": "ㄅㄟˋ",
+ "們": "˙ㄇㄣ",
+ "傳": "ㄔㄨㄢˊ",
+ "像": "ㄒㄧㄤˋ",
+ "儲": "ㄔㄨˇ",
+ "兌": "ㄉㄨㄟˋ",
+ "兒": "ㄦˊ",
+ "全": "ㄑㄩㄢˊ",
+ "再": "ㄗㄞˋ",
+ "利": "ㄌㄧˋ",
+ "券": "ㄑㄩㄢˋ",
+ "力": "ㄌㄧˋ",
+ "功": "ㄍㄨㄥ",
+ "勇": "ㄩㄥˇ",
+ "勢": "ㄕˋ",
+ "勵": "ㄌㄧˋ",
+ "勾": "ㄍㄡ",
+ "化": "ㄏㄨㄚˋ",
+ "午": "ㄨˇ",
+ "卡": "ㄎㄚˇ",
+ "即": "ㄐㄧˊ",
+ "厲": "ㄌㄧˋ",
+ "及": "ㄐㄧˊ",
+ "取": "ㄑㄩˇ",
+ "只": "ㄓˇ",
+ "叫": "ㄐㄧㄠˋ",
+ "台": "ㄊㄞˊ",
+ "向": "ㄒㄧㄤˋ",
+ "吞": "ㄊㄨㄣ",
+ "吧": "˙ㄅㄚ",
+ "和": "ㄏㄢˋ",
+ "唱": "ㄔㄤˋ",
+ "問": "ㄨㄣˋ",
+ "喔": "ㄛ",
+ "喜": "ㄒㄧˇ",
+ "喵": "ㄇㄧㄠ",
+ "嗎": "˙ㄇㄚ",
+ "囉": "˙ㄌㄨㄛ",
+ "四": "ㄙˋ",
+ "回": "ㄏㄨㄟˊ",
+ "國": "ㄍㄨㄛˊ",
+ "址": "ㄓˇ",
+ "型": "ㄒㄧㄥˊ",
+ "塗": "ㄊㄨˊ",
+ "增": "ㄗㄥ",
+ "墨": "ㄇㄛˋ",
+ "壓": "ㄧㄚ",
+ "夠": "ㄍㄡˋ",
+ "如": "ㄖㄨˊ",
+ "存": "ㄘㄨㄣˊ",
+ "完": "ㄨㄢˊ",
+ "定": "ㄉㄧㄥˋ",
+ "害": "ㄏㄞˋ",
+ "密": "ㄇㄧˋ",
+ "實": "ㄕˊ",
+ "專": "ㄓㄨㄢ",
+ "尚": "ㄕㄤˋ",
+ "就": "ㄐㄧㄡˋ",
+ "島": "ㄉㄠˇ",
+ "差": "ㄔㄚ",
+ "已": "ㄧˇ",
+ "巴": "ㄅㄚ",
+ "布": "ㄅㄨˋ",
+ "帳": "ㄓㄤˋ",
+ "常": "ㄔㄤˊ",
+ "年": "ㄋㄧㄢˊ",
+ "序": "ㄒㄩˋ",
+ "底": "ㄉㄧˇ",
+ "店": "ㄉㄧㄢˋ",
+ "度": "ㄉㄨˋ",
+ "座": "ㄗㄨㄛˋ",
+ "庫": "ㄎㄨˋ",
+ "建": "ㄐㄧㄢˋ",
+ "式": "ㄕˋ",
+ "引": "ㄧㄣˇ",
+ "待": "ㄉㄞˋ",
+ "很": "ㄏㄣˇ",
+ "徒": "ㄊㄨˊ",
+ "忘": "ㄨㄤˋ",
+ "恆": "ㄏㄥˊ",
+ "恭": "ㄍㄨㄥ",
+ "悔": "ㄏㄨㄟˇ",
+ "您": "ㄋㄧㄣˊ",
+ "想": "ㄒㄧㄤˇ",
+ "愛": "ㄞˋ",
+ "態": "ㄊㄞˋ",
+ "慧": "ㄏㄨㄟˋ",
+ "所": "ㄙㄨㄛˇ",
+ "才": "ㄘㄞˊ",
+ "打": "ㄉㄚˇ",
+ "扭": "ㄋㄧㄡˇ",
+ "找": "ㄓㄠˇ",
+ "抽": "ㄔㄡ",
+ "括": "ㄎㄨㄛˋ",
+ "拿": "ㄋㄚˊ",
+ "按": "ㄢˋ",
+ "提": "ㄊㄧˊ",
+ "換": "ㄏㄨㄢˋ",
+ "摘": "ㄓㄞ",
+ "擎": "ㄑㄧㄥˊ",
+ "政": "ㄓㄥˋ",
+ "散": "ㄙㄢˋ",
+ "整": "ㄓㄥˇ",
+ "敵": "ㄉㄧˊ",
+ "料": "ㄌㄧㄠˋ",
+ "斯": "ㄙ",
+ "旁": "ㄆㄤˊ",
+ "日": "ㄖˋ",
+ "旺": "ㄨㄤˋ",
+ "普": "ㄆㄨˇ",
+ "景": "ㄐㄧㄥˇ",
+ "晶": "ㄐㄧㄥ",
+ "智": "ㄓˋ",
+ "曆": "ㄌㄧˋ",
+ "更": "ㄍㄥˋ",
+ "會": "ㄏㄨㄟˋ",
+ "未": "ㄨㄟˋ",
+ "末": "ㄇㄛˋ",
+ "枚": "ㄇㄟˊ",
+ "栩": "ㄒㄩˇ",
+ "棉": "ㄇㄧㄢˊ",
+ "棒": "ㄅㄤˋ",
+ "棗": "ㄗㄠˇ",
+ "極": "ㄐㄧˊ",
+ "榮": "ㄖㄨㄥˊ",
+ "模": "ㄇㄛˊ",
+ "次": "ㄘˋ",
+ "款": "ㄎㄨㄢˇ",
+ "歌": "ㄍㄜ",
+ "歡": "ㄏㄨㄢ",
+ "步": "ㄅㄨˋ",
+ "歷": "ㄌㄧˋ",
+ "氣": "ㄑㄧˋ",
+ "永": "ㄩㄥˇ",
+ "汪": "ㄨㄤ",
+ "沒": "ㄇㄟˊ",
+ "油": "ㄧㄡˊ",
+ "波": "ㄅㄛ",
+ "泳": "ㄩㄥˇ",
+ "洗": "ㄒㄧˇ",
+ "流": "ㄌㄧㄡˊ",
+ "游": "ㄧㄡˊ",
+ "湖": "ㄏㄨˊ",
+ "滴": "ㄉㄧ",
+ "滿": "ㄇㄢˇ",
+ "漂": "ㄆㄧㄠˋ",
+ "為": "ㄨㄟˊ",
+ "烤": "ㄎㄠˇ",
+ "無": "ㄨˊ",
+ "營": "ㄧㄥˊ",
+ "爬": "ㄆㄚˊ",
+ "牌": "ㄆㄞˊ",
+ "獎": "ㄐㄧㄤˇ",
+ "獨": "ㄉㄨˊ",
+ "獲": "ㄏㄨㄛˋ",
+ "獸": "ㄕㄡˋ",
+ "率": "ㄌㄩˋ",
+ "王": "ㄨㄤˊ",
+ "玩": "ㄨㄢˊ",
+ "班": "ㄅㄢ",
+ "瓶": "ㄆㄧㄥˊ",
+ "生": "ㄕㄥ",
+ "用": "ㄩㄥˋ",
+ "症": "ㄓㄥˋ",
+ "登": "ㄉㄥ",
+ "百": "ㄅㄞˇ",
+ "盃": "ㄅㄟ",
+ "盤": "ㄆㄢˊ",
+ "知": "ㄓ",
+ "短": "ㄉㄨㄢˇ",
+ "碼": "ㄇㄚˇ",
+ "神": "ㄕㄣˊ",
+ "秒": "ㄇㄧㄠˇ",
+ "稀": "ㄒㄧ",
+ "種": "ㄓㄨㄥˇ",
+ "穿": "ㄔㄨㄢ",
+ "立": "ㄌㄧˋ",
+ "端": "ㄉㄨㄢ",
+ "竹": "ㄓㄨˊ",
+ "簿": "ㄅㄨˋ",
+ "糊": "ㄏㄨˊ",
+ "紀": "ㄐㄧˋ",
+ "純": "ㄔㄨㄣˊ",
+ "級": "ㄐㄧˊ",
+ "累": "ㄌㄟˇ",
+ "細": "ㄒㄧˋ",
+ "組": "ㄗㄨˇ",
+ "結": "ㄐㄧㄝˊ",
+ "絲": "ㄙ",
+ "綁": "ㄅㄤˇ",
+ "網": "ㄨㄤˇ",
+ "線": "ㄒㄧㄢˋ",
+ "練": "ㄌㄧㄢˋ",
+ "總": "ㄗㄨㄥˇ",
+ "績": "ㄐㄧ",
+ "繼": "ㄐㄧˋ",
+ "續": "ㄒㄩˋ",
+ "置": "ㄓˋ",
+ "羽": "ㄩˇ",
+ "習": "ㄒㄧˊ",
+ "耗": "ㄏㄠˋ",
+ "聰": "ㄘㄨㄥ",
+ "自": "ㄗˋ",
+ "至": "ㄓˋ",
+ "與": "ㄩˇ",
+ "苟": "ㄍㄡˇ",
+ "華": "ㄏㄨㄚˊ",
+ "著": "ㄓㄜ˙",
+ "藥": "ㄧㄠˋ",
+ "裝": "ㄓㄨㄤ",
+ "複": "ㄈㄨˋ",
+ "解": "ㄐㄧㄝˇ",
+ "言": "ㄧㄢˊ",
+ "訂": "ㄉㄧㄥˋ",
+ "計": "ㄐㄧˋ",
+ "設": "ㄕㄜˋ",
+ "評": "ㄆㄧㄥˊ",
+ "詡": "ㄒㄩˇ",
+ "認": "ㄖㄣˋ",
+ "說": "ㄕㄨㄛ",
+ "證": "ㄓㄥˋ",
+ "譽": "ㄩˋ",
+ "變": "ㄅㄧㄢˋ",
+ "讓": "ㄖㄤˋ",
+ "豎": "ㄕㄨˋ",
+ "販": "ㄈㄢˋ",
+ "費": "ㄈㄟˋ",
+ "資": "ㄗ",
+ "賺": "ㄓㄨㄢˋ",
+ "赤": "ㄔˋ",
+ "超": "ㄔㄠ",
+ "趨": "ㄑㄩ",
+ "路": "ㄌㄨˋ",
+ "跳": "ㄊㄧㄠˋ",
+ "身": "ㄕㄣ",
+ "載": "ㄗㄞˋ",
+ "輪": "ㄌㄨㄣˊ",
+ "輸": "ㄕㄨ",
+ "轉": "ㄓㄨㄢˇ",
+ "辛": "ㄒㄧㄣ",
+ "迎": "ㄧㄥˊ",
+ "返": "ㄈㄢˇ",
+ "迫": "ㄆㄛˋ",
+ "退": "ㄊㄨㄟˋ",
+ "途": "ㄊㄨˊ",
+ "通": "ㄊㄨㄥ",
+ "連": "ㄌㄧㄢˊ",
+ "週": "ㄓㄡ",
+ "遊": "ㄧㄡˊ",
+ "過": "ㄍㄨㄛˋ",
+ "道": "ㄉㄠˋ",
+ "都": "ㄉㄡ",
+ "里": "ㄌㄧˇ",
+ "量": "ㄌㄧㄤˋ",
+ "錄": "ㄌㄨˋ",
+ "錢": "ㄑㄧㄢˊ",
+ "鎖": "ㄙㄨㄛˇ",
+ "鑑": "ㄐㄧㄢˋ",
+ "闖": "ㄔㄨㄤˇ",
+ "防": "ㄈㄤˊ",
+ "限": "ㄒㄧㄢˋ",
+ "露": "ㄌㄨˋ",
+ "非": "ㄈㄟ",
+ "順": "ㄕㄨㄣˋ",
+ "領": "ㄌㄧㄥˇ",
+ "題": "ㄊㄧˊ",
+ "餘": "ㄩˊ",
+ "驗": "ㄧㄢˋ",
+ "髮": "ㄈㄚˇ",
+ "借": "ㄐㄧㄝˋ",
+ "片": "ㄆㄧㄢˋ",
+ "紙": "ㄓˇ",
+ "貼": "ㄊㄧㄝ",
+ "走": "ㄗㄡˇ",
+ "送": "ㄙㄨㄥˋ",
+ "令": "ㄌㄧㄥˋ",
+ "具": "ㄐㄩˋ",
+ "堂": "ㄊㄤˊ",
+ "或": "ㄏㄨㄛˋ",
+ "晚": "ㄨㄢˇ",
+ "格": "ㄍㄜˊ",
+ "由": "ㄧㄡˊ",
+ "聲": "ㄕㄥ",
+ "值": "ㄓˊ",
+ "十": "ㄕˊ",
+ "哈": "ㄏㄚ",
+ "必": "ㄅㄧˋ",
+ "戲": "ㄒㄧˋ",
+ "擇": "ㄗㄜˊ",
+ "改": "ㄍㄞˇ",
+ "段": "ㄉㄨㄢˋ",
+ "活": "ㄏㄨㄛˊ",
+ "然": "ㄖㄢˊ",
+ "疊": "ㄉㄧㄝˊ",
+ "考": "ㄎㄠˇ",
+ "估": "ㄍㄨ",
+ "冠": "ㄍㄨㄢˋ",
+ "冬": "ㄉㄨㄥ",
+ "古": "ㄍㄨˇ",
+ "吵": "ㄔㄠˇ",
+ "呀": "˙ㄧㄚ",
+ "呢": "˙ㄋㄜ",
+ "呼": "ㄏㄨ",
+ "哇": "ㄨㄚ",
+ "喝": "ㄏㄜ",
+ "嘟": "ㄉㄨ",
+ "固": "ㄍㄨˋ",
+ "姑": "ㄍㄨ",
+ "官": "ㄍㄨㄢ",
+ "律": "ㄌㄩˋ",
+ "念": "ㄋㄧㄢˋ",
+ "悄": "ㄑㄧㄠˇ",
+ "昌": "ㄔㄤ",
+ "暖": "ㄋㄨㄢˇ",
+ "朗": "ㄌㄤˇ",
+ "概": "ㄍㄞˋ",
+ "標": "ㄅㄧㄠ",
+ "樣": "ㄧㄤˋ",
+ "添": "ㄊㄧㄢ",
+ "照": "ㄓㄠˋ",
+ "管": "ㄍㄨㄢˇ",
+ "艸": "ㄘㄠˇ",
+ "被": "ㄅㄟˋ",
+ "規": "ㄍㄨㄟ",
+ "觀": "ㄍㄨㄢ",
+ "話": "ㄏㄨㄚˋ",
+ "靜": "ㄐㄧㄥˋ",
+ "頭": "ㄊㄡˊ",
+ "館": "ㄍㄨㄢˇ",
+ "鬧": "ㄋㄠˋ",
+ "伯": "ㄅㄛˊ",
+ "佔": "ㄓㄢˋ",
+ "併": "ㄅㄧㄥˋ",
+ "倉": "ㄘㄤ",
+ "側": "ㄘㄜˋ",
+ "優": "ㄧㄡ",
+ "凰": "ㄏㄨㄤˊ",
+ "博": "ㄅㄛˊ",
+ "史": "ㄕˇ",
+ "墊": "ㄉㄧㄢˋ",
+ "寵": "ㄔㄨㄥˇ",
+ "彎": "ㄨㄢ",
+ "抱": "ㄅㄠˋ",
+ "拉": "ㄌㄚ",
+ "擁": "ㄩㄥˇ",
+ "柔": "ㄖㄡˊ",
+ "柱": "ㄓㄨˋ",
+ "浪": "ㄌㄤˋ",
+ "滾": "ㄍㄨㄣˇ",
+ "烈": "ㄌㄧㄝˋ",
+ "熟": "ㄕㄡˊ",
+ "猜": "ㄘㄞ",
+ "礎": "ㄔㄨˇ",
+ "籃": "ㄌㄢˊ",
+ "粉": "ㄈㄣˇ",
+ "緞": "ㄉㄨㄢˋ",
+ "繩": "ㄕㄥˊ",
+ "罐": "ㄍㄨㄢˋ",
+ "膏": "ㄍㄠ",
+ "膠": "ㄐㄧㄠ",
+ "萌": "ㄇㄥˊ",
+ "攻": "ㄍㄨㄥ",
+ "伍": "ㄨˇ",
+ "嘉": "ㄐㄧㄚ",
+ "廊": "ㄌㄤˊ",
+ "芭": "ㄅㄚ",
+ "雯": "ㄨㄣˊ",
+ "終": "ㄓㄨㄥ",
+ "輔": "ㄈㄨˇ",
+ "丨": "ㄍㄨㄣˇ",
+ "克": "ㄎㄜˋ",
+ "叔": "ㄕㄨˊ",
+ "啦": "˙ㄌㄚ",
+ "圾": "ㄐㄧ",
+ "垃": "ㄌㄚ",
+ "娃": "ㄨㄚˊ",
+ "嬤": "ㄇㄚ",
+ "孩": "ㄏㄞˊ",
+ "屜": "ㄊㄧˋ",
+ "幅": "ㄈㄨˊ",
+ "捺": "ㄋㄚˋ",
+ "攀": "ㄆㄢ",
+ "桶": "ㄊㄨㄥˇ",
+ "楚": "ㄔㄨˇ",
+ "沿": "ㄧㄢˊ",
+ "灰": "ㄏㄨㄟ",
+ "爺": "ㄧㄝˊ",
+ "翅": "ㄔˋ",
+ "翻": "ㄈㄢ",
+ "膀": "ㄅㄤˇ",
+ "舅": "ㄐㄧㄡˋ",
+ "芹": "ㄑㄧㄣˊ",
+ "蠟": "ㄌㄚˋ",
+ "釘": "ㄉㄧㄥ",
+ "靴": "ㄒㄩㄝ",
+ "預": "ㄩˋ",
+ "騎": "ㄑㄧˊ",
+ "麥": "ㄇㄞˋ",
+ "丈": "ㄓㄤˋ",
+ "些": "ㄒㄧㄝ",
+ "仙": "ㄒㄧㄢ",
+ "似": "ㄙˋ",
+ "佩": "ㄆㄟˋ",
+ "偷": "ㄊㄡ",
+ "傍": "ㄅㄤˋ",
+ "初": "ㄔㄨ",
+ "劉": "ㄌㄧㄡˊ",
+ "匹": "ㄆㄧˇ",
+ "印": "ㄧㄣˋ",
+ "危": "ㄨㄟˊ",
+ "厭": "ㄧㄢˋ",
+ "君": "ㄐㄩㄣ",
+ "吳": "ㄨˊ",
+ "唐": "ㄊㄤˊ",
+ "啼": "ㄊㄧˊ",
+ "嘯": "ㄒㄧㄠˋ",
+ "嚐": "ㄔㄤˊ",
+ "失": "ㄕ",
+ "娘": "ㄋㄧㄤˊ",
+ "婆": "ㄆㄛˊ",
+ "嫁": "ㄐㄧㄚˋ",
+ "孤": "ㄍㄨ",
+ "孫": "ㄙㄨㄣ",
+ "宗": "ㄗㄨㄥ",
+ "宿": "ㄙㄨˋ",
+ "寂": "ㄐㄧˋ",
+ "寺": "ㄙˋ",
+ "尋": "ㄒㄩㄣˊ",
+ "居": "ㄐㄩ",
+ "嶺": "ㄌㄧㄥˇ",
+ "巡": "ㄒㄩㄣˊ",
+ "幽": "ㄧㄡ",
+ "彷": "ㄈㄤˇ",
+ "彼": "ㄅㄧˇ",
+ "彿": "ㄈㄛˊ",
+ "徑": "ㄐㄧㄥˋ",
+ "復": "ㄈㄨˋ",
+ "微": "ㄨㄟˊ",
+ "德": "ㄉㄜˊ",
+ "忙": "ㄇㄤˊ",
+ "怕": "ㄆㄚˋ",
+ "怯": "ㄑㄧㄝˋ",
+ "恨": "ㄏㄣˋ",
+ "悉": "ㄒㄧ",
+ "悠": "ㄧㄡ",
+ "悶": "ㄇㄣ",
+ "惱": "ㄋㄠˇ",
+ "愁": "ㄔㄡˊ",
+ "憫": "ㄇㄧㄣˇ",
+ "憾": "ㄏㄢˋ",
+ "懷": "ㄏㄨㄞˊ",
+ "扉": "ㄈㄟ",
+ "抬": "ㄊㄞˊ",
+ "挺": "ㄊㄧㄥˇ",
+ "掛": "ㄍㄨㄚˋ",
+ "掩": "ㄧㄢˇ",
+ "擷": "ㄒㄧㄝˊ",
+ "敬": "ㄐㄧㄥˋ",
+ "斗": "ㄉㄡˇ",
+ "昏": "ㄏㄨㄣ",
+ "易": "ㄧˋ",
+ "映": "ㄧㄥˋ",
+ "暮": "ㄇㄨˋ",
+ "曉": "ㄒㄧㄠˇ",
+ "曠": "ㄎㄨㄤˋ",
+ "李": "ㄌㄧˇ",
+ "杜": "ㄉㄨˋ",
+ "東": "ㄉㄨㄥ",
+ "枕": "ㄓㄣˇ",
+ "染": "ㄖㄢˇ",
+ "柳": "ㄌㄧㄡˇ",
+ "柴": "ㄔㄞˊ",
+ "歸": "ㄍㄨㄟ",
+ "汗": "ㄏㄢˋ",
+ "沖": "ㄔㄨㄥ",
+ "泊": "ㄅㄛˊ",
+ "泥": "ㄋㄧˊ",
+ "洮": "ㄊㄠˊ",
+ "洲": "ㄓㄡ",
+ "浦": "ㄆㄨˇ",
+ "浩": "ㄏㄠˋ",
+ "消": "ㄒㄧㄠ",
+ "涼": "ㄌㄧㄤˊ",
+ "渚": "ㄓㄨˇ",
+ "渡": "ㄉㄨˋ",
+ "湧": "ㄩㄥˇ",
+ "滅": "ㄇㄧㄝˋ",
+ "漁": "ㄩˊ",
+ "演": "ㄧㄢˇ",
+ "濛": "ㄇㄥˊ",
+ "煙": "ㄧㄢ",
+ "煩": "ㄈㄢˊ",
+ "爐": "ㄌㄨˊ",
+ "牧": "ㄇㄨˋ",
+ "琴": "ㄑㄧㄣˊ",
+ "甫": "ㄈㄨˇ",
+ "疆": "ㄐㄧㄤ",
+ "疑": "ㄧˊ",
+ "皆": "ㄐㄧㄝ",
+ "盡": "ㄐㄧㄣˋ",
+ "盯": "ㄉㄧㄥ",
+ "眾": "ㄓㄨㄥˋ",
+ "禁": "ㄐㄧㄣˋ",
+ "秋": "ㄑㄧㄡ",
+ "移": "ㄧˊ",
+ "穩": "ㄨㄣˇ",
+ "窺": "ㄎㄨㄟ",
+ "童": "ㄊㄨㄥˊ",
+ "笠": "ㄌㄧˋ",
+ "篁": "ㄏㄨㄤˊ",
+ "米": "ㄇㄧˇ",
+ "粒": "ㄌㄧˋ",
+ "紳": "ㄕㄣ",
+ "絕": "ㄐㄩㄝˊ",
+ "維": "ㄨㄟˊ",
+ "綺": "ㄑㄧˇ",
+ "緣": "ㄩㄢˊ",
+ "罷": "ㄅㄚˋ",
+ "群": "ㄑㄩㄣˊ",
+ "羹": "ㄍㄥ",
+ "翁": "ㄨㄥ",
+ "翰": "ㄏㄢˋ",
+ "脆": "ㄘㄨㄟˋ",
+ "膩": "ㄋㄧˋ",
+ "膽": "ㄉㄢˇ",
+ "臨": "ㄌㄧㄣˊ",
+ "舒": "ㄕㄨ",
+ "舟": "ㄓㄡ",
+ "艘": "ㄙㄠ",
+ "芽": "ㄧㄚˊ",
+ "苔": "ㄊㄞˊ",
+ "萬": "ㄨㄢˋ",
+ "葛": "ㄍㄜˇ",
+ "蓋": "ㄍㄞˋ",
+ "蓑": "ㄙㄨㄛ",
+ "蜀": "ㄕㄨˇ",
+ "螘": "ㄧˇ",
+ "詠": "ㄩㄥˇ",
+ "諳": "ㄢ",
+ "諸": "ㄓㄨ",
+ "豆": "ㄉㄡˋ",
+ "賈": "ㄐㄧㄚˇ",
+ "蹤": "ㄗㄨㄥ",
+ "軍": "ㄐㄩㄣ",
+ "辰": "ㄔㄣˊ",
+ "迷": "ㄇㄧˊ",
+ "遣": "ㄑㄧㄢˇ",
+ "遺": "ㄧˊ",
+ "邱": "ㄑㄧㄡ",
+ "鄉": "ㄒㄧㄤ",
+ "鄙": "ㄅㄧˇ",
+ "酒": "ㄐㄧㄡˇ",
+ "醅": "ㄆㄟ",
+ "醇": "ㄔㄨㄣˊ",
+ "釀": "ㄋㄧㄤˋ",
+ "采": "ㄘㄞˇ",
+ "釣": "ㄉㄧㄠˋ",
+ "鋤": "ㄔㄨˊ",
+ "鍋": "ㄍㄨㄛ",
+ "閒": "ㄒㄧㄢˊ",
+ "院": "ㄩㄢˋ",
+ "陣": "ㄓㄣˋ",
+ "隱": "ㄧㄣˇ",
+ "雕": "ㄉㄧㄠ",
+ "雜": "ㄗㄚˊ",
+ "霜": "ㄕㄨㄤ",
+ "霧": "ㄨˋ",
+ "韋": "ㄨㄟˊ",
+ "頓": "ㄉㄨㄣˋ",
+ "願": "ㄩㄢˋ",
+ "飄": "ㄆㄧㄠ",
+ "飧": "ㄙㄨㄣ",
+ "飲": "ㄧㄣˇ",
+ "駕": "ㄐㄧㄚˋ",
+ "驅": "ㄑㄩ",
+ "驚": "ㄐㄧㄥ",
+ "魏": "ㄨㄟˋ",
+ "鮮": "ㄒㄧㄢ",
+ "丟": "ㄉㄧㄡ",
+ "丶": "ㄉㄧㄢˇ",
+ "丿": "ㄆㄧㄝˇ",
+ "乙": "ㄧˇ",
+ "亅": "ㄐㄩㄝˊ",
+ "亠": "ㄊㄡˊ",
+ "京": "ㄐㄧㄥ",
+ "亭": "ㄊㄧㄥˊ",
+ "冂": "ㄐㄩㄥ",
+ "厶": "ㄙ",
+ "土": "ㄊㄨˇ",
+ "夕": "ㄒㄧˋ",
+ "察": "ㄔㄚˊ",
+ "寶": "ㄅㄠˇ",
+ "撇": "ㄆㄧㄝˇ",
+ "框": "ㄎㄨㄤ",
+ "橫": "ㄏㄥˊ",
+ "沙": "ㄕㄚ",
+ "犬": "ㄑㄩㄢˇ",
+ "聞": "ㄨㄣˊ",
+ "鉤": "ㄍㄡ",
+ "葵": "ㄎㄨㄟˊ",
+ "術": "ㄕㄨˋ",
+ "衝": "ㄔㄨㄥ",
+ "銀": "ㄧㄣˊ",
+ "錶": "ㄅㄧㄠˇ",
+ "雅": "ㄧㄚˇ",
+ "雷": "ㄌㄟˊ",
+ "骰": "ㄕㄞˇ",
+ "鳳": "ㄈㄥˋ",
+ "七": "ㄑㄧ",
+ "且": "ㄑㄧㄝˇ",
+ "为": "ㄨㄟˋ",
+ "主": "ㄓㄨˇ",
+ "久": "ㄐㄧㄡˇ",
+ "乎": "ㄏㄨ",
+ "也": "ㄧㄝˇ",
+ "予": "ㄩˇ",
+ "井": "ㄐㄧㄥˇ",
+ "交": "ㄐㄧㄠ",
+ "享": "ㄒㄧㄤˇ",
+ "亻": "ㄖㄣˊ",
+ "介": "ㄐㄧㄝˋ",
+ "仍": "ㄖㄥˊ",
+ "任": "ㄖㄣˋ",
+ "份": "ㄈㄣˋ",
+ "伴": "ㄅㄢˋ",
+ "伸": "ㄕㄣ",
+ "但": "ㄉㄢˋ",
+ "何": "ㄏㄜˊ",
+ "佳": "ㄐㄧㄚ",
+ "依": "ㄧ",
+ "便": "ㄅㄧㄢˋ",
+ "促": "ㄘㄨˋ",
+ "信": "ㄒㄧㄣˋ",
+ "修": "ㄒㄧㄡ",
+ "倒": "ㄉㄠˋ",
+ "候": "ㄏㄡˋ",
+ "偉": "ㄨㄟˇ",
+ "停": "ㄊㄧㄥˊ",
+ "偵": "ㄓㄣ",
+ "偶": "ㄡˇ",
+ "傑": "ㄐㄧㄝˊ",
+ "備": "ㄅㄟˋ",
+ "傲": "ㄠˋ",
+ "傷": "ㄕㄤ",
+ "僅": "ㄐㄧㄣˇ",
+ "價": "ㄐㄧㄚˋ",
+ "充": "ㄔㄨㄥ",
+ "光": "ㄍㄨㄤ",
+ "免": "ㄇㄧㄢˇ",
+ "內": "ㄋㄟˋ",
+ "兩": "ㄌㄧㄤˇ",
+ "八": "ㄅㄚ",
+ "六": "ㄌㄧㄡˋ",
+ "其": "ㄑㄧˊ",
+ "典": "ㄉㄧㄢˇ",
+ "冒": "ㄇㄠˋ",
+ "准": "ㄓㄨㄣˇ",
+ "切": "ㄑㄧㄝ",
+ "列": "ㄌㄧㄝˋ",
+ "判": "ㄆㄢˋ",
+ "別": "ㄅㄧㄝˊ",
+ "刪": "ㄕㄢ",
+ "刮": "ㄍㄨㄚ",
+ "制": "ㄓˋ",
+ "刻": "ㄎㄜˋ",
+ "則": "ㄗㄜˊ",
+ "劃": "ㄏㄨㄚˋ",
+ "助": "ㄓㄨˋ",
+ "努": "ㄋㄨˇ",
+ "勉": "ㄇㄧㄢˇ",
+ "勞": "ㄌㄠˊ",
+ "勤": "ㄑㄧㄣˊ",
+ "北": "ㄅㄟˇ",
+ "區": "ㄑㄩ",
+ "千": "ㄑㄧㄢ",
+ "升": "ㄕㄥ",
+ "協": "ㄒㄧㄝˊ",
+ "南": "ㄋㄢˊ",
+ "卻": "ㄑㄩㄝˋ",
+ "參": "ㄘㄢ",
+ "受": "ㄕㄡˋ",
+ "另": "ㄌㄧㄥˋ",
+ "各": "ㄍㄜˋ",
+ "名": "ㄇㄧㄥˊ",
+ "吟": "ㄧㄣˊ",
+ "否": "ㄈㄡˇ",
+ "含": "ㄏㄢˊ",
+ "吸": "ㄒㄧ",
+ "吹": "ㄔㄨㄟ",
+ "告": "ㄍㄠˋ",
+ "味": "ㄨㄟˋ",
+ "品": "ㄆㄧㄣˇ",
+ "員": "ㄩㄢˊ",
+ "售": "ㄕㄡˋ",
+ "商": "ㄕㄤ",
+ "善": "ㄕㄢˋ",
+ "喻": "ㄩˋ",
+ "嗨": "ㄏㄞ",
+ "嘆": "ㄊㄢˋ",
+ "嘴": "ㄗㄨㄟˇ",
+ "器": "ㄑㄧˋ",
+ "噴": "ㄆㄣ",
+ "因": "ㄧㄣ",
+ "圈": "ㄑㄩㄢ",
+ "圍": "ㄨㄟˊ",
+ "坐": "ㄗㄨㄛˋ",
+ "城": "ㄔㄥˊ",
+ "域": "ㄩˋ",
+ "基": "ㄐㄧ",
+ "堅": "ㄐㄧㄢ",
+ "堆": "ㄉㄨㄟ",
+ "報": "ㄅㄠˋ",
+ "塔": "ㄊㄚˇ",
+ "塘": "ㄊㄤˊ",
+ "塞": "ㄙㄞ",
+ "境": "ㄐㄧㄥˋ",
+ "壞": "ㄏㄨㄞˋ",
+ "士": "ㄕˋ",
+ "壺": "ㄏㄨˊ",
+ "备": "ㄅㄟˋ",
+ "外": "ㄨㄞˋ",
+ "夥": "ㄏㄨㄛˇ",
+ "夫": "ㄈㄨ",
+ "夾": "ㄐㄧㄚˊ",
+ "奔": "ㄅㄣ",
+ "套": "ㄊㄠˋ",
+ "始": "ㄕˇ",
+ "姨": "ㄧˊ",
+ "孟": "ㄇㄥˋ",
+ "宇": "ㄩˇ",
+ "守": "ㄕㄡˇ",
+ "安": "ㄢ",
+ "客": "ㄎㄜˋ",
+ "容": "ㄖㄨㄥˊ",
+ "寄": "ㄐㄧˋ",
+ "富": "ㄈㄨˋ",
+ "寒": "ㄏㄢˊ",
+ "寓": "ㄩˋ",
+ "寸": "ㄘㄨㄣˋ",
+ "將": "ㄐㄧㄤ",
+ "導": "ㄉㄠˇ",
+ "尾": "ㄨㄟˇ",
+ "屋": "ㄨ",
+ "展": "ㄓㄢˇ",
+ "層": "ㄘㄥˊ",
+ "屬": "ㄕㄨˇ",
+ "岸": "ㄢˋ",
+ "川": "ㄔㄨㄢ",
+ "工": "ㄍㄨㄥ",
+ "巧": "ㄑㄧㄠˇ",
+ "己": "ㄐㄧˇ",
+ "市": "ㄕˋ",
+ "希": "ㄒㄧ",
+ "帝": "ㄉㄧˋ",
+ "幕": "ㄇㄨˋ",
+ "幫": "ㄅㄤ",
+ "庭": "ㄊㄧㄥˊ",
+ "廣": "ㄍㄨㄤˇ",
+ "廳": "ㄊㄧㄥ",
+ "延": "ㄧㄢˊ",
+ "弄": "ㄋㄨㄥˋ",
+ "彈": "ㄉㄢˋ",
+ "彙": "ㄏㄨㄟˋ",
+ "影": "ㄧㄥˇ",
+ "往": "ㄨㄤˇ",
+ "循": "ㄒㄩㄣˊ",
+ "徵": "ㄓㄥ",
+ "忄": "ㄒㄧㄣ",
+ "性": "ㄒㄧㄥˋ",
+ "恩": "ㄣ",
+ "感": "ㄍㄢˇ",
+ "慣": "ㄍㄨㄢˋ",
+ "慶": "ㄑㄧㄥˋ",
+ "懂": "ㄉㄨㄥˇ",
+ "懈": "ㄒㄧㄝˋ",
+ "戴": "ㄉㄞˋ",
+ "扌": "ㄕㄡˇ",
+ "扣": "ㄎㄡˋ",
+ "批": "ㄆㄧ",
+ "抑": "ㄧˋ",
+ "抓": "ㄓㄨㄚ",
+ "折": "ㄓㄜˊ",
+ "拍": "ㄆㄞ",
+ "拓": "ㄊㄨㄛˋ",
+ "拔": "ㄅㄚˊ",
+ "拙": "ㄓㄨㄛˊ",
+ "招": "ㄓㄠ",
+ "拜": "ㄅㄞˋ",
+ "拾": "ㄕˊ",
+ "持": "ㄔˊ",
+ "指": "ㄓˇ",
+ "捷": "ㄐㄧㄝˊ",
+ "採": "ㄘㄞˇ",
+ "探": "ㄊㄢˋ",
+ "推": "ㄊㄨㄟ",
+ "描": "ㄇㄧㄠˊ",
+ "揚": "ㄧㄤˊ",
+ "揠": "ㄧㄚˋ",
+ "援": "ㄩㄢˊ",
+ "播": "ㄅㄛ",
+ "據": "ㄐㄩˋ",
+ "擬": "ㄋㄧˇ",
+ "擴": "ㄎㄨㄛˋ",
+ "擺": "ㄅㄞˇ",
+ "攜": "ㄒㄧ",
+ "支": "ㄓ",
+ "收": "ㄕㄡ",
+ "放": "ㄈㄤˋ",
+ "效": "ㄒㄧㄠˋ",
+ "敘": "ㄒㄩˋ",
+ "敢": "ㄍㄢˇ",
+ "斷": "ㄉㄨㄢˋ",
+ "族": "ㄗㄨˊ",
+ "旨": "ㄓˇ",
+ "昨": "ㄗㄨㄛˊ",
+ "暉": "ㄏㄨㄟ",
+ "曬": "ㄕㄞˋ",
+ "替": "ㄊㄧˋ",
+ "望": "ㄨㄤˋ",
+ "期": "ㄑㄧˊ",
+ "松": "ㄙㄨㄥ",
+ "析": "ㄒㄧ",
+ "枯": "ㄎㄨ",
+ "柄": "ㄅㄧㄥˇ",
+ "某": "ㄇㄡˇ",
+ "查": "ㄔㄚˊ",
+ "株": "ㄓㄨ",
+ "核": "ㄏㄜˊ",
+ "根": "ㄍㄣ",
+ "梨": "ㄌㄧˊ",
+ "梯": "ㄊㄧ",
+ "棄": "ㄑㄧˋ",
+ "植": "ㄓˊ",
+ "業": "ㄧㄝˋ",
+ "構": "ㄍㄡˋ",
+ "樓": "ㄌㄡˊ",
+ "檢": "ㄐㄧㄢˇ",
+ "檯": "ㄊㄞˊ",
+ "權": "ㄑㄩㄢˊ",
+ "欲": "ㄩˋ",
+ "此": "ㄘˇ",
+ "歲": "ㄙㄨㄟˋ",
+ "死": "ㄙˇ",
+ "毫": "ㄏㄠˊ",
+ "氵": "ㄕㄨㄟˇ",
+ "求": "ㄑㄧㄡˊ",
+ "江": "ㄐㄧㄤ",
+ "池": "ㄔˊ",
+ "決": "ㄐㄩㄝˊ",
+ "汽": "ㄑㄧˋ",
+ "況": "ㄎㄨㄤˋ",
+ "泌": "ㄇㄧˋ",
+ "洋": "ㄧㄤˊ",
+ "淇": "ㄑㄧˊ",
+ "淋": "ㄌㄧㄣˊ",
+ "淨": "ㄐㄧㄥˋ",
+ "淹": "ㄧㄢ",
+ "渙": "ㄏㄨㄢˋ",
+ "測": "ㄘㄜˋ",
+ "準": "ㄓㄨㄣˇ",
+ "溫": "ㄨㄣ",
+ "滑": "ㄏㄨㄚˊ",
+ "滲": "ㄕㄣˋ",
+ "澆": "ㄐㄧㄠ",
+ "澈": "ㄔㄜˋ",
+ "澡": "ㄗㄠˇ",
+ "激": "ㄐㄧ",
+ "濃": "ㄋㄨㄥˊ",
+ "瀏": "ㄌㄧㄡˊ",
+ "灣": "ㄨㄢ",
+ "炭": "ㄊㄢˋ",
+ "焰": "ㄧㄢˋ",
+ "煮": "ㄓㄨˇ",
+ "燙": "ㄊㄤˋ",
+ "父": "ㄈㄨˋ",
+ "版": "ㄅㄢˇ",
+ "牠": "ㄊㄚ",
+ "特": "ㄊㄜˋ",
+ "玉": "ㄩˋ",
+ "珠": "ㄓㄨ",
+ "理": "ㄌㄧˇ",
+ "環": "ㄏㄨㄢˊ",
+ "產": "ㄔㄢˇ",
+ "界": "ㄐㄧㄝˋ",
+ "畏": "ㄨㄟˋ",
+ "留": "ㄌㄧㄡˊ",
+ "當": "ㄉㄤ",
+ "病": "ㄅㄧㄥˋ",
+ "眠": "ㄇㄧㄢˊ",
+ "睡": "ㄕㄨㄟˋ",
+ "破": "ㄆㄛˋ",
+ "磨": "ㄇㄛˊ",
+ "示": "ㄕˋ",
+ "祖": "ㄗㄨˇ",
+ "票": "ㄆㄧㄠˋ",
+ "禮": "ㄌㄧˇ",
+ "禾": "ㄏㄜˊ",
+ "私": "ㄙ",
+ "科": "ㄎㄜ",
+ "程": "ㄔㄥˊ",
+ "稍": "ㄕㄠ",
+ "稱": "ㄔㄥ",
+ "窮": "ㄑㄩㄥˊ",
+ "站": "ㄓㄢˋ",
+ "章": "ㄓㄤ",
+ "策": "ㄘㄜˋ",
+ "箏": "ㄓㄥ",
+ "節": "ㄐㄧㄝˊ",
+ "範": "ㄈㄢˋ",
+ "篩": "ㄕㄞ",
+ "簡": "ㄐㄧㄢˇ",
+ "籠": "ㄌㄨㄥˊ",
+ "粗": "ㄘㄨ",
+ "粹": "ㄘㄨㄟˋ",
+ "糟": "ㄗㄠ",
+ "系": "ㄒㄧˋ",
+ "約": "ㄩㄝ",
+ "納": "ㄋㄚˋ",
+ "素": "ㄙㄨˋ",
+ "索": "ㄙㄨㄛˇ",
+ "紹": "ㄕㄠˋ",
+ "絡": "ㄌㄨㄛˋ",
+ "統": "ㄊㄨㄥˇ",
+ "經": "ㄐㄧㄥ",
+ "綱": "ㄍㄤ",
+ "綿": "ㄇㄧㄢˊ",
+ "縮": "ㄙㄨㄛ",
+ "義": "ㄧˋ",
+ "者": "ㄓㄜˇ",
+ "耐": "ㄋㄞˋ",
+ "耕": "ㄍㄥ",
+ "聯": "ㄌㄧㄢˊ",
+ "職": "ㄓˊ",
+ "肉": "ㄖㄡˋ",
+ "肚": "ㄉㄨˋ",
+ "脈": "ㄇㄞˋ",
+ "腳": "ㄐㄧㄠˇ",
+ "膚": "ㄈㄨ",
+ "臉": "ㄌㄧㄢˇ",
+ "致": "ㄓˋ",
+ "興": "ㄒㄧㄥ",
+ "舉": "ㄐㄩˇ",
+ "舌": "ㄕㄜˊ",
+ "般": "ㄅㄢ",
+ "色": "ㄙㄜˋ",
+ "芸": "ㄩㄣˊ",
+ "苗": "ㄇㄧㄠˊ",
+ "若": "ㄖㄨㄛˋ",
+ "荷": "ㄏㄜˊ",
+ "落": "ㄌㄨㄛˋ",
+ "蓄": "ㄒㄩˋ",
+ "蘊": "ㄩㄣˋ",
+ "處": "ㄔㄨˋ",
+ "虛": "ㄒㄩ",
+ "蛇": "ㄕㄜˊ",
+ "螢": "ㄧㄥˊ",
+ "行": "ㄒㄧㄥˊ",
+ "街": "ㄐㄧㄝ",
+ "表": "ㄅㄧㄠˇ",
+ "袋": "ㄉㄞˋ",
+ "袖": "ㄒㄧㄡˋ",
+ "製": "ㄓˋ",
+ "褒": "ㄅㄠ",
+ "褪": "ㄊㄨㄟˋ",
+ "覆": "ㄈㄨˋ",
+ "見": "ㄐㄧㄢˋ",
+ "視": "ㄕˋ",
+ "親": "ㄑㄧㄣ",
+ "覺": "ㄐㄩㄝˊ",
+ "覽": "ㄌㄢˇ",
+ "訁": "ㄧㄢˊ",
+ "訓": "ㄒㄩㄣˋ",
+ "訪": "ㄈㄤˇ",
+ "訴": "ㄙㄨˋ",
+ "註": "ㄓㄨˋ",
+ "詢": "ㄒㄩㄣˊ",
+ "試": "ㄕˋ",
+ "詩": "ㄕ",
+ "誇": "ㄎㄨㄚ",
+ "誠": "ㄔㄥˊ",
+ "誤": "ㄨˋ",
+ "課": "ㄎㄜˋ",
+ "調": "ㄉㄧㄠˋ",
+ "論": "ㄌㄨㄣˋ",
+ "謂": "ㄨㄟˋ",
+ "謙": "ㄑㄧㄢ",
+ "講": "ㄐㄧㄤˇ",
+ "識": "ㄕˋ",
+ "議": "ㄧˋ",
+ "讚": "ㄗㄢˋ",
+ "豐": "ㄈㄥ",
+ "豪": "ㄏㄠˊ",
+ "貌": "ㄇㄠˋ",
+ "負": "ㄈㄨˋ",
+ "責": "ㄗㄜˊ",
+ "貶": "ㄅㄧㄢˇ",
+ "賓": "ㄅㄧㄣ",
+ "賞": "ㄕㄤˇ",
+ "購": "ㄍㄡˋ",
+ "賽": "ㄙㄞˋ",
+ "越": "ㄩㄝˋ",
+ "趣": "ㄑㄩˋ",
+ "距": "ㄐㄩˋ",
+ "跟": "ㄍㄣ",
+ "跨": "ㄎㄨㄚˋ",
+ "踢": "ㄊㄧ",
+ "躲": "ㄉㄨㄛˇ",
+ "輝": "ㄏㄨㄟ",
+ "辦": "ㄅㄢˋ",
+ "辨": "ㄅㄧㄢˋ",
+ "辭": "ㄘˊ",
+ "辯": "ㄅㄧㄢˋ",
+ "農": "ㄋㄨㄥˊ",
+ "述": "ㄕㄨˋ",
+ "透": "ㄊㄡˋ",
+ "逛": "ㄍㄨㄤˋ",
+ "速": "ㄙㄨˋ",
+ "造": "ㄗㄠˋ",
+ "運": "ㄩㄣˋ",
+ "遍": "ㄅㄧㄢˋ",
+ "達": "ㄉㄚˊ",
+ "違": "ㄨㄟˊ",
+ "適": "ㄕˋ",
+ "遲": "ㄔˊ",
+ "避": "ㄅㄧˋ",
+ "邀": "ㄧㄠ",
+ "那": "ㄋㄚˋ",
+ "郊": "ㄐㄧㄠ",
+ "配": "ㄆㄟˋ",
+ "醒": "ㄒㄧㄥˇ",
+ "醫": "ㄧ",
+ "釋": "ㄕˋ",
+ "野": "ㄧㄝˇ",
+ "釐": "ㄌㄧˊ",
+ "針": "ㄓㄣ",
+ "鈔": "ㄔㄠ",
+ "銳": "ㄖㄨㄟˋ",
+ "銷": "ㄒㄧㄠ",
+ "鋪": "ㄆㄨ",
+ "錦": "ㄐㄧㄣˇ",
+ "鍵": "ㄐㄧㄢˋ",
+ "閱": "ㄩㄝˋ",
+ "阱": "ㄐㄧㄥˇ",
+ "阿": "ㄚ",
+ "降": "ㄐㄧㄤˋ",
+ "陷": "ㄒㄧㄢˋ",
+ "隊": "ㄉㄨㄟˋ",
+ "隔": "ㄍㄜˊ",
+ "際": "ㄐㄧˋ",
+ "隨": "ㄙㄨㄟˊ",
+ "險": "ㄒㄧㄢˇ",
+ "雀": "ㄑㄩㄝˋ",
+ "雄": "ㄒㄩㄥˊ",
+ "集": "ㄐㄧˊ",
+ "雖": "ㄙㄨㄟ",
+ "離": "ㄌㄧˊ",
+ "零": "ㄌㄧㄥˊ",
+ "靠": "ㄎㄠˋ",
+ "響": "ㄒㄧㄤˇ",
+ "頁": "ㄧㄝˋ",
+ "頂": "ㄉㄧㄥˇ",
+ "項": "ㄒㄧㄤˋ",
+ "須": "ㄒㄩ",
+ "頌": "ㄙㄨㄥˋ",
+ "頻": "ㄆㄧㄣˊ",
+ "顏": "ㄧㄢˊ",
+ "顯": "ㄒㄧㄢˇ",
+ "食": "ㄕˊ",
+ "飾": "ㄕˋ",
+ "養": "ㄧㄤˇ",
+ "餐": "ㄘㄢ",
+ "餓": "ㄜˋ",
+ "駛": "ㄕˇ",
+ "驕": "ㄐㄧㄠ",
+ "驟": "ㄓㄡˋ",
+ "鬆": "ㄙㄨㄥ",
+ "鷹": "ㄧㄥ",
+ "鸛": "ㄍㄨㄢˋ",
+ "麗": "ㄌㄧˋ",
+ "鼓": "ㄍㄨˇ",
+ "鼠": "ㄕㄨˇ",
+ "齊": "ㄑㄧˊ",
+ "齡": "ㄌㄧㄥˊ",
+ "藍色鉛筆": "綠色鉛筆",
+ "三枝鉛筆左邊都對齊了，哪一枝「最長」？": "三枝鉛筆左邊都對齊了，哪一枝「最短」？",
+ "三枝鉛筆左邊都對齊了，哪一枝最長？": "三枝鉛筆左邊都對齊了，哪一枝最短？",
+ "＜（小於）": "＝（等於）",
+ "左邊": "右邊",
+ "前面（左邊）": "後面（右邊）",
+ "＋": "－",
+ "Content-Type": "text/plain;charset=utf-8",
+ "bot": "ㄍㄨㄚ",
+ "類": "ㄌㄟˋ",
+ "綜": "ㄗㄨㄥ",
+ "韻": "ㄩㄣˋ",
+ "冊": "ㄘㄜˋ",
+ "匯": "ㄏㄨㄟˋ"
 };
 const ZH_PHONETIC_LOW = [
  { word:"書包", target:"包", ans:"ㄅㄠ", opts:["ㄅㄠ","ㄆㄠ","ㄅㄠˋ","ㄉㄠ"], v:"🎒" },
@@ -2838,541 +2854,542 @@ const ZH_CONNECT_WORD_PAIRS = [
  { top: "ㄇㄧˋ", bot: "ㄈㄥ", word: "蜜蜂" }
 ];
 function renderZyHtml(text, hideChars) {
-  if (!text) return '';
-  const hidden = Array.isArray(hideChars) ? hideChars : [];
-  return [...String(text)].map(ch => {
-    const zy = ZY_DICT[ch];
-    if (!zy || hidden.includes(ch)) return ch;
-    return '<span class="zy-wrap"><span class="zy-char">' + ch + '</span><span class="zy-rt">' + zy + '</span></span>';
-  }).join('');
+ if (!text) return '';
+ const hidden = Array.isArray(hideChars) ? hideChars : [];
+ return [...String(text)].map(ch => {
+ const zy = ZY_DICT[ch];
+ if (!zy || hidden.includes(ch)) return ch;
+ return '<span class="zy-wrap"><span class="zy-char">' + ch + '</span><span class="zy-rt">' + zy + '</span></span>';
+ }).join('');
 }
 function wrapAllChineseTextNodes(root) {
-  if (!root) return;
-  const skipTags = new Set(['SCRIPT', 'STYLE', 'RT', 'TEXTAREA', 'INPUT']);
-  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
-  const nodes = [];
-  let n;
-  while ((n = walker.nextNode())) {
-    const p = n.parentElement;
-    if (!p) continue;
-    if (skipTags.has(p.tagName)) continue;
-    if (p.closest('.zy-wrap, .zy-rt, rt, textarea, input')) continue;
-    if (!/[\u4e00-\u9fff]/.test(n.nodeValue || '')) continue;
-    nodes.push(n);
-  }
-  nodes.forEach(txtNode => {
-    const raw = txtNode.nodeValue;
-    const span = document.createElement('span');
-    span.className = 'zy-auto';
-    span.dataset.rawText = raw;
-    span.innerHTML = renderZyHtml(raw);
-    txtNode.parentNode.replaceChild(span, txtNode);
-  });
+ if (!root) return;
+ const skipTags = new Set(['SCRIPT', 'STYLE', 'RT', 'TEXTAREA', 'INPUT']);
+ const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+ const nodes = [];
+ let n;
+ while ((n = walker.nextNode())) {
+ const p = n.parentElement;
+ if (!p) continue;
+ if (skipTags.has(p.tagName)) continue;
+ if (p.closest('.zy-wrap, .zy-rt, rt, textarea, input')) continue;
+ if (!/[\u4e00-\u9fff]/.test(n.nodeValue || '')) continue;
+ nodes.push(n);
+ }
+ nodes.forEach(txtNode => {
+ const raw = txtNode.nodeValue;
+ const span = document.createElement('span');
+ span.className = 'zy-auto';
+ span.dataset.rawText = raw;
+ span.innerHTML = renderZyHtml(raw);
+ txtNode.parentNode.replaceChild(span, txtNode);
+ });
 }
 function applyZhuyinToDom(root) {
-  const scope = root || document.body;
-  if (!scope) return;
-  scope.querySelectorAll('.zy-auto').forEach(el => {
-    if (el.dataset.rawText) el.innerHTML = renderZyHtml(el.dataset.rawText);
-  });
-  wrapAllChineseTextNodes(scope);
+ const scope = root || document.body;
+ if (!scope) return;
+ scope.querySelectorAll('.zy-auto').forEach(el => {
+ if (el.dataset.rawText) el.innerHTML = renderZyHtml(el.dataset.rawText);
+ });
+ wrapAllChineseTextNodes(scope);
 }
 function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
 function shuffle(arr) { return [...arr].sort(() => Math.random() - 0.5); }
 const GRADE_NAMES = { g1: '一年級', g2: '二年級', g3: '三年級', g4: '四年級', g5: '五年級', g6: '六年級' };
 const PET_POOL = [
-  { emoji: '🐶', name: '旺旺小狗' },
-  { emoji: '🐱', name: '喵喵波斯' },
-  { emoji: '🐰', name: '跳跳雪兔' },
-  { emoji: '🐼', name: '竹林熊貓' },
-  { emoji: '🦊', name: '聰明赤狐' },
-  { emoji: '🦁', name: '勇氣小獅' },
-  { emoji: '🦄', name: '彩虹獨角獸' },
-  { emoji: '🐉', name: '智慧神龍' }
+ { emoji: '🐶', name: '旺旺小狗' },
+ { emoji: '🐱', name: '喵喵波斯' },
+ { emoji: '🐰', name: '跳跳雪兔' },
+ { emoji: '🐼', name: '竹林熊貓' },
+ { emoji: '🦊', name: '聰明赤狐' },
+ { emoji: '🦁', name: '勇氣小獅' },
+ { emoji: '🦄', name: '彩虹獨角獸' },
+ { emoji: '🐉', name: '智慧神龍' }
 ];
 const WELCOME_LINES = [
-  '早安／你好呀！今天新的一天開始了，我們一起慢慢闖關、開心學國文、英文和數學吧！',
-  '歡迎回來！今天只要一步一步來，答對答錯都沒關係，我們一起加油喔！'
+ '早安／你好呀！今天新的一天開始了，我們一起慢慢闖關、開心學國文、英文和數學吧！',
+ '歡迎回來！今天只要一步一步來，答對答錯都沒關係，我們一起加油喔！'
 ];
 function getTodayKey() {
-  const d = new Date();
-  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+ const d = new Date();
+ return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 }
 const state = {
-  grade: 'g1', name: '妹妹 (小一)', avatar: '👧', coins: 60, stars: 0, streak: 0, solved: 0,
-  sound: true, bopomofo: true, timerMode: false, pets: ['🐶'], activePet: '🐶',
-  mistakes: [], customWords: [],
-  rewards: [
-    { title: '看卡通 20 分鐘', cost: 10 },
-    { title: '挑一本喜歡的故事書', cost: 25 },
-    { title: '週末露營吃點心獎勵', cost: 40 }
-  ],
-  redeemed: [], dailyLog: {}
+ grade: 'g1', name: '妹妹 (小一)', avatar: '👧', coins: 60, stars: 0, streak: 0, solved: 0,
+ sound: true, bopomofo: true, timerMode: false, pets: ['🐶'], activePet: '🐶',
+ mistakes: [], customWords: [],
+ rewards: [
+ { title: '看卡通 20 分鐘', cost: 10 },
+ { title: '挑一本喜歡的故事書', cost: 25 },
+ { title: '週末露營吃點心獎勵', cost: 40 }
+ ],
+ redeemed: [], dailyLog: {}
 };
 const quiz = { subject: 'zh', round: 1, maxRounds: 10, correct: 0, current: null, locked: false };
 let lastWelcomeLine = WELCOME_LINES[0];
 let poemIdx = 0;
 function ensureTodayLog() {
-  const k = getTodayKey();
-  if (!state.dailyLog) state.dailyLog = {};
-  if (!state.dailyLog[k]) state.dailyLog[k] = { total: 0, correct: 0, zh: 0, math: 0, en: 0 };
-  return state.dailyLog[k];
+ const k = getTodayKey();
+ if (!state.dailyLog) state.dailyLog = {};
+ if (!state.dailyLog[k]) state.dailyLog[k] = { total: 0, correct: 0, zh: 0, math: 0, en: 0 };
+ return state.dailyLog[k];
 }
 function saveLocal() { try { localStorage.setItem('kids_learning_v7_cloud', JSON.stringify(state)); } catch (e) {} }
 function loadLocal() {
-  try {
-    const raw = localStorage.getItem('kids_learning_v7_cloud');
-    if (!raw) return;
-    const parsed = JSON.parse(raw);
-    if (parsed && typeof parsed === 'object') {
-      Object.assign(state, parsed);
-      if (!Array.isArray(state.pets) || state.pets.length === 0) state.pets = ['🐶'];
-      if (!Array.isArray(state.mistakes)) state.mistakes = [];
-      if (!Array.isArray(state.customWords)) state.customWords = [];
-      if (!Array.isArray(state.rewards)) state.rewards = [];
-      if (!Array.isArray(state.redeemed)) state.redeemed = [];
-      if (!state.dailyLog || typeof state.dailyLog !== 'object') state.dailyLog = {};
-    }
-  } catch (e) {}
+ try {
+ const raw = localStorage.getItem('kids_learning_v7_cloud');
+ if (!raw) return;
+ const parsed = JSON.parse(raw);
+ if (parsed && typeof parsed === 'object') {
+ Object.assign(state, parsed);
+ if (!Array.isArray(state.pets) || state.pets.length === 0) state.pets = ['🐶'];
+ if (!Array.isArray(state.mistakes)) state.mistakes = [];
+ if (!Array.isArray(state.customWords)) state.customWords = [];
+ if (!Array.isArray(state.rewards)) state.rewards = [];
+ if (!Array.isArray(state.redeemed)) state.redeemed = [];
+ if (!state.dailyLog || typeof state.dailyLog !== 'object') state.dailyLog = {};
+ }
+ } catch (e) {}
 }
 function renderUI() {
-  ensureTodayLog();
-  document.getElementById('active-name').textContent = state.name;
-  document.getElementById('active-avatar').textContent = state.avatar;
-  document.getElementById('stat-coins').textContent = state.coins;
-  document.getElementById('stat-stars').textContent = state.stars;
-  document.getElementById('stat-streak').textContent = state.streak;
-  const gradeEl = document.getElementById('current-grade-label');
-  gradeEl.textContent = GRADE_NAMES[state.grade] || '一年級';
-  const petObj = PET_POOL.find(p => p.emoji === state.activePet) || PET_POOL[0];
-  document.getElementById('buddy-emoji').textContent = petObj.emoji;
-  const bTitle = document.getElementById('buddy-title');
-  bTitle.textContent = petObj.name;
-  document.getElementById('mistake-num').textContent = state.mistakes.length;
-  document.getElementById('custom-num').textContent = state.customWords.length;
-  document.querySelectorAll('.grade-tab').forEach(el => el.classList.toggle('active', el.getAttribute('data-grade') === state.grade));
+ ensureTodayLog();
+ document.getElementById('active-name').textContent = state.name;
+ document.getElementById('active-avatar').textContent = state.avatar;
+ document.getElementById('stat-coins').textContent = state.coins;
+ document.getElementById('stat-stars').textContent = state.stars;
+ document.getElementById('stat-streak').textContent = state.streak;
+ const gradeEl = document.getElementById('current-grade-label');
+ gradeEl.textContent = GRADE_NAMES[state.grade] || '一年級';
+ const petObj = PET_POOL.find(p => p.emoji === state.activePet) || PET_POOL[0];
+ document.getElementById('buddy-emoji').textContent = petObj.emoji;
+ const bTitle = document.getElementById('buddy-title');
+ bTitle.textContent = petObj.name;
+ document.getElementById('mistake-num').textContent = state.mistakes.length;
+ document.getElementById('custom-num').textContent = state.customWords.length;
+ document.querySelectorAll('.grade-tab').forEach(el => el.classList.toggle('active', el.getAttribute('data-grade') === state.grade));
+ 
+  document.documentElement.classList.toggle('hide-bopomofo', !state.bopomofo);
+  if (document.getElementById('btn-bopomofo')) {
+    document.getElementById('btn-bopomofo').classList.toggle('active', state.bopomofo);
+    document.getElementById('btn-bopomofo').textContent = state.bopomofo ? 'ㄅㄆㄇ 開' : 'ㄅㄆㄇ 關';
+  }
+
   document.body.classList.toggle('hide-bopomofo', !state.bopomofo);
-  document.getElementById('btn-bopomofo').classList.toggle('active', state.bopomofo);
-  document.getElementById('btn-sound').classList.toggle('active', state.sound);
-  document.getElementById('btn-sound').textContent = state.sound ? '🔊 聲音開' : '🔇 靜音';
-  document.getElementById('btn-timer').textContent = state.timerMode ? '⏱️ 整輪限時' : '🌿 無壓力計時';
-  applyZhuyinToDom(document.body);
+ document.getElementById('btn-bopomofo').classList.toggle('active', state.bopomofo);
+ document.getElementById('btn-sound').classList.toggle('active', state.sound);
+ document.getElementById('btn-sound').textContent = state.sound ? '🔊 聲音開' : '🔇 靜音';
+ document.getElementById('btn-timer').textContent = state.timerMode ? '⏱️ 整輪限時' : '🌿 無壓力計時';
+ applyZhuyinToDom(document.body);
 }
 function speakRaw(text) {
-  if (!state.sound || !text) return;
-  try {
-    if ('speechSynthesis' in window) {
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
-      u.lang = /[A-Za-z]/.test(text) ? 'en-US' : 'zh-TW';
-      window.speechSynthesis.speak(u);
-    }
-  } catch (e) {}
+ if (!state.sound || !text) return;
+ try {
+ if ('speechSynthesis' in window) {
+ window.speechSynthesis.cancel();
+ const u = new SpeechSynthesisUtterance(text);
+ u.lang = /[A-Za-z]/.test(text) ? 'en-US' : 'zh-TW';
+ window.speechSynthesis.speak(u);
+ }
+ } catch (e) {}
 }
 function showWelcomeScreen() {
-  lastWelcomeLine = WELCOME_LINES[Math.floor(Math.random() * WELCOME_LINES.length)];
-  const sub = document.getElementById('hero-gate-sub');
-  if (sub) { sub.innerHTML = renderZyHtml(lastWelcomeLine); }
-  const modal = document.getElementById('hero-gate-modal');
-  if (modal) { modal.style.display = 'flex'; modal.style.pointerEvents = 'auto'; modal.classList.add('active'); applyZhuyinToDom(modal); }
+ lastWelcomeLine = WELCOME_LINES[Math.floor(Math.random() * WELCOME_LINES.length)];
+ const sub = document.getElementById('hero-gate-sub');
+ if (sub) { sub.innerHTML = renderZyHtml(lastWelcomeLine); }
+ const modal = document.getElementById('hero-gate-modal');
+ if (modal) { modal.style.display = 'flex'; modal.style.pointerEvents = 'auto'; modal.classList.add('active'); applyZhuyinToDom(modal); }
 }
 function replayDailyWelcomeVoice() { speakRaw(lastWelcomeLine); }
 function finishWelcomeAndStart() {
-  try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
-  const modal = document.getElementById('hero-gate-modal');
-  if (modal) { modal.classList.remove('active'); modal.style.display = 'none'; modal.style.pointerEvents = 'none'; }
-  goHomeScreen();
+ try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
+ const modal = document.getElementById('hero-gate-modal');
+ if (modal) { modal.classList.remove('active'); modal.style.display = 'none'; modal.style.pointerEvents = 'none'; }
+ goHomeScreen();
 }
 function toggleGradeGrid() {
-  const g = document.getElementById('grade-tabs');
-  if (g) g.style.display = g.style.display === 'none' ? 'grid' : 'none';
+ const g = document.getElementById('grade-tabs');
+ if (g) g.style.display = g.style.display === 'none' ? 'grid' : 'none';
 }
 function selectGrade(g) { state.grade = g; saveLocal(); renderUI(); speakRaw(GRADE_NAMES[g] || '一年級'); }
 function switchPlayer(name, avatar, grade) { state.name = name; state.avatar = avatar; state.grade = grade; saveLocal(); renderUI(); }
 function toggleSound() { state.sound = !state.sound; saveLocal(); renderUI(); }
-function toggleBopomofo() { state.bopomofo = !state.bopomofo; saveLocal(); renderUI(); }
-function toggleTimer() { state.timerMode = !state.timerMode; saveLocal(); renderUI(); }
-function openModalById(id) { const m = document.getElementById(id); if (m) { m.classList.add('active'); applyZhuyinToDom(m); } }
-function closeModalById(id) { const m = document.getElementById(id); if (m) m.classList.remove('active'); }
-function openFocusModal() { renderUI(); openModalById('focus-modal'); }
-function openPoetryModal() { renderPoemView(); openModalById('poetry-modal'); }
-function renderPoemView() {
-  const pool = (typeof G1_SEM1_POEMS !== 'undefined' && Array.isArray(G1_SEM1_POEMS) && G1_SEM1_POEMS.length) ? G1_SEM1_POEMS : [];
-  if (!pool.length) return;
-  const pm = pool[poemIdx % pool.length];
-  const box = document.getElementById('poem-box');
-  const h1 = '<div style="font-size:0.82rem;color:#975A16;font-weight:800;">第 ' + (pm.no || (poemIdx % pool.length + 1)) + ' / ' + pool.length + ' 首</div>';
-  const h2 = '<div style="font-size:1.3rem;font-weight:900;color:#744210;">' + renderZyHtml(pm.title) + '</div>';
-  const h3 = '<div style="font-size:0.9rem;color:#975A16;margin:4px 0 10px;">' + renderZyHtml((pm.dynasty ? '（' + pm.dynasty + '）' : '') + pm.author) + '</div>';
-  const h4 = '<div style="font-size:1.2rem;font-weight:800;line-height:2.15;">' + (pm.lines || []).map(l => '<div>' + renderZyHtml(l) + '</div>').join('') + '</div>';
-  const h5 = pm.meaning ? '<div style="margin-top:10px;font-size:0.9rem;color:#2C5282;background:#EBF8FF;padding:8px 10px;border-radius:10px;line-height:1.9;">' + renderZyHtml(pm.meaning) + '</div>' : '';
-  box.innerHTML = h1 + h2 + h3 + h4 + h5;
+function toggleBopomofo() {
+  state.bopomofo = !state.bopomofo;
+  document.documentElement.classList.toggle('hide-bopomofo', !state.bopomofo);
+  document.body.classList.toggle('hide-bopomofo', !state.bopomofo);
+  const btn = document.getElementById('btn-bopomofo');
+  if (btn) {
+    btn.classList.toggle('active', state.bopomofo);
+    btn.textContent = state.bopomofo ? 'ㄅㄆㄇ 開' : 'ㄅㄆㄇ 關';
+  }
+  saveLocal();
+  renderUI();
 }
 function switchPoem(delta) {
-  const pool = (typeof G1_SEM1_POEMS !== 'undefined' && Array.isArray(G1_SEM1_POEMS) && G1_SEM1_POEMS.length) ? G1_SEM1_POEMS : [];
-  if (!pool.length) return;
-  poemIdx = (poemIdx + delta + pool.length) % pool.length;
-  renderPoemView();
+ const pool = (typeof G1_SEM1_POEMS !== 'undefined' && Array.isArray(G1_SEM1_POEMS) && G1_SEM1_POEMS.length) ? G1_SEM1_POEMS : [];
+ if (!pool.length) return;
+ poemIdx = (poemIdx + delta + pool.length) % pool.length;
+ renderPoemView();
 }
 function readCurrentPoem() {
-  const pool = (typeof G1_SEM1_POEMS !== 'undefined' && Array.isArray(G1_SEM1_POEMS) && G1_SEM1_POEMS.length) ? G1_SEM1_POEMS : [];
-  if (!pool.length) return;
-  const pm = pool[poemIdx % pool.length];
-  speakRaw(pm.title + '，' + pm.author + '。' + (pm.lines || []).join(' '));
+ const pool = (typeof G1_SEM1_POEMS !== 'undefined' && Array.isArray(G1_SEM1_POEMS) && G1_SEM1_POEMS.length) ? G1_SEM1_POEMS : [];
+ if (!pool.length) return;
+ const pm = pool[poemIdx % pool.length];
+ speakRaw(pm.title + '，' + pm.author + '。' + (pm.lines || []).join(' '));
 }
 function cheerBuddy() {
-  const msgs = ['加油！你最棒了！', '仔細看題目，一定會答對！', '一起賺金幣、抽新夥伴吧！'];
-  const msg = msgs[Math.floor(Math.random() * msgs.length)];
-  const sayEl = document.getElementById('buddy-say');
-  sayEl.innerHTML = renderZyHtml(msg);
-  speakRaw(msg);
+ const msgs = ['加油！你最棒了！', '仔細看題目，一定會答對！', '一起賺金幣、抽新夥伴吧！'];
+ const msg = msgs[Math.floor(Math.random() * msgs.length)];
+ const sayEl = document.getElementById('buddy-say');
+ sayEl.innerHTML = renderZyHtml(msg);
+ speakRaw(msg);
 }
 function openGacha() {
-  document.getElementById('gacha-coins').textContent = state.coins;
-  document.getElementById('pet-grid').innerHTML = PET_POOL.map(pet => {
-    const owned = state.pets.includes(pet.emoji);
-    const sel = state.activePet === pet.emoji;
-    const cls = 'pet-mini-card ' + (owned ? 'owned ' : '') + (sel ? 'selected' : '');
-    return '<div class="' + cls + '" onclick="choosePet(\'' + pet.emoji + '\')"><div style="font-size:1.7rem;">' + (owned ? pet.emoji : '❓') + '</div><div>' + (owned ? renderZyHtml(pet.name) : renderZyHtml('未解鎖')) + '</div></div>';
-  }).join('');
-  openModalById('gacha-modal');
+ document.getElementById('gacha-coins').textContent = state.coins;
+ document.getElementById('pet-grid').innerHTML = PET_POOL.map(pet => {
+ const owned = state.pets.includes(pet.emoji);
+ const sel = state.activePet === pet.emoji;
+ const cls = 'pet-mini-card ' + (owned ? 'owned ' : '') + (sel ? 'selected' : '');
+ return '<div class="' + cls + '" onclick="choosePet(\'' + pet.emoji + '\')"><div style="font-size:1.7rem;">' + (owned ? pet.emoji : '❓') + '</div><div>' + (owned ? renderZyHtml(pet.name) : renderZyHtml('未解鎖')) + '</div></div>';
+ }).join('');
+ openModalById('gacha-modal');
 }
 function choosePet(emoji) { if (!state.pets.includes(emoji)) return; state.activePet = emoji; saveLocal(); renderUI(); openGacha(); }
 function doGachaPull() {
-  if (state.coins < 30) { document.getElementById('gacha-result').textContent = '🪙'; speakRaw('金幣還差一點喔，再闖關賺金幣吧！'); return; }
-  state.coins -= 30;
-  const pet = PET_POOL[Math.floor(Math.random() * PET_POOL.length)];
-  if (!state.pets.includes(pet.emoji)) state.pets.push(pet.emoji);
-  state.activePet = pet.emoji;
-  document.getElementById('gacha-result').textContent = pet.emoji;
-  saveLocal(); renderUI(); openGacha(); speakRaw('恭喜抽中' + pet.name + '！');
+ if (state.coins < 30) { document.getElementById('gacha-result').textContent = '🪙'; speakRaw('金幣還差一點喔，再闖關賺金幣吧！'); return; }
+ state.coins -= 30;
+ const pet = PET_POOL[Math.floor(Math.random() * PET_POOL.length)];
+ if (!state.pets.includes(pet.emoji)) state.pets.push(pet.emoji);
+ state.activePet = pet.emoji;
+ document.getElementById('gacha-result').textContent = pet.emoji;
+ saveLocal(); renderUI(); openGacha(); speakRaw('恭喜抽中' + pet.name + '！');
 }
 function openRewards() {
-  document.getElementById('reward-stars').textContent = state.stars;
-  document.getElementById('reward-items').innerHTML = state.rewards.map((r, i) => '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px;border:2px solid #F6E05E;border-radius:14px;background:#FFFBEB;"><span><b>' + renderZyHtml(r.title) + '</b>（需 ' + r.cost + ' ⭐）</span><button type="button" class="btn-primary" onclick="claimReward(' + i + ')">' + renderZyHtml('兌換') + '</button></div>').join('');
-  document.getElementById('reward-history').innerHTML = state.redeemed.length ? '<b>已兌換紀錄：</b>' + state.redeemed.slice(-5).map(x => '<br>• ' + x.title + '（-' + x.cost + '⭐）').join('') : '';
-  openModalById('reward-modal');
+ document.getElementById('reward-stars').textContent = state.stars;
+ document.getElementById('reward-items').innerHTML = state.rewards.map((r, i) => '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px;border:2px solid #F6E05E;border-radius:14px;background:#FFFBEB;"><span><b>' + renderZyHtml(r.title) + '</b>（需 ' + r.cost + ' ⭐）</span><button type="button" class="btn-primary" onclick="claimReward(' + i + ')">' + renderZyHtml('兌換') + '</button></div>').join('');
+ document.getElementById('reward-history').innerHTML = state.redeemed.length ? '<b>已兌換紀錄：</b>' + state.redeemed.slice(-5).map(x => '<br>• ' + x.title + '（-' + x.cost + '⭐）').join('') : '';
+ openModalById('reward-modal');
 }
 function claimReward(idx) {
-  const r = state.rewards[idx];
-  if (!r) return;
-  if (state.stars < r.cost) { speakRaw('星星還不夠喔，繼續加油收集星星吧！'); return; }
-  state.stars -= r.cost;
-  state.redeemed.push({ title: r.title, cost: r.cost, time: getTodayKey() });
-  saveLocal(); renderUI(); openRewards(); speakRaw('兌換成功，太棒了！');
+ const r = state.rewards[idx];
+ if (!r) return;
+ if (state.stars < r.cost) { speakRaw('星星還不夠喔，繼續加油收集星星吧！'); return; }
+ state.stars -= r.cost;
+ state.redeemed.push({ title: r.title, cost: r.cost, time: getTodayKey() });
+ saveLocal(); renderUI(); openRewards(); speakRaw('兌換成功，太棒了！');
 }
 function openStatsModal() { renderStatsTab('day'); openModalById('stats-modal'); }
 function renderStatsTab(tab) {
-  ['day', 'week', 'month'].forEach(t => { const b = document.getElementById('tab-' + t); if (b) b.classList.toggle('active', t === tab); });
-  const log = ensureTodayLog();
-  const body = document.getElementById('stats-body');
-  if (tab === 'day') {
-    const acc = log.total > 0 ? Math.round((log.correct / log.total) * 100) : 0;
-    body.innerHTML = '<div style="background:#F0FFF4;border:2px solid #9AE6B4;border-radius:16px;padding:14px;text-align:center;">' +
-      '<div style="font-size:2.2rem;">🌟</div>' +
-      '<div style="font-size:1rem;font-weight:800;line-height:2.0;margin-top:6px;">' +
-        '<div>' + renderZyHtml('今日答題') + '：<b>' + log.total + '</b> ' + renderZyHtml('題') + ' ｜ ' + renderZyHtml('正確率') + '：<b>' + acc + '%</b></div>' +
-        '<div>' + renderZyHtml('累計星星') + '：<b>' + state.stars + '</b> ⭐ ｜ ' + renderZyHtml('目前金幣') + '：<b>' + state.coins + '</b> 🪙 ｜ ' + renderZyHtml('連續答對') + '：<b>' + state.streak + '</b> 🔥</div>' +
-      '</div>' +
-      '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-weight:800;margin-top:10px;background:#FFF;padding:8px;border-radius:12px;">' +
-        '<div>🏮 ' + renderZyHtml('國文') + '：' + (log.zh || 0) + '</div>' +
-        '<div>🚀 ' + renderZyHtml('數學') + '：' + (log.math || 0) + '</div>' +
-        '<div>🦄 ' + renderZyHtml('英文') + '：' + (log.en || 0) + '</div>' +
-      '</div>' +
-    '</div>';
-  } else if (tab === 'week') {
-    let bars = '<div class="week-bars">';
-    for (let i = 6; i >= 0; i--) {
-      const d = new Date(); d.setDate(d.getDate() - i);
-      const key = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-      const val = (state.dailyLog[key] && state.dailyLog[key].total) || 0;
-      const h = Math.max(6, Math.min(90, val * 8));
-      bars += '<div class="bar-col"><span style="font-size:0.75rem;font-weight:800;">' + val + '</span><div class="bar-fill" style="height:' + h + 'px;"></div><span style="font-size:0.75rem;color:#718096;">' + (d.getMonth() + 1) + '/' + d.getDate() + '</span></div>';
-    }
-    bars += '</div>';
-    body.innerHTML = '<div style="text-align:center;font-weight:800;line-height:1.9;">' + renderZyHtml('近 7 天練習題數趨勢') + '</div>' + bars;
-  } else {
-    const now = new Date(); const y = now.getFullYear(); const m = now.getMonth(); const days = new Date(y, m + 1, 0).getDate();
-    let cal = '<div style="text-align:center;font-weight:800;line-height:1.9;">' + y + ' 年 ' + (m + 1) + ' 月 ' + renderZyHtml('打卡月曆') + '</div><div class="calendar-grid">';
-    for (let day = 1; day <= days; day++) {
-      const key = y + '-' + String(m + 1).padStart(2, '0') + '-' + String(day).padStart(2, '0');
-      const stamped = state.dailyLog[key] && state.dailyLog[key].total > 0;
-      cal += '<div class="cal-day ' + (stamped ? 'stamped' : '') + '">' + day + '<span>' + (stamped ? '⭐' : '') + '</span></div>';
-    }
-    cal += '</div>';
-    const topErr = state.mistakes.slice(-5).reverse().map(it => '<li style="margin-bottom:4px;">' + renderZyHtml(it.prompt) + ' ➔ <b>' + renderZyHtml(it.ans) + '</b></li>').join('');
-    body.innerHTML = cal + '<div style="margin-top:12px;background:#FFF5F5;padding:12px;border-radius:14px;line-height:1.85;"><b>👾 ' + renderZyHtml('近期錯題弱點') + '：</b><ul style="margin:6px 0;padding-left:18px;">' + (topErr || '<li>' + renderZyHtml('目前沒有錯題，繼續保持！') + '</li>') + '</ul></div>';
-  }
-  applyZhuyinToDom(body);
+ ['day', 'week', 'month'].forEach(t => { const b = document.getElementById('tab-' + t); if (b) b.classList.toggle('active', t === tab); });
+ const log = ensureTodayLog();
+ const body = document.getElementById('stats-body');
+ if (tab === 'day') {
+ const acc = log.total > 0 ? Math.round((log.correct / log.total) * 100) : 0;
+ body.innerHTML = '<div style="background:#F0FFF4;border:2px solid #9AE6B4;border-radius:16px;padding:14px;text-align:center;">' +
+ '<div style="font-size:2.2rem;">🌟</div>' +
+ '<div style="font-size:1rem;font-weight:800;line-height:2.0;margin-top:6px;">' +
+ '<div>' + renderZyHtml('今日答題') + '：<b>' + log.total + '</b> ' + renderZyHtml('題') + ' ｜ ' + renderZyHtml('正確率') + '：<b>' + acc + '%</b></div>' +
+ '<div>' + renderZyHtml('累計星星') + '：<b>' + state.stars + '</b> ⭐ ｜ ' + renderZyHtml('目前金幣') + '：<b>' + state.coins + '</b> 🪙 ｜ ' + renderZyHtml('連續答對') + '：<b>' + state.streak + '</b> 🔥</div>' +
+ '</div>' +
+ '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-weight:800;margin-top:10px;background:#FFF;padding:8px;border-radius:12px;">' +
+ '<div>🏮 ' + renderZyHtml('國文') + '：' + (log.zh || 0) + '</div>' +
+ '<div>🚀 ' + renderZyHtml('數學') + '：' + (log.math || 0) + '</div>' +
+ '<div>🦄 ' + renderZyHtml('英文') + '：' + (log.en || 0) + '</div>' +
+ '</div>' +
+ '</div>';
+ } else if (tab === 'week') {
+ let bars = '<div class="week-bars">';
+ for (let i = 6; i >= 0; i--) {
+ const d = new Date(); d.setDate(d.getDate() - i);
+ const key = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+ const val = (state.dailyLog[key] && state.dailyLog[key].total) || 0;
+ const h = Math.max(6, Math.min(90, val * 8));
+ bars += '<div class="bar-col"><span style="font-size:0.75rem;font-weight:800;">' + val + '</span><div class="bar-fill" style="height:' + h + 'px;"></div><span style="font-size:0.75rem;color:#718096;">' + (d.getMonth() + 1) + '/' + d.getDate() + '</span></div>';
+ }
+ bars += '</div>';
+ body.innerHTML = '<div style="text-align:center;font-weight:800;line-height:1.9;">' + renderZyHtml('近 7 天練習題數趨勢') + '</div>' + bars;
+ } else {
+ const now = new Date(); const y = now.getFullYear(); const m = now.getMonth(); const days = new Date(y, m + 1, 0).getDate();
+ let cal = '<div style="text-align:center;font-weight:800;line-height:1.9;">' + y + ' 年 ' + (m + 1) + ' 月 ' + renderZyHtml('打卡月曆') + '</div><div class="calendar-grid">';
+ for (let day = 1; day <= days; day++) {
+ const key = y + '-' + String(m + 1).padStart(2, '0') + '-' + String(day).padStart(2, '0');
+ const stamped = state.dailyLog[key] && state.dailyLog[key].total > 0;
+ cal += '<div class="cal-day ' + (stamped ? 'stamped' : '') + '">' + day + '<span>' + (stamped ? '⭐' : '') + '</span></div>';
+ }
+ cal += '</div>';
+ const topErr = state.mistakes.slice(-5).reverse().map(it => '<li style="margin-bottom:4px;">' + renderZyHtml(it.prompt) + ' ➔ <b>' + renderZyHtml(it.ans) + '</b></li>').join('');
+ body.innerHTML = cal + '<div style="margin-top:12px;background:#FFF5F5;padding:12px;border-radius:14px;line-height:1.85;"><b>👾 ' + renderZyHtml('近期錯題弱點') + '：</b><ul style="margin:6px 0;padding-left:18px;">' + (topErr || '<li>' + renderZyHtml('目前沒有錯題，繼續保持！') + '</li>') + '</ul></div>';
+ }
+ applyZhuyinToDom(body);
 }
 function openParentModal() { document.getElementById('custom-words-input').value = state.customWords.map(w => w.word + '=' + w.zh).join(', '); openModalById('parent-modal'); }
 function saveCustomWords() {
-  const raw = document.getElementById('custom-words-input').value.trim();
-  const list = [];
-  raw.split(/[,，\n]+/).map(s => s.trim()).filter(Boolean).forEach(item => {
-    const parts = item.split(/[=:：]/);
-    const word = (parts[0] || '').trim().toLowerCase();
-    const zh = (parts[1] || '本週單字').trim();
-    if (word && !/[^a-z\s-]/.test(word)) list.push({ word, zh });
-  });
-  state.customWords = list; saveLocal(); renderUI(); speakRaw('已儲存 ' + list.length + ' 個自訂單字');
+ const raw = document.getElementById('custom-words-input').value.trim();
+ const list = [];
+ raw.split(/[,，\n]+/).map(s => s.trim()).filter(Boolean).forEach(item => {
+ const parts = item.split(/[=:：]/);
+ const word = (parts[0] || '').trim().toLowerCase();
+ const zh = (parts[1] || '本週單字').trim();
+ if (word && !/[^a-z\s-]/.test(word)) list.push({ word, zh });
+ });
+ state.customWords = list; saveLocal(); renderUI(); speakRaw('已儲存 ' + list.length + ' 個自訂單字');
 }
 function clearCustomWords() { state.customWords = []; document.getElementById('custom-words-input').value = ''; saveLocal(); renderUI(); }
 function addCustomReward() {
-  const title = document.getElementById('new-reward-title').value.trim();
-  const cost = parseInt(document.getElementById('new-reward-cost').value, 10);
-  if (!title || !cost || cost < 1) return;
-  state.rewards.push({ title, cost });
-  document.getElementById('new-reward-title').value = '';
-  document.getElementById('new-reward-cost').value = '';
-  saveLocal(); renderUI(); speakRaw('已新增獎勵兌換券');
+ const title = document.getElementById('new-reward-title').value.trim();
+ const cost = parseInt(document.getElementById('new-reward-cost').value, 10);
+ if (!title || !cost || cost < 1) return;
+ state.rewards.push({ title, cost });
+ document.getElementById('new-reward-title').value = '';
+ document.getElementById('new-reward-cost').value = '';
+ saveLocal(); renderUI(); speakRaw('已新增獎勵兌換券');
 }
 function showScreen(id) { document.querySelectorAll('.screen').forEach(s => s.classList.remove('active')); const t = document.getElementById(id); if (t) { t.classList.add('active'); applyZhuyinToDom(t); } }
 function goHomeScreen() { showScreen('screen-home'); renderUI(); }
 function buildDrillQuestion(mode, gradeKey) {
-  if (mode === 'zh_tone' && typeof ZH_G1_TEXTBOOK_LESSONS !== 'undefined' && ZH_G1_TEXTBOOK_LESSONS.length) {
-    const it = ZH_G1_TEXTBOOK_LESSONS[randInt(0, ZH_G1_TEXTBOOK_LESSONS.length - 1)];
-    const tones = ['一聲（高平聲）', '二聲（上揚聲）', '三聲（轉折聲）', '四聲（下降聲）', '輕聲（˙）'].filter(t => t !== it.tone);
-    return { prompt: '「' + it.word + '」裡的「' + it.char + '（' + it.zy + '）」，是哪一種聲調？', speak: it.word + '裡的' + it.char + '，是哪一種聲調？', visual: it.emoji + ' <b>' + it.char + '</b> ➔ ' + it.zy, options: shuffle([it.tone, ...shuffle(tones).slice(0, 3)]), ans: it.tone, source: '注音第幾聲專攻（' + it.lesson + '）', tag: 'zh' };
-  }
-  if (mode === 'zh_rhyme' && typeof GRAND_EXAM_RHYME_ITEMS !== 'undefined' && GRAND_EXAM_RHYME_ITEMS.length) {
-    const it = GRAND_EXAM_RHYME_ITEMS[randInt(0, GRAND_EXAM_RHYME_ITEMS.length - 1)];
-    return { prompt: '⭕ 韻母圈一圈：「' + it.word + '」的「' + it.char + '（' + it.zy + '）」，韻母是哪一個？', speak: it.word + '的' + it.char + '，韻母是哪一個？', visual: it.emoji + ' ' + it.word + '（' + it.zy + '）', options: shuffle(it.opts), ans: it.rhyme, source: '注音大會考・韻母圈一圈', tag: 'zh' };
-  }
-  if (mode === 'zh_tone_judge' && typeof GRAND_EXAM_TONE_ITEMS !== 'undefined' && GRAND_EXAM_TONE_ITEMS.length) {
-    const it = GRAND_EXAM_TONE_ITEMS[randInt(0, GRAND_EXAM_TONE_ITEMS.length - 1)];
-    return { prompt: '🎵 聲調判斷：「' + it.word + '」的「' + it.char + '（' + it.zy + '）」，是哪一種聲調？', speak: it.word + '的' + it.char + '，是哪一種聲調？', visual: it.emoji + ' ' + it.char + ' ➔ ' + it.zy, options: shuffle(it.opts), ans: it.ans, source: '注音大會考・聲調判斷', tag: 'zh' };
-  }
-  if (mode === 'zh_sent_read' && typeof GRAND_EXAM_SENTENCE_ITEMS !== 'undefined' && GRAND_EXAM_SENTENCE_ITEMS.length) {
-    const it = GRAND_EXAM_SENTENCE_ITEMS[randInt(0, GRAND_EXAM_SENTENCE_ITEMS.length - 1)];
-    return { prompt: '💬 句型圈讀音：句子「' + it.sent + '」中，「' + it.target + '」的注音是哪一個？', speak: it.sent.replace(/「|」/g, ''), visual: it.emoji, options: shuffle(it.opts), ans: it.ans, source: '注音大會考・句型圈讀音', tag: 'zh' };
-  }
-  if (mode === 'zh_reading' && typeof GRAND_EXAM_READING_ITEMS !== 'undefined' && GRAND_EXAM_READING_ITEMS.length) {
-    const it = GRAND_EXAM_READING_ITEMS[randInt(0, GRAND_EXAM_READING_ITEMS.length - 1)];
-    return { prompt: '📖 閱讀理解：「' + it.passage + '」請問：' + it.q, speak: it.passage + '。' + it.q, visual: it.emoji, options: shuffle(it.opts), ans: it.ans, source: '注音大會考・閱讀理解', tag: 'zh' };
-  }
-  if (mode === 'zh_pic_tap' && typeof GRAND_EXAM_PIC_TAP_ITEMS !== 'undefined' && GRAND_EXAM_PIC_TAP_ITEMS.length) {
-    const it = GRAND_EXAM_PIC_TAP_ITEMS[randInt(0, GRAND_EXAM_PIC_TAP_ITEMS.length - 1)];
-    const others = shuffle(GRAND_EXAM_PIC_TAP_ITEMS.filter(x => x.target !== it.target)).slice(0, 3).map(x => x.target);
-    return { prompt: '🖼️ 看圖點一點：注音「' + it.zy + '」代表哪一個詞語？', speak: '注音' + it.zy + '，代表哪一個詞語？', visual: it.emoji, options: shuffle([it.target, ...others]), ans: it.target, source: '注音大會考・看圖點一點', tag: 'zh' };
-  }
-  if (mode === 'zh_make_word' && typeof GRAND_EXAM_MAKE_WORD_ITEMS !== 'undefined' && GRAND_EXAM_MAKE_WORD_ITEMS.length) {
-    const it = GRAND_EXAM_MAKE_WORD_ITEMS[randInt(0, GRAND_EXAM_MAKE_WORD_ITEMS.length - 1)];
-    return { prompt: '🧩 造詞測驗：「' + it.base + '」可以造出哪一個詞語？', speak: '用' + it.base + '造詞，哪一個詞語正確？', visual: it.emoji + ' <b>' + it.base + '</b>', options: shuffle(it.opts), ans: it.word, source: '注音大會考・造詞測驗', tag: 'zh' };
-  }
-  if (mode === 'zh_pic_spell' && typeof GRAND_EXAM_PIC_SPELL_ITEMS !== 'undefined' && GRAND_EXAM_PIC_SPELL_ITEMS.length) {
-    const it = GRAND_EXAM_PIC_SPELL_ITEMS[randInt(0, GRAND_EXAM_PIC_SPELL_ITEMS.length - 1)];
-    const spAns = it.pieces.join(' ');
-    const d1 = shuffle(['ㄅ', 'ㄆ', 'ㄇ', 'ㄈ', 'ㄉ', 'ㄊ']).slice(0, 3).join(' ');
-    const d2 = shuffle(['ㄧ', 'ㄨ', 'ㄩ', 'ㄚ', 'ㄛ', 'ㄜ']).slice(0, 3).join(' ');
-    const d3 = shuffle(['ㄠ', 'ㄡ', 'ㄢ', 'ㄣ', 'ㄤ', 'ㄥ']).slice(0, 3).join(' ');
-    return { prompt: '🔡 看圖拼一拼：圖片是「' + it.label + '」，正確注音組合是哪一個？', speak: '圖片是' + it.label + '，正確注音組合是哪一個？', visual: it.emoji, options: shuffle([spAns, d1, d2, d3]), ans: spAns, source: '注音大會考・看圖拼一拼', tag: 'zh' };
-  }
-  if (mode === 'zh_find_err' && typeof GRAND_EXAM_FIND_ERROR_ITEMS !== 'undefined' && GRAND_EXAM_FIND_ERROR_ITEMS.length) {
-    const it = GRAND_EXAM_FIND_ERROR_ITEMS[randInt(0, GRAND_EXAM_FIND_ERROR_ITEMS.length - 1)];
-    return { prompt: '🔍 找錯誤注音：「' + it.word + '」的注音中，哪一個是「錯誤」的？', speak: it.word + '的注音中，哪一個是錯誤的？', visual: it.emoji + ' <b>' + it.word + '</b>', options: shuffle(it.opts), ans: it.wrongZy, source: '注音大會考・找錯誤注音', tag: 'zh' };
-  }
-  if (mode === 'zh_connect' && typeof ZH_CONNECT_WORD_PAIRS !== 'undefined' && ZH_CONNECT_WORD_PAIRS.length) {
-    const it = ZH_CONNECT_WORD_PAIRS[randInt(0, ZH_CONNECT_WORD_PAIRS.length - 1)];
-    const others = shuffle(ZH_CONNECT_WORD_PAIRS.filter(x => x.word !== it.word)).slice(0, 3).map(x => x.top + ' ＋ ' + x.bot + '（' + x.word + '）');
-    const rightStr = it.top + ' ＋ ' + it.bot + '（' + x.word + '）';
-    return { prompt: '🔗 上下注音連線成詞：哪一組可以連成詞語？', speak: '哪一組上下注音可以連成詞語？', visual: '上：<b>' + it.top + '</b> ➔ 下：<b>' + it.bot + '</b>', options: shuffle([rightStr, ...others]), ans: rightStr, source: '上下注音連線成詞', tag: 'zh' };
-  }
-  if (mode === 'zh_grand_exam') {
-    const subModes = ['zh_rhyme', 'zh_tone_judge', 'zh_sent_read', 'zh_reading', 'zh_pic_tap', 'zh_make_word', 'zh_pic_spell', 'zh_find_err', 'zh_connect'];
-    return buildDrillQuestion(subModes[randInt(0, subModes.length - 1)], gradeKey);
-  }
-  if (mode === 'zh_lessons18' && typeof ZH_G1_TEXTBOOK_LESSONS !== 'undefined' && ZH_G1_TEXTBOOK_LESSONS.length) {
-    const it = ZH_G1_TEXTBOOK_LESSONS[randInt(0, ZH_G1_TEXTBOOK_LESSONS.length - 1)];
-    const others = shuffle(ZH_G1_TEXTBOOK_LESSONS.filter(x => x.zy !== it.zy)).slice(0, 3).map(x => x.zy);
-    return { prompt: '📖 本冊習寫字（' + it.lesson + '）：「' + it.word + '」的「' + it.char + '」，注音是哪一個？', speak: it.word + '的' + it.char + '，注音是哪一個？', visual: it.emoji + ' <b>' + it.word + '</b>', options: shuffle([it.zy, ...others]), ans: it.zy, source: '習寫字 1～8 課（' + it.lesson + '）', tag: 'zh' };
-  }
-  if (mode === 'zh_box4' && typeof ZH_G1_BOX4_CHARS !== 'undefined' && ZH_G1_BOX4_CHARS.length) {
-    const it = ZH_G1_BOX4_CHARS[randInt(0, ZH_G1_BOX4_CHARS.length - 1)];
-    if (Math.random() > 0.5) return { prompt: '🏮 語文百寶箱四：「' + it.char + '」是什麼部首？', speak: it.char + '是什麼部首？', visual: it.emoji + ' <b>' + it.char + '</b>', options: shuffle(it.radOpts), ans: it.rad, source: '語文百寶箱四・部首', tag: 'zh' };
-    return { prompt: '🏮 語文百寶箱四：「' + it.char + '」字一共有幾畫？', speak: it.char + '字一共有幾畫？', visual: it.emoji + ' <b>' + it.char + '</b>', options: shuffle([it.tot + ' 畫', (it.tot + 1) + ' 畫', Math.max(1, it.tot - 1) + ' 畫', (it.tot + 2) + ' 畫']), ans: it.tot + ' 畫', source: '語文百寶箱四・筆畫', tag: 'zh' };
-  }
-  if (mode === 'math_add20') {
-    const b = randInt(1, 10), a = randInt(2, 20 - b), ans = a + b;
-    const isVert = Math.random() > 0.45;
-    const opts = new Set([String(ans), String(ans + 1), String(Math.max(1, ans - 1)), String(ans + 2)]);
-    while (opts.size < 4) opts.add(String(ans + opts.size + 2));
-    const vis = isVert ? '<div style="font-family:monospace;font-size:1.5rem;font-weight:900;text-align:right;line-height:1.35;"><div>' + a + '</div><div>＋ ' + b + '</div><div style="border-top:3px solid #2D3748;padding-top:2px;color:#2B6CB0;">？</div></div>' : '<div style="font-size:1.5rem;font-weight:900;color:#2B6CB0;">' + a + ' ＋ ' + b + ' ＝ ❓</div>';
-    return { prompt: (isVert ? '20 以內直式加法： ' : '20 以內橫式加法： ') + a + ' ＋ ' + b + ' ＝ ？', speak: a + '加' + b + '等於多少？', visual: vis, options: shuffle(Array.from(opts)), ans: String(ans), source: isVert ? '20以內直式加法' : '20以內橫式加法', tag: 'math' };
-  }
-  if (mode === 'math_lineup') {
-    const row = shuffle(['🐶','🐱','🐰','🐻','🐼','🦊']);
-    const idx = randInt(0, 5);
-    return { prompt: '🐾 從左邊數起，第 ' + (idx + 1) + ' 隻動物是哪一個？', speak: '從左邊數起，第' + (idx + 1) + '隻動物是哪一個？', visual: row.map((e, i) => '<span style="font-size:1.7rem;">' + (i + 1) + '.' + e + '</span>').join(' '), options: shuffle(Array.from(new Set([row[idx], ...shuffle(row.filter(x => x !== row[idx])).slice(0, 3)]))), ans: row[idx], source: '數學排隊順序', tag: 'math' };
-  }
-  if (mode === 'math_clock') {
-    const hr = randInt(1, 12), isHalf = Math.random() > 0.5;
-    const ans = isHalf ? hr + ' 點半' : hr + ' 點鐘';
-    const nextHr = hr === 12 ? 1 : hr + 1;
-    return { prompt: '🕒 長針指著 ' + (isHalf ? '6' : '12') + '，短針在 ' + hr + ' 附近，現在是幾點？', speak: '長針指著' + (isHalf ? '6' : '12') + '，現在是幾點？', visual: isHalf ? '🕒 長針 6 ➔ 半點' : '🕛 長針 12 ➔ 整點', options: shuffle([ans, isHalf ? hr + ' 點鐘' : hr + ' 點半', nextHr + ' 點鐘', nextHr + ' 點半']), ans: ans, source: '數學認識時鐘', tag: 'math' };
-  }
-  if (mode === 'math_shape') {
-    const items = [
-      { q: '有 3 條直直的邊和 3 個角，是什麼形狀？', ans: '三角形', opts: ['三角形', '圓形', '正方形', '長方形'], vis: '🔺' },
-      { q: '滾來滾去、邊緣圓圓的沒有角，是什麼形狀？', ans: '圓形', opts: ['圓形', '三角形', '正方形', '長方形'], vis: '⚪' },
-      { q: '有 4 條一樣長的直邊和 4 個直角，是什麼形狀？', ans: '正方形', opts: ['正方形', '三角形', '圓形', '長方形'], vis: '🟨' }
-    ];
-    const it = items[randInt(0, items.length - 1)];
-    return { prompt: '🔺 ' + it.q, speak: it.q, visual: it.vis, options: shuffle(it.opts), ans: it.ans, source: '數學形狀魔法師', tag: 'math' };
-  }
-  if (mode === 'en_blank' && typeof EN_VOCAB_BANK !== 'undefined' && EN_VOCAB_BANK.length) {
-    const it = EN_VOCAB_BANK[randInt(0, EN_VOCAB_BANK.length - 1)];
-    const w = it.word.toLowerCase();
-    const blankIdx = w.length > 2 ? 1 : 0;
-    const masked = w.slice(0, blankIdx) + '_' + w.slice(blankIdx + 1);
-    const rightCh = w[blankIdx];
-    const dCh = shuffle(['a', 'e', 'i', 'o', 'u', 'n', 'r', 't'].filter(c => c !== rightCh)).slice(0, 3);
-    return { prompt: '✍️ 英文缺字填空：「' + it.zh + '」→ ' + masked + '，缺哪個字母？', speak: it.word, visual: it.emoji + ' <b>' + masked + '</b>', options: shuffle([rightCh, ...dCh]), ans: rightCh, source: '英文長單字缺字填空', tag: 'en' };
-  }
-  return null;
+ if (mode === 'zh_tone' && typeof ZH_G1_TEXTBOOK_LESSONS !== 'undefined' && ZH_G1_TEXTBOOK_LESSONS.length) {
+ const it = ZH_G1_TEXTBOOK_LESSONS[randInt(0, ZH_G1_TEXTBOOK_LESSONS.length - 1)];
+ const tones = ['一聲（高平聲）', '二聲（上揚聲）', '三聲（轉折聲）', '四聲（下降聲）', '輕聲（˙）'].filter(t => t !== it.tone);
+ return { prompt: '「' + it.word + '」裡的「' + it.char + '（' + it.zy + '）」，是哪一種聲調？', speak: it.word + '裡的' + it.char + '，是哪一種聲調？', visual: it.emoji + ' <b>' + it.char + '</b> ➔ ' + it.zy, options: shuffle([it.tone, ...shuffle(tones).slice(0, 3)]), ans: it.tone, source: '注音第幾聲專攻（' + it.lesson + '）', tag: 'zh' };
+ }
+ if (mode === 'zh_rhyme' && typeof GRAND_EXAM_RHYME_ITEMS !== 'undefined' && GRAND_EXAM_RHYME_ITEMS.length) {
+ const it = GRAND_EXAM_RHYME_ITEMS[randInt(0, GRAND_EXAM_RHYME_ITEMS.length - 1)];
+ return { prompt: '⭕ 韻母圈一圈：「' + it.word + '」的「' + it.char + '（' + it.zy + '）」，韻母是哪一個？', speak: it.word + '的' + it.char + '，韻母是哪一個？', visual: it.emoji + ' ' + it.word + '（' + it.zy + '）', options: shuffle(it.opts), ans: it.rhyme, source: '注音大會考・韻母圈一圈', tag: 'zh' };
+ }
+ if (mode === 'zh_tone_judge' && typeof GRAND_EXAM_TONE_ITEMS !== 'undefined' && GRAND_EXAM_TONE_ITEMS.length) {
+ const it = GRAND_EXAM_TONE_ITEMS[randInt(0, GRAND_EXAM_TONE_ITEMS.length - 1)];
+ return { prompt: '🎵 聲調判斷：「' + it.word + '」的「' + it.char + '（' + it.zy + '）」，是哪一種聲調？', speak: it.word + '的' + it.char + '，是哪一種聲調？', visual: it.emoji + ' ' + it.char + ' ➔ ' + it.zy, options: shuffle(it.opts), ans: it.ans, source: '注音大會考・聲調判斷', tag: 'zh' };
+ }
+ if (mode === 'zh_sent_read' && typeof GRAND_EXAM_SENTENCE_ITEMS !== 'undefined' && GRAND_EXAM_SENTENCE_ITEMS.length) {
+ const it = GRAND_EXAM_SENTENCE_ITEMS[randInt(0, GRAND_EXAM_SENTENCE_ITEMS.length - 1)];
+ return { prompt: '💬 句型圈讀音：句子「' + it.sent + '」中，「' + it.target + '」的注音是哪一個？', speak: it.sent.replace(/「|」/g, ''), visual: it.emoji, options: shuffle(it.opts), ans: it.ans, source: '注音大會考・句型圈讀音', tag: 'zh' };
+ }
+ if (mode === 'zh_reading' && typeof GRAND_EXAM_READING_ITEMS !== 'undefined' && GRAND_EXAM_READING_ITEMS.length) {
+ const it = GRAND_EXAM_READING_ITEMS[randInt(0, GRAND_EXAM_READING_ITEMS.length - 1)];
+ return { prompt: '📖 閱讀理解：「' + it.passage + '」請問：' + it.q, speak: it.passage + '。' + it.q, visual: it.emoji, options: shuffle(it.opts), ans: it.ans, source: '注音大會考・閱讀理解', tag: 'zh' };
+ }
+ if (mode === 'zh_pic_tap' && typeof GRAND_EXAM_PIC_TAP_ITEMS !== 'undefined' && GRAND_EXAM_PIC_TAP_ITEMS.length) {
+ const it = GRAND_EXAM_PIC_TAP_ITEMS[randInt(0, GRAND_EXAM_PIC_TAP_ITEMS.length - 1)];
+ const others = shuffle(GRAND_EXAM_PIC_TAP_ITEMS.filter(x => x.target !== it.target)).slice(0, 3).map(x => x.target);
+ return { prompt: '🖼️ 看圖點一點：注音「' + it.zy + '」代表哪一個詞語？', speak: '注音' + it.zy + '，代表哪一個詞語？', visual: it.emoji, options: shuffle([it.target, ...others]), ans: it.target, source: '注音大會考・看圖點一點', tag: 'zh' };
+ }
+ if (mode === 'zh_make_word' && typeof GRAND_EXAM_MAKE_WORD_ITEMS !== 'undefined' && GRAND_EXAM_MAKE_WORD_ITEMS.length) {
+ const it = GRAND_EXAM_MAKE_WORD_ITEMS[randInt(0, GRAND_EXAM_MAKE_WORD_ITEMS.length - 1)];
+ return { prompt: '🧩 造詞測驗：「' + it.base + '」可以造出哪一個詞語？', speak: '用' + it.base + '造詞，哪一個詞語正確？', visual: it.emoji + ' <b>' + it.base + '</b>', options: shuffle(it.opts), ans: it.word, source: '注音大會考・造詞測驗', tag: 'zh' };
+ }
+ if (mode === 'zh_pic_spell' && typeof GRAND_EXAM_PIC_SPELL_ITEMS !== 'undefined' && GRAND_EXAM_PIC_SPELL_ITEMS.length) {
+ const it = GRAND_EXAM_PIC_SPELL_ITEMS[randInt(0, GRAND_EXAM_PIC_SPELL_ITEMS.length - 1)];
+ const spAns = it.pieces.join(' ');
+ const d1 = shuffle(['ㄅ', 'ㄆ', 'ㄇ', 'ㄈ', 'ㄉ', 'ㄊ']).slice(0, 3).join(' ');
+ const d2 = shuffle(['ㄧ', 'ㄨ', 'ㄩ', 'ㄚ', 'ㄛ', 'ㄜ']).slice(0, 3).join(' ');
+ const d3 = shuffle(['ㄠ', 'ㄡ', 'ㄢ', 'ㄣ', 'ㄤ', 'ㄥ']).slice(0, 3).join(' ');
+ return { prompt: '🔡 看圖拼一拼：圖片是「' + it.label + '」，正確注音組合是哪一個？', speak: '圖片是' + it.label + '，正確注音組合是哪一個？', visual: it.emoji, options: shuffle([spAns, d1, d2, d3]), ans: spAns, source: '注音大會考・看圖拼一拼', tag: 'zh' };
+ }
+ if (mode === 'zh_find_err' && typeof GRAND_EXAM_FIND_ERROR_ITEMS !== 'undefined' && GRAND_EXAM_FIND_ERROR_ITEMS.length) {
+ const it = GRAND_EXAM_FIND_ERROR_ITEMS[randInt(0, GRAND_EXAM_FIND_ERROR_ITEMS.length - 1)];
+ return { prompt: '🔍 找錯誤注音：「' + it.word + '」的注音中，哪一個是「錯誤」的？', speak: it.word + '的注音中，哪一個是錯誤的？', visual: it.emoji + ' <b>' + it.word + '</b>', options: shuffle(it.opts), ans: it.wrongZy, source: '注音大會考・找錯誤注音', tag: 'zh' };
+ }
+ if (mode === 'zh_connect' && typeof ZH_CONNECT_WORD_PAIRS !== 'undefined' && ZH_CONNECT_WORD_PAIRS.length) {
+ const it = ZH_CONNECT_WORD_PAIRS[randInt(0, ZH_CONNECT_WORD_PAIRS.length - 1)];
+ const others = shuffle(ZH_CONNECT_WORD_PAIRS.filter(x => x.word !== it.word)).slice(0, 3).map(x => x.top + ' ＋ ' + x.bot + '（' + x.word + '）');
+ const rightStr = it.top + ' ＋ ' + it.bot + '（' + x.word + '）';
+ return { prompt: '🔗 上下注音連線成詞：哪一組可以連成詞語？', speak: '哪一組上下注音可以連成詞語？', visual: '上：<b>' + it.top + '</b> ➔ 下：<b>' + it.bot + '</b>', options: shuffle([rightStr, ...others]), ans: rightStr, source: '上下注音連線成詞', tag: 'zh' };
+ }
+ if (mode === 'zh_grand_exam') {
+ const subModes = ['zh_rhyme', 'zh_tone_judge', 'zh_sent_read', 'zh_reading', 'zh_pic_tap', 'zh_make_word', 'zh_pic_spell', 'zh_find_err', 'zh_connect'];
+ return buildDrillQuestion(subModes[randInt(0, subModes.length - 1)], gradeKey);
+ }
+ if (mode === 'zh_lessons18' && typeof ZH_G1_TEXTBOOK_LESSONS !== 'undefined' && ZH_G1_TEXTBOOK_LESSONS.length) {
+ const it = ZH_G1_TEXTBOOK_LESSONS[randInt(0, ZH_G1_TEXTBOOK_LESSONS.length - 1)];
+ const others = shuffle(ZH_G1_TEXTBOOK_LESSONS.filter(x => x.zy !== it.zy)).slice(0, 3).map(x => x.zy);
+ return { prompt: '📖 本冊習寫字（' + it.lesson + '）：「' + it.word + '」的「' + it.char + '」，注音是哪一個？', speak: it.word + '的' + it.char + '，注音是哪一個？', visual: it.emoji + ' <b>' + it.word + '</b>', options: shuffle([it.zy, ...others]), ans: it.zy, source: '習寫字 1～8 課（' + it.lesson + '）', tag: 'zh' };
+ }
+ if (mode === 'zh_box4' && typeof ZH_G1_BOX4_CHARS !== 'undefined' && ZH_G1_BOX4_CHARS.length) {
+ const it = ZH_G1_BOX4_CHARS[randInt(0, ZH_G1_BOX4_CHARS.length - 1)];
+ if (Math.random() > 0.5) return { prompt: '🏮 語文百寶箱四：「' + it.char + '」是什麼部首？', speak: it.char + '是什麼部首？', visual: it.emoji + ' <b>' + it.char + '</b>', options: shuffle(it.radOpts), ans: it.rad, source: '語文百寶箱四・部首', tag: 'zh' };
+ return { prompt: '🏮 語文百寶箱四：「' + it.char + '」字一共有幾畫？', speak: it.char + '字一共有幾畫？', visual: it.emoji + ' <b>' + it.char + '</b>', options: shuffle([it.tot + ' 畫', (it.tot + 1) + ' 畫', Math.max(1, it.tot - 1) + ' 畫', (it.tot + 2) + ' 畫']), ans: it.tot + ' 畫', source: '語文百寶箱四・筆畫', tag: 'zh' };
+ }
+ if (mode === 'math_add20') {
+ const b = randInt(1, 10), a = randInt(2, 20 - b), ans = a + b;
+ const isVert = Math.random() > 0.45;
+ const opts = new Set([String(ans), String(ans + 1), String(Math.max(1, ans - 1)), String(ans + 2)]);
+ while (opts.size < 4) opts.add(String(ans + opts.size + 2));
+ const vis = isVert ? '<div style="font-family:monospace;font-size:1.5rem;font-weight:900;text-align:right;line-height:1.35;"><div>' + a + '</div><div>＋ ' + b + '</div><div style="border-top:3px solid #2D3748;padding-top:2px;color:#2B6CB0;">？</div></div>' : '<div style="font-size:1.5rem;font-weight:900;color:#2B6CB0;">' + a + ' ＋ ' + b + ' ＝ ❓</div>';
+ return { prompt: (isVert ? '20 以內直式加法： ' : '20 以內橫式加法： ') + a + ' ＋ ' + b + ' ＝ ？', speak: a + '加' + b + '等於多少？', visual: vis, options: shuffle(Array.from(opts)), ans: String(ans), source: isVert ? '20以內直式加法' : '20以內橫式加法', tag: 'math' };
+ }
+ if (mode === 'math_lineup') {
+ const row = shuffle(['🐶','🐱','🐰','🐻','🐼','🦊']);
+ const idx = randInt(0, 5);
+ return { prompt: '🐾 從左邊數起，第 ' + (idx + 1) + ' 隻動物是哪一個？', speak: '從左邊數起，第' + (idx + 1) + '隻動物是哪一個？', visual: row.map((e, i) => '<span style="font-size:1.7rem;">' + (i + 1) + '.' + e + '</span>').join(' '), options: shuffle(Array.from(new Set([row[idx], ...shuffle(row.filter(x => x !== row[idx])).slice(0, 3)]))), ans: row[idx], source: '數學排隊順序', tag: 'math' };
+ }
+ if (mode === 'math_clock') {
+ const hr = randInt(1, 12), isHalf = Math.random() > 0.5;
+ const ans = isHalf ? hr + ' 點半' : hr + ' 點鐘';
+ const nextHr = hr === 12 ? 1 : hr + 1;
+ return { prompt: '🕒 長針指著 ' + (isHalf ? '6' : '12') + '，短針在 ' + hr + ' 附近，現在是幾點？', speak: '長針指著' + (isHalf ? '6' : '12') + '，現在是幾點？', visual: isHalf ? '🕒 長針 6 ➔ 半點' : '🕛 長針 12 ➔ 整點', options: shuffle([ans, isHalf ? hr + ' 點鐘' : hr + ' 點半', nextHr + ' 點鐘', nextHr + ' 點半']), ans: ans, source: '數學認識時鐘', tag: 'math' };
+ }
+ if (mode === 'math_shape') {
+ const items = [
+ { q: '有 3 條直直的邊和 3 個角，是什麼形狀？', ans: '三角形', opts: ['三角形', '圓形', '正方形', '長方形'], vis: '🔺' },
+ { q: '滾來滾去、邊緣圓圓的沒有角，是什麼形狀？', ans: '圓形', opts: ['圓形', '三角形', '正方形', '長方形'], vis: '⚪' },
+ { q: '有 4 條一樣長的直邊和 4 個直角，是什麼形狀？', ans: '正方形', opts: ['正方形', '三角形', '圓形', '長方形'], vis: '🟨' }
+ ];
+ const it = items[randInt(0, items.length - 1)];
+ return { prompt: '🔺 ' + it.q, speak: it.q, visual: it.vis, options: shuffle(it.opts), ans: it.ans, source: '數學形狀魔法師', tag: 'math' };
+ }
+ if (mode === 'en_blank' && typeof EN_VOCAB_BANK !== 'undefined' && EN_VOCAB_BANK.length) {
+ const it = EN_VOCAB_BANK[randInt(0, EN_VOCAB_BANK.length - 1)];
+ const w = it.word.toLowerCase();
+ const blankIdx = w.length > 2 ? 1 : 0;
+ const masked = w.slice(0, blankIdx) + '_' + w.slice(blankIdx + 1);
+ const rightCh = w[blankIdx];
+ const dCh = shuffle(['a', 'e', 'i', 'o', 'u', 'n', 'r', 't'].filter(c => c !== rightCh)).slice(0, 3);
+ return { prompt: '✍️ 英文缺字填空：「' + it.zh + '」→ ' + masked + '，缺哪個字母？', speak: it.word, visual: it.emoji + ' <b>' + masked + '</b>', options: shuffle([rightCh, ...dCh]), ans: rightCh, source: '英文長單字缺字填空', tag: 'en' };
+ }
+ return null;
 }
 function makeIntegratedQuestion(subj, gradeKey) {
-  const drilled = buildDrillQuestion(subj, gradeKey);
-  if (drilled) return drilled;
-  if (subj === 'mistakes' && state.mistakes.length > 0) {
-    const m = state.mistakes[Math.floor(Math.random() * state.mistakes.length)];
-    return { ...m, source: '魔王錯題本特訓', tag: m.tag || 'zh' };
-  }
-  if (subj === 'custom' && state.customWords.length > 0) {
-    const w = state.customWords[Math.floor(Math.random() * state.customWords.length)];
-    const allEn = (typeof HANGOUT1_WORDS !== 'undefined' ? HANGOUT1_WORDS.map(x => x.en) : []).filter(x => /^[a-z]+$/.test(x) && x !== w.word);
-    const distractors = shuffle(allEn.length >= 3 ? allEn : ['apple', 'book', 'cat', 'dog', 'star', 'sun'].filter(x => x !== w.word)).slice(0, 3);
-    return { prompt: '「' + w.zh + '」的英文單字是哪一個？', speak: w.word, options: shuffle([w.word, ...distractors]), ans: w.word, source: '自訂單字特訓', tag: 'en' };
-  }
-  const isLow = gradeKey === 'g1' || gradeKey === 'g2';
-  const isMid = gradeKey === 'g3' || gradeKey === 'g4';
-  if (subj === 'zh') {
-    if (isLow) {
-      const kind = randInt(1, 5);
-      if (kind === 1 && typeof ZH_PHONETIC_LOW !== 'undefined' && ZH_PHONETIC_LOW.length) {
-        const it = ZH_PHONETIC_LOW[randInt(0, ZH_PHONETIC_LOW.length - 1)];
-        return { prompt: '「' + it.word + '」的「' + it.target + '」，注音是哪一個？', speak: it.word + '的' + it.target + '，注音是哪一個？', options: shuffle(it.opts), ans: it.ans, source: '低年級注音題庫', tag: 'zh' };
-      }
-      if (kind === 2 && typeof ZH_MEASURE_LOW !== 'undefined' && ZH_MEASURE_LOW.length) {
-        const it = ZH_MEASURE_LOW[randInt(0, ZH_MEASURE_LOW.length - 1)];
-        return { prompt: it.q + '？（選正確量詞）', speak: it.q.replace('（　）', '什麼'), options: shuffle(it.opts), ans: it.ans, source: '低年級量詞題庫', tag: 'zh' };
-      }
-      if (kind === 3 && typeof ZH_PUNCT_LOW !== 'undefined' && ZH_PUNCT_LOW.length) {
-        const it = ZH_PUNCT_LOW[randInt(0, ZH_PUNCT_LOW.length - 1)];
-        return { prompt: '標點符號：' + it.q, speak: it.q.replace('（　）', '什麼'), options: shuffle(it.opts), ans: it.ans, source: '低年級標點題庫', tag: 'zh' };
-      }
-      if (kind === 4 && typeof ZH_G1_BOX4_CHARS !== 'undefined' && ZH_G1_BOX4_CHARS.length) {
-        const it = ZH_G1_BOX4_CHARS[randInt(0, ZH_G1_BOX4_CHARS.length - 1)];
-        return { prompt: '「' + it.char + '」字一共有幾畫？', speak: it.char + '字一共有幾畫？', options: shuffle([it.tot + ' 畫', (it.tot + 1) + ' 畫', Math.max(1, it.tot - 1) + ' 畫', (it.tot + 2) + ' 畫']), ans: it.tot + ' 畫', source: '語文百寶箱四筆畫', tag: 'zh' };
-      }
-      if (typeof ZH_SCHOOL_EXAM_PACK_LOW !== 'undefined' && ZH_SCHOOL_EXAM_PACK_LOW.length) {
-        const it = ZH_SCHOOL_EXAM_PACK_LOW[randInt(0, ZH_SCHOOL_EXAM_PACK_LOW.length - 1)];
-        return { prompt: it.q, speak: it.q, options: shuffle(it.opts), ans: it.ans, source: '國小段考練習', tag: 'zh' };
-      }
-    }
-    const midHighPool = isMid ? [...(typeof ZH_BANK_MID !== 'undefined' ? ZH_BANK_MID : []), ...(typeof ZH_BANK_MID_EXTRA !== 'undefined' ? ZH_BANK_MID_EXTRA : [])] : [...(typeof ZH_BANK_HIGH !== 'undefined' ? ZH_BANK_HIGH : []), ...(typeof ZH_BANK_HIGH_EXTRA !== 'undefined' ? ZH_BANK_HIGH_EXTRA : [])];
-    if (midHighPool.length) {
-      const q = midHighPool[randInt(0, midHighPool.length - 1)];
-      return { prompt: q.prompt, speak: q.speak || q.prompt, options: shuffle(q.options), ans: q.ans, source: isMid ? '中年級國文題庫' : '高年級國文題庫', tag: 'zh' };
-    }
-  }
-  if (subj === 'math' || subj === 'math_exam') {
-    if (subj === 'math_exam' && typeof G1_KANG_MATH_BANK !== 'undefined' && G1_KANG_MATH_BANK.length) {
-      const it = G1_KANG_MATH_BANK[randInt(0, G1_KANG_MATH_BANK.length - 1)];
-      const qPrompt = typeof it.prompt === 'string' ? it.prompt : '桌上有 6 份禮物分給 10 人，夠不夠？';
-      const qOpts = Array.isArray(it.options) ? it.options : ['不夠，少 4 份', '夠，多 4 份', '不夠，少 6 份', '剛好夠'];
-      const qAns = it.ans || '不夠，少 4 份';
-      return { prompt: qPrompt, speak: it.speak || qPrompt, options: shuffle(qOpts), ans: qAns, source: '小一數學段考特訓', tag: 'math' };
-    }
-    if (isLow) {
-      if (typeof MATH_SCHOOL_EXAM_PACK_LOW !== 'undefined' && MATH_SCHOOL_EXAM_PACK_LOW.length && Math.random() < 0.45) {
-        const it = MATH_SCHOOL_EXAM_PACK_LOW[randInt(0, MATH_SCHOOL_EXAM_PACK_LOW.length - 1)];
-        return { prompt: it.q, speak: it.q, options: shuffle(it.opts), ans: it.ans, source: '低年級數學段考', tag: 'math' };
-      }
-      const a = randInt(2, 12), b = randInt(1, 9), sub = Math.random() < 0.4;
-      const ans = sub ? Math.max(1, a - b) : a + b;
-      const opts = new Set([String(ans), String(ans + 1), String(Math.max(0, ans - 1)), String(ans + 2)]);
-      while (opts.size < 4) opts.add(String(ans + opts.size + 2));
-      return { prompt: sub ? '算一算： ' + Math.max(a, b) + ' － ' + Math.min(a, b) + ' ＝ ？' : '算一算： ' + a + ' ＋ ' + b + ' ＝ ？', speak: sub ? Math.max(a, b) + '減' + Math.min(a, b) + '等於多少？' : a + '加' + b + '等於多少？', options: shuffle(Array.from(opts)), ans: String(ans), source: '低年級數學加減', tag: 'math' };
-    }
-    if (isMid) {
-      const x = randInt(2, 9), y = randInt(2, 9), ans = x * y;
-      const opts = new Set([String(ans), String(ans + x), String(Math.max(2, ans - y)), String(ans + 2)]);
-      while (opts.size < 4) opts.add(String(ans + opts.size + 3));
-      return { prompt: '乘法挑戰： ' + x + ' × ' + y + ' ＝ ？', speak: x + '乘以' + y + '等於多少？', options: shuffle(Array.from(opts)), ans: String(ans), source: '中年級乘除題庫', tag: 'math' };
-    }
-    const b = randInt(2, 8), c = randInt(2, 8), a = randInt(10, 30), ans = a + b * c;
-    const opts = new Set([String(ans), String((a + b) * c), String(ans + b), String(Math.max(5, ans - c))]);
-    while (opts.size < 4) opts.add(String(ans + opts.size + 4));
-    return { prompt: '四則運算： ' + a + ' ＋ ' + b + ' × ' + c + ' ＝ ？', speak: a + '加' + b + '乘以' + c + '等於多少？', options: shuffle(Array.from(opts)), ans: String(ans), source: '高年級四則題庫', tag: 'math' };
-  }
-  if (subj === 'en_ho1' && typeof HANGOUT1_WORDS !== 'undefined' && HANGOUT1_WORDS.length) {
-    const it = HANGOUT1_WORDS[randInt(0, HANGOUT1_WORDS.length - 1)];
-    const others = shuffle(HANGOUT1_WORDS.filter(x => x.en !== it.en)).slice(0, 3).map(x => x.en);
-    return { prompt: '「' + it.zh + '」的英文是哪一個？', speak: it.en, options: shuffle([it.en, ...others]), ans: it.en, source: 'Hang Out 1 (' + it.u + ')', tag: 'en' };
-  }
-  if (isLow && typeof EN_DIALOGUE_BANK !== 'undefined' && EN_DIALOGUE_BANK.length && Math.random() < 0.4) {
-    const it = EN_DIALOGUE_BANK[randInt(0, EN_DIALOGUE_BANK.length - 1)];
-    return { prompt: '英語對話：' + it.q, speak: it.q, options: shuffle(it.opts), ans: it.ans, source: '低年級生活對話', tag: 'en' };
-  }
-  if (isMid && typeof EN_MID_GRAMMAR_BANK !== 'undefined' && EN_MID_GRAMMAR_BANK.length) {
-    const it = EN_MID_GRAMMAR_BANK[randInt(0, EN_MID_GRAMMAR_BANK.length - 1)];
-    return { prompt: it.q, speak: it.q, options: shuffle(it.opts), ans: it.ans, source: '中年級英文文法', tag: 'en' };
-  }
-  if (!isLow && !isMid && typeof EN_HIGH_GRAMMAR_BANK !== 'undefined' && EN_HIGH_GRAMMAR_BANK.length) {
-    const it = EN_HIGH_GRAMMAR_BANK[randInt(0, EN_HIGH_GRAMMAR_BANK.length - 1)];
-    return { prompt: it.q, speak: it.q, options: shuffle(it.opts), ans: it.ans, source: '高年級英文文法', tag: 'en' };
-  }
-  if (typeof EN_VOCAB_BANK !== 'undefined' && EN_VOCAB_BANK.length) {
-    const it = EN_VOCAB_BANK[randInt(0, EN_VOCAB_BANK.length - 1)];
-    const others = shuffle(EN_VOCAB_BANK.filter(x => x.word !== it.word)).slice(0, 3).map(x => x.word);
-    return { prompt: '聽發音選單字：「' + it.zh + '」', speak: it.word, options: shuffle([it.word, ...others]), ans: it.word, source: '雙語單字題庫', tag: 'en' };
-  }
-  return { prompt: '「apple」是什麼意思？', speak: 'apple', options: ['蘋果', '香蕉', '書本', '小狗'], ans: '蘋果', source: '雙語單字', tag: 'en' };
+ const drilled = buildDrillQuestion(subj, gradeKey);
+ if (drilled) return drilled;
+ if (subj === 'mistakes' && state.mistakes.length > 0) {
+ const m = state.mistakes[Math.floor(Math.random() * state.mistakes.length)];
+ return { ...m, source: '魔王錯題本特訓', tag: m.tag || 'zh' };
+ }
+ if (subj === 'custom' && state.customWords.length > 0) {
+ const w = state.customWords[Math.floor(Math.random() * state.customWords.length)];
+ const allEn = (typeof HANGOUT1_WORDS !== 'undefined' ? HANGOUT1_WORDS.map(x => x.en) : []).filter(x => /^[a-z]+$/.test(x) && x !== w.word);
+ const distractors = shuffle(allEn.length >= 3 ? allEn : ['apple', 'book', 'cat', 'dog', 'star', 'sun'].filter(x => x !== w.word)).slice(0, 3);
+ return { prompt: '「' + w.zh + '」的英文單字是哪一個？', speak: w.word, options: shuffle([w.word, ...distractors]), ans: w.word, source: '自訂單字特訓', tag: 'en' };
+ }
+ const isLow = gradeKey === 'g1' || gradeKey === 'g2';
+ const isMid = gradeKey === 'g3' || gradeKey === 'g4';
+ if (subj === 'zh') {
+ if (isLow) {
+ const kind = randInt(1, 5);
+ if (kind === 1 && typeof ZH_PHONETIC_LOW !== 'undefined' && ZH_PHONETIC_LOW.length) {
+ const it = ZH_PHONETIC_LOW[randInt(0, ZH_PHONETIC_LOW.length - 1)];
+ return { prompt: '「' + it.word + '」的「' + it.target + '」，注音是哪一個？', speak: it.word + '的' + it.target + '，注音是哪一個？', options: shuffle(it.opts), ans: it.ans, source: '低年級注音題庫', tag: 'zh' };
+ }
+ if (kind === 2 && typeof ZH_MEASURE_LOW !== 'undefined' && ZH_MEASURE_LOW.length) {
+ const it = ZH_MEASURE_LOW[randInt(0, ZH_MEASURE_LOW.length - 1)];
+ return { prompt: it.q + '？（選正確量詞）', speak: it.q.replace('（　）', '什麼'), options: shuffle(it.opts), ans: it.ans, source: '低年級量詞題庫', tag: 'zh' };
+ }
+ if (kind === 3 && typeof ZH_PUNCT_LOW !== 'undefined' && ZH_PUNCT_LOW.length) {
+ const it = ZH_PUNCT_LOW[randInt(0, ZH_PUNCT_LOW.length - 1)];
+ return { prompt: '標點符號：' + it.q, speak: it.q.replace('（　）', '什麼'), options: shuffle(it.opts), ans: it.ans, source: '低年級標點題庫', tag: 'zh' };
+ }
+ if (kind === 4 && typeof ZH_G1_BOX4_CHARS !== 'undefined' && ZH_G1_BOX4_CHARS.length) {
+ const it = ZH_G1_BOX4_CHARS[randInt(0, ZH_G1_BOX4_CHARS.length - 1)];
+ return { prompt: '「' + it.char + '」字一共有幾畫？', speak: it.char + '字一共有幾畫？', options: shuffle([it.tot + ' 畫', (it.tot + 1) + ' 畫', Math.max(1, it.tot - 1) + ' 畫', (it.tot + 2) + ' 畫']), ans: it.tot + ' 畫', source: '語文百寶箱四筆畫', tag: 'zh' };
+ }
+ if (typeof ZH_SCHOOL_EXAM_PACK_LOW !== 'undefined' && ZH_SCHOOL_EXAM_PACK_LOW.length) {
+ const it = ZH_SCHOOL_EXAM_PACK_LOW[randInt(0, ZH_SCHOOL_EXAM_PACK_LOW.length - 1)];
+ return { prompt: it.q, speak: it.q, options: shuffle(it.opts), ans: it.ans, source: '國小段考練習', tag: 'zh' };
+ }
+ }
+ const midHighPool = isMid ? [...(typeof ZH_BANK_MID !== 'undefined' ? ZH_BANK_MID : []), ...(typeof ZH_BANK_MID_EXTRA !== 'undefined' ? ZH_BANK_MID_EXTRA : [])] : [...(typeof ZH_BANK_HIGH !== 'undefined' ? ZH_BANK_HIGH : []), ...(typeof ZH_BANK_HIGH_EXTRA !== 'undefined' ? ZH_BANK_HIGH_EXTRA : [])];
+ if (midHighPool.length) {
+ const q = midHighPool[randInt(0, midHighPool.length - 1)];
+ return { prompt: q.prompt, speak: q.speak || q.prompt, options: shuffle(q.options), ans: q.ans, source: isMid ? '中年級國文題庫' : '高年級國文題庫', tag: 'zh' };
+ }
+ }
+ if (subj === 'math' || subj === 'math_exam') {
+ if (subj === 'math_exam' && typeof G1_KANG_MATH_BANK !== 'undefined' && G1_KANG_MATH_BANK.length) {
+ const it = G1_KANG_MATH_BANK[randInt(0, G1_KANG_MATH_BANK.length - 1)];
+ const qPrompt = typeof it.prompt === 'string' ? it.prompt : '桌上有 6 份禮物分給 10 人，夠不夠？';
+ const qOpts = Array.isArray(it.options) ? it.options : ['不夠，少 4 份', '夠，多 4 份', '不夠，少 6 份', '剛好夠'];
+ const qAns = it.ans || '不夠，少 4 份';
+ return { prompt: qPrompt, speak: it.speak || qPrompt, options: shuffle(qOpts), ans: qAns, source: '小一數學段考特訓', tag: 'math' };
+ }
+ if (isLow) {
+ if (typeof MATH_SCHOOL_EXAM_PACK_LOW !== 'undefined' && MATH_SCHOOL_EXAM_PACK_LOW.length && Math.random() < 0.45) {
+ const it = MATH_SCHOOL_EXAM_PACK_LOW[randInt(0, MATH_SCHOOL_EXAM_PACK_LOW.length - 1)];
+ return { prompt: it.q, speak: it.q, options: shuffle(it.opts), ans: it.ans, source: '低年級數學段考', tag: 'math' };
+ }
+ const a = randInt(2, 12), b = randInt(1, 9), sub = Math.random() < 0.4;
+ const ans = sub ? Math.max(1, a - b) : a + b;
+ const opts = new Set([String(ans), String(ans + 1), String(Math.max(0, ans - 1)), String(ans + 2)]);
+ while (opts.size < 4) opts.add(String(ans + opts.size + 2));
+ return { prompt: sub ? '算一算： ' + Math.max(a, b) + ' － ' + Math.min(a, b) + ' ＝ ？' : '算一算： ' + a + ' ＋ ' + b + ' ＝ ？', speak: sub ? Math.max(a, b) + '減' + Math.min(a, b) + '等於多少？' : a + '加' + b + '等於多少？', options: shuffle(Array.from(opts)), ans: String(ans), source: '低年級數學加減', tag: 'math' };
+ }
+ if (isMid) {
+ const x = randInt(2, 9), y = randInt(2, 9), ans = x * y;
+ const opts = new Set([String(ans), String(ans + x), String(Math.max(2, ans - y)), String(ans + 2)]);
+ while (opts.size < 4) opts.add(String(ans + opts.size + 3));
+ return { prompt: '乘法挑戰： ' + x + ' × ' + y + ' ＝ ？', speak: x + '乘以' + y + '等於多少？', options: shuffle(Array.from(opts)), ans: String(ans), source: '中年級乘除題庫', tag: 'math' };
+ }
+ const b = randInt(2, 8), c = randInt(2, 8), a = randInt(10, 30), ans = a + b * c;
+ const opts = new Set([String(ans), String((a + b) * c), String(ans + b), String(Math.max(5, ans - c))]);
+ while (opts.size < 4) opts.add(String(ans + opts.size + 4));
+ return { prompt: '四則運算： ' + a + ' ＋ ' + b + ' × ' + c + ' ＝ ？', speak: a + '加' + b + '乘以' + c + '等於多少？', options: shuffle(Array.from(opts)), ans: String(ans), source: '高年級四則題庫', tag: 'math' };
+ }
+ if (subj === 'en_ho1' && typeof HANGOUT1_WORDS !== 'undefined' && HANGOUT1_WORDS.length) {
+ const it = HANGOUT1_WORDS[randInt(0, HANGOUT1_WORDS.length - 1)];
+ const others = shuffle(HANGOUT1_WORDS.filter(x => x.en !== it.en)).slice(0, 3).map(x => x.en);
+ return { prompt: '「' + it.zh + '」的英文是哪一個？', speak: it.en, options: shuffle([it.en, ...others]), ans: it.en, source: 'Hang Out 1 (' + it.u + ')', tag: 'en' };
+ }
+ if (isLow && typeof EN_DIALOGUE_BANK !== 'undefined' && EN_DIALOGUE_BANK.length && Math.random() < 0.4) {
+ const it = EN_DIALOGUE_BANK[randInt(0, EN_DIALOGUE_BANK.length - 1)];
+ return { prompt: '英語對話：' + it.q, speak: it.q, options: shuffle(it.opts), ans: it.ans, source: '低年級生活對話', tag: 'en' };
+ }
+ if (isMid && typeof EN_MID_GRAMMAR_BANK !== 'undefined' && EN_MID_GRAMMAR_BANK.length) {
+ const it = EN_MID_GRAMMAR_BANK[randInt(0, EN_MID_GRAMMAR_BANK.length - 1)];
+ return { prompt: it.q, speak: it.q, options: shuffle(it.opts), ans: it.ans, source: '中年級英文文法', tag: 'en' };
+ }
+ if (!isLow && !isMid && typeof EN_HIGH_GRAMMAR_BANK !== 'undefined' && EN_HIGH_GRAMMAR_BANK.length) {
+ const it = EN_HIGH_GRAMMAR_BANK[randInt(0, EN_HIGH_GRAMMAR_BANK.length - 1)];
+ return { prompt: it.q, speak: it.q, options: shuffle(it.opts), ans: it.ans, source: '高年級英文文法', tag: 'en' };
+ }
+ if (typeof EN_VOCAB_BANK !== 'undefined' && EN_VOCAB_BANK.length) {
+ const it = EN_VOCAB_BANK[randInt(0, EN_VOCAB_BANK.length - 1)];
+ const others = shuffle(EN_VOCAB_BANK.filter(x => x.word !== it.word)).slice(0, 3).map(x => x.word);
+ return { prompt: '聽發音選單字：「' + it.zh + '」', speak: it.word, options: shuffle([it.word, ...others]), ans: it.word, source: '雙語單字題庫', tag: 'en' };
+ }
+ return { prompt: '「apple」是什麼意思？', speak: 'apple', options: ['蘋果', '香蕉', '書本', '小狗'], ans: '蘋果', source: '雙語單字', tag: 'en' };
 }
 function startQuiz(subj) { quiz.subject = subj; quiz.round = 1; quiz.correct = 0; showScreen('screen-play'); loadQuizRound(); }
 function loadQuizRound() {
-  quiz.locked = false;
-  document.getElementById('q-index').textContent = quiz.round;
-  const fb = document.getElementById('q-feedback'); fb.className = 'feedback-bar'; fb.innerHTML = '';
-  const q = makeIntegratedQuestion(quiz.subject, state.grade); quiz.current = q;
-  const srcEl = document.getElementById('q-source');
-  if (srcEl) { if (q.source) { srcEl.style.display = 'inline-block'; srcEl.innerHTML = '📌 ' + renderZyHtml(q.source); } else { srcEl.style.display = 'none'; } }
-  const visEl = document.getElementById('q-visual');
-  if (visEl) { if (q.visual) { visEl.style.display = 'flex'; visEl.innerHTML = q.visual; } else { visEl.style.display = 'none'; visEl.innerHTML = ''; } }
-  document.getElementById('q-prompt').innerHTML = renderZyHtml(q.prompt);
-  const box = document.getElementById('q-options'); box.innerHTML = '';
-  q.options.forEach(opt => {
-    const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'option-btn';
-    btn.innerHTML = renderZyHtml(opt); btn.onclick = () => checkAnswer(btn, opt); box.appendChild(btn);
-  });
-  speakRaw(q.speak || q.prompt);
+ quiz.locked = false;
+ document.getElementById('q-index').textContent = quiz.round;
+ const fb = document.getElementById('q-feedback'); fb.className = 'feedback-bar'; fb.innerHTML = '';
+ const q = makeIntegratedQuestion(quiz.subject, state.grade); quiz.current = q;
+ const srcEl = document.getElementById('q-source');
+ if (srcEl) { if (q.source) { srcEl.style.display = 'inline-block'; srcEl.innerHTML = '📌 ' + renderZyHtml(q.source); } else { srcEl.style.display = 'none'; } }
+ const visEl = document.getElementById('q-visual');
+ if (visEl) { if (q.visual) { visEl.style.display = 'flex'; visEl.innerHTML = q.visual; } else { visEl.style.display = 'none'; visEl.innerHTML = ''; } }
+ document.getElementById('q-prompt').innerHTML = renderZyHtml(q.prompt);
+ const box = document.getElementById('q-options'); box.innerHTML = '';
+ q.options.forEach(opt => {
+ const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'option-btn';
+ btn.innerHTML = renderZyHtml(opt); btn.onclick = () => checkAnswer(btn, opt); box.appendChild(btn);
+ });
+ speakRaw(q.speak || q.prompt);
 }
 function speakPrompt() { if (quiz.current) speakRaw(quiz.current.speak || quiz.current.prompt); }
 function checkAnswer(btn, chosen) {
-  if (quiz.locked) return; quiz.locked = true;
-  const fb = document.getElementById('q-feedback'); const today = ensureTodayLog();
-  today.total += 1; state.solved += 1; const t = quiz.current.tag || 'zh'; today[t] = (today[t] || 0) + 1;
-  if (chosen === quiz.current.ans) {
-    btn.classList.add('correct'); state.coins += 2; state.streak += 1; today.correct += 1; quiz.correct += 1;
-    fb.className = 'feedback-bar ok'; fb.innerHTML = renderZyHtml('🎉 答對了！獲得 +2 金幣！'); speakRaw('答對了，太棒了！');
-  } else {
-    btn.classList.add('wrong'); state.streak = 0;
-    if (!state.mistakes.some(m => m.prompt === quiz.current.prompt)) state.mistakes.push(quiz.current);
-    fb.className = 'feedback-bar err'; fb.innerHTML = renderZyHtml('💡 正確答案是：') + '<b>' + renderZyHtml(quiz.current.ans) + '</b>'; speakRaw('正確答案是 ' + quiz.current.ans);
-  }
-  saveLocal(); renderUI();
-  setTimeout(() => {
-    if (quiz.round >= quiz.maxRounds) {
-      state.stars += quiz.correct >= 6 ? 2 : 1; saveLocal(); renderUI();
-      const summaryEl = document.getElementById('stats-summary');
-      if (summaryEl) {
-        summaryEl.style.display = 'block';
-        summaryEl.innerHTML = renderZyHtml('本輪答對') + ' <b>' + quiz.correct + ' / ' + quiz.maxRounds + '</b> ' + renderZyHtml('題！目前累積') + ' <b>' + state.stars + '</b> ⭐、<b>' + state.coins + '</b> 🪙';
-      }
-      openModalById('stats-modal'); goHomeScreen();
-    } else { quiz.round += 1; loadQuizRound(); }
-  }, 1100);
+ if (quiz.locked) return; quiz.locked = true;
+ const fb = document.getElementById('q-feedback'); const today = ensureTodayLog();
+ today.total += 1; state.solved += 1; const t = quiz.current.tag || 'zh'; today[t] = (today[t] || 0) + 1;
+ if (chosen === quiz.current.ans) {
+ btn.classList.add('correct'); state.coins += 2; state.streak += 1; today.correct += 1; quiz.correct += 1;
+ fb.className = 'feedback-bar ok'; fb.innerHTML = renderZyHtml('🎉 答對了！獲得 +2 金幣！'); speakRaw('答對了，太棒了！');
+ } else {
+ btn.classList.add('wrong'); state.streak = 0;
+ if (!state.mistakes.some(m => m.prompt === quiz.current.prompt)) state.mistakes.push(quiz.current);
+ fb.className = 'feedback-bar err'; fb.innerHTML = renderZyHtml('💡 正確答案是：') + '<b>' + renderZyHtml(quiz.current.ans) + '</b>'; speakRaw('正確答案是 ' + quiz.current.ans);
+ }
+ saveLocal(); renderUI();
+ setTimeout(() => {
+ if (quiz.round >= quiz.maxRounds) {
+ state.stars += quiz.correct >= 6 ? 2 : 1; saveLocal(); renderUI();
+ const summaryEl = document.getElementById('stats-summary');
+ if (summaryEl) {
+ summaryEl.style.display = 'block';
+ summaryEl.innerHTML = renderZyHtml('本輪答對') + ' <b>' + quiz.correct + ' / ' + quiz.maxRounds + '</b> ' + renderZyHtml('題！目前累積') + ' <b>' + state.stars + '</b> ⭐、<b>' + state.coins + '</b> 🪙';
+ }
+ openModalById('stats-modal'); goHomeScreen();
+ } else { quiz.round += 1; loadQuizRound(); }
+ }, 1100);
 }
 function resetProgress() { localStorage.removeItem('kids_learning_v7_cloud'); location.reload(); }
 loadLocal();
