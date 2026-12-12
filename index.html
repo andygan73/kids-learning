@@ -7027,250 +7027,250 @@ function buildSingleQuestionRaw() {
 
 // ==================== 7.0 英文題目全英文與年級適配引擎 ====================
 function getEnglishGradeLevel() {
-  const p = (typeof getProfile === 'function' && getProfile()) ? getProfile() : null;
-  const tier = typeof normalizeGradeTier === 'function' ? normalizeGradeTier(p ? p.grade : 'g1') : 'g1';
-  if (tier === 'g1' || tier === 'g2') return 'low';
-  if (tier === 'g3' || tier === 'g4') return 'mid';
-  return 'high';
+ const p = (typeof getProfile === 'function' && getProfile()) ? getProfile() : null;
+ const tier = typeof normalizeGradeTier === 'function' ? normalizeGradeTier(p ? p.grade : 'g1') : 'g1';
+ if (tier === 'g1' || tier === 'g2') return 'low';
+ if (tier === 'g3' || tier === 'g4') return 'mid';
+ return 'high';
 }
 
 function stripChineseForEnglishQuestion(str) {
-  if (!str) return '';
-  return String(str)
-    .replace(/【[^】]*】/g, '')
-    .replace(/[\u4e00-\u9fff\u3105-\u312f\u02ca\u02c7\u02cb\u02d9（）「」『』：；，。？！、]/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
+ if (!str) return '';
+ return String(str)
+ .replace(/【[^】]*】/g, '')
+ .replace(/[\u4e00-\u9fff\u3105-\u312f\u02ca\u02c7\u02cb\u02d9（）「」『』：；，。？！、]/g, ' ')
+ .replace(/\s+/g, ' ')
+ .trim();
 }
 
 function generatePureEnglishByGrade(subj) {
-  const lvl = getEnglishGradeLevel();
+ const lvl = getEnglishGradeLevel();
 
-  if (subj === 'en_ho1_spell' || subj === 'en_blank') {
-    const pool = (subj === 'en_ho1_spell')
-      ? HANGOUT1_WORDS.filter(w => /^[a-z]+$/.test(w.en) && w.en.length >= 3)
-      : EN_VOCAB_BANK.filter(w => /^[a-z]+$/.test(w.word) && w.word.length >= 3);
-    const picked = pickNoRepeat('en7_spell_' + lvl, pool, x => x.en || x.word);
-    const word = (picked.en || picked.word).toLowerCase();
-    const blanks = [];
-    for (let i = 1; i < word.length; i += 2) {
-      if (blanks.length < 3) blanks.push(i);
-    }
-    return {
-      type: 'en_spelling',
-      subjectTag: 'en',
-      source: lvl === 'low' ? 'Grade 1-2 English' : (lvl === 'mid' ? 'Grade 3-4 English' : 'Grade 5-6 English'),
-      prompt: lvl === 'low'
-        ? 'Listen and spell the word:'
-        : 'Listen carefully and spell the missing letters:',
-      visualHTML: `<div style="font-size:3.6rem;">${picked.emoji || '🔤'}</div>`,
-      word,
-      blanks,
-      speakEn: word,
-      ans: word,
-      tip: `The word is "${word}".`
-    };
-  }
+ if (subj === 'en_ho1_spell' || subj === 'en_blank') {
+ const pool = (subj === 'en_ho1_spell')
+ ? HANGOUT1_WORDS.filter(w => /^[a-z]+$/.test(w.en) && w.en.length >= 3)
+ : EN_VOCAB_BANK.filter(w => /^[a-z]+$/.test(w.word) && w.word.length >= 3);
+ const picked = pickNoRepeat('en7_spell_' + lvl, pool, x => x.en || x.word);
+ const word = (picked.en || picked.word).toLowerCase();
+ const blanks = [];
+ for (let i = 1; i < word.length; i += 2) {
+ if (blanks.length < 3) blanks.push(i);
+ }
+ return {
+ type: 'en_spelling',
+ subjectTag: 'en',
+ source: lvl === 'low' ? 'Grade 1-2 English' : (lvl === 'mid' ? 'Grade 3-4 English' : 'Grade 5-6 English'),
+ prompt: lvl === 'low'
+ ? 'Listen and spell the word:'
+ : 'Listen carefully and spell the missing letters:',
+ visualHTML: `<div style="font-size:3.6rem;">${picked.emoji || '🔤'}</div>`,
+ word,
+ blanks,
+ speakEn: word,
+ ans: word,
+ tip: `The word is "${word}".`
+ };
+ }
 
-  if (lvl === 'low') {
-    const mode = pickNoRepeat('en7_low_mode', ['listen_word', 'article', 'letter_case', 'greeting', 'color_ask'], m => m);
-    if (mode === 'article') {
-      const item = pickNoRepeat('en7_low_art', [
-        { w: 'apple', a: 'an', e: '🍎' },
-        { w: 'elephant', a: 'an', e: '🐘' },
-        { w: 'umbrella', a: 'an', e: '☂️' },
-        { w: 'orange', a: 'an', e: '🍊' },
-        { w: 'dog', a: 'a', e: '🐶' },
-        { w: 'book', a: 'a', e: '📘' },
-        { w: 'cat', a: 'a', e: '🐱' },
-        { w: 'ruler', a: 'a', e: '📏' }
-      ], x => x.w);
-      return {
-        type: 'mcq', subjectTag: 'en',
-        source: 'Grade 1-2 English',
-        prompt: `Choose "a" or "an": ___ ${item.w}`,
-        visualHTML: `<div style="font-size:3.5rem;">${item.e}</div>`,
-        speakEn: `${item.a} ${item.w}`,
-        options: shuffle(['a', 'an', 'the', 'is']),
-        ans: item.a,
-        tip: `Say: ${item.a} ${item.w}.`
-      };
-    }
-    if (mode === 'letter_case') {
-      const pairs = [
-        { u: 'A', l: 'a' }, { u: 'B', l: 'b' }, { u: 'C', l: 'c' }, { u: 'D', l: 'd' },
-        { u: 'E', l: 'e' }, { u: 'F', l: 'f' }, { u: 'G', l: 'g' }, { u: 'H', l: 'h' },
-        { u: 'M', l: 'm' }, { u: 'P', l: 'p' }, { u: 'R', l: 'r' }, { u: 'S', l: 's' }
-      ];
-      const item = pickNoRepeat('en7_low_case', pairs, x => x.u);
-      const askLower = Math.random() > 0.5;
-      const ans = askLower ? item.l : item.u;
-      const dist = shuffle(pairs.filter(x => x.u !== item.u)).slice(0, 3).map(x => askLower ? x.l : x.u);
-      return {
-        type: 'mcq', subjectTag: 'en',
-        source: 'Grade 1-2 English',
-        prompt: askLower ? `Match the small letter for "${item.u}":` : `Match the capital letter for "${item.l}":`,
-        visualHTML: `<div style="font-size:3.2rem;font-weight:900;color:#2B6CB0;">${askLower ? item.u : item.l}</div>`,
-        speakEn: item.u,
-        options: shuffle([ans, ...dist]),
-        ans,
-        tip: `Capital ${item.u} matches small ${item.l}.`
-      };
-    }
-    if (mode === 'greeting') {
-      const item = pickNoRepeat('en7_low_greet', [
-        { q: 'How are you?', a: "I'm fine, thank you.", opts: ["I'm fine, thank you.", "My name is Leo.", "It's a dog.", "I'm seven."], e: '👋' },
-        { q: "What's your name?", a: "My name is Amy.", opts: ["My name is Amy.", "I'm fine.", "Good morning!", "It's red."], e: '📛' },
-        { q: 'Good morning!', a: 'Good morning!', opts: ['Good morning!', 'Good night!', "I'm eight.", 'Thank you.'], e: '🌅' },
-        { q: 'How old are you?', a: "I'm seven years old.", opts: ["I'm seven years old.", "It's a ruler.", "I'm happy.", 'Goodbye!'], e: '🎂' }
-      ], x => x.q);
-      return {
-        type: 'mcq', subjectTag: 'en',
-        source: 'Grade 1-2 English',
-        prompt: `Listen and reply: "${item.q}"`,
-        visualHTML: `<div style="font-size:3.4rem;">${item.e}</div>`,
-        speakEn: item.q,
-        options: shuffle(item.opts),
-        ans: item.a,
-        tip: `Best reply: ${item.a}`
-      };
-    }
-    if (mode === 'color_ask') {
-      const item = pickNoRepeat('en7_low_color', [
-        { q: 'What color is the sun?', a: "It's yellow.", opts: ["It's yellow.", "It's blue.", "It's black.", "It's green."], e: '☀️' },
-        { q: 'What color is a strawberry?', a: "It's red.", opts: ["It's red.", "It's white.", "It's brown.", "It's gray."], e: '🍓' },
-        { q: 'What color is the sky?', a: "It's blue.", opts: ["It's blue.", "It's red.", "It's yellow.", "It's pink."], e: '🌤️' }
-      ], x => x.q);
-      return {
-        type: 'mcq', subjectTag: 'en',
-        source: 'Grade 1-2 English',
-        prompt: item.q,
-        visualHTML: `<div style="font-size:3.4rem;">${item.e}</div>`,
-        speakEn: item.q,
-        options: shuffle(item.opts),
-        ans: item.a,
-        tip: `Answer: ${item.a}`
-      };
-    }
-    const wordPool = HANGOUT1_WORDS.filter(w => /^[a-z]+$/.test(w.en));
-    const item = pickNoRepeat('en7_low_word', wordPool, x => x.en);
-    const dist = shuffle(wordPool.filter(x => x.en !== item.en)).slice(0, 3).map(x => x.en);
-    return {
-      type: 'mcq', subjectTag: 'en',
-      source: 'Grade 1-2 English',
-      prompt: 'Listen to the word and pick the right one:',
-      visualHTML: `<div style="font-size:3.5rem;">${item.emoji || '🎧'}</div>`,
-      speakEn: item.en,
-      options: shuffle([item.en, ...dist]),
-      ans: item.en,
-      tip: `The word is "${item.en}".`
-    };
-  }
+ if (lvl === 'low') {
+ const mode = pickNoRepeat('en7_low_mode', ['listen_word', 'article', 'letter_case', 'greeting', 'color_ask'], m => m);
+ if (mode === 'article') {
+ const item = pickNoRepeat('en7_low_art', [
+ { w: 'apple', a: 'an', e: '🍎' },
+ { w: 'elephant', a: 'an', e: '🐘' },
+ { w: 'umbrella', a: 'an', e: '☂️' },
+ { w: 'orange', a: 'an', e: '🍊' },
+ { w: 'dog', a: 'a', e: '🐶' },
+ { w: 'book', a: 'a', e: '📘' },
+ { w: 'cat', a: 'a', e: '🐱' },
+ { w: 'ruler', a: 'a', e: '📏' }
+ ], x => x.w);
+ return {
+ type: 'mcq', subjectTag: 'en',
+ source: 'Grade 1-2 English',
+ prompt: `Choose "a" or "an": ___ ${item.w}`,
+ visualHTML: `<div style="font-size:3.5rem;">${item.e}</div>`,
+ speakEn: `${item.a} ${item.w}`,
+ options: shuffle(['a', 'an', 'the', 'is']),
+ ans: item.a,
+ tip: `Say: ${item.a} ${item.w}.`
+ };
+ }
+ if (mode === 'letter_case') {
+ const pairs = [
+ { u: 'A', l: 'a' }, { u: 'B', l: 'b' }, { u: 'C', l: 'c' }, { u: 'D', l: 'd' },
+ { u: 'E', l: 'e' }, { u: 'F', l: 'f' }, { u: 'G', l: 'g' }, { u: 'H', l: 'h' },
+ { u: 'M', l: 'm' }, { u: 'P', l: 'p' }, { u: 'R', l: 'r' }, { u: 'S', l: 's' }
+ ];
+ const item = pickNoRepeat('en7_low_case', pairs, x => x.u);
+ const askLower = Math.random() > 0.5;
+ const ans = askLower ? item.l : item.u;
+ const dist = shuffle(pairs.filter(x => x.u !== item.u)).slice(0, 3).map(x => askLower ? x.l : x.u);
+ return {
+ type: 'mcq', subjectTag: 'en',
+ source: 'Grade 1-2 English',
+ prompt: askLower ? `Match the small letter for "${item.u}":` : `Match the capital letter for "${item.l}":`,
+ visualHTML: `<div style="font-size:3.2rem;font-weight:900;color:#2B6CB0;">${askLower ? item.u : item.l}</div>`,
+ speakEn: item.u,
+ options: shuffle([ans, ...dist]),
+ ans,
+ tip: `Capital ${item.u} matches small ${item.l}.`
+ };
+ }
+ if (mode === 'greeting') {
+ const item = pickNoRepeat('en7_low_greet', [
+ { q: 'How are you?', a: "I'm fine, thank you.", opts: ["I'm fine, thank you.", "My name is Leo.", "It's a dog.", "I'm seven."], e: '👋' },
+ { q: "What's your name?", a: "My name is Amy.", opts: ["My name is Amy.", "I'm fine.", "Good morning!", "It's red."], e: '📛' },
+ { q: 'Good morning!', a: 'Good morning!', opts: ['Good morning!', 'Good night!', "I'm eight.", 'Thank you.'], e: '🌅' },
+ { q: 'How old are you?', a: "I'm seven years old.", opts: ["I'm seven years old.", "It's a ruler.", "I'm happy.", 'Goodbye!'], e: '🎂' }
+ ], x => x.q);
+ return {
+ type: 'mcq', subjectTag: 'en',
+ source: 'Grade 1-2 English',
+ prompt: `Listen and reply: "${item.q}"`,
+ visualHTML: `<div style="font-size:3.4rem;">${item.e}</div>`,
+ speakEn: item.q,
+ options: shuffle(item.opts),
+ ans: item.a,
+ tip: `Best reply: ${item.a}`
+ };
+ }
+ if (mode === 'color_ask') {
+ const item = pickNoRepeat('en7_low_color', [
+ { q: 'What color is the sun?', a: "It's yellow.", opts: ["It's yellow.", "It's blue.", "It's black.", "It's green."], e: '☀️' },
+ { q: 'What color is a strawberry?', a: "It's red.", opts: ["It's red.", "It's white.", "It's brown.", "It's gray."], e: '🍓' },
+ { q: 'What color is the sky?', a: "It's blue.", opts: ["It's blue.", "It's red.", "It's yellow.", "It's pink."], e: '🌤️' }
+ ], x => x.q);
+ return {
+ type: 'mcq', subjectTag: 'en',
+ source: 'Grade 1-2 English',
+ prompt: item.q,
+ visualHTML: `<div style="font-size:3.4rem;">${item.e}</div>`,
+ speakEn: item.q,
+ options: shuffle(item.opts),
+ ans: item.a,
+ tip: `Answer: ${item.a}`
+ };
+ }
+ const wordPool = HANGOUT1_WORDS.filter(w => /^[a-z]+$/.test(w.en));
+ const item = pickNoRepeat('en7_low_word', wordPool, x => x.en);
+ const dist = shuffle(wordPool.filter(x => x.en !== item.en)).slice(0, 3).map(x => x.en);
+ return {
+ type: 'mcq', subjectTag: 'en',
+ source: 'Grade 1-2 English',
+ prompt: 'Listen to the word and pick the right one:',
+ visualHTML: `<div style="font-size:3.5rem;">${item.emoji || '🎧'}</div>`,
+ speakEn: item.en,
+ options: shuffle([item.en, ...dist]),
+ ans: item.en,
+ tip: `The word is "${item.en}".`
+ };
+ }
 
-  if (lvl === 'mid') {
-    const mode = pickNoRepeat('en7_mid_mode', ['grammar_be_do', 'preposition', 'day_weather'], m => m);
-    if (mode === 'preposition') {
-      const item = pickNoRepeat('en7_mid_prep', [
-        { q: 'The cat is ___ the box. (inside)', a: 'in', opts: ['in', 'on', 'under', 'at'], e: '📦' },
-        { q: 'The book is ___ the desk. (top surface)', a: 'on', opts: ['on', 'in', 'under', 'to'], e: '📖' },
-        { q: 'The ruler is ___ the chair. (below)', a: 'under', opts: ['under', 'in', 'on', 'by'], e: '📏' }
-      ], x => x.q);
-      return {
-        type: 'mcq', subjectTag: 'en',
-        source: 'Grade 3-4 English',
-        prompt: item.q,
-        visualHTML: `<div style="font-size:3.4rem;">${item.e}</div>`,
-        speakEn: item.q.replace('___', item.a),
-        options: shuffle(item.opts),
-        ans: item.a,
-        tip: `Complete sentence: ${item.q.replace('___', item.a)}`
-      };
-    }
-    if (mode === 'day_weather') {
-      const item = pickNoRepeat('en7_mid_day', [
-        { q: 'What day comes after Monday?', a: 'Tuesday', opts: ['Tuesday', 'Sunday', 'Friday', 'Saturday'], e: '📅' },
-        { q: 'How is the weather today? It is ___ and bright.', a: 'sunny', opts: ['sunny', 'rainy', 'snowy', 'stormy'], e: '☀️' },
-        { q: 'We have English class ___ Monday.', a: 'on', opts: ['on', 'in', 'at', 'to'], e: '🗓️' }
-      ], x => x.q);
-      return {
-        type: 'mcq', subjectTag: 'en',
-        source: 'Grade 3-4 English',
-        prompt: item.q,
-        visualHTML: `<div style="font-size:3.4rem;">${item.e}</div>`,
-        speakEn: item.q,
-        options: shuffle(item.opts),
-        ans: item.a,
-        tip: `Answer: ${item.a}`
-      };
-    }
-    const gItem = pickNoRepeat('en7_mid_gram', [
-      { q: 'What ___ you doing right now?', a: 'are', opts: ['are', 'is', 'am', 'do'], e: '✏️' },
-      { q: 'He ___ to school by bike every day.', a: 'goes', opts: ['goes', 'go', 'going', 'went'], e: '🚲' },
-      { q: 'Can she swim? Yes, she ___.', a: 'can', opts: ['can', 'is', 'do', 'does'], e: '🏊' },
-      { q: 'There ___ two apples on the table.', a: 'are', opts: ['are', 'is', 'am', 'was'], e: '🍎' }
-    ], x => x.q);
-    return {
-      type: 'mcq', subjectTag: 'en',
-      source: 'Grade 3-4 English',
-      prompt: gItem.q,
-      visualHTML: `<div style="font-size:3.4rem;">${gItem.e}</div>`,
-      speakEn: gItem.q.replace('___', gItem.a),
-      options: shuffle(gItem.opts),
-      ans: gItem.a,
-      tip: `Correct form: ${gItem.a}`
-    };
-  }
+ if (lvl === 'mid') {
+ const mode = pickNoRepeat('en7_mid_mode', ['grammar_be_do', 'preposition', 'day_weather'], m => m);
+ if (mode === 'preposition') {
+ const item = pickNoRepeat('en7_mid_prep', [
+ { q: 'The cat is ___ the box. (inside)', a: 'in', opts: ['in', 'on', 'under', 'at'], e: '📦' },
+ { q: 'The book is ___ the desk. (top surface)', a: 'on', opts: ['on', 'in', 'under', 'to'], e: '📖' },
+ { q: 'The ruler is ___ the chair. (below)', a: 'under', opts: ['under', 'in', 'on', 'by'], e: '📏' }
+ ], x => x.q);
+ return {
+ type: 'mcq', subjectTag: 'en',
+ source: 'Grade 3-4 English',
+ prompt: item.q,
+ visualHTML: `<div style="font-size:3.4rem;">${item.e}</div>`,
+ speakEn: item.q.replace('___', item.a),
+ options: shuffle(item.opts),
+ ans: item.a,
+ tip: `Complete sentence: ${item.q.replace('___', item.a)}`
+ };
+ }
+ if (mode === 'day_weather') {
+ const item = pickNoRepeat('en7_mid_day', [
+ { q: 'What day comes after Monday?', a: 'Tuesday', opts: ['Tuesday', 'Sunday', 'Friday', 'Saturday'], e: '📅' },
+ { q: 'How is the weather today? It is ___ and bright.', a: 'sunny', opts: ['sunny', 'rainy', 'snowy', 'stormy'], e: '☀️' },
+ { q: 'We have English class ___ Monday.', a: 'on', opts: ['on', 'in', 'at', 'to'], e: '🗓️' }
+ ], x => x.q);
+ return {
+ type: 'mcq', subjectTag: 'en',
+ source: 'Grade 3-4 English',
+ prompt: item.q,
+ visualHTML: `<div style="font-size:3.4rem;">${item.e}</div>`,
+ speakEn: item.q,
+ options: shuffle(item.opts),
+ ans: item.a,
+ tip: `Answer: ${item.a}`
+ };
+ }
+ const gItem = pickNoRepeat('en7_mid_gram', [
+ { q: 'What ___ you doing right now?', a: 'are', opts: ['are', 'is', 'am', 'do'], e: '✏️' },
+ { q: 'He ___ to school by bike every day.', a: 'goes', opts: ['goes', 'go', 'going', 'went'], e: '🚲' },
+ { q: 'Can she swim? Yes, she ___.', a: 'can', opts: ['can', 'is', 'do', 'does'], e: '🏊' },
+ { q: 'There ___ two apples on the table.', a: 'are', opts: ['are', 'is', 'am', 'was'], e: '🍎' }
+ ], x => x.q);
+ return {
+ type: 'mcq', subjectTag: 'en',
+ source: 'Grade 3-4 English',
+ prompt: gItem.q,
+ visualHTML: `<div style="font-size:3.4rem;">${gItem.e}</div>`,
+ speakEn: gItem.q.replace('___', gItem.a),
+ options: shuffle(gItem.opts),
+ ans: gItem.a,
+ tip: `Correct form: ${gItem.a}`
+ };
+ }
 
-  // High grade (5-6) pure English
-  const hMode = pickNoRepeat('en7_high_mode', ['tense_comp', 'order_sentence'], m => m);
-  if (hMode === 'order_sentence') {
-    const sItem = pickNoRepeat('en7_high_sent', [
-      { words: ['I', 'borrowed', 'three', 'books', 'yesterday.'], e: '📚' },
-      { words: ['She', 'usually', 'walks', 'to', 'school.'], e: '🚶‍♀️' },
-      { words: ['We', 'will', 'visit', 'the', 'museum', 'tomorrow.'], e: '🏛️' },
-      { words: ['The', 'blue', 'train', 'arrived', 'on', 'time.'], e: '🚆' }
-    ], x => x.words.join(' '));
-    return {
-      type: 'sentence', subjectTag: 'en',
-      source: 'Grade 5-6 English',
-      prompt: 'Arrange the words to make a correct English sentence:',
-      visualHTML: `<div style="font-size:3.2rem;">${sItem.e}</div>`,
-      speakEn: sItem.words.join(' '),
-      words: sItem.words,
-      ans: sItem.words.join(' '),
-      tip: sItem.words.join(' ')
-    };
-  }
-  const tItem = pickNoRepeat('en7_high_tense', [
-    { q: 'My brother ___ basketball yesterday afternoon.', a: 'played', opts: ['played', 'plays', 'is playing', 'will play'], e: '🏀' },
-    { q: 'Look! The children ___ in the park.', a: 'are running', opts: ['are running', 'run', 'ran', 'runs'], e: '🏃' },
-    { q: 'How ___ milk do we need?', a: 'much', opts: ['much', 'many', 'tall', 'long'], e: '🥛' },
-    { q: 'How ___ apples are in the basket?', a: 'many', opts: ['many', 'much', 'warm', 'cold'], e: '🍎' },
-    { q: 'Mount Jade is the ___ mountain in Taiwan.', a: 'highest', opts: ['highest', 'higher', 'high', 'more high'], e: '⛰️' }
-  ], x => x.q);
-  return {
-    type: 'mcq', subjectTag: 'en',
-    source: 'Grade 5-6 English',
-    prompt: tItem.q,
-    visualHTML: `<div style="font-size:3.4rem;">${tItem.e}</div>`,
-    speakEn: tItem.q.replace('___', tItem.a),
-    options: shuffle(tItem.opts),
-    ans: tItem.a,
-    tip: `Correct answer: ${tItem.a}`
-  };
+ // High grade (5-6) pure English
+ const hMode = pickNoRepeat('en7_high_mode', ['tense_comp', 'order_sentence'], m => m);
+ if (hMode === 'order_sentence') {
+ const sItem = pickNoRepeat('en7_high_sent', [
+ { words: ['I', 'borrowed', 'three', 'books', 'yesterday.'], e: '📚' },
+ { words: ['She', 'usually', 'walks', 'to', 'school.'], e: '🚶‍♀️' },
+ { words: ['We', 'will', 'visit', 'the', 'museum', 'tomorrow.'], e: '🏛️' },
+ { words: ['The', 'blue', 'train', 'arrived', 'on', 'time.'], e: '🚆' }
+ ], x => x.words.join(' '));
+ return {
+ type: 'sentence', subjectTag: 'en',
+ source: 'Grade 5-6 English',
+ prompt: 'Arrange the words to make a correct English sentence:',
+ visualHTML: `<div style="font-size:3.2rem;">${sItem.e}</div>`,
+ speakEn: sItem.words.join(' '),
+ words: sItem.words,
+ ans: sItem.words.join(' '),
+ tip: sItem.words.join(' ')
+ };
+ }
+ const tItem = pickNoRepeat('en7_high_tense', [
+ { q: 'My brother ___ basketball yesterday afternoon.', a: 'played', opts: ['played', 'plays', 'is playing', 'will play'], e: '🏀' },
+ { q: 'Look! The children ___ in the park.', a: 'are running', opts: ['are running', 'run', 'ran', 'runs'], e: '🏃' },
+ { q: 'How ___ milk do we need?', a: 'much', opts: ['much', 'many', 'tall', 'long'], e: '🥛' },
+ { q: 'How ___ apples are in the basket?', a: 'many', opts: ['many', 'much', 'warm', 'cold'], e: '🍎' },
+ { q: 'Mount Jade is the ___ mountain in Taiwan.', a: 'highest', opts: ['highest', 'higher', 'high', 'more high'], e: '⛰️' }
+ ], x => x.q);
+ return {
+ type: 'mcq', subjectTag: 'en',
+ source: 'Grade 5-6 English',
+ prompt: tItem.q,
+ visualHTML: `<div style="font-size:3.4rem;">${tItem.e}</div>`,
+ speakEn: tItem.q.replace('___', tItem.a),
+ options: shuffle(tItem.opts),
+ ans: tItem.a,
+ tip: `Correct answer: ${tItem.a}`
+ };
 }
 
 function sanitizeEnglishQuestionObj(q) {
-  if (!q || q.subjectTag !== 'en') return q;
-  const hasCnPrompt = /[\u4e00-\u9fff]/.test(String(q.prompt || ''));
-  const hasCnAns = /[\u4e00-\u9fff]/.test(String(q.ans || ''));
-  const hasCnOpt = Array.isArray(q.options) && q.options.some(o => /[\u4e00-\u9fff]/.test(String(o || '')));
-  if (hasCnPrompt || hasCnAns || hasCnOpt) {
-    return generatePureEnglishByGrade(currentSession.subject);
-  }
-  if (q.tip) q.tip = stripChineseForEnglishQuestion(q.tip);
-  if (q.source) q.source = stripChineseForEnglishQuestion(q.source) || 'English Practice';
-  return q;
+ if (!q || q.subjectTag !== 'en') return q;
+ const hasCnPrompt = /[\u4e00-\u9fff]/.test(String(q.prompt || ''));
+ const hasCnAns = /[\u4e00-\u9fff]/.test(String(q.ans || ''));
+ const hasCnOpt = Array.isArray(q.options) && q.options.some(o => /[\u4e00-\u9fff]/.test(String(o || '')));
+ if (hasCnPrompt || hasCnAns || hasCnOpt) {
+ return generatePureEnglishByGrade(currentSession.subject);
+ }
+ if (q.tip) q.tip = stripChineseForEnglishQuestion(q.tip);
+ if (q.source) q.source = stripChineseForEnglishQuestion(q.source) || 'English Practice';
+ return q;
 }
 
 function buildQuestionForSession() {
@@ -9137,6 +9137,71 @@ try { showWelcomeGateModal(); } catch (e) {}
  </button>
  </div>
 </div>
+
+
+<script>
+(function() {
+  function forceHideWelcomeOverlay() {
+    ['hero-gate-modal', 'welcome-modal'].forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el) {
+        el.classList.remove('active');
+        el.style.setProperty('display', 'none', 'important');
+        el.style.setProperty('pointer-events', 'none', 'important');
+        el.style.setProperty('visibility', 'hidden', 'important');
+        el.style.setProperty('opacity', '0', 'important');
+      }
+    });
+    document.querySelectorAll('.screen').forEach(function(sc) {
+      sc.classList.remove('active');
+      sc.style.setProperty('display', 'none', 'important');
+    });
+    var home = document.getElementById('screen-home');
+    if (home) {
+      home.classList.add('active');
+      home.style.setProperty('display', 'block', 'important');
+    }
+    document.body.classList.remove('playing-mode');
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+
+  // Wrap or provide finishWelcomeAndStart and dismissWelcomeModal reliably
+  var prevFinish = window.finishWelcomeAndStart;
+  window.finishWelcomeAndStart = function() {
+    try { if (typeof prevFinish === 'function') prevFinish(); } catch (e) {}
+    forceHideWelcomeOverlay();
+  };
+
+  var prevDismiss = window.dismissWelcomeModal;
+  window.dismissWelcomeModal = function() {
+    try { if (typeof prevDismiss === 'function') prevDismiss(); } catch (e) {}
+    forceHideWelcomeOverlay();
+  };
+
+  function bindDirectHandlers() {
+    var gate = document.getElementById('hero-gate-modal');
+    if (gate) {
+      var btns = gate.querySelectorAll('button');
+      btns.forEach(function(btn) {
+        if (/結束歡迎|開始闖關/.test(btn.textContent || '')) {
+          btn.addEventListener('click', function(ev) {
+            ev.preventDefault();
+            ev.stopPropagation();
+            window.finishWelcomeAndStart();
+          }, true);
+        }
+      });
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bindDirectHandlers);
+  } else {
+    bindDirectHandlers();
+  }
+  setTimeout(bindDirectHandlers, 200);
+})();
+</script>
 
 </body>
 
