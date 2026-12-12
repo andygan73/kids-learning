@@ -38,7 +38,7 @@ rt { font-size: 0.68em; color: #C53030; font-weight: 800; }
 .zy-rt {
   writing-mode: vertical-rl;
   text-orientation: upright;
-  font-size: 0.56em;
+  font-size: 0.54em;
   line-height: 1.02;
   color: #C53030;
   font-weight: 900;
@@ -129,6 +129,10 @@ rt { font-size: 0.68em; color: #C53030; font-weight: 800; }
 .question-box {
   background: #FFF; border-radius: 24px; padding: 20px; box-shadow: var(--shadow);
   text-align: center; border: 3px solid #E2E8F0;
+}
+.q-source-tag {
+  display: inline-block; background: #EDF2F7; color: #2D3748; border-radius: 999px;
+  padding: 4px 12px; font-size: 0.82rem; font-weight: 800; margin-top: 8px;
 }
 .q-prompt { font-size: 1.35rem; font-weight: 900; line-height: 2.05; margin: 12px 0; }
 .options-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
@@ -277,6 +281,7 @@ input[type="text"], input[type="number"], textarea {
     </div>
     <div class="question-box">
       <button type="button" class="icon-btn" onclick="speakPrompt()">🔊 <span class="zy-text">聽題目發音</span></button>
+      <div id="q-source" class="q-source-tag" style="display:none;"></div>
       <div class="q-prompt" id="q-prompt">題目載入中...</div>
       <div class="options-grid" id="q-options"></div>
       <div class="feedback-bar" id="q-feedback"></div>
@@ -298,9 +303,9 @@ input[type="text"], input[type="number"], textarea {
     <button type="button" class="close-modal" onclick="closeModalById('focus-modal')">✕</button>
     <h2 style="margin-top:0;text-align:center;">🎯 <span class="zy-text">考前特訓營</span></h2>
     <div class="options-grid">
-      <button type="button" class="option-btn" onclick="closeModalById('focus-modal');startQuiz('zh')">🎵 <span class="zy-text">注音聲調特訓</span></button>
-      <button type="button" class="option-btn" onclick="closeModalById('focus-modal');startQuiz('math')">🔢 <span class="zy-text">數學段考特訓</span></button>
-      <button type="button" class="option-btn" onclick="closeModalById('focus-modal');startQuiz('en')">🔤 <span class="zy-text">英文單字特訓</span></button>
+      <button type="button" class="option-btn" onclick="closeModalById('focus-modal');startQuiz('zh_tone')">🎵 <span class="zy-text">注音聲調特訓</span></button>
+      <button type="button" class="option-btn" onclick="closeModalById('focus-modal');startQuiz('math_exam')">🔢 <span class="zy-text">數學段考特訓</span></button>
+      <button type="button" class="option-btn" onclick="closeModalById('focus-modal');startQuiz('en_ho1')">🔤 <span class="zy-text">英文單字特訓</span></button>
       <button type="button" class="option-btn" onclick="closeModalById('focus-modal');startQuiz('custom')">⭐ <span class="zy-text">自訂單字特訓</span> (<span id="custom-num">0</span>)</button>
       <button type="button" class="option-btn" style="grid-column:1 / -1;" onclick="closeModalById('focus-modal');startQuiz('mistakes')">👾 <span class="zy-text">魔王錯題本</span> (<span id="mistake-num">0</span>)</button>
     </div>
@@ -1925,9 +1930,930 @@ const ZY_DICT = {
   "鼓": "ㄍㄨˇ",
   "鼠": "ㄕㄨˇ",
   "齊": "ㄑㄧˊ",
-  "齡": "ㄌㄧㄥˊ"
+  "齡": "ㄌㄧㄥˊ",
+  "藍色鉛筆": "綠色鉛筆",
+  "三枝鉛筆左邊都對齊了，哪一枝「最長」？": "三枝鉛筆左邊都對齊了，哪一枝「最短」？",
+  "三枝鉛筆左邊都對齊了，哪一枝最長？": "三枝鉛筆左邊都對齊了，哪一枝最短？",
+  "＜（小於）": "＝（等於）",
+  "左邊": "右邊",
+  "前面（左邊）": "後面（右邊）",
+  "＋": "－",
+  "Content-Type": "text/plain;charset=utf-8",
+  "bot": "ㄍㄨㄚ"
 };
 
+
+const ZH_PHONETIC_LOW = [
+ { word:"書包", target:"包", ans:"ㄅㄠ", opts:["ㄅㄠ","ㄆㄠ","ㄅㄠˋ","ㄉㄠ"], v:"🎒" },
+ { word:"老師", target:"師", ans:"ㄕ", opts:["ㄕ","ㄙ","ㄕˊ","ㄔ"], v:"👩‍🏫" },
+ { word:"蘋果", target:"果", ans:"ㄍㄨㄛˇ", opts:["ㄍㄨㄛˇ","ㄍㄨㄛˊ","ㄎㄨㄛˇ","ㄍㄜˇ"], v:"🍎" },
+ { word:"刷牙", target:"牙", ans:"ㄧㄚˊ", opts:["ㄧㄚˊ","ㄧㄚˇ","ㄧㄚˋ","ㄧㄚ"], v:"🦷" },
+ { word:"春天", target:"春", ans:"ㄔㄨㄣ", opts:["ㄔㄨㄣ","ㄘㄨㄣ","ㄔㄨㄣˊ","ㄕㄨㄣ"], v:"🌸" },
+ { word:"星星", target:"星", ans:"ㄒㄧㄥ", opts:["ㄒㄧㄥ","ㄒㄧㄣ","ㄒㄧㄥˊ","ㄑㄧㄥ"], v:"⭐" },
+ { word:"鉛筆", target:"鉛", ans:"ㄑㄧㄢ", opts:["ㄑㄧㄢ","ㄑㄧㄢˊ","ㄐㄧㄢ","ㄒㄧㄢ"], v:"✏️" },
+ { word:"太陽", target:"陽", ans:"ㄧㄤˊ", opts:["ㄧㄤˊ","ㄧㄤˇ","ㄧㄤˋ","ㄧㄤ"], v:"☀️" },
+ { word:"月亮", target:"亮", ans:"ㄌㄧㄤˋ", opts:["ㄌㄧㄤˋ","ㄋㄧㄤˋ","ㄌㄧㄤˊ","ㄌㄤˋ"], v:"🌙" },
+ { word:"彩虹", target:"虹", ans:"ㄏㄨㄥˊ", opts:["ㄏㄨㄥˊ","ㄍㄨㄥˊ","ㄏㄨㄥˇ","ㄏㄥˊ"], v:"🌈" },
+ { word:"蝴蝶", target:"蝶", ans:"ㄉㄧㄝˊ", opts:["ㄉㄧㄝˊ","ㄊㄧㄝˊ","ㄉㄧㄝˇ","ㄉㄧㄝˋ"], v:"🦋" },
+ { word:"大象", target:"象", ans:"ㄒㄧㄤˋ", opts:["ㄒㄧㄤˋ","ㄒㄧㄤˊ","ㄑㄧㄤˋ","ㄒㄧㄢˋ"], v:"🐘" },
+ { word:"兔子", target:"兔", ans:"ㄊㄨˋ", opts:["ㄊㄨˋ","ㄉㄨˋ","ㄊㄨˇ","ㄊㄨˊ"], v:"🐰" },
+ { word:"熊貓", target:"熊", ans:"ㄒㄩㄥˊ", opts:["ㄒㄩㄥˊ","ㄒㄧㄥˊ","ㄒㄩㄥˇ","ㄑㄩㄥˊ"], v:"🐼" },
+ { word:"青蛙", target:"青", ans:"ㄑㄧㄥ", opts:["ㄑㄧㄥ","ㄑㄧㄣ","ㄑㄧㄥˊ","ㄐㄧㄥ"], v:"🐸" },
+ { word:"獅子", target:"獅", ans:"ㄕ", opts:["ㄕ","ㄙ","ㄔ","ㄕˊ"], v:"🦁" },
+ { word:"西瓜", target:"瓜", ans:"ㄍㄨㄚ", opts:["ㄍㄨㄚ","ㄎㄨㄚ","ㄍㄨㄚˋ","ㄍㄚ"], v:"🍉" },
+ { word:"香蕉", target:"蕉", ans:"ㄐㄧㄠ", opts:["ㄐㄧㄠ","ㄑㄧㄠ","ㄐㄧㄠˊ","ㄒㄧㄠ"], v:"🍌" },
+ { word:"草莓", target:"莓", ans:"ㄇㄟˊ", opts:["ㄇㄟˊ","ㄇㄟˇ","ㄇㄟˋ","ㄋㄟˊ"], v:"🍓" },
+ { word:"蛋糕", target:"糕", ans:"ㄍㄠ", opts:["ㄍㄠ","ㄎㄠ","ㄍㄠˋ","ㄍㄠˊ"], v:"🎂" },
+ { word:"牛奶", target:"奶", ans:"ㄋㄞˇ", opts:["ㄋㄞˇ","ㄌㄞˇ","ㄋㄞˊ","ㄋㄞˋ"], v:"🥛" },
+ { word:"雨傘", target:"傘", ans:"ㄙㄢˇ", opts:["ㄙㄢˇ","ㄕㄢˇ","ㄙㄢˋ","ㄙㄢ"], v:"☂️" },
+ { word:"花朵", target:"朵", ans:"ㄉㄨㄛˇ", opts:["ㄉㄨㄛˇ","ㄊㄨㄛˇ","ㄉㄨㄛˊ","ㄉㄜˇ"], v:"🌼" },
+ { word:"白雲", target:"雲", ans:"ㄩㄣˊ", opts:["ㄩㄣˊ","ㄩㄣˇ","ㄩㄥˊ","ㄧㄣˊ"], v:"☁️" },
+ { word:"學校", target:"校", ans:"ㄒㄧㄠˋ", opts:["ㄒㄧㄠˋ","ㄐㄧㄠˋ","ㄒㄧㄠˇ","ㄑㄧㄠˋ"], v:"🏫" },
+ { word:"教室", target:"室", ans:"ㄕˋ", opts:["ㄕˋ","ㄙˋ","ㄔˋ","ㄕˊ"], v:"📚" },
+ { word:"操場", target:"場", ans:"ㄔㄤˇ", opts:["ㄔㄤˇ","ㄘㄤˇ","ㄔㄤˊ","ㄕㄤˇ"], v:"🏃" },
+ { word:"朋友", target:"朋", ans:"ㄆㄥˊ", opts:["ㄆㄥˊ","ㄅㄥˊ","ㄆㄥˇ","ㄆㄣˊ"], v:"🤝" },
+ { word:"蜜蜂", target:"蜂", ans:"ㄈㄥ", opts:["ㄈㄥ","ㄏㄥ","ㄈㄥˊ","ㄈㄣ"], v:"🐝" },
+ { word:"烏龜", target:"龜", ans:"ㄍㄨㄟ", opts:["ㄍㄨㄟ","ㄎㄨㄟ","ㄍㄨㄟˊ","ㄍㄨㄟˇ"], v:"🐢" }
+];
+const ZH_CHAR_LOW = [
+ { s:"「蝴」蝶在花叢飛，「蝴」怎麼寫？", t:"蝴", ans:"蝴", opts:["蝴","湖","糊","狐"], v:"🦋" },
+ { s:"下雨天要帶雨「傘」，「傘」是哪個字？", t:"傘", ans:"傘", opts:["傘","閃","散","三"], v:"☂️" },
+ { s:"大「象」的鼻子長長的，「象」是哪個字？", t:"象", ans:"象", opts:["象","像","向","相"], v:"🐘" },
+ { s:"我最愛吃香甜的「蘋」果，「蘋」是哪個字？", t:"蘋", ans:"蘋", opts:["蘋","平","評","瓶"], v:"🍎" },
+ { s:"天上的「星」星亮晶晶，「星」是哪個字？", t:"星", ans:"星", opts:["星","心","新","辛"], v:"⭐" },
+ { s:"早上「早」起身體好，「早」是哪個字？", t:"早", ans:"早", opts:["早","草","找","棗"], v:"🌅" },
+ { s:"小「鳥」在樹上唱歌，「鳥」是哪個字？", t:"鳥", ans:"鳥", opts:["鳥","烏","島","馬"], v:"🐦" },
+ { s:"魚兒在「水」裡游泳，「水」是哪個字？", t:"水", ans:"水", opts:["水","冰","永","木"], v:"💧" },
+ { s:"花園裡開滿「花」朵，「花」是哪個字？", t:"花", ans:"花", opts:["花","化","草","華"], v:"🌸" },
+ { s:"教室裡有大「黑」板，「黑」是哪個字？", t:"黑", ans:"黑", opts:["黑","里","墨","點"], v:"🏫" },
+ { s:"「春」天到了百花開，「春」是哪個字？", t:"春", ans:"春", opts:["春","看","吞","青"], v:"🌷" },
+ { s:"小「狗」汪汪叫，「狗」是哪個字？", t:"狗", ans:"狗", opts:["狗","貓","豬","狐"], v:"🐶" }
+];
+const ZH_MEASURE_LOW = [
+ { q:"一（　）小狗在草地上跑", ans:"隻", opts:["隻","把","張","顆"], v:"🐶" },
+ { q:"下雨天要帶一（　）雨傘", ans:"把", opts:["把","隻","本","朵"], v:"☂️" },
+ { q:"桌子上有一（　）故事書", ans:"本", opts:["本","隻","把","顆"], v:"📘" },
+ { q:"花園裡開了一（　）小花", ans:"朵", opts:["朵","張","把","本"], v:"🌼" },
+ { q:"盤子裡有一（　）大蘋果", ans:"顆", opts:["顆","條","把","件"], v:"🍎" },
+ { q:"我畫了一（　）漂亮的畫", ans:"張", opts:["張","隻","顆","輛"], v:"🖼️" },
+ { q:"河裡游著一（　）小金魚", ans:"條", opts:["條","把","本","朵"], v:"🐟" },
+ { q:"馬路上有一（　）公車", ans:"輛", opts:["輛","架","條","隻"], v:"🚌" },
+ { q:"天空飛過一（　）飛機", ans:"架", opts:["架","輛","把","張"], v:"✈️" },
+ { q:"我穿了一（　）新鞋子", ans:"雙", opts:["雙","件","枝","杯"], v:"👟" },
+ { q:"我買了一（　）新衣服", ans:"件", opts:["件","雙","條","顆"], v:"👕" },
+ { q:"鉛筆盒有一（　）鉛筆", ans:"枝", opts:["枝","張","輛","碗"], v:"✏️" },
+ { q:"桌上有一（　）熱牛奶", ans:"杯", opts:["杯","雙","架","棵"], v:"🥛" },
+ { q:"中午吃了一（　）白飯", ans:"碗", opts:["碗","把","枝","條"], v:"🍚" },
+ { q:"公園裡有一（　）大樹", ans:"棵", opts:["棵","顆","朵","張"], v:"🌳" },
+ { q:"我想吃一（　）甜蛋糕", ans:"塊", opts:["塊","雙","輛","條"], v:"🍰" }
+];
+const ZH_ANTONYM_PAIRS = [
+ ["大","小"],["高","矮"],["快","慢"],["冷","熱"],["多","少"],["進","出"],
+ ["長","短"],["胖","瘦"],["輕","重"],["新","舊"],["黑","白"],["明","暗"],
+ ["乾","濕"],["甜","苦"],["笑","哭"],["來","去"],["開","關"],["遠","近"],
+ ["深","淺"],["寬","窄"],["厚","薄"],["軟","硬"],["強","弱"],["真","假"]
+];
+const ZH_PUNCT_LOW = [
+ { q:"今天的天氣真好（　）", ans:"。", opts:["。","？","！"], v:"☀️" },
+ { q:"你喜歡吃蘋果嗎（　）", ans:"？", opts:["？","。","！"], v:"🍎" },
+ { q:"哇（　）這隻大象好大呀！", ans:"！", opts:["！","？","。"], v:"🐘" },
+ { q:"請問現在幾點鐘（　）", ans:"？", opts:["？","。","！"], v:"🕒" },
+ { q:"我每天早上都會刷牙（　）", ans:"。", opts:["。","？","！"], v:"🦷" },
+ { q:"小狗在草地上快樂地跑（　）", ans:"。", opts:["。","？","！"], v:"🐶" },
+ { q:"這是誰的鉛筆盒呢（　）", ans:"？", opts:["？","。","！"], v:"✏️" },
+ { q:"太棒了（　）我答對了！", ans:"！", opts:["！","？","。"], v:"🎉" },
+ { q:"請問你要喝牛奶還是果汁（　）", ans:"？", opts:["？","。","！"], v:"🥛" },
+ { q:"春天到了，花園裡開滿花朵（　）", ans:"。", opts:["。","？","！"], v:"🌸" }
+];
+const ZH_ABB_LOW = [
+ { q:"天上的星星「亮（　　）」的", ans:"晶晶", opts:["晶晶","油油","嘟嘟","哈哈"], v:"⭐" },
+ { q:"大蘋果「紅（　　）」的，真好吃", ans:"通通", opts:["通通","油油","悄悄","呼呼"], v:"🍎" },
+ { q:"草地「綠（　　）」的，好漂亮", ans:"油油", opts:["油油","通通","晶晶","花花"], v:"🌿" },
+ { q:"這隻小熊「胖（　　）」的，真可愛", ans:"嘟嘟", opts:["嘟嘟","晶晶","悄悄","油油"], v:"🐻" },
+ { q:"圖書館裡「靜（　　）」的，不能吵鬧", ans:"悄悄", opts:["悄悄","哈哈","通通","嘟嘟"], v:"📚" },
+ { q:"大家一起玩遊戲，「笑（　　）」的", ans:"哈哈", opts:["哈哈","悄悄","油油","通通"], v:"😄" },
+ { q:"冬天的棉被「暖（　　）」的", ans:"呼呼", opts:["呼呼","晶晶","油油","悄悄"], v:"🛏️" },
+ { q:"天上的白雲「白（　　）」的", ans:"花花", opts:["花花","通通","油油","嘟嘟"], v:"☁️" }
+];
+const ZH_STROKE_RADICAL_LOW = [
+ { q:"「大」字一共有幾畫？", ans:"3 畫", opts:["3 畫","2 畫","4 畫","5 畫"], v:"✍️" },
+ { q:"「天」字一共有幾畫？", ans:"4 畫", opts:["4 畫","3 畫","5 畫","6 畫"], v:"✍️" },
+ { q:"「水」字一共有幾畫？", ans:"4 畫", opts:["4 畫","3 畫","5 畫","6 畫"], v:"💧" },
+ { q:"「火」字一共有幾畫？", ans:"4 畫", opts:["4 畫","3 畫","5 畫","2 畫"], v:"🔥" },
+ { q:"「木」字一共有幾畫？", ans:"4 畫", opts:["4 畫","3 畫","5 畫","6 畫"], v:"🌳" },
+ { q:"「山」字一共有幾畫？", ans:"3 畫", opts:["3 畫","2 畫","4 畫","5 畫"], v:"⛰️" },
+ { q:"「花」和「草」都是什麼部首？", ans:"艸部（草字頭）", opts:["艸部（草字頭）","木部","水部","口部"], v:"🌸" },
+ { q:"「河」和「海」都是什麼部首？", ans:"水部（三點水）", opts:["水部（三點水）","火部","木部","手部"], v:"🌊" },
+ { q:"「樹」和「林」都是什麼部首？", ans:"木部", opts:["木部","艸部","水部","石部"], v:"🌲" },
+ { q:"「吃」和「唱」都是什麼部首？", ans:"口部", opts:["口部","手部","足部","心部"], v:"🎤" }
+];
+const ZH_FIX_TYPO_LOW = [
+ { q:"改錯字：「今天的天氣很『青』朗」，哪個字才對？", ans:"晴", opts:["晴","清","請","情"], v:"☀️" },
+ { q:"改錯字：「我喜歡看『固』事書」，哪個字才對？", ans:"故", opts:["故","古","姑","估"], v:"📘" },
+ { q:"改錯字：「小鳥在樹上『昌』歌」，哪個字才對？", ans:"唱", opts:["唱","場","長","常"], v:"🐦" },
+ { q:"改錯字：「請把門『官』起來」，哪個字才對？", ans:"關", opts:["關","觀","館","管"], v:"🚪" },
+ { q:"改錯字：「我和同『雪』一起玩」，哪個字才對？", ans:"學", opts:["學","字","寫","校"], v:"🏫" },
+ { q:"改錯字：「這顆蘋果好『田』喔」，哪個字才對？", ans:"甜", opts:["甜","天","填","添"], v:"🍎" }
+];
+const ZH_BANK_MID = [
+ { prompt:"部首合體：「氵」＋「青」＝ 哪一個字？", speak:"三點水加上青，會變成哪一個字？", options:["清","晴","請","情"], ans:"清" },
+ { prompt:"部首合體：「日」＋「青」＝ 哪一個字？", speak:"日字旁加上青，會變成哪一個字？", options:["晴","清","睛","精"], ans:"晴" },
+ { prompt:"部首合體：「訁」＋「青」＝ 哪一個字？", speak:"言字旁加上青，會變成哪一個字？", options:["請","清","晴","情"], ans:"請" },
+ { prompt:"部首合體：「忄」＋「青」＝ 哪一個字？", speak:"豎心旁加上青，會變成哪一個字？", options:["情","清","晴","請"], ans:"情" },
+ { prompt:"部首合體：「目」＋「青」＝ 哪一個字？", speak:"目字旁加上青，會變成哪一個字？", options:["睛","清","晴","精"], ans:"睛" },
+ { prompt:"部首合體：「扌」＋「巴」＝ 哪一個字？", speak:"提手旁加上巴，會變成哪一個字？", options:["把","吧","爸","爬"], ans:"把" },
+ { prompt:"部首合體：「木」＋「每」＝ 哪一個字？", speak:"木字旁加上每，會變成哪一個字？", options:["梅","海","每","悔"], ans:"梅" },
+ { prompt:"部首合體：「氵」＋「每」＝ 哪一個字？", speak:"三點水加上每，會變成哪一個字？", options:["海","梅","每","悔"], ans:"海" },
+ { prompt:"部首合體：「日」＋「月」＝ 哪一個字？", speak:"日加上月，合起來是哪一個字？", options:["明","星","陽","早"], ans:"明" },
+ { prompt:"部首合體：「亻」＋「木」＝ 哪一個字？", speak:"人字旁加上木，合起來是哪一個字？", options:["休","體","林","本"], ans:"休" },
+ { prompt:"多音字：「這首『樂』曲真好聽」，「樂」讀作？", speak:"這首樂曲真好聽，樂讀作什麼？", options:["ㄩㄝˋ","ㄌㄜˋ","ㄧㄠˋ","ㄌㄨㄛˋ"], ans:"ㄩㄝˋ" },
+ { prompt:"多音字：「大家快『樂』唱歌」，「樂」讀作？", speak:"大家快樂唱歌，樂讀作什麼？", options:["ㄌㄜˋ","ㄩㄝˋ","ㄧㄠˋ","ㄌㄨㄛˋ"], ans:"ㄌㄜˋ" },
+ { prompt:"多音字：「我的『長』髮很長」，第一個「長」讀作？", speak:"我的長髮很長，長讀作什麼？", options:["ㄔㄤˊ","ㄓㄤˇ","ㄓㄤˋ","ㄔㄤˇ"], ans:"ㄔㄤˊ" },
+ { prompt:"多音字：「小樹慢慢『長』大」，「長」讀作？", speak:"小樹慢慢長大，長讀作什麼？", options:["ㄓㄤˇ","ㄔㄤˊ","ㄓㄤˋ","ㄔㄤˇ"], ans:"ㄓㄤˇ" }
+];
+const ZH_BANK_HIGH = [
+ { prompt:"成語挑錯字：做事應該「按（　）就班」，不可急躁。", speak:"做事應該按部就班，哪一個字才是正確的？", options:["部","步","布","簿"], ans:"部" },
+ { prompt:"成語挑錯字：他畫的龍真是「（　）栩如生」。", speak:"他畫的龍真是栩栩如生，哪個字正確？", options:["栩栩","羽羽","許許","詡詡"], ans:"栩栩" },
+ { prompt:"成語挑錯字：遇到困難不能「半（　）而廢」。", speak:"遇到困難不能半途而廢，哪個字正確？", options:["途","塗","圖","徒"], ans:"途" },
+ { prompt:"成語挑錯字：大家要「再接再（　）」，繼續加油！", speak:"大家要再接再厲，哪個字正確？", options:["厲","勵","歷","利"], ans:"厲" },
+ { prompt:"成語挑錯字：這件事情真是「迫不（　）待」。", speak:"這件事情真是迫不及待，哪個字正確？", options:["及","急","極","即"], ans:"及" },
+ { prompt:"成語挑錯字：這座公園的風景美得讓人「流連忘（　）」。", speak:"風景美得讓人流連忘返，哪個字正確？", options:["返","反","飯","販"], ans:"返" },
+ { prompt:"成語挑錯字：讀書要專心，不能「（　）心二意」。", speak:"讀書不能三心二意，哪個字正確？", options:["三","四","五","一"], ans:"三" },
+ { prompt:"成語挑錯字：他寫字非常「一絲不（　）」。", speak:"他寫字非常一絲不苟，哪個字正確？", options:["苟","狗","夠","勾"], ans:"苟" },
+ { prompt:"成語挑錯字：只要有恆心，「水（　）石穿」。", speak:"只要有恆心，水滴石穿，哪個字正確？", options:["滴","低","底","敵"], ans:"滴" },
+ { prompt:"成語挑錯字：面對問題要「對（　）下藥」。", speak:"面對問題要對症下藥，哪個字正確？", options:["症","正","證","政"], ans:"症" }
+];
+const EN_VOCAB_BANK = [
+ { word:"backpack", zh:"背包", emoji:"🎒", blanks:[1,5] },
+ { word:"cupboard", zh:"櫥櫃", emoji:"🗄️", blanks:[3,4] },
+ { word:"eraser", zh:"橡皮擦", emoji:"🧽", blanks:[2,4] },
+ { word:"blackboard", zh:"黑板", emoji:"🏫", blanks:[2,5,7] },
+ { word:"umbrella", zh:"雨傘", emoji:"☂️", blanks:[3,5] },
+ { word:"sandwich", zh:"三明治", emoji:"🥪", blanks:[1,5] },
+ { word:"elephant", zh:"大象", emoji:"🐘", blanks:[2,4] },
+ { word:"refrigerator", zh:"電冰箱", emoji:"🧊", blanks:[2,5,8] },
+ { word:"pencil", zh:"鉛筆", emoji:"✏️", blanks:[1,4] },
+ { word:"window", zh:"窗戶", emoji:"🪟", blanks:[1,4] },
+ { word:"blanket", zh:"毛毯", emoji:"🛏️", blanks:[2,5] },
+ { word:"computer", zh:"電腦", emoji:"💻", blanks:[1,4,6] },
+ { word:"apple", zh:"蘋果", emoji:"🍎", blanks:[1,3] },
+ { word:"banana", zh:"香蕉", emoji:"🍌", blanks:[1,4] },
+ { word:"rabbit", zh:"兔子", emoji:"🐰", blanks:[1,4] },
+ { word:"orange", zh:"橘子", emoji:"🍊", blanks:[1,4] },
+ { word:"strawberry", zh:"草莓", emoji:"🍓", blanks:[2,5,8] },
+ { word:"watermelon", zh:"西瓜", emoji:"🍉", blanks:[1,5,8] },
+ { word:"hamburger", zh:"漢堡", emoji:"🍔", blanks:[1,4,7] },
+ { word:"pizza", zh:"披薩", emoji:"🍕", blanks:[1,3] },
+ { word:"cookie", zh:"餅乾", emoji:"🍪", blanks:[1,4] },
+ { word:"juice", zh:"果汁", emoji:"🧃", blanks:[1,3] },
+ { word:"milk", zh:"牛奶", emoji:"🥛", blanks:[1,2] },
+ { word:"cake", zh:"蛋糕", emoji:"🎂", blanks:[1,2] },
+ { word:"monkey", zh:"猴子", emoji:"🐵", blanks:[1,4] },
+ { word:"tiger", zh:"老虎", emoji:"🐯", blanks:[1,3] },
+ { word:"lion", zh:"獅子", emoji:"🦁", blanks:[1,2] },
+ { word:"panda", zh:"熊貓", emoji:"🐼", blanks:[1,3] },
+ { word:"giraffe", zh:"長頸鹿", emoji:"🦒", blanks:[1,4] },
+ { word:"penguin", zh:"企鵝", emoji:"🐧", blanks:[1,4] },
+ { word:"dolphin", zh:"海豚", emoji:"🐬", blanks:[1,4] },
+ { word:"turtle", zh:"烏龜", emoji:"🐢", blanks:[1,4] },
+ { word:"butterfly", zh:"蝴蝶", emoji:"🦋", blanks:[1,4,7] },
+ { word:"rainbow", zh:"彩虹", emoji:"🌈", blanks:[1,4] },
+ { word:"school", zh:"學校", emoji:"🏫", blanks:[2,4] },
+ { word:"teacher", zh:"老師", emoji:"👩‍🏫", blanks:[1,4] },
+ { word:"ruler", zh:"尺", emoji:"📏", blanks:[1,3] },
+ { word:"scissors", zh:"剪刀", emoji:"✂️", blanks:[1,4] },
+ { word:"flower", zh:"花朵", emoji:"🌸", blanks:[2,4] },
+ { word:"sun", zh:"太陽", emoji:"☀️", blanks:[1] },
+ { word:"moon", zh:"月亮", emoji:"🌙", blanks:[1,2] },
+ { word:"star", zh:"星星", emoji:"⭐", blanks:[1,2] }
+];
+const EN_DIALOGUE_BANK = [
+ { q:"How are you?", ans:"I'm fine, thank you.", opts:["I'm fine, thank you.","My name is Amy.","It's a dog.","I'm seven."], v:"👋" },
+ { q:"What's your name?", ans:"My name is Leo.", opts:["My name is Leo.","I'm fine.","Good morning!","Yes, it is."], v:"📛" },
+ { q:"How old are you?", ans:"I'm seven years old.", opts:["I'm seven years old.","It's red.","Thank you!","I like apples."], v:"🎂" },
+ { q:"What color is the sun?", ans:"It's yellow.", opts:["It's yellow.","It's a cat.","I'm happy.","Good night!"], v:"☀️" },
+ { q:"Thank you very much!", ans:"You're welcome.", opts:["You're welcome.","Goodbye!","How are you?","It's blue."], v:"🙏" },
+ { q:"Good morning!", ans:"Good morning!", opts:["Good morning!","Good night!","I'm seven.","It's a book."], v:"🌅" },
+ { q:"Is it an apple?", ans:"Yes, it is.", opts:["Yes, it is.","My name is Ben.","Good afternoon!","Thank you!"], v:"🍎" }
+];
+const EN_ARTICLE_BANK = [
+ { word:"apple", ans:"an", v:"🍎" },
+ { word:"elephant", ans:"an", v:"🐘" },
+ { word:"umbrella", ans:"an", v:"☂️" },
+ { word:"orange", ans:"an", v:"🍊" },
+ { word:"eraser", ans:"an", v:"🧽" },
+ { word:"dog", ans:"a", v:"🐶" },
+ { word:"book", ans:"a", v:"📘" },
+ { word:"pencil", ans:"a", v:"✏️" },
+ { word:"banana", ans:"a", v:"🍌" },
+ { word:"tiger", ans:"a", v:"🐯" }
+];
+const EN_HIGH_SENTENCES = [
+ { zh:"我每天搭公車去上學。", words:["I","go","to","school","by","bus","every","day."] },
+ { zh:"我的背包在書桌下面。", words:["My","backpack","is","under","the","desk."] },
+ { zh:"櫥櫃裡有許多蘋果。", words:["There","are","many","apples","in","the","cupboard."] },
+ { zh:"她最喜歡吃草莓蛋糕。", words:["She","likes","to","eat","strawberry","cake."] },
+ { zh:"我們週末一起去公園。", words:["We","go","to","the","park","on","weekends."] },
+ { zh:"這隻小狗跑得非常快。", words:["This","little","dog","runs","very","fast."] }
+];
+const ZH_SCHOOL_EXT_LOW = [
+ { s:"【國小段考練習】小「貓」在陽台曬太陽，「貓」怎麼寫？", t:"貓", ans:"貓", opts:["貓","描","喵","毛"], v:"🐱" },
+ { s:"【國小段考練習】我們一起去「操」場跑步，「操」是哪個字？", t:"操", ans:"操", opts:["操","草","澡","造"], v:"🏃" },
+ { s:"【國小段考練習】媽媽煮了香噴噴的「湯」，「湯」是哪個字？", t:"湯", ans:"湯", opts:["湯","揚","場","燙"], v:"🍲" },
+ { s:"【國小段考練習】「河」水清澈見底，「河」是哪個字？", t:"河", ans:"河", opts:["河","可","何","歌"], v:"🌊" },
+ { s:"【國小段考練習】哥哥戴著一頂「帽」子，「帽」是哪個字？", t:"帽", ans:"帽", opts:["帽","冒","目","貓"], v:"🧢" },
+ { s:"【國小段考練習】桌上有「幾」枝鉛筆？「幾」怎麼寫？", t:"幾", ans:"幾", opts:["幾","機","己","記"], v:"✏️" },
+ { s:"【國小段考練習】「弟」弟在客廳玩積木，「弟」是哪個字？", t:"弟", ans:"弟", opts:["弟","第","帝","低"], v:"👦" },
+ { s:"【國小段考練習】今晚的「月」亮又圓又大，「月」是哪個字？", t:"月", ans:"月", opts:["月","日","目","用"], v:"🌕" }
+];
+const ZH_PHRASE_MATCH_LOW = [
+ { q:"【國小段考練習】「開開心心」是 AABB 疊字，下面哪一個也是？", ans:"快快樂樂", opts:["快快樂樂","紅通通","亮晶晶","笑哈哈"], v:"😄" },
+ { q:"【國小段考練習】「乾乾淨淨」是 AABB 疊字，下面哪一個也是？", ans:"平平安安", opts:["平平安安","靜悄悄","胖嘟嘟","暖呼呼"], v:"✨" },
+ { q:"【國小段考練習】「走來走去」是 ABAC 句型，下面哪一個也是？", ans:"飛來飛去", opts:["飛來飛去","大大小小","亮晶晶","白花花"], v:"🕊️" },
+ { q:"【國小段考練習】「又甜又香」是又Ａ又Ｂ句型，下面哪一個也是？", ans:"又大又圓", opts:["又大又圓","亮晶晶","紅通通","快快樂樂"], v:"🍉" },
+ { q:"【國小段考練習】「一隻小狗」改成「兩隻小狗」時，量詞用哪個？", ans:"隻", opts:["隻","把","本","顆"], v:"🐶" },
+ { q:"【國小段考練習】「三把雨傘」中的「把」是什麼意思？", ans:"拿取或有柄器具的量詞", opts:["拿取或有柄器具的量詞","動物的量詞","書本的量詞","花朵的量詞"], v:"☂️" }
+];
+const EN_SCHOOL_EXT_BANK = [
+ { word:"book", zh:"【國小段考練習】書本", emoji:"📘", blanks:[1,2] },
+ { word:"bag", zh:"【國小段考練習】袋子／書包", emoji:"👜", blanks:[1] },
+ { word:"ball", zh:"【國小段考練習】球", emoji:"⚽", blanks:[1,2] },
+ { word:"bird", zh:"【國小段考練習】小鳥", emoji:"🐦", blanks:[1,2] },
+ { word:"cat", zh:"【國小段考練習】小貓", emoji:"🐱", blanks:[1] },
+ { word:"dog", zh:"【國小段考練習】小狗", emoji:"🐶", blanks:[1] },
+ { word:"egg", zh:"【國小段考練習】蛋", emoji:"🥚", blanks:[1,2] },
+ { word:"fish", zh:"【國小段考練習】魚", emoji:"🐟", blanks:[1,3] },
+ { word:"hat", zh:"【國小段考練習】帽子", emoji:"🎩", blanks:[1] },
+ { word:"kite", zh:"【國小段考練習】風箏", emoji:"🪁", blanks:[1,3] }
+];
+const EN_CLASSROOM_CMDS = [
+ { q:"Stand up, please.", ans:"請起立。", opts:["請起立。","請坐下。","請打開書。","請安靜。"], v:"🧍" },
+ { q:"Sit down, please.", ans:"請坐下。", opts:["請坐下。","請起立。","請關上書。","請舉手。"], v:"🪑" },
+ { q:"Open your book.", ans:"打開你的書。", opts:["打開你的書。","關上你的書。","請起立。","擦掉黑板。"], v:"📖" },
+ { q:"Close your book.", ans:"關上你的書。", opts:["關上你的書。","打開你的書。","請坐下。","聽發音。"], v:"📕" },
+ { q:"Be quiet, please.", ans:"請安靜。", opts:["請安靜。","請起立。","請唱歌。","請拍手。"], v:"🤫" }
+];
+const ZH_DEEP_LOW = [
+ { q:"【深度素養題】小華想在「春天」去公園野餐，下面哪一句話最適合用來邀請朋友？", ans:"明天一起去公園野餐好不好？", opts:["明天一起去公園野餐好不好？","雨傘忘記帶了。","這顆蘋果好甜喔！","現在是三點半。"], tip:"邀請別人一起做某件事，通常會用問句徵求對方意見或一起行動。" },
+ { q:"【深度素養題】「妹妹把故事書收好，『再』去洗手。」這裡的「再」表示什麼？", ans:"事情還沒發生，接著要做", opts:["事情還沒發生，接著要做","事情已經發生過了","表示非常生氣","表示數量很多"], tip:"「再＋動作」常用在表示接下來要做的事；「已經／又」多跟已發生或重複有關。" },
+ { q:"【國小段考練習】「河」和「海」都有「氵」部，這兩個字的意思通常跟什麼有關？", ans:"水或河川海洋", opts:["水或河川海洋","樹木或森林","火焰或燈光","說話或聲音"], tip:"「氵（三點水）」是水部，跟水、河流、海洋等有關。" },
+ { q:"【國小段考練習】「樹」和「林」都有「木」部，這兩個字的意思跟什麼有關？", ans:"樹木或木頭", opts:["樹木或木頭","天氣或雲朵","動物或尾巴","食物或味道"], tip:"「木」部與樹木、植物、木製品有關，兩棵「木」合起來是「林」。" }
+];
+const ZH_DEEP_MID = [
+ { prompt:"【深度素養題】閱讀短句：「阿明每天提早十分鐘到校，先擦黑板再整理書包。」哪一項推論最合理？", speak:"阿明每天提早十分鐘到校，先擦黑板再整理書包，哪一項推論最合理？", options:["他是負責任、做事有條理的學生","他每天都會遲到十分鐘","他不喜歡上學","他只負責擦黑板不整理書包"], ans:"他是負責任、做事有條理的學生", tip:"從「提早到校」與「先……再……」可以看出時間規劃與負責態度。" },
+ { prompt:"【國小段考練習】「他雖然遇到困難，『卻』沒有放棄。」括號中「卻」的作用是？", speak:"他雖然遇到困難，卻沒有放棄，卻的作用是什麼？", options:["轉折語氣，表示出乎意料地堅持","表示因果關係，因為所以","表示並列，兩件事同時發生","表示時間先後"], ans:"轉折語氣，表示出乎意料地堅持", tip:"前面說「遇到困難」，後面接「沒有放棄」，屬於語意轉折。" },
+ { prompt:"【國小段考練習】下面哪一組詞語的結構都是「動賓式」（前面是動作，後面是對象）？", speak:"下面哪一組詞語都是動賓結構？", options:["刷牙、寫字、看書","高大、明亮、快樂","花朵、星星、老師","慢慢、輕輕、悄悄"], ans:"刷牙、寫字、看書", tip:"「刷」牙、「寫」字、「看」書都是「動詞＋受詞（動作對象）」的組合。" },
+ { prompt:"【深度素養題】「教室裡安靜無聲，大家都在專心聽講。」這句話最可能發生在什麼時候？", speak:"教室裡安靜無聲，大家都在專心聽講，最可能發生在什麼時候？", options:["上課或考試時","下課操場奔跑時","午休吃點心時","放學排隊回家時"], ans:"上課或考試時", tip:"抓取線索「安靜無聲」、「專心聽講」，可推論是在上課或考試情境。" }
+];
+const ZH_DEEP_HIGH = [
+ { prompt:"【深度素養題】「工欲善其事，必先利其器。」這句話最適合用來勉勵誰？", speak:"工欲善其事，必先利其器，最適合用來勉勵誰？", options:["動手做事前先準備好工具與方法的人","只靠運氣不想努力的人","遇到問題立刻放棄的人","只會空想不行動的人"], ans:"動手做事前先準備好工具與方法的人", tip:"「利其器」指把工具磨銳利、準備好條件，強調事前準備的重要性。" },
+ { prompt:"【國小段考練習】「春風又綠江南岸」中的「綠」字原本是形容詞，在這裡被轉化為動詞，意思是？", speak:"春風又綠江南岸中的綠字，在這裡的意思是什麼？", options:["吹綠了／使大地變綠","綠色的顏料","一種植物名稱","代表寒冷的天氣"], ans:"吹綠了／使大地變綠", tip:"詞性轉化（形容詞作動詞）：春風吹過，讓江南岸邊變綠了。" },
+ { prompt:"【深度素養題】文章中先提出「都市熱島效應」，接著分析原因並提出「增加綠地與透水鋪面」，這種寫作結構屬於？", speak:"先提現象再分析原因並給出對策，屬於哪種寫作結構？", options:["問題—原因—解決對策","純粹時間順序記敘","人物對話描寫","正反兩方辯論"], ans:"問題—原因—解決對策", tip:"抓出段落脈絡：現象（熱島）→ 成因 → 改善做法（綠地、透水）。" },
+ { prompt:"【國小段考練習】下列哪一組詞語感情色彩「一褒一貶」（一個稱讚、一個批評）？", speak:"下列哪一組詞語是一褒一貶？", options:["虛心／驕傲","勤勞／努力","誠實／老實","勇敢／無畏"], ans:"虛心／驕傲", tip:"「虛心」是稱讚態度謙虛，「驕傲」在此指自滿自大，帶有貶義。" }
+];
+const EN_DEEP_LOW = [
+ { q:"【深度素養題】It's raining outside. What should you take?", ans:"An umbrella.", opts:["An umbrella.","Sunglasses.","A swimsuit.","An ice cream."], v:"🌧️", tip:"外面下雨（raining outside），出門最適合帶雨傘（An umbrella）。" },
+ { q:"【國小段考練習】A: What is this? B: ____ an eraser.", ans:"It's", opts:["It's","I'm","They're","We're"], v:"🧽", tip:"問單數物品是什麼（What is this?），回答用 It's...。" },
+ { q:"【深度素養題】You see your teacher in the morning. You say:", ans:"Good morning, Teacher.", opts:["Good morning, Teacher.","Good night, Mom.","Thank you very much.","I'm seven."], v:"🌅", tip:"早上遇到老師打招呼，說 Good morning。" }
+];
+const EN_DEEP_MID = [
+ { q:"【國小段考練習】There ____ two apples and a book on the desk.", ans:"are", opts:["are","is","am","be"], v:"🍎", tip:"靠近 be 動詞的主詞是 two apples（複數），所以用 are。" },
+ { q:"【深度素養題】Tom is hungry, so he wants to eat some ____.", ans:"bread", opts:["bread","pencils","rulers","windows"], v:"🍞", tip:"肚子餓（hungry）會想吃食物，bread（麵包）是可吃的食物。" },
+ { q:"【國小段考練習】____ your name? — My name is Lisa.", ans:"What's", opts:["What's","Where's","How's","Who's"], v:"📛", tip:"詢問名字用 What's your name?。" }
+];
+const EN_DEEP_HIGH = [
+ { zh:"【深度素養題】我昨天在圖書館借了三本書。", words:["I","borrowed","three","books","from","the","library","yesterday."], tip:"注意過去時間 yesterday，動詞用過去式 borrowed，地點介系詞用 from ... library。" },
+ { zh:"【深度素養題】如果明天不下雨，我們就去爬山。", words:["If","it","doesn't","rain","tomorrow,","we","will","go","hiking."], tip:"條件句中，主詞 it 為第三人稱單數否定用 doesn't rain，未來計畫用 will go hiking。" }
+];
+const ZH_G12_EXTRA_PHONETIC = [
+ { word:"小鳥", target:"鳥", ans:"ㄋㄧㄠˇ", opts:["ㄋㄧㄠˇ","ㄋㄧㄠˊ","ㄇㄧㄠˇ","ㄌㄧㄠˇ"], v:"🐦" },
+ { word:"白雲", target:"白", ans:"ㄅㄞˊ", opts:["ㄅㄞˊ","ㄅㄞˇ","ㄆㄞˊ","ㄅㄞˋ"], v:"☁️" },
+ { word:"高山", target:"山", ans:"ㄕㄢ", opts:["ㄕㄢ","ㄙㄢ","ㄕㄢˊ","ㄔㄢ"], v:"⛰️" },
+ { word:"大樹", target:"樹", ans:"ㄕㄨˋ", opts:["ㄕㄨˋ","ㄙㄨˋ","ㄕㄨ","ㄔㄨˋ"], v:"🌳" },
+ { word:"小花", target:"花", ans:"ㄏㄨㄚ", opts:["ㄏㄨㄚ","ㄎㄨㄚ","ㄏㄨㄚˊ","ㄈㄚ"], v:"🌸" },
+ { word:"猴子", target:"猴", ans:"ㄏㄡˊ", opts:["ㄏㄡˊ","ㄏㄡˇ","ㄍㄡˊ","ㄏㄡˋ"], v:"🐵" },
+ { word:"老虎", target:"虎", ans:"ㄏㄨˇ", opts:["ㄏㄨˇ","ㄏㄨˊ","ㄈㄨˇ","ㄍㄨˇ"], v:"🐯" },
+ { word:"企鵝", target:"企", ans:"ㄑㄧˋ", opts:["ㄑㄧˋ","ㄑㄧˇ","ㄐㄧˋ","ㄒㄧˋ"], v:"🐧" },
+ { word:"海豚", target:"豚", ans:"ㄊㄨㄣˊ", opts:["ㄊㄨㄣˊ","ㄊㄨㄣˇ","ㄉㄨㄣˊ","ㄔㄨㄣˊ"], v:"🐬" },
+ { word:"果汁", target:"汁", ans:"ㄓ", opts:["ㄓ","ㄗ","ㄓˊ","ㄔ"], v:"🧃" },
+ { word:"餅乾", target:"餅", ans:"ㄅㄧㄥˇ", opts:["ㄅㄧㄥˇ","ㄆㄧㄥˇ","ㄅㄧㄥ","ㄅㄧㄥˊ"], v:"🍪" },
+ { word:"彩虹", target:"彩", ans:"ㄘㄞˇ", opts:["ㄘㄞˇ","ㄔㄞˇ","ㄘㄞˊ","ㄗㄞˇ"], v:"🌈" }
+];
+const ZH_G12_EXTRA_MEASURE = [
+ { q:"草地上有一（　）可愛的小兔", ans:"隻", opts:["隻","把","本","朵"], v:"🐰" },
+ { q:"書包裡放了一（　）新鉛筆", ans:"枝", opts:["枝","張","輛","碗"], v:"✏️" },
+ { q:"池塘裡開了三（　）荷花", ans:"朵", opts:["朵","顆","條","輛"], v:"🌸" },
+ { q:"桌上擺了兩（　）大西瓜", ans:"顆", opts:["顆","張","本","雙"], v:"🍉" },
+ { q:"媽媽買了一（　）紅色的外套", ans:"件", opts:["件","雙","條","把"], v:"🧥" },
+ { q:"馬路上開過一（　）白色的車", ans:"輛", opts:["輛","架","隻","顆"], v:"🚗" },
+ { q:"天空飛來一（　）大老鷹", ans:"隻", opts:["隻","把","本","輛"], v:"🦅" },
+ { q:"桌上有一（　）香甜的果汁", ans:"杯", opts:["杯","雙","架","棵"], v:"🧃" }
+];
+const ZH_G12_EXTRA_TONE_QUIZ = [
+ { q:"【國小段考練習】「花」的注音「ㄏㄨㄚ」，是第幾聲？", ans:"一聲（高平聲）", opts:["一聲（高平聲）","二聲（上揚聲）","三聲（轉折聲）","四聲（下降聲）"], v:"🌸", tip:"「ㄏㄨㄚ」沒有聲調符號，是一聲，發音平平高高的。" },
+ { q:"【國小段考練習】「河」的注音「ㄏㄜˊ」，是第幾聲？", ans:"二聲（上揚聲）", opts:["二聲（上揚聲）","一聲（高平聲）","三聲（轉折聲）","四聲（下降聲）"], v:"🌊", tip:"「ˊ」是二聲，聲音由中往上升，像往上揚起。" },
+ { q:"【國小段考練習】「草」的注音「ㄘㄠˇ」，是第幾聲？", ans:"三聲（轉折聲）", opts:["三聲（轉折聲）","一聲（高平聲）","二聲（上揚聲）","四聲（下降聲）"], v:"🌿", tip:"「ˇ」是三聲，聲音先往下再往上揚。" },
+ { q:"【國小段考練習】「大」的注音「ㄉㄚˋ」，是第幾聲？", ans:"四聲（下降聲）", opts:["四聲（下降聲）","一聲（高平聲）","二聲（上揚聲）","三聲（轉折聲）"], v:"👍", tip:"「ˋ」是四聲，聲音從高往下重重落下。" },
+ { q:"【國小段考練習】「子」在詞語「兔子」裡常念成什麼音？", ans:"輕聲（˙ㄗ）", opts:["輕聲（˙ㄗ）","一聲（ㄗ）","二聲（ㄗˊ）","四聲（ㄗˋ）"], v:"🐰", tip:"「兔子」的「子」念得輕又短，是輕聲「˙ㄗ」。" }
+];
+const EN_G12_EXTRA_VOCAB = [
+ { word:"bed", zh:"【國小段考練習】床", emoji:"🛏️", blanks:[1] },
+ { word:"desk", zh:"【國小段考練習】書桌", emoji:"🪑", blanks:[1,2] },
+ { word:"door", zh:"【國小段考練習】門", emoji:"🚪", blanks:[1,2] },
+ { word:"duck", zh:"【國小段考練習】鴨子", emoji:"🦆", blanks:[1,2] },
+ { word:"goat", zh:"【國小段考練習】山羊", emoji:"🐐", blanks:[1,2] },
+ { word:"hand", zh:"【國小段考練習】手", emoji:"✋", blanks:[1,2] },
+ { word:"lamp", zh:"【國小段考練習】檯燈", emoji:"💡", blanks:[1,2] },
+ { word:"pear", zh:"【國小段考練習】梨子", emoji:"🍐", blanks:[1,2] }
+];
+const EN_G12_EXTRA_COLORS_NUMS = [
+ { q:"【國小段考練習】What color is a strawberry?", ans:"It's red.", opts:["It's red.","It's blue.","It's black.","It's white."], v:"🍓", tip:"草莓通常是紅色的（red），回答 It's red.。" },
+ { q:"【國小段考練習】What color is a banana?", ans:"It's yellow.", opts:["It's yellow.","It's green.","It's purple.","It's pink."], v:"🍌", tip:"香蕉通常是黃色的（yellow），回答 It's yellow.。" },
+ { q:"【國小段考練習】數一數：3 + 4 ＝ ？用英文怎麼說？", ans:"seven", opts:["seven","six","eight","five"], v:"🔢", tip:"3 加 4 等於 7，英文是 seven。" },
+ { q:"【國小段考練習】數一數：10 - 2 ＝ ？用英文怎麼說？", ans:"eight", opts:["eight","seven","nine","six"], v:"🔢", tip:"10 減 2 等於 8，英文是 eight。" }
+];
+const ZH_SCHOOL_EXAM_PACK_LOW = [
+ { q:"【國小段考練習】「小貓在屋頂上曬太陽」，哪一個字是動物？", ans:"貓", opts:["貓","屋","頂","陽"], v:"🐱", tip:"「貓」是一種常見的小動物，屋頂與太陽不是動物。" },
+ { q:"【國小段考練習】「弟弟把玩具收進箱子裡」，這句話是說弟弟做了什麼？", ans:"收拾玩具", opts:["收拾玩具","去買新鞋","在公園畫畫","幫媽媽洗碗"], v:"📦", tip:"抓出關鍵詞「玩具收進箱子裡」，就是把玩具收拾好。" },
+ { q:"【國小段考練習】「雨停了，天空出現一道美麗的彩虹」，什麼時候會看到彩虹？", ans:"下雨過後", opts:["下雨過後","半夜睡覺時","刮大風下雪時","吃早餐的時候"], v:"🌈", tip:"從「雨停了」可以知道是在雨後看到彩虹。" },
+ { q:"【國小段考練習】「我有一（　）新尺」，括號裡最適合填哪個量詞？", ans:"把", opts:["把","隻","顆","碗"], v:"📏", tip:"尺、雨傘、剪刀等長條或可拿取的物品，常用「把」當量詞。" },
+ { q:"【國小段考練習】「媽媽切了一（　）西瓜」，括號裡最適合填哪個量詞？", ans:"塊", opts:["塊","雙","輛","本"], v:"🍉", tip:"切開的西瓜或蛋糕常用「塊」來計算。" },
+ { q:"【國小段考練習】下面哪一個詞語跟「夜晚」的意思相反？", ans:"白天", opts:["白天","晚上","黑夜","午夜"], v:"☀️", tip:"「白天」和「夜晚」是一組相反詞。" }
+];
+const MATH_SCHOOL_EXAM_PACK_LOW = [
+ { q:"【國小段考練習】小美有 1 個 10 元和 3 個 1 元，一共有幾元？", ans:"13 元", opts:["13 元","10 元","31 元","16 元"], v:"🪙", tip:"10 元 ＋ 1 元 × 3 ＝ 13 元。" },
+ { q:"【國小段考練習】小宇有 2 個 5 元硬幣，合起來是幾元？", ans:"10 元", opts:["10 元","5 元","7 元","15 元"], v:"🪙", tip:"2 個 5 元就是 5 ＋ 5 ＝ 10 元。" },
+ { q:"【國小段考練習】現在是 7 點鐘，再過 1 小時是幾點？", ans:"8 點鐘", opts:["8 點鐘","6 點鐘","7 點半","9 點鐘"], v:"🕒", tip:"7 點再過 1 小時，時針往後走 1 格到 8 點鐘。" },
+ { q:"【國小段考練習】公車上有 9 個人，到站下了 4 個人，車上還剩幾個人？", ans:"5 個人", opts:["5 個人","13 個人","4 個人","6 個人"], v:"🚌", tip:"車上剩下的人數用減法：9 － 4 ＝ 5 個人。" },
+ { q:"【國小段考練習】18 這個數的「十位數字」是幾？", ans:"1", opts:["1","8","18","9"], v:"🔢", tip:"18 是 1 個十和 8 個一，十位數字是 1。" },
+ { q:"【國小段考練習】把 12 顆糖果平分給 2 個小朋友，每人分到幾顆？", ans:"6 顆", opts:["6 顆","10 顆","4 顆","8 顆"], v:"🍬", tip:"12 可以分成一樣多的兩份，每份是 6 顆。" }
+];
+const EN_SCHOOL_EXAM_PACK_LOW = [
+ { q:"【國小段考練習】A: What color is it? B: It's ____.", ans:"blue", opts:["blue","seven","book","dog"], v:"🔵", tip:"問顏色（What color），回答顏色詞 blue（藍色）。" },
+ { q:"【國小段考練習】聽到「Close your book.」，老師希望你做什麼？", ans:"把書本關起來", opts:["把書本關起來","把書本打開","站起來","去洗手"], v:"📕", tip:"Close your book 意思是「關上你的書」。" },
+ { q:"【國小段考練習】「蘋果」的英文單字是哪一個？", ans:"apple", opts:["apple","banana","orange","pear"], v:"🍎", tip:"apple 是蘋果，開頭是母音 a，前面常用 an apple。" },
+ { q:"【國小段考練習】聽到「How old are you?」，是在問什麼？", ans:"你幾歲了", opts:["你幾歲了","你叫什麼名字","你好嗎","這是什麼顏色"], v:"🎂", tip:"How old are you? 是詢問年齡，通常回答 I'm ... years old." }
+];
+const ZH_BANK_MID_EXTRA = [
+ { prompt:"【國小段考練習】修辭法辨識：「太陽公公露出了笑臉」，這句話用了哪種修辭？", speak:"太陽公公露出了笑臉，這句話用了哪種修辭？", options:["擬人法","排比法","誇飾法","設問法"], ans:"擬人法", tip:"把太陽當作人一樣會「露出笑臉」，是擬人法。" },
+ { prompt:"【國小段考練習】修辭法辨識：「這座山高得快要頂破天了」，這句話用了哪種修辭？", speak:"這座山高得快要頂破天了，這句話用了哪種修辭？", options:["誇飾法","擬人法","頂真法","回文法"], ans:"誇飾法", tip:"「高得頂破天」是超越常理的放大描述，屬於誇飾法。" },
+ { prompt:"【國小段考練習】近義詞配對：「專注」和下面哪一個詞語意思最相近？", speak:"專注和下面哪一個詞語意思最相近？", options:["專心","分心","馬虎","隨便"], ans:"專心", tip:"「專注」與「專心」都表示集中精神做事。" },
+ { prompt:"【國小段考練習】反義詞配對：「謙虛」的相反詞是哪一個？", speak:"謙虛的相反詞是哪一個？", options:["驕傲","客氣","禮貌","勤勞"], ans:"驕傲", tip:"「謙虛」指不自滿，相反詞是「驕傲」。" },
+ { prompt:"【國小段考練習】成語運用：形容人做事非常有恆心、不放棄，可以用哪個成語？", speak:"形容人做事非常有恆心不放棄，可以用哪個成語？", options:["堅持不懈","半途而廢","三心二意","守株待兔"], ans:"堅持不懈", tip:"「堅持不懈」形容努力到底、毫不鬆懈。" },
+ { prompt:"【國小段考練習】成語運用：形容大家意見一致、齊心協力，可以用哪個成語？", speak:"形容大家齊心協力，可以用哪個成語？", options:["同心協力","各自為政","七嘴八舌","自私自利"], ans:"同心協力", tip:"「同心協力」指心往一處想、力往一處使。" },
+ { prompt:"【深度素養題】閱讀理解：「小芸每次寫完作業都會自己檢查一遍，所以很少粗心寫錯。」這段話主要告訴我們什麼？", speak:"小芸每次寫完作業都會自己檢查一遍，這段話告訴我們什麼？", options:["養成檢查習慣能減少粗心錯誤","作業寫越快越好","不用檢查也不會寫錯","只需要寫數學作業"], ans:"養成檢查習慣能減少粗心錯誤", tip:"因果關係明確：「自己檢查」→「很少粗心寫錯」。" },
+ { prompt:"【國小段考練習】字形辨析：「（　）實」與「成（　）」，括號裡依序應該填哪兩個字？", speak:"誠實與成功，依序應該填哪兩個字？", options:["誠、功","成、誠","城、工","程、公"], ans:"誠、功", tip:"言字旁的「誠」實，力字旁的「功」勞。" }
+];
+const ZH_BANK_HIGH_EXTRA = [
+ { prompt:"【國小段考練習】修辭法辨識：「讀書好，好讀書，讀好書。」這句話運用了哪種修辭？", speak:"讀書好，好讀書，讀好書，運用了哪種修辭？", options:["回文法","設問法","擬人法","借代法"], ans:"回文法", tip:"把相同詞彙調換順序反覆運用，形成語意循環，是回文法。" },
+ { prompt:"【國小段考練習】修辭法辨識：「什麼是真正的勇氣？就是明知困難卻依然前行。」這句話用了哪種修辭？", speak:"什麼是真正的勇氣？就是明知困難卻依然前行，用了哪種修辭？", options:["設問法（提問）","誇飾法","對偶法","感嘆法"], ans:"設問法（提問）", tip:"自己提出問題並緊接著自己回答，稱為「提問」。" },
+ { prompt:"【國小段考練習】成語辨析：比喻做事多此一舉，反而把事情弄糟，是哪個成語？", speak:"比喻做事多此一舉反而弄糟，是哪個成語？", options:["畫蛇添足","畫龍點睛","雪中送炭","錦上添花"], ans:"畫蛇添足", tip:"替蛇畫上多餘的腳，比喻多此一舉、弄巧成拙。" },
+ { prompt:"【國小段考練習】成語辨析：比喻在別人最困難的時候給予及時幫助，是哪個成語？", speak:"比喻在別人最困難的時候給予及時幫助，是哪個成語？", options:["雪中送炭","落井下石","袖手旁觀","火上加油"], ans:"雪中送炭", tip:"在寒冷下雪時送來木炭，比喻急人之困。" },
+ { prompt:"【國小段考練習】古典詩句賞析：「欲窮千里目，更上一層樓。」這兩句詩蘊含什麼道理？", speak:"欲窮千里目，更上一層樓，蘊含什麼道理？", options:["站得更高才能看得更遠，勉勵不斷精進","樓梯爬起來很累","眼睛視力要好好保養","千里之外沒有風景"], ans:"站得更高才能看得更遠，勉勵不斷精進", tip:"王之渙《登鸛雀樓》名句，勉勵人不斷提升自己、拓展眼界。" },
+ { prompt:"【國小段考練習】古典詩句賞析：「誰言寸草心，報得三春暉。」這首詩歌頌的是哪一種情感？", speak:"誰言寸草心，報得三春暉，歌頌的是哪一種情感？", options:["偉大無私的母愛","朋友離別的感傷","邊塞戰士的豪情","田園農耕的樂趣"], ans:"偉大無私的母愛", tip:"孟郊《遊子吟》，以春陽光輝比喻母親的恩情。" },
+ { prompt:"【深度素養題】語病修改：「經過老師耐心的指導，使我的作文進步了許多。」這句話缺少主語，怎麼改最通順？", speak:"經過老師耐心的指導，使我的作文進步了許多，怎麼改最通順？", options:["刪掉「使」字，讓「我的作文」當主語","把「老師」改成「同學」","把「許多」刪掉","在句尾加上問號"], ans:"刪掉「使」字，讓「我的作文」當主語", tip:"介詞「經過」與「使」連用會淹沒主語，刪去「使」字即可。" },
+ { prompt:"【國小段考練習】關聯詞填空：「（　）明天下雨，運動會（　）延期舉行。」最適合填哪組關聯詞？", speak:"如果明天下雨，運動會就延期舉行，最適合填哪組關聯詞？", options:["如果……就……","雖然……但是……","不但……而且……","因為……所以……"], ans:"如果……就……", tip:"假設條件關係：假設下雨這個情況發生，結果就是延期。" }
+];
+const EN_MID_GRAMMAR_BANK = [
+ { q:"【國小段考練習】What ____ you doing now? — I'm reading a book.", ans:"are", opts:["are","is","am","do"], v:"📖", tip:"主詞是 you，現在進行式 be 動詞搭配 are。" },
+ { q:"【國小段考練習】He ____ to school by bike every morning.", ans:"goes", opts:["goes","go","going","went"], v:"🚲", tip:"every morning 表示習慣（現在簡單式），主詞 He 為第三人稱單數，動詞加 es → goes。" },
+ { q:"【國小段考練習】____ is the weather today? — It's sunny and warm.", ans:"How", opts:["How","What","Where","Who"], v:"☀️", tip:"詢問天氣用 How is the weather? 或 What's the weather like?。" },
+ { q:"【國小段考練習】What time ____ you get up? — I get up at seven.", ans:"do", opts:["do","does","are","is"], v:"⏰", tip:"一般動詞 get up 形成問句，主詞為 you 時用助動詞 do。" },
+ { q:"【國小段考練習】The cat is ____ the box.（貓在箱子裡面）", ans:"in", opts:["in","on","under","next"], v:"📦", tip:"in 表示「在……裡面」，on 是「在……上面」，under 是「在……下面」。" },
+ { q:"【國小段考練習】Can she swim? — Yes, she ____.", ans:"can", opts:["can","do","is","does"], v:"🏊", tip:"用 Can 問，簡答就用 can 回答。" }
+];
+const EN_HIGH_GRAMMAR_BANK = [
+ { q:"【國小段考練習】My brother ____ basketball with his friends yesterday afternoon.", ans:"played", opts:["played","plays","is playing","will play"], v:"🏀", tip:"yesterday afternoon 是過去時間，動詞用過去式 played。" },
+ { q:"【國小段考練習】Look! The children ____ happily in the playground.", ans:"are running", opts:["are running","run","ran","runs"], v:"🏃", tip:"句首有 Look! 提示動作正在進行，主詞 children 為複數，用 are running。" },
+ { q:"【國小段考練習】Mount Jade (玉山) is the ____ mountain in Taiwan.", ans:"highest", opts:["highest","higher","high","more high"], v:"⛰️", tip:"在台灣範圍內比較（in Taiwan）且前面有 the，用最高級 highest。" },
+ { q:"【國小段考練習】How ____ milk do we need for the cake?", ans:"much", opts:["much","many","old","often"], v:"🥛", tip:"milk（牛奶）是不可數名詞，詢問數量多少用 How much。" },
+ { q:"【國小段考練習】How ____ apples are there in the basket?", ans:"many", opts:["many","much","long","tall"], v:"🍎", tip:"apples 是可數名詞複數，詢問數量用 How many。" },
+ { q:"【深度素養題】Tina was sick, ____ she didn't go to school today.", ans:"so", opts:["so","but","or","because"], v:"🤒", tip:"前面是原因（生病），後面是結果（沒去上學），連接詞用 so（所以）。" }
+];
+const ZH_G1_BOX4_CHARS = [
+ { char:"請", zy:"ㄑㄧㄥˇ", rad:"言部", ext:8, tot:15, word:"請問", emoji:"🙋",
+ zyOpts:["ㄑㄧㄥˇ","ㄑㄧㄥˊ","ㄑㄧㄥˋ","ㄑㄧㄣˇ"],
+ radOpts:["言部","月部","青部","口部"],
+ charOpts:["請","清","晴","情"],
+ strokeNote:"左邊「言」7 畫 ＋ 右邊「青」8 畫 ＝ 總共 15 畫。" },
+ { char:"問", zy:"ㄨㄣˋ", rad:"門部", ext:3, tot:11, word:"問題", emoji:"❓",
+ zyOpts:["ㄨㄣˋ","ㄨㄣˇ","ㄨㄣˊ","ㄨㄥˋ"],
+ radOpts:["門部","口部","日部","目部"],
+ charOpts:["問","門","間","聞"],
+ strokeNote:"外框「門」8 畫 ＋ 裡面「口」3 畫 ＝ 總共 11 畫（第一筆直豎要寫長）。" },
+ { char:"草", zy:"ㄘㄠˇ", rad:"艸部", ext:6, tot:10, word:"草地", emoji:"🌿",
+ zyOpts:["ㄘㄠˇ","ㄔㄠˇ","ㄘㄠˊ","ㄗㄠˇ"],
+ radOpts:["艸部","木部","日部","十部"],
+ charOpts:["草","早","花","菜"],
+ strokeNote:"上面「艸（草字頭）」4 畫 ＋ 下面「早」6 畫 ＝ 總共 10 畫。" },
+ { char:"天", zy:"ㄊㄧㄢ", rad:"大部", ext:1, tot:4, word:"天空", emoji:"☁️",
+ zyOpts:["ㄊㄧㄢ","ㄊㄧㄢˊ","ㄊㄧㄢˇ","ㄉㄧㄢ"],
+ radOpts:["大部","一部","二部","人部"],
+ charOpts:["天","大","太","夫"],
+ strokeNote:"「大」部 3 畫 ＋ 上面一橫 1 畫 ＝ 總共 4 畫。" },
+ { char:"有", zy:"ㄧㄡˇ", rad:"月部", ext:2, tot:6, word:"沒有", emoji:"🎁",
+ zyOpts:["ㄧㄡˇ","ㄧㄡˊ","ㄧㄡˋ","ㄧㄡ"],
+ radOpts:["月部","肉部","大部","木部"],
+ charOpts:["有","友","月","右"],
+ strokeNote:"上面一撇一橫 2 畫 ＋ 下面「月」4 畫 ＝ 總共 6 畫。" },
+ { char:"多", zy:"ㄉㄨㄛ", rad:"夕部", ext:3, tot:6, word:"多少", emoji:"🔢",
+ zyOpts:["ㄉㄨㄛ","ㄉㄨㄛˊ","ㄉㄨㄛˇ","ㄊㄨㄛ"],
+ radOpts:["夕部","大部","月部","人部"],
+ charOpts:["多","夕","名","外"],
+ strokeNote:"上面「夕」3 畫 ＋ 下面「夕」3 畫 ＝ 總共 6 畫。" },
+ { char:"高", zy:"ㄍㄠ", rad:"高部", ext:0, tot:10, word:"高大", emoji:"🏔️",
+ zyOpts:["ㄍㄠ","ㄎㄠ","ㄍㄠˊ","ㄍㄠˋ"],
+ radOpts:["高部","亠部","口部","冂部"],
+ charOpts:["高","亮","亭","京"],
+ strokeNote:"「高」本身就是部首（高部），部首外 0 畫，總共 10 畫。" },
+ { char:"星", zy:"ㄒㄧㄥ", rad:"日部", ext:5, tot:9, word:"星星", emoji:"⭐",
+ zyOpts:["ㄒㄧㄥ","ㄒㄧㄣ","ㄒㄧㄥˊ","ㄑㄧㄥ"],
+ radOpts:["日部","生部","目部","白部"],
+ charOpts:["星","生","晴","晶"],
+ strokeNote:"上面「日」4 畫 ＋ 下面「生」5 畫 ＝ 總共 9 畫。" },
+ { char:"少", zy:"ㄕㄠˇ", rad:"小部", ext:1, tot:4, word:"多少", emoji:"🤏",
+ zyOpts:["ㄕㄠˇ","ㄙㄠˇ","ㄕㄠˋ","ㄔㄠˇ"],
+ radOpts:["小部","丿部","木部","水部"],
+ charOpts:["少","小","沙","水"],
+ strokeNote:"上面「小」3 畫 ＋ 下面一撇 1 畫 ＝ 總共 4 畫（第一筆直豎要寫短）。" },
+ { char:"太", zy:"ㄊㄞˋ", rad:"大部", ext:1, tot:4, word:"太陽", emoji:"☀️",
+ zyOpts:["ㄊㄞˋ","ㄉㄞˋ","ㄊㄞˇ","ㄊㄞ"],
+ radOpts:["大部","丶部","天部","木部"],
+ charOpts:["太","大","天","犬"],
+ strokeNote:"「大」3 畫 ＋ 下面一點 1 畫 ＝ 總共 4 畫。" },
+ { char:"了", zy:"˙ㄌㄜ", rad:"亅部", ext:1, tot:2, word:"好了", emoji:"👌",
+ zyOpts:["˙ㄌㄜ","ㄌㄜˋ","ㄌㄧㄠˇ","ㄋㄜ˙"],
+ radOpts:["亅部","乙部","一部","子部"],
+ charOpts:["了","子","乙","九"],
+ strokeNote:"「亅（豎鉤）」1 畫 ＋ 上面橫撇 1 畫 ＝ 總共 2 畫。" },
+ { char:"水", zy:"ㄕㄨㄟˇ", rad:"水部", ext:0, tot:4, word:"河水", emoji:"💧",
+ zyOpts:["ㄕㄨㄟˇ","ㄙㄨㄟˇ","ㄕㄨㄟˊ","ㄔㄨㄟˇ"],
+ radOpts:["水部","亅部","木部","火部"],
+ charOpts:["水","冰","永","木"],
+ strokeNote:"「水」本身就是部首（水部），部首外 0 畫，總共 4 畫。" },
+ { char:"去", zy:"ㄑㄩˋ", rad:"厶部", ext:3, tot:5, word:"來去", emoji:"🚶",
+ zyOpts:["ㄑㄩˋ","ㄑㄩˇ","ㄐㄩˋ","ㄒㄩˋ"],
+ radOpts:["厶部","土部","大部","口部"],
+ charOpts:["去","土","丟","雲"],
+ strokeNote:"上面「土」3 畫 ＋ 下面「厶」2 畫 ＝ 總共 5 畫。" }
+];
+const G1_SEM1_POEMS = [
+ { no: 1, page: 1, title: "答人", dynasty: "唐", author: "太上隱者",
+ lines: ["偶來松樹下，", "高枕石頭眠。", "山中無曆日，", "寒盡不知年。"],
+ meaning: "偶然來到大松樹下，枕著石頭安穩地睡一覺。深山裡沒有日曆，天氣變冷或回暖了，也不知道現在是哪一年。" },
+ { no: 2, page: 5, title: "登鸛雀樓", dynasty: "唐", author: "王之渙",
+ lines: ["白日依山盡，", "黃河入海流。", "欲窮千里目，", "更上一層樓。"],
+ meaning: "夕陽靠著西山慢慢落下，黃河的水滾滾流向大海。想要看到千里以外更遠的風景，就要再往上一層樓登高。" },
+ { no: 3, page: 9, title: "相思", dynasty: "唐", author: "王維",
+ lines: ["紅豆生南國，", "春來發幾枝。", "願君多采擷，", "此物最相思。"],
+ meaning: "鮮紅的紅豆生長在南方，春天來了又長出幾枝新芽呢？希望你多採摘一些紅豆，因為它最能代表思念朋友的心情。" },
+ { no: 4, page: 13, title: "雜詩", dynasty: "唐", author: "王維",
+ lines: ["君自故鄉來，", "應知故鄉事。", "來日綺窗前，", "寒梅著花未？"],
+ meaning: "你剛從我們的故鄉回來，應該知道故鄉近來的消息。你動身那天，雕花窗前的那棵寒梅開花了沒有？" },
+ { no: 5, page: 17, title: "靜夜思", dynasty: "唐", author: "李白",
+ lines: ["床前明月光，", "疑是地上霜。", "舉頭望明月，", "低頭思故鄉。"],
+ meaning: "明亮的月光照在床前，還以為是地上結了一層白霜。抬起頭看著天上的明月，低下頭不禁思念起遠方的故鄉。" },
+ { no: 6, page: 21, title: "夜宿山寺", dynasty: "唐", author: "李白",
+ lines: ["危樓高百尺，", "手可摘星辰。", "不敢高聲語，", "恐驚天上人。"],
+ meaning: "山上寺院的高樓好像有百尺高，伸出手彷彿就能摘到天上的星星。在這裡不敢大聲說話，怕驚動了天上的神仙。" },
+ { no: 7, page: 25, title: "登樂遊原", dynasty: "唐", author: "李商隱",
+ lines: ["向晚意不適，", "驅車登古原。", "夕陽無限好，", "只是近黃昏。"],
+ meaning: "傍晚時分心情有些悶悶不樂，駕著馬車登上古老的樂遊原散心。眼前的夕陽景色真是無限美好，只是已經接近黃昏了。" },
+ { no: 8, page: 29, title: "秋浦歌", dynasty: "唐", author: "李白",
+ lines: ["白髮三千丈，", "緣愁似個長。", "不知明鏡裡，", "何處得秋霜？"],
+ meaning: "我的白頭髮好像有三千丈那麼長，都是因為心中的煩惱才變得這麼長。不知道明亮的鏡子裡，是從哪裡染上了像秋霜一樣的白髮？" },
+ { no: 9, page: 33, title: "春曉", dynasty: "唐", author: "孟浩然",
+ lines: ["春眠不覺曉，", "處處聞啼鳥。", "夜來風雨聲，", "花落知多少？"],
+ meaning: "春天的夜晚睡得好香甜，不知不覺天已經亮了，到處都聽見小鳥清脆的叫聲。想起昨晚刮風下雨的聲音，不知道有多少花朵被吹落了？" },
+ { no: 10, page: 37, title: "江雪", dynasty: "唐", author: "柳宗元",
+ lines: ["千山鳥飛絕，", "萬徑人蹤滅。", "孤舟蓑笠翁，", "獨釣寒江雪。"],
+ meaning: "所有的山頭都看不到飛鳥，所有的小路也看不見行人的腳印。只有一艘孤單的小船，船上披著蓑衣、戴著斗笠的老漁翁，獨自在寒冷下雪的江面上釣魚。" },
+ { no: 11, page: 41, title: "憫農詩", dynasty: "唐", author: "李紳",
+ lines: ["鋤禾日當午，", "汗滴禾下土。", "誰知盤中飧，", "粒粒皆辛苦。"],
+ meaning: "大中午太陽最熱的時候，農夫還在田裡除草，汗水一滴滴落在泥土裡。誰知道我們碗盤裡的每一頓飯，每一粒米都是農夫辛苦種出來的呢！" },
+ { no: 12, page: 45, title: "尋隱者不遇", dynasty: "唐", author: "賈島",
+ lines: ["松下問童子，", "言師採藥去。", "只在此山中，", "雲深不知處。"],
+ meaning: "在松樹下向小童子打聽師父的去向，童子說師父上山採藥去了。他就在這座山裡面，只是山上雲霧太濃，不知道在什麼地方。" },
+ { no: 13, page: 51, title: "新嫁娘", dynasty: "唐", author: "王建",
+ lines: ["三日入廚下，", "洗手作羹湯。", "未諳姑食性，", "先遣小姑嚐。"],
+ meaning: "剛嫁過來第三天就進廚房，洗淨雙手煮了一鍋鮮美的湯。因為還不熟悉婆婆的飲食口味，先請小姑幫忙品嚐看看。" },
+ { no: 14, page: 55, title: "鹿柴", dynasty: "唐", author: "王維",
+ lines: ["空山不見人，", "但聞人語響。", "返景入深林，", "復照青苔上。"],
+ meaning: "空曠寂靜的山林裡看不見人影，只聽見遠處傳來隱約的說話聲。夕陽的餘暉照進幽深的樹林，又映照在綠油油的青苔上。" },
+ { no: 15, page: 59, title: "竹里館", dynasty: "唐", author: "王維",
+ lines: ["獨坐幽篁裡，", "彈琴復長嘯。", "深林人不知，", "明月來相照。"],
+ meaning: "獨自坐在幽靜的竹林裡面，一邊彈琴一邊放聲長嘯。這片深密的竹林裡沒有別人知道，只有天上的明月靜靜地來照亮我。" },
+ { no: 16, page: 63, title: "送別", dynasty: "唐", author: "王維",
+ lines: ["山中相送罷，", "日暮掩柴扉。", "春草明年綠，", "王孫歸不歸？"],
+ meaning: "在山中送別好朋友之後，傍晚時分我關上了柴門。等到明年春天的青草再次變綠時，好朋友你會不會回來呢？" },
+ { no: 17, page: 67, title: "問劉十九", dynasty: "唐", author: "白居易",
+ lines: ["綠螘新醅酒，", "紅泥小火爐。", "晚來天欲雪，", "能飲一杯無？"],
+ meaning: "家裡剛釀好了香醇的新酒，紅泥小火爐也生起了溫暖的火。傍晚天色看起來快要下雪了，你要不要過來一起喝一杯暖暖身呢？" },
+ { no: 18, page: 71, title: "哥舒歌", dynasty: "唐", author: "西鄙人",
+ lines: ["北斗七星高，", "哥舒夜帶刀。", "至今窺牧馬，", "不敢過臨洮。"],
+ meaning: "夜空中的北斗七星高高掛著，將軍哥舒翰在夜晚佩帶著寶刀巡守邊疆。直到現在，敵人想偷窺或來放牧馬匹，都不敢越過臨洮這個地方。" },
+ { no: 19, page: 75, title: "渡漢江", dynasty: "唐", author: "李頻",
+ lines: ["嶺外音書斷，", "經冬復歷春。", "近鄉情更怯，", "不敢問來人。"],
+ meaning: "離開家鄉在嶺南的時候消息全斷了，度過了冬天又經歷了春天。如今越靠近家鄉，心情反而越緊張膽怯，不敢向迎面走來的鄉親打聽家裡的消息。" },
+ { no: 20, page: 79, title: "八陣圖", dynasty: "唐", author: "杜甫",
+ lines: ["功蓋三分國，", "名成八陣圖。", "江流石不轉，", "遺恨失吞吳。"],
+ meaning: "諸葛亮的功績在魏、蜀、吳三國時期最為傑出，他排演的八陣圖更是名揚天下。即使長江水日夜沖刷，陣圖的石頭依然不動，只留下未能聯合東吳、統一天下的遺憾。" },
+ { no: 21, page: 83, title: "宿建德江", dynasty: "唐", author: "孟浩然",
+ lines: ["移舟泊煙渚，", "日暮客愁新。", "野曠天低樹，", "江清月近人。"],
+ meaning: "把小船停靠在煙霧迷濛的小沙洲旁，傍晚時分出門在外的思鄉之情又湧上心頭。原野空曠，遠處的天空看起來比樹還低；江水清澈，水裡的月亮倒影離人好近。" },
+ { no: 22, page: 87, title: "小松", dynasty: "唐", author: "王建",
+ lines: ["小松初數尺，", "未有直生枝。", "閒即旁邊立，", "看多長卻遲。"],
+ meaning: "這棵小松樹剛長到幾尺高，還沒有長出筆直挺拔的樹枝。我一有空就站在它旁邊看它，天天盯著看，反而覺得它長得好慢呀！" },
+ { no: 23, page: 91, title: "秋夜寄邱員外", dynasty: "唐", author: "韋應物",
+ lines: ["懷君屬秋夜，", "散步詠涼天。", "空山松子落，", "幽人應未眠。"],
+ meaning: "在這樣微涼的秋夜裡特別懷念你，我一邊散步一邊吟詠著清涼的秋色。寂靜的山林裡傳來松子掉落的聲音，隱居在山中的你應該也還沒睡吧？" },
+ { no: 24, page: 95, title: "獨坐敬亭山", dynasty: "唐", author: "李白",
+ lines: ["眾鳥高飛盡，", "孤雲獨去閒。", "相看兩不厭，", "只有敬亭山。"],
+ meaning: "天上的群鳥都已經高高飛走了，最後一片孤單的雲也悠閒地飄遠了。彼此靜靜看著怎麼看也不會膩的，就只有眼前的敬亭山了。" }
+];
+const HANGOUT1_WORDS = [
+ { u:"1a", en:"backpack", zh:"後背包", emoji:"🎒" },
+ { u:"1a", en:"stapler", zh:"釘書機", emoji:"📎" },
+ { u:"1a", en:"textbook", zh:"課本", emoji:"📘" },
+ { u:"1a", en:"notebook", zh:"筆記本", emoji:"📓" },
+ { u:"1a", en:"crayon", zh:"蠟筆", emoji:"🖍️" },
+ { u:"1a", en:"ruler", zh:"尺", emoji:"📏" },
+ { u:"1a", en:"eraser", zh:"橡皮擦", emoji:"🧽" },
+ { u:"1a", en:"do / does", zh:"助動詞（做／問句）", emoji:"❓" },
+ { u:"1a", en:"marker", zh:"彩色筆／麥克筆", emoji:"🖊️" },
+ { u:"1a", en:"have / has", zh:"有", emoji:"✋" },
+ { u:"1b", en:"computer", zh:"電腦", emoji:"💻" },
+ { u:"1b", en:"special", zh:"特別的", emoji:"✨" },
+ { u:"1b", en:"students", zh:"學生們", emoji:"🧑‍🎓" },
+ { u:"1b", en:"art class", zh:"美術課", emoji:"🎨" },
+ { u:"1b", en:"future", zh:"未來", emoji:"🚀" },
+ { u:"1b", en:"cute", zh:"可愛的", emoji:"🥰" },
+ { u:"1b", en:"tablet", zh:"平板電腦", emoji:"📱" },
+ { u:"1b", en:"Tuesday", zh:"星期二", emoji:"📅" },
+ { u:"1b", en:"video", zh:"影片", emoji:"🎬" },
+ { u:"1b", en:"boots", zh:"靴子", emoji:"🥾" },
+ { u:"2a", en:"video game", zh:"電玩遊戲", emoji:"🎮" },
+ { u:"2a", en:"doll", zh:"洋娃娃", emoji:"🪆" },
+ { u:"2a", en:"puzzle", zh:"拼圖", emoji:"🧩" },
+ { u:"2a", en:"birthday", zh:"生日", emoji:"🎂" },
+ { u:"2a", en:"blocks", zh:"積木", emoji:"🧱" },
+ { u:"2a", en:"presents", zh:"禮物們", emoji:"🎁" },
+ { u:"2a", en:"is / are", zh:"是（be 動詞）", emoji:"💬" },
+ { u:"2a", en:"airplane", zh:"飛機", emoji:"✈️" },
+ { u:"2a", en:"jump rope", zh:"跳繩", emoji:"🪢" },
+ { u:"2a", en:"build", zh:"建造／拼組", emoji:"🏗️" },
+ { u:"2b", en:"baseball glove", zh:"棒球手套", emoji:"🥎" },
+ { u:"2b", en:"my", zh:"我的", emoji:"👆" },
+ { u:"2b", en:"board game", zh:"桌上遊戲／桌遊", emoji:"🎲" },
+ { u:"2b", en:"your", zh:"你的／你們的", emoji:"👉" },
+ { u:"2b", en:"rollerblades", zh:"直排輪鞋", emoji:"🛼" },
+ { u:"2b", en:"different", zh:"不同的", emoji:"🔀" },
+ { u:"2b", en:"hula hoop", zh:"呼啦圈", emoji:"⭕" },
+ { u:"2b", en:"pony", zh:"小馬", emoji:"🐴" },
+ { u:"2b", en:"skateboard", zh:"滑板", emoji:"🛹" },
+ { u:"2b", en:"wings", zh:"翅膀", emoji:"🪽" },
+ { u:"3a", en:"cupboard", zh:"櫥櫃", emoji:"🗄️" },
+ { u:"3a", en:"picture", zh:"圖畫／照片", emoji:"🖼️" },
+ { u:"3a", en:"whiteboard", zh:"白板", emoji:"📋" },
+ { u:"3a", en:"desk", zh:"書桌", emoji:"🪑" },
+ { u:"3a", en:"easel", zh:"畫架", emoji:"🎨" },
+ { u:"3a", en:"chair", zh:"椅子", emoji:"💺" },
+ { u:"3a", en:"poster", zh:"海報", emoji:"🪧" },
+ { u:"3a", en:"these / those", zh:"這些／那些", emoji:"👉" },
+ { u:"3a", en:"bookcase", zh:"書櫃", emoji:"📚" },
+ { u:"3a", en:"this / that", zh:"這／那", emoji:"👆" },
+ { u:"3b", en:"a drawing", zh:"一幅畫", emoji:"✏️" },
+ { u:"3b", en:"drawer", zh:"抽屜", emoji:"🗄️" },
+ { u:"3b", en:"wastebasket", zh:"垃圾桶", emoji:"🗑️" },
+ { u:"3b", en:"chalk", zh:"粉筆", emoji:"🖍️" },
+ { u:"3b", en:"calendar", zh:"月曆／日曆", emoji:"🗓️" },
+ { u:"3b", en:"learning", zh:"學習", emoji:"📖" },
+ { u:"3b", en:"mat", zh:"墊子", emoji:"🧘" },
+ { u:"3b", en:"history", zh:"歷史", emoji:"🏛️" },
+ { u:"3b", en:"map", zh:"地圖", emoji:"🗺️" },
+ { u:"3b", en:"teacher", zh:"老師", emoji:"👩‍🏫" },
+ { u:"4a", en:"mother", zh:"媽媽", emoji:"👩" },
+ { u:"4a", en:"children", zh:"孩子們／小朋友", emoji:"🧒" },
+ { u:"4a", en:"father", zh:"爸爸", emoji:"👨" },
+ { u:"4a", en:"family", zh:"家庭／家人", emoji:"👨‍👩‍👧‍👦" },
+ { u:"4a", en:"sister", zh:"姊姊／妹妹", emoji:"👧" },
+ { u:"4a", en:"friend", zh:"朋友", emoji:"🤝" },
+ { u:"4a", en:"brother", zh:"哥哥／弟弟", emoji:"👦" },
+ { u:"4a", en:"isn't", zh:"不是（is not）", emoji:"🚫" },
+ { u:"4a", en:"parents", zh:"父母／爸媽", emoji:"👫" },
+ { u:"4a", en:"aren't", zh:"不是（are not）", emoji:"🚫" },
+ { u:"4b", en:"spend time", zh:"花時間", emoji:"⏳" },
+ { u:"4b", en:"city", zh:"城市", emoji:"🏙️" },
+ { u:"4b", en:"aunt", zh:"阿姨／姑姑／伯母", emoji:"👩" },
+ { u:"4b", en:"celery", zh:"芹菜", emoji:"🥬" },
+ { u:"4b", en:"uncle", zh:"叔叔／伯伯／舅舅", emoji:"🧔" },
+ { u:"4b", en:"neighbor", zh:"鄰居", emoji:"🏠" },
+ { u:"4b", en:"grandparents", zh:"祖父母／外公外婆", emoji:"👵" },
+ { u:"4b", en:"grandma", zh:"奶奶／阿嬤／外婆", emoji:"👵" },
+ { u:"4b", en:"cell phone", zh:"手機", emoji:"📱" },
+ { u:"4b", en:"grandpa", zh:"爺爺／阿公／外公", emoji:"👴" },
+ { u:"5a", en:"drink", zh:"喝", emoji:"🥤" },
+ { u:"5a", en:"fly", zh:"飛", emoji:"🕊️" },
+ { u:"5a", en:"eat", zh:"吃", emoji:"🍽️" },
+ { u:"5a", en:"jump", zh:"跳", emoji:"🦘" },
+ { u:"5a", en:"run", zh:"跑", emoji:"🏃" },
+ { u:"5a", en:"sleep", zh:"睡覺", emoji:"😴" },
+ { u:"5a", en:"walk", zh:"走路", emoji:"🚶" },
+ { u:"5a", en:"breakfast", zh:"早餐", emoji:"🍳" },
+ { u:"5a", en:"swim", zh:"游泳", emoji:"🏊" },
+ { u:"5a", en:"late", zh:"晚的／遲到的", emoji:"⏰" },
+ { u:"5b", en:"treat", zh:"招待／請客／點心", emoji:"🍬" },
+ { u:"5b", en:"helmet", zh:"安全帽", emoji:"🪖" },
+ { u:"5b", en:"snake", zh:"蛇", emoji:"🐍" },
+ { u:"5b", en:"trampoline", zh:"彈跳床", emoji:"🤸" },
+ { u:"5b", en:"rabbit", zh:"兔子", emoji:"🐰" },
+ { u:"5b", en:"climb", zh:"攀爬", emoji:"🧗" },
+ { u:"5b", en:"horse", zh:"馬", emoji:"🐎" },
+ { u:"5b", en:"ride", zh:"騎乘", emoji:"🚴" },
+ { u:"5b", en:"exercise", zh:"運動", emoji:"🏋️" },
+ { u:"5b", en:"bay", zh:"海灣", emoji:"🏖️" }
+];
+const ZH_G1_TEXTBOOK_LESSONS = [
+ { lesson:"第一課", char:"一", zy:"ㄧ", tone:"一聲（高平聲）", word:"一個", emoji:"1️⃣" },
+ { lesson:"第一課", char:"二", zy:"ㄦˋ", tone:"四聲（下降聲）", word:"二月", emoji:"2️⃣" },
+ { lesson:"第一課", char:"三", zy:"ㄙㄢ", tone:"一聲（高平聲）", word:"三天", emoji:"3️⃣" },
+ { lesson:"第一課", char:"四", zy:"ㄙˋ", tone:"四聲（下降聲）", word:"四季", emoji:"4️⃣" },
+ { lesson:"第一課", char:"五", zy:"ㄨˇ", tone:"三聲（轉折聲）", word:"五個人", emoji:"5️⃣" },
+ { lesson:"第一課", char:"六", zy:"ㄌㄧㄡˋ", tone:"四聲（下降聲）", word:"六朵花", emoji:"6️⃣" },
+ { lesson:"第一課", char:"七", zy:"ㄑㄧ", tone:"一聲（高平聲）", word:"七隻鳥", emoji:"7️⃣" },
+ { lesson:"第一課", char:"八", zy:"ㄅㄚ", tone:"一聲（高平聲）", word:"八顆星", emoji:"8️⃣" },
+ { lesson:"第一課", char:"九", zy:"ㄐㄧㄡˇ", tone:"三聲（轉折聲）", word:"九條魚", emoji:"9️⃣" },
+ { lesson:"第一課", char:"十", zy:"ㄕˊ", tone:"二聲（上揚聲）", word:"十元", emoji:"🔟" },
+ { lesson:"第二課", char:"起", zy:"ㄑㄧˇ", tone:"三聲（轉折聲）", word:"起床", emoji:"🌅" },
+ { lesson:"第二課", char:"走", zy:"ㄗㄡˇ", tone:"三聲（轉折聲）", word:"走路", emoji:"🚶" },
+ { lesson:"第二課", char:"你", zy:"ㄋㄧˇ", tone:"三聲（轉折聲）", word:"你好", emoji:"👋" },
+ { lesson:"第二課", char:"在", zy:"ㄗㄞˋ", tone:"四聲（下降聲）", word:"在家", emoji:"🏠" },
+ { lesson:"第二課", char:"左", zy:"ㄗㄨㄛˇ", tone:"三聲（轉折聲）", word:"左邊", emoji:"⬅️" },
+ { lesson:"第二課", char:"我", zy:"ㄨㄛˇ", tone:"三聲（轉折聲）", word:"我們", emoji:"🧒" },
+ { lesson:"第二課", char:"右", zy:"ㄧㄡˋ", tone:"四聲（下降聲）", word:"右手", emoji:"➡️" },
+ { lesson:"第二課", char:"和", zy:"ㄏㄢˋ", tone:"四聲（下降聲）", word:"我和你", emoji:"🤝" },
+ { lesson:"第二課", char:"向", zy:"ㄒㄧㄤˋ", tone:"四聲（下降聲）", word:"向前看", emoji:"👀" },
+ { lesson:"第二課", char:"前", zy:"ㄑㄧㄢˊ", tone:"二聲（上揚聲）", word:"前面", emoji:"⬆️" },
+ { lesson:"第三課", char:"大", zy:"ㄉㄚˋ", tone:"四聲（下降聲）", word:"大象", emoji:"🐘" },
+ { lesson:"第三課", char:"風", zy:"ㄈㄥ", tone:"一聲（高平聲）", word:"大風吹", emoji:"🌬️" },
+ { lesson:"第三課", char:"吹", zy:"ㄔㄨㄟ", tone:"一聲（高平聲）", word:"吹泡泡", emoji:"🫧" },
+ { lesson:"第三課", char:"們", zy:"˙ㄇㄣ", tone:"輕聲（˙）", word:"你們", emoji:"👫" },
+ { lesson:"第三課", char:"來", zy:"ㄌㄞˊ", tone:"二聲（上揚聲）", word:"過來", emoji:"🏃" },
+ { lesson:"第三課", char:"玩", zy:"ㄨㄢˊ", tone:"二聲（上揚聲）", word:"玩具", emoji:"🧸" },
+ { lesson:"第三課", char:"不", zy:"ㄅㄨˋ", tone:"四聲（下降聲）", word:"不要", emoji:"🙅" },
+ { lesson:"第三課", char:"停", zy:"ㄊㄧㄥˊ", tone:"二聲（上揚聲）", word:"停車", emoji:"🛑" },
+ { lesson:"第三課", char:"的", zy:"˙ㄉㄜ", tone:"輕聲（˙）", word:"我的書", emoji:"📘" },
+ { lesson:"第三課", char:"跑", zy:"ㄆㄠˇ", tone:"三聲（轉折聲）", word:"跑步", emoji:"🏃‍♂️" },
+ { lesson:"第四課", char:"火", zy:"ㄏㄨㄛˇ", tone:"三聲（轉折聲）", word:"火車", emoji:"🚂" },
+ { lesson:"第四課", char:"車", zy:"ㄔㄜ", tone:"一聲（高平聲）", word:"公車", emoji:"🚌" },
+ { lesson:"第四課", char:"山", zy:"ㄕㄢ", tone:"一聲（高平聲）", word:"高山", emoji:"⛰️" },
+ { lesson:"第四課", char:"洞", zy:"ㄉㄨㄥˋ", tone:"四聲（下降聲）", word:"山洞", emoji:"🕳️" },
+ { lesson:"第四課", char:"個", zy:"˙ㄍㄜ", tone:"輕聲（˙）", word:"一個", emoji:"🍎" },
+ { lesson:"第四課", char:"又", zy:"ㄧㄡˋ", tone:"四聲（下降聲）", word:"又大又圓", emoji:"🍉" },
+ { lesson:"第四課", char:"出", zy:"ㄔㄨ", tone:"一聲（高平聲）", word:"出去", emoji:"🚪" },
+ { lesson:"第四課", char:"小", zy:"ㄒㄧㄠˇ", tone:"三聲（轉折聲）", word:"小鳥", emoji:"🐦" },
+ { lesson:"第四課", char:"堆", zy:"ㄉㄨㄟ", tone:"一聲（高平聲）", word:"沙堆", emoji:"🏖️" },
+ { lesson:"第四課", char:"開", zy:"ㄎㄞ", tone:"一聲（高平聲）", word:"開門", emoji:"🔓" },
+ { lesson:"第四課", char:"心", zy:"ㄒㄧㄣ", tone:"一聲（高平聲）", word:"開心", emoji:"😄" },
+ { lesson:"第五課", char:"請", zy:"ㄑㄧㄥˇ", tone:"三聲（轉折聲）", word:"請問", emoji:"🙋" },
+ { lesson:"第五課", char:"問", zy:"ㄨㄣˋ", tone:"四聲（下降聲）", word:"問題", emoji:"❓" },
+ { lesson:"第五課", char:"草", zy:"ㄘㄠˇ", tone:"三聲（轉折聲）", word:"草地", emoji:"🌿" },
+ { lesson:"第五課", char:"天", zy:"ㄊㄧㄢ", tone:"一聲（高平聲）", word:"天空", emoji:"☁️" },
+ { lesson:"第五課", char:"有", zy:"ㄧㄡˇ", tone:"三聲（轉折聲）", word:"沒有", emoji:"🎁" },
+ { lesson:"第五課", char:"多", zy:"ㄉㄨㄛ", tone:"一聲（高平聲）", word:"多少", emoji:"🔢" },
+ { lesson:"第五課", char:"高", zy:"ㄍㄠ", tone:"一聲（高平聲）", word:"高大", emoji:"🏔️" },
+ { lesson:"第五課", char:"星", zy:"ㄒㄧㄥ", tone:"一聲（高平聲）", word:"星星", emoji:"⭐" },
+ { lesson:"第五課", char:"少", zy:"ㄕㄠˇ", tone:"三聲（轉折聲）", word:"很少", emoji:"🤏" },
+ { lesson:"第五課", char:"太", zy:"ㄊㄞˋ", tone:"四聲（下降聲）", word:"太陽", emoji:"☀️" },
+ { lesson:"第五課", char:"了", zy:"˙ㄌㄜ", tone:"輕聲（˙）", word:"好了", emoji:"👌" },
+ { lesson:"第五課", char:"水", zy:"ㄕㄨㄟˇ", tone:"三聲（轉折聲）", word:"河水", emoji:"💧" },
+ { lesson:"第五課", char:"去", zy:"ㄑㄩˋ", tone:"四聲（下降聲）", word:"來去", emoji:"🚶" },
+ { lesson:"第五課認讀", char:"陽", zy:"ㄧㄤˊ", tone:"二聲（上揚聲）", word:"陽光", emoji:"☀️" },
+ { lesson:"第五課認讀", char:"珠", zy:"ㄓㄨ", tone:"一聲（高平聲）", word:"珍珠", emoji:"🔮" },
+ { lesson:"第五課認讀", char:"哪", zy:"ㄋㄚˇ", tone:"三聲（轉折聲）", word:"哪裡", emoji:"🧭" },
+ { lesson:"第六課", char:"彩", zy:"ㄘㄞˇ", tone:"三聲（轉折聲）", word:"彩虹", emoji:"🌈" },
+ { lesson:"第六課", char:"上", zy:"ㄕㄤˋ", tone:"四聲（下降聲）", word:"上學", emoji:"🏫" },
+ { lesson:"第六課", char:"好", zy:"ㄏㄠˇ", tone:"三聲（轉折聲）", word:"好玩", emoji:"🎈" },
+ { lesson:"第六課", char:"想", zy:"ㄒㄧㄤˇ", tone:"三聲（轉折聲）", word:"想一想", emoji:"💭" },
+ { lesson:"第六課", char:"爬", zy:"ㄆㄚˊ", tone:"二聲（上揚聲）", word:"爬山", emoji:"🧗" },
+ { lesson:"第六課", char:"看", zy:"ㄎㄢˋ", tone:"四聲（下降聲）", word:"看書", emoji:"📖" },
+ { lesson:"第六課", char:"沒", zy:"ㄇㄟˊ", tone:"二聲（上揚聲）", word:"沒有", emoji:"🚫" },
+ { lesson:"第六課", char:"棉", zy:"ㄇㄧㄢˊ", tone:"二聲（上揚聲）", word:"棉花糖", emoji:"☁️" },
+ { lesson:"第六課", char:"花", zy:"ㄏㄨㄚ", tone:"一聲（高平聲）", word:"花朵", emoji:"🌸" },
+ { lesson:"第六課", char:"下", zy:"ㄒㄧㄚˋ", tone:"四聲（下降聲）", word:"下雨", emoji:"🌧️" },
+ { lesson:"第六課", char:"泡", zy:"ㄆㄠˋ", tone:"四聲（下降聲）", word:"泡泡", emoji:"🫧" },
+ { lesson:"第六課", char:"池", zy:"ㄔˊ", tone:"二聲（上揚聲）", word:"池塘", emoji:"🪷" },
+ { lesson:"第六課認讀", char:"滑", zy:"ㄏㄨㄚˊ", tone:"二聲（上揚聲）", word:"溜滑梯", emoji:"🛝" },
+ { lesson:"第六課認讀", char:"梯", zy:"ㄊㄧ", tone:"一聲（高平聲）", word:"樓梯", emoji:"🪜" },
+ { lesson:"第六課認讀", char:"糖", zy:"ㄊㄤˊ", tone:"二聲（上揚聲）", word:"糖果", emoji:"🍬" },
+ { lesson:"第七課", char:"秋", zy:"ㄑㄧㄡ", tone:"一聲（高平聲）", word:"秋天", emoji:"🍁" },
+ { lesson:"第七課", char:"千", zy:"ㄑㄧㄢ", tone:"一聲（高平聲）", word:"秋千", emoji:"🎠" },
+ { lesson:"第七課", char:"子", zy:"˙ㄗ", tone:"輕聲（˙）", word:"兔子", emoji:"🐰" },
+ { lesson:"第七課", char:"空", zy:"ㄎㄨㄥ", tone:"一聲（高平聲）", word:"天空", emoji:"🌤️" },
+ { lesson:"第七課", char:"說", zy:"ㄕㄨㄛ", tone:"一聲（高平聲）", word:"說話", emoji:"💬" },
+ { lesson:"第七課", char:"早", zy:"ㄗㄠˇ", tone:"三聲（轉折聲）", word:"早上", emoji:"🌅" },
+ { lesson:"第七課", char:"田", zy:"ㄊㄧㄢˊ", tone:"二聲（上揚聲）", word:"水田", emoji:"🌾" },
+ { lesson:"第七課", char:"是", zy:"ㄕˋ", tone:"四聲（下降聲）", word:"不是", emoji:"✅" },
+ { lesson:"第七課", char:"誰", zy:"ㄕㄟˊ", tone:"二聲（上揚聲）", word:"是誰", emoji:"🕵️" },
+ { lesson:"第七課", char:"陪", zy:"ㄆㄟˊ", tone:"二聲（上揚聲）", word:"陪伴", emoji:"🤗" },
+ { lesson:"第七課", char:"他", zy:"ㄊㄚ", tone:"一聲（高平聲）", word:"他們", emoji:"👦" },
+ { lesson:"第七課認讀", char:"低", zy:"ㄉㄧ", tone:"一聲（高平聲）", word:"低頭", emoji:"🙇" },
+ { lesson:"第七課認讀", char:"找", zy:"ㄓㄠˇ", tone:"三聲（轉折聲）", word:"找一找", emoji:"🔍" },
+ { lesson:"第八課", char:"回", zy:"ㄏㄨㄟˊ", tone:"二聲（上揚聲）", word:"回家", emoji:"🏡" },
+ { lesson:"第八課", char:"音", zy:"ㄧㄣ", tone:"一聲（高平聲）", word:"聲音", emoji:"🔊" },
+ { lesson:"第八課", char:"到", zy:"ㄉㄠˋ", tone:"四聲（下降聲）", word:"到了", emoji:"📍" },
+ { lesson:"第八課", char:"谷", zy:"ㄍㄨˇ", tone:"三聲（轉折聲）", word:"山谷", emoji:"🏞️" },
+ { lesson:"第八課", char:"叫", zy:"ㄐㄧㄠˋ", tone:"四聲（下降聲）", word:"大叫", emoji:"📢" },
+ { lesson:"第八課", char:"人", zy:"ㄖㄣˊ", tone:"二聲（上揚聲）", word:"大人", emoji:"🧑" },
+ { lesson:"第八課", char:"嗎", zy:"˙ㄇㄚ", tone:"輕聲（˙）", word:"好嗎", emoji:"❓" },
+ { lesson:"第八課", char:"也", zy:"ㄧㄝˇ", tone:"三聲（轉折聲）", word:"也是", emoji:"✨" },
+ { lesson:"第八課", char:"笑", zy:"ㄒㄧㄠˋ", tone:"四聲（下降聲）", word:"笑哈哈", emoji:"😆" },
+ { lesson:"第八課", char:"哈", zy:"ㄏㄚ", tone:"一聲（高平聲）", word:"哈哈大笑", emoji:"😂" }
+];
+const ZH_FIRST_BOOK_EXAM_BANK = [
+ { source:"【小一國語首冊評量｜看圖選出正確注音】", note:"考點註解：分辨聲母與結合韻。", prompt:"看圖選注音：童話故事裡的「公主」，正確注音是哪一個？", speak:"童話故事裡的公主，正確注音是哪一個？", tip:"「公」是 ㄍㄨㄥ，「主」是捲舌音 ㄓㄨˇ，合起來是 ㄍㄨㄥ ㄓㄨˇ。", visualHTML:"<div style='font-size:3.6rem;'>👸</div>", options:shuffle(["ㄍㄨㄥ ㄓㄨˇ","ㄎㄨㄥ ㄓㄨˇ","ㄍㄨㄥ ㄗㄨˇ","ㄍㄨㄥ ㄓㄨˋ"]), ans:"ㄍㄨㄥ ㄓㄨˇ" },
+ { source:"【小一國語首冊評量｜看圖選出正確注音】", note:"考點註解：分辨「騎馬」的聲調與聲母。", prompt:"看圖選注音：小朋友正在「騎馬」，正確注音是哪一個？", speak:"小朋友正在騎馬，正確注音是哪一個？", tip:"「騎」是二聲 ㄑㄧˊ，「馬」是三聲 ㄇㄚˇ。", visualHTML:"<div style='font-size:3.6rem;'>🏇</div>", options:shuffle(["ㄑㄧˊ ㄇㄚˇ","ㄐㄧˊ ㄇㄚˇ","ㄑㄧˇ ㄇㄚˊ","ㄑㄧˋ ㄇㄚˇ"]), ans:"ㄑㄧˊ ㄇㄚˇ" },
+ { source:"【小一國語首冊評量｜看圖選出正確注音】", note:"考點註解：青蛙小時候叫「蝌蚪」。", prompt:"看圖選注音：水裡游來游去的「蝌蚪」，正確注音是哪一個？", speak:"水裡游來游去的蝌蚪，正確注音是哪一個？", tip:"「蝌」是一聲 ㄎㄜ，「蚪」是三聲 ㄉㄡˇ。", visualHTML:"<div style='font-size:3.6rem;'>🐸💧</div>", options:shuffle(["ㄎㄜ ㄉㄡˇ","ㄍㄜ ㄉㄡˇ","ㄎㄜ ㄊㄡˇ","ㄎㄜ ㄉㄡˋ"]), ans:"ㄎㄜ ㄉㄡˇ" },
+ { source:"【小一國語首冊評量｜看圖選出正確注音】", note:"考點註解：辨認「雪人」的撮口呼韻母 ㄩㄝˇ。", prompt:"看圖選注音：冬天堆的可愛「雪人」，正確注音是哪一個？", speak:"冬天堆的可愛雪人，正確注音是哪一個？", tip:"「雪」是 ㄒㄩㄝˇ，「人」是捲舌音 ㄖㄣˊ。", visualHTML:"<div style='font-size:3.6rem;'>⛄</div>", options:shuffle(["ㄒㄩㄝˇ ㄖㄣˊ","ㄒㄧㄝˇ ㄖㄣˊ","ㄒㄩㄝˋ ㄖㄣˊ","ㄑㄩㄝˇ ㄖㄣˊ"]), ans:"ㄒㄩㄝˇ ㄖㄣˊ" },
+ { source:"【小一國語首冊評量｜看圖選出正確注音】", note:"考點註解：分辨「松鼠」的平舌音 ㄙ 與捲舌音 ㄕ。", prompt:"看圖選注音：尾巴毛茸茸的「松鼠」，正確注音是哪一個？", speak:"尾巴毛茸茸的松鼠，正確注音是哪一個？", tip:"「松」是平舌音 ㄙㄨㄥ，「鼠」是捲舌音 ㄕㄨˇ。", visualHTML:"<div style='font-size:3.6rem;'>🐿️</div>", options:shuffle(["ㄙㄨㄥ ㄕㄨˇ","ㄕㄨㄥ ㄕㄨˇ","ㄙㄨㄥ ㄙㄨˇ","ㄙㄨㄥ ㄕㄨˋ"]), ans:"ㄙㄨㄥ ㄕㄨˇ" },
+ { source:"【小一國語首冊評量｜看圖選出正確注音】", note:"考點註解：辨認「烏龜」的介音 ㄨ 與 ㄍㄨㄟ。", prompt:"看圖選注音：慢慢爬的「烏龜」，正確注音是哪一個？", speak:"慢慢爬的烏龜，正確注音是哪一個？", tip:"「烏」是 ㄨ，「龜」是 ㄍㄨㄟ，合起來是 ㄨ ㄍㄨㄟ。", visualHTML:"<div style='font-size:3.6rem;'>🐢</div>", options:shuffle(["ㄨ ㄍㄨㄟ","ㄨ ㄎㄨㄟ","ㄨˊ ㄍㄨㄟ","ㄨ ㄍㄨㄟˋ"]), ans:"ㄨ ㄍㄨㄟ" },
+ { source:"【小一國語首冊評量｜句子選填注音】", note:"考點註解：根據生活句意選出正確詞語注音。", prompt:"句子填空：「假日的時候，爸爸媽媽帶我們去（　）玩。」括號裡最適合填哪個？", speak:"假日的時後，爸爸媽媽帶我們去哪裡玩？", tip:"假日去「公園（ㄍㄨㄥ ㄩㄢˊ）」散步玩耍最合適。", visualHTML:"<div style='font-size:3.4rem;'>🏞️👨‍👩‍👧‍👦</div>", options:shuffle(["ㄍㄨㄥ ㄩㄢˊ（公園）","ㄍㄨㄥ ㄐㄧ（公雞）","ㄒㄩㄝˇ ㄖㄣˊ（雪人）","ㄑㄧㄢ ㄅㄧˇ（鉛筆）"]), ans:"ㄍㄨㄥ ㄩㄢˊ（公園）" },
+ { source:"【小一國語首冊評量｜句子選填注音】", note:"考點註解：校園遊戲安全規則句意填空。", prompt:"句子填空：「下課時，大家要排隊玩（　），不可以推擠。」括號裡最適合填哪個？", speak:"下課時，大家要排隊玩什麼，不可以推擠？", tip:"下課在操場排隊玩「溜滑梯（ㄌㄧㄡ ㄏㄨㄚˊ ㄊㄧ）」。", visualHTML:"<div style='font-size:3.4rem;'>🛝</div>", options:shuffle(["ㄌㄧㄡ ㄏㄨㄚˊ ㄊㄧ（溜滑梯）","ㄕㄨㄚ ㄧㄚˊ（刷牙）","ㄏㄜ ㄕㄨㄟˇ（喝水）","ㄎㄢˋ ㄕㄨ（看書）"]), ans:"ㄌㄧㄡ ㄏㄨㄚˊ ㄊㄧ（溜滑梯）" },
+ { source:"【小一國語首冊評量｜故事閱讀理解】", note:"考點註解：經典伊索寓言《烏鴉喝水》閱讀理解。", prompt:"《烏鴉喝水》故事裡，口渴的烏鴉把什麼東西丟進水瓶裡，水面才升高喝到水？", speak:"烏鴉喝水故事裡，口渴的烏鴉把什麼東西丟進水瓶裡，水面才升高喝到水？", tip:"烏鴉一顆一顆銜來「小石頭」放進瓶子裡，水就滿上來了！", visualHTML:"<div style='font-size:3.4rem;'>🐦‍⬛🪨🏺</div>", options:shuffle(["小石頭","小樹葉","羽毛","棉花糖"]), ans:"小石頭" }
+];
+const G1_KANG_MATH_BANK = [
+ {
+ source: "【小一數學段考｜夠不夠與差幾份】",
+ note: "考點註解：比較「物品數量」與「人數」，物品比人數少就是「不夠」，相差數量用大數減小數。",
+ prompt: "桌上有 6 份禮物，要分給 10 個小朋友，一人分 1 份，禮物夠不夠？相差幾份？",
+ speak: "桌上有6份禮物，要分給10個小朋友，一人分1份，禮物夠不夠？",
+ tip: "6 份少於 10 個人，所以「不夠」；10 － 6 ＝ 少 4 份。",
+ visualHTML: `<div style="font-size:3rem;">🎁 6　vs　🧒 10</div>`,
+ options: shuffle(["不夠，少 4 份", "夠，多 4 份", "不夠，少 6 份", "剛好夠"]),
+ ans: "不夠，少 4 份"
+ },
+ {
+ source: "【小一數學段考｜夠不夠與差幾份】",
+ note: "考點註解：物品數量比人數多就是「夠」，多出來的數量用大數減小數。",
+ prompt: "老師有 15 張色紙，分給 13 個小朋友，一人拿 1 張，色紙夠不夠？",
+ speak: "老師有15張色紙，分給13個小朋友，一人拿1張，色紙夠不夠？",
+ tip: "15 張大於 13 個人，所以「夠」，還多 2 張。",
+ visualHTML: `<div style="font-size:3rem;">📄 15　vs　🧒 13</div>`,
+ options: shuffle(["夠，多 2 張", "不夠，少 2 張", "夠，多 13 張", "不夠，少 3 張"]),
+ ans: "夠，多 2 張"
+ },
+ {
+ source: "【小一數學段考｜排隊前後與位置】",
+ note: "考點註解：排在第 N 個代表前面有 N－1 個人；排在隊伍最後面代表後面沒有人。",
+ prompt: "走廊有 10 個人在排隊，嘉雯排在第 8 個，她的後面還有幾個人？",
+ speak: "走廊有10個人在排隊，嘉雯排在第8個，她的後面還有幾個人？",
+ tip: "總共 10 個人，嘉雯排在第 8 個，後面還有 10 － 8 ＝ 2 個人。",
+ visualHTML: `<div style="font-size:2.4rem;">🚶‍♂️×7 ➔ [👩第8] ➔ ❓</div>`,
+ options: shuffle(["2 個人", "7 個人", "9 個人", "3 個人"]),
+ ans: "2 個人"
+ },
+ {
+ source: "【小一數學段考｜看書頁數連續推算】",
+ note: "考點註解：準備開始看第 25 頁，表示前 24 頁已經看完了。",
+ prompt: "小宇看故事書，今天準備開始看第 25 頁，請問他已經看完了幾頁？",
+ speak: "今天準備開始看第25頁，請問已經看完了幾頁？",
+ tip: "要開始看第 25 頁，表示第 1 頁到第 24 頁都看完了，共 24 頁。",
+ visualHTML: `<div style="font-size:3rem;">📖 p.25</div>`,
+ options: shuffle(["24 頁", "25 頁", "26 頁", "23 頁"]),
+ ans: "24 頁"
+ },
+ {
+ source: "【小一數學段考｜長針走半圈與時刻】",
+ note: "考點註解：時鐘長針走一整圈是 1 小時，走「半圈」是經過 30 分鐘（半點）。",
+ prompt: "現在是 3 點鐘，時鐘的長針再走「半圈」後，會變成什麼時候？",
+ speak: "現在是3點鐘，時鐘的長針再走半圈後，會變成什麼時候？",
+ tip: "3 點鐘再過半小時（長針走半圈到 6），就是 3 點半。",
+ visualHTML: makeClockSvg(3, false),
+ options: shuffle(["3 點半", "3 點鐘", "4 點鐘", "2 點半"]),
+ ans: "3 點半"
+ },
+ {
+ source: "【小一數學段考｜事情發生的先後順序】",
+ note: "考點註解：上學日常流程通常先起床、吃早餐、出門上學，再到教室上課。",
+ prompt: "上學的一天中，「起床、吃早餐、出門上學、上課」，哪一件事情最先發生？",
+ speak: "起床、吃早餐、出門上學、上課，哪一件事情最先發生？",
+ tip: "每天早上先「起床」，接著刷牙吃早餐，再出門去上學。",
+ visualHTML: `<div style="font-size:3rem;">⏰🌅🎒</div>`,
+ options: shuffle(["起床", "吃早餐", "出門上學", "上課"]),
+ ans: "起床"
+ },
+ {
+ source: "【小一數學段考｜立體形體面的特徵】",
+ note: "考點註解：只有平平的面（像正方體、長方體），只有彎彎的面（像球），兩者都有（像圓柱）。",
+ prompt: "下面哪一種形體「有平平的面，也有彎彎的面」？",
+ speak: "哪一種形體有平平的面，也有彎彎的面？",
+ tip: "圓柱上下有平平的圓面，側面是彎彎的曲面。",
+ visualHTML: `<div style="font-size:3rem;">🥫📦⚽</div>`,
+ options: shuffle(["圓柱", "球", "正方體", "三角形"]),
+ ans: "圓柱"
+ },
+ {
+ source: "【小一數學段考｜比多少與相差】",
+ note: "考點註解：比較兩種物品相差多少，用較多的數量減去較少的數量。",
+ prompt: "媽媽買了 5 個蘋果和 8 顆芭樂，蘋果比芭樂少幾個？",
+ speak: "媽媽買了5個蘋果和8顆芭樂，蘋果比芭樂少幾個？",
+ tip: "芭樂 8 顆、蘋果 5 個，8 － 5 ＝ 少 3 個。",
+ visualHTML: `<div style="font-size:3rem;">🍎 5　vs　🍐 8</div>`,
+ options: shuffle(["3 個", "13 個", "2 個", "4 個"]),
+ ans: "3 個"
+ }
+];
+const GRAND_EXAM_RHYME_ITEMS = [
+ { word:"書包", char:"包", zy:"ㄅㄠ", rhyme:"ㄠ", opts:["ㄠ","ㄞ","ㄡ","ㄢ"], emoji:"🎒", tip:"「ㄅㄠ」的韻母是「ㄠ」。" },
+ { word:"蘋果", char:"果", zy:"ㄍㄨㄛˇ", rhyme:"ㄨㄛˇ", opts:["ㄨㄛˇ","ㄨㄚˇ","ㄨㄞˇ","ㄨㄢˇ"], emoji:"🍎", tip:"「ㄍㄨㄛˇ」的結合韻是「ㄨㄛˇ」。" },
+ { word:"星星", char:"星", zy:"ㄒㄧㄥ", rhyme:"ㄧㄥ", opts:["ㄧㄥ","ㄧㄣ","ㄧㄤ","ㄧㄥˊ"], emoji:"⭐", tip:"「ㄒㄧㄥ」的韻母是鼻音「ㄧㄥ」。" },
+ { word:"月亮", char:"亮", zy:"ㄌㄧㄤˋ", rhyme:"ㄧㄤˋ", opts:["ㄧㄤˋ","ㄧㄥˋ","ㄧㄢˋ","ㄤˋ"], emoji:"🌙", tip:"「ㄌㄧㄤˋ」的結合韻是「ㄧㄤˋ」。" },
+ { word:"蝴蝶", char:"蝶", zy:"ㄉㄧㄝˊ", rhyme:"ㄧㄝˊ", opts:["ㄧㄝˊ","ㄧㄝˇ","ㄧㄠˊ","ㄧㄡˊ"], emoji:"🦋", tip:"「ㄉㄧㄝˊ」的結合韻是「ㄧㄝˊ」。" },
+ { word:"雨傘", char:"傘", zy:"ㄙㄢˇ", rhyme:"ㄢˇ", opts:["ㄢˇ","ㄤˇ","ㄞˇ","ㄠˇ"], emoji:"☂️", tip:"「ㄙㄢˇ」的韻母是「ㄢˇ」。" },
+ { word:"花朵", char:"朵", zy:"ㄉㄨㄛˇ", rhyme:"ㄨㄛˇ", opts:["ㄨㄛˇ","ㄨㄛ","ㄨㄚˇ","ㄜˇ"], emoji:"🌼", tip:"「ㄉㄨㄛˇ」的結合韻是「ㄨㄛˇ」。" },
+ { word:"白雲", char:"雲", zy:"ㄩㄣˊ", rhyme:"ㄩㄣˊ", opts:["ㄩㄣˊ","ㄩㄣˇ","ㄩㄢˊ","ㄧㄣˊ"], emoji:"☁️", tip:"「ㄩㄣˊ」的韻母是「ㄩㄣˊ」。" }
+];
+const GRAND_EXAM_TONE_ITEMS = [
+ { word:"春天", char:"春", zy:"ㄔㄨㄣ", ans:"一聲（高平聲）", opts:["一聲（高平聲）","二聲（上揚聲）","三聲（轉折聲）","四聲（下降聲）"], emoji:"🌸" },
+ { word:"河水", char:"河", zy:"ㄏㄜˊ", ans:"二聲（上揚聲）", opts:["一聲（高平聲）","二聲（上揚聲）","三聲（轉折聲）","四聲（下降聲）"], emoji:"🌊" },
+ { word:"草地", char:"草", zy:"ㄘㄠˇ", ans:"三聲（轉折聲）", opts:["一聲（高平聲）","二聲（上揚聲）","三聲（轉折聲）","四聲（下降聲）"], emoji:"🌿" },
+ { word:"大象", char:"象", zy:"ㄒㄧㄤˋ", ans:"四聲（下降聲）", opts:["一聲（高平聲）","二聲（上揚聲）","三聲（轉折聲）","四聲（下降聲）"], emoji:"🐘" },
+ { word:"兔子", char:"子", zy:"˙ㄗ", ans:"輕聲（˙）", opts:["一聲（高平聲）","二聲（上揚聲）","四聲（下降聲）","輕聲（˙）"], emoji:"🐰" },
+ { word:"鉛筆", char:"筆", zy:"ㄅㄧˇ", ans:"三聲（轉折聲）", opts:["一聲（高平聲）","二聲（上揚聲）","三聲（轉折聲）","四聲（下降聲）"], emoji:"✏️" }
+];
+const GRAND_EXAM_SENTENCE_ITEMS = [
+ { sent:"小貓在草地上「跑」來跑去。", target:"跑", ans:"ㄆㄠˇ", opts:["ㄆㄠˇ","ㄅㄠˇ","ㄆㄠˊ","ㄆㄠˋ"], emoji:"🐱🌿", tip:"「跑」的注音是「ㄆㄠˇ」。" },
+ { sent:"下雨天記得帶「傘」出門。", target:"傘", ans:"ㄙㄢˇ", opts:["ㄙㄢˇ","ㄕㄢˇ","ㄙㄢˋ","ㄗㄢˇ"], emoji:"🌧️☂️", tip:"「傘」的注音是「ㄙㄢˇ」。" },
+ { sent:"晚上天空中出現亮晶晶的「星」星。", target:"星", ans:"ㄒㄧㄥ", opts:["ㄒㄧㄥ","ㄒㄧㄣ","ㄑㄧㄥ","ㄒㄧㄥˊ"], emoji:"🌃⭐", tip:"「星」的注音是「ㄒㄧㄥ」。" },
+ { sent:"妹妹開心地吃著紅通通的「蘋」果。", target:"蘋", ans:"ㄆㄧㄥˊ", opts:["ㄆㄧㄥˊ","ㄅㄧㄥˊ","ㄆㄧㄥˇ","ㄆㄧㄣˊ"], emoji:"👧🍎", tip:"「蘋」的注音是「ㄆㄧㄥˊ」。" }
+];
+const GRAND_EXAM_READING_ITEMS = [
+ {
+ passage:"小狗旺旺在公園裡散步，看到一隻黃色的小鳥在樹上唱歌。旺旺搖搖尾巴，開心地跟小鳥打招呼。",
+ q:"小狗旺旺在公園裡看到什麼？",
+ ans:"黃色的小鳥",
+ opts:["黃色的小鳥","一隻大恐龍","紅色的雨傘","一台公車"],
+ emoji:"🐶🌳🐦",
+ tip:"短文提到「看到一隻黃色的小鳥在樹上唱歌」。"
+ },
+ {
+ passage:"今天早上起床上學前，小美先刷牙洗臉，再把鉛筆盒和水壺放進書包裡，準時出門。",
+ q:"小美把鉛筆盒放進哪裡？",
+ ans:"書包裡",
+ opts:["書包裡","冰箱裡","浴缸裡","鞋子裡"],
+ emoji:"👧🎒✏️",
+ tip:"短文寫著「把鉛筆盒和水壺放進書包裡」。"
+ },
+ {
+ passage:"下午突然下起大雨，小宇穿好黃色雨衣，撐起雨傘慢慢走回家，衣服都沒有淋濕。",
+ q:"小宇為什麼沒有淋濕？",
+ ans:"穿好雨衣又撐起雨傘",
+ opts:["穿好雨衣又撐起雨傘","在教室躲到晚上","坐飛機回家","沒有出門"],
+ emoji:"🌧️🧥☂️",
+ tip:"因為「穿好雨衣，撐起雨傘慢慢走回家」。"
+ }
+];
+const GRAND_EXAM_PIC_TAP_ITEMS = [
+ { target:"蝴蝶", zy:"ㄏㄨˊ ㄉㄧㄝˊ", emoji:"🦋", choices:[{e:"🦋",label:"蝴蝶"},{e:"🐢",label:"烏龜"},{e:"🍎",label:"蘋果"},{e:"🚌",label:"公車"}] },
+ { target:"雨傘", zy:"ㄩˇ ㄙㄢˇ", emoji:"☂️", choices:[{e:"☂️",label:"雨傘"},{e:"✏️",label:"鉛筆"},{e:"🐶",label:"小狗"},{e:"🌙",label:"月亮"}] },
+ { target:"大象", zy:"ㄉㄚˋ ㄒㄧㄤˋ", emoji:"🐘", choices:[{e:"🐘",label:"大象"},{e:"🐸",label:"青蛙"},{e:"🍓",label:"草莓"},{e:"🏠",label:"房子"}] },
+ { target:"彩虹", zy:"ㄘㄞˇ ㄏㄨㄥˊ", emoji:"🌈", choices:[{e:"🌈",label:"彩虹"},{e:"☀️",label:"太陽"},{e:"🎂",label:"蛋糕"},{e:"🐟",label:"小魚"}] }
+];
+const GRAND_EXAM_MAKE_WORD_ITEMS = [
+ { base:"花", word:"花朵", zy:"ㄏㄨㄚ ㄉㄨㄛˇ", opts:["花朵","花貓","花車","花傘"], emoji:"🌸", tip:"「花」可以造詞「花朵」。" },
+ { base:"天", word:"天空", zy:"ㄊㄧㄢ ㄎㄨㄥ", opts:["天空","天魚","天鞋","天碗"], emoji:"☁️", tip:"「天」可以造詞「天空」。" },
+ { base:"水", word:"河水", zy:"ㄏㄜˊ ㄕㄨㄟˇ", opts:["河水","水兔","水筆","水帽"], emoji:"💧", tip:"「水」可以造詞「河水」。" },
+ { base:"大", word:"大象", zy:"ㄉㄚˋ ㄒㄧㄤˋ", opts:["大象","大草","大水","大杯"], emoji:"🐘", tip:"「大」可以造詞「大象」。" }
+];
+const GRAND_EXAM_PIC_SPELL_ITEMS = [
+ { label:"小狗", emoji:"🐶", pieces:["ㄒ","ㄧㄠˇ","ㄍ","ㄡˇ"], ans:"ㄒㄧㄠˇㄍㄡˇ", tip:"「小狗」拼起來是「ㄒㄧㄠˇ ㄍㄡˇ」。" },
+ { label:"月亮", emoji:"🌙", pieces:["ㄩㄝˋ","ㄌ","ㄧㄤˋ"], ans:"ㄩㄝˋㄌㄧㄤˋ", tip:"「月亮」拼起來是「ㄩㄝˋ ㄌㄧㄤˋ」。" },
+ { label:"太陽", emoji:"☀️", pieces:["ㄊ","ㄞˋ","ㄧ","ㄤˊ"], ans:"ㄊㄞˋㄧㄤˊ", tip:"「太陽」拼起來是「ㄊㄞˋ ㄧㄤˊ」。" },
+ { label:"青蛙", emoji:"🐸", pieces:["ㄑ","ㄧㄥ","ㄨ","ㄚ"], ans:"ㄑㄧㄥㄨㄚ", tip:"「青蛙」拼起來是「ㄑㄧㄥ ㄨㄚ」。" }
+];
+const GRAND_EXAM_FIND_ERROR_ITEMS = [
+ { word:"書包", wrongZy:"ㄆㄠ", rightZy:"ㄅㄠ", opts:["ㄆㄠ","ㄅㄠ","ㄕㄨ","ㄉㄜ"], emoji:"🎒", tip:"「包」的正確注音是「ㄅㄠ」，「ㄆㄠ」是錯誤注音。" },
+ { word:"老師", wrongZy:"ㄙ", rightZy:"ㄕ", opts:["ㄙ","ㄕ","ㄌㄠˇ","ㄧ"], emoji:"👩‍🏫", tip:"「師」的正確注音是「ㄕ」，「ㄙ」是錯誤注音。" },
+ { word:"蘋果", wrongZy:"ㄍㄨㄛˊ", rightZy:"ㄍㄨㄛˇ", opts:["ㄍㄨㄛˊ","ㄍㄨㄛˇ","ㄆㄧㄥˊ","ㄗ"], emoji:"🍎", tip:"「果」是三聲「ㄍㄨㄛˇ」，「ㄍㄨㄛˊ」是錯誤注音。" },
+ { word:"星星", wrongZy:"ㄒㄧㄣ", rightZy:"ㄒㄧㄥ", opts:["ㄒㄧㄣ","ㄒㄧㄥ","ㄉㄚˋ","ㄊㄧㄢ"], emoji:"⭐", tip:"「星」是「ㄒㄧㄥ」，「ㄒㄧㄣ」是錯誤注音。" }
+];
+const ZH_CONNECT_WORD_PAIRS = [
+ { top: "ㄎㄡˇ", bot: "ㄎㄜˇ", word: "口渴" },
+ { top: "ㄒㄧㄠˋ", bot: "ㄕㄥ", word: "笑聲" },
+ { top: "ㄈㄟ", bot: "ㄍㄠ", word: "飛高" },
+ { top: "ㄕㄨ", bot: "ㄅㄠ", word: "書包" },
+ { top: "ㄒㄧㄠˇ", bot: "ㄍㄡˇ", word: "小狗" },
+ { top: "ㄆㄧㄥˊ", bot: "ㄍㄨㄛˇ", word: "蘋果" },
+ { top: "ㄊㄞˋ", bot: "ㄧㄤˊ", word: "太陽" },
+ { top: "ㄩㄝˋ", bot: "ㄌㄧㄤˋ", word: "月亮" },
+ { top: "ㄑㄧㄢ", bot: "ㄅㄧˇ", word: "鉛筆" },
+ { top: "ㄇㄠ", bot: "ㄇㄧ", word: "貓咪" },
+ { top: "ㄒㄧ", "bot": "ㄍㄨㄚ", word: "西瓜" },
+ { top: "ㄩˇ", bot: "ㄙㄢˇ", word: "雨傘" },
+ { top: "ㄗㄠˇ", bot: "ㄕㄤˋ", word: "早上" },
+ { top: "ㄏㄨㄚ", bot: "ㄉㄨㄛˇ", word: "花朵" },
+ { top: "ㄇㄧˋ", bot: "ㄈㄥ", word: "蜜蜂" }
+];
 
 function renderZyHtml(text, hideChars) {
   if (!text) return '';
@@ -1947,6 +2873,14 @@ function applyZhuyinToDom(root) {
   });
 }
 
+function randInt(min, max) {
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+function shuffle(arr) {
+  return [...arr].sort(() => Math.random() - 0.5);
+}
+
 const GRADE_NAMES = { g1: '一年級', g2: '二年級', g3: '三年級', g4: '四年級', g5: '五年級', g6: '六年級' };
 const PET_POOL = [
   { emoji: '🐶', name: '旺旺小狗' },
@@ -1957,11 +2891,6 @@ const PET_POOL = [
   { emoji: '🦁', name: '勇氣小獅' },
   { emoji: '🦄', name: '彩虹獨角獸' },
   { emoji: '🐉', name: '智慧神龍' }
-];
-const POEMS = [
-  { title: '靜夜思', author: '唐・李白', lines: ['床前明月光，疑是地上霜。', '舉頭望明月，低頭思故鄉。'] },
-  { title: '春曉', author: '唐・孟浩然', lines: ['春眠不覺曉，處處聞啼鳥。', '夜來風雨聲，花落知多少？'] },
-  { title: '登鸛雀樓', author: '唐・王之渙', lines: ['白日依山盡，黃河入海流。', '欲窮千里目，更上一層樓。'] }
 ];
 const WELCOME_LINES = [
   '早安／你好呀！今天新的一天開始了，我們一起慢慢闖關、開心學國文、英文和數學吧！',
@@ -2019,12 +2948,12 @@ function ensureTodayLog() {
 }
 
 function saveLocal() {
-  try { localStorage.setItem('kids_learning_v7_full', JSON.stringify(state)); } catch (e) {}
+  try { localStorage.setItem('kids_learning_v7_integrated', JSON.stringify(state)); } catch (e) {}
 }
 
 function loadLocal() {
   try {
-    const raw = localStorage.getItem('kids_learning_v7_full');
+    const raw = localStorage.getItem('kids_learning_v7_integrated');
     if (!raw) return;
     const parsed = JSON.parse(raw);
     if (parsed && typeof parsed === 'object') {
@@ -2079,7 +3008,7 @@ function speakRaw(text) {
     if ('speechSynthesis' in window) {
       window.speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text);
-      u.lang = /^[A-Za-z0-9\s.,?!'-]+$/.test(text) ? 'en-US' : 'zh-TW';
+      u.lang = /^[A-Za-z0-9\s.,?!\'-]+$/.test(text) ? 'en-US' : 'zh-TW';
       window.speechSynthesis.speak(u);
     }
   } catch (e) {}
@@ -2179,21 +3108,29 @@ function openPoetryModal() {
 }
 
 function renderPoemView() {
-  const pm = POEMS[poemIdx % POEMS.length];
+  const pool = (typeof G1_SEM1_POEMS !== 'undefined' && Array.isArray(G1_SEM1_POEMS) && G1_SEM1_POEMS.length) ? G1_SEM1_POEMS : [];
+  if (!pool.length) return;
+  const pm = pool[poemIdx % pool.length];
   const box = document.getElementById('poem-box');
-  box.innerHTML = `<div style="font-size:1.35rem;font-weight:900;color:#744210;">${renderZyHtml(pm.title)}</div>
-    <div style="font-size:0.9rem;color:#975A16;margin:4px 0 10px;">${renderZyHtml(pm.author)}</div>
-    <div style="font-size:1.25rem;font-weight:800;line-height:2.1;">${pm.lines.map(l => `<div>${renderZyHtml(l)}</div>`).join('')}</div>`;
+  box.innerHTML = `<div style="font-size:0.8rem;color:#975A16;font-weight:800;">第 ${pm.no || (poemIdx % pool.length + 1)} / ${pool.length} 首</div>
+    <div style="font-size:1.35rem;font-weight:900;color:#744210;">${renderZyHtml(pm.title)}</div>
+    <div style="font-size:0.9rem;color:#975A16;margin:4px 0 10px;">${renderZyHtml((pm.dynasty ? '（' + pm.dynasty + '）' : '') + pm.author)}</div>
+    <div style="font-size:1.25rem;font-weight:800;line-height:2.1;">${(pm.lines || []).map(l => `<div>${renderZyHtml(l)}</div>`).join('')}</div>
+    ${pm.meaning ? `<div style="margin-top:10px;font-size:0.9rem;color:#2C5282;background:#EBF8FF;padding:8px 10px;border-radius:10px;">${renderZyHtml(pm.meaning)}</div>` : ''}`;
 }
 
 function switchPoem(delta) {
-  poemIdx = (poemIdx + delta + POEMS.length) % POEMS.length;
+  const pool = (typeof G1_SEM1_POEMS !== 'undefined' && Array.isArray(G1_SEM1_POEMS) && G1_SEM1_POEMS.length) ? G1_SEM1_POEMS : [];
+  if (!pool.length) return;
+  poemIdx = (poemIdx + delta + pool.length) % pool.length;
   renderPoemView();
 }
 
 function readCurrentPoem() {
-  const pm = POEMS[poemIdx % POEMS.length];
-  speakRaw(`${pm.title}，${pm.author}。${pm.lines.join(' ')}`);
+  const pool = (typeof G1_SEM1_POEMS !== 'undefined' && Array.isArray(G1_SEM1_POEMS) && G1_SEM1_POEMS.length) ? G1_SEM1_POEMS : [];
+  if (!pool.length) return;
+  const pm = pool[poemIdx % pool.length];
+  speakRaw(`${pm.title}，${pm.author}。${(pm.lines || []).join(' ')}`);
 }
 
 function cheerBuddy() {
@@ -2346,7 +3283,8 @@ function openParentModal() {
 function saveCustomWords() {
   const raw = document.getElementById('custom-words-input').value.trim();
   const list = [];
-  raw.split(/[,，\n]+/).map(s => s.trim()).filter(Boolean).forEach(item => {
+  raw.split(/[,，
+]+/).map(s => s.trim()).filter(Boolean).forEach(item => {
     const parts = item.split(/[=:：]/);
     const word = (parts[0] || '').trim().toLowerCase();
     const zh = (parts[1] || '本週單字').trim();
@@ -2388,39 +3326,122 @@ function goHomeScreen() {
   renderUI();
 }
 
-function makeQuestion(subj) {
+function makeIntegratedQuestion(subj, gradeKey) {
   if (subj === 'mistakes' && state.mistakes.length > 0) {
-    return { ...state.mistakes[Math.floor(Math.random() * state.mistakes.length)], tag: 'zh' };
+    const m = state.mistakes[Math.floor(Math.random() * state.mistakes.length)];
+    return { ...m, source: '魔王錯題本特訓', tag: m.tag || 'zh' };
   }
   if (subj === 'custom' && state.customWords.length > 0) {
     const w = state.customWords[Math.floor(Math.random() * state.customWords.length)];
-    const distractors = ['apple', 'book', 'cat', 'dog', 'star', 'sun'].filter(x => x !== w.word).slice(0, 3);
-    return { prompt: `「${w.zh}」的英文單字是哪一個？`, speak: w.word, options: [w.word, ...distractors].sort(() => Math.random() - 0.5), ans: w.word, tag: 'en' };
+    const allEn = (typeof HANGOUT1_WORDS !== 'undefined' ? HANGOUT1_WORDS.map(x => x.en) : []).filter(x => /^[a-z]+$/.test(x) && x !== w.word);
+    const distractors = shuffle(allEn.length >= 3 ? allEn : ['apple', 'book', 'cat', 'dog', 'star', 'sun'].filter(x => x !== w.word)).slice(0, 3);
+    return { prompt: `「${w.zh}」的英文單字是哪一個？`, speak: w.word, options: shuffle([w.word, ...distractors]), ans: w.word, source: '自訂單字特訓', tag: 'en' };
   }
-  if (subj === 'math') {
-    const a = Math.floor(Math.random() * 9) + 2;
-    const b = Math.floor(Math.random() * 9) + 1;
-    const ans = String(a + b);
-    const opts = Array.from(new Set([ans, String(a + b + 1), String(Math.max(1, a + b - 1)), String(a + b + 2)])).sort(() => Math.random() - 0.5);
-    return { prompt: `算一算： ${a} ＋ ${b} ＝ ？`, speak: `${a}加${b}等於多少？`, options: opts, ans, tag: 'math' };
+
+  const isLow = gradeKey === 'g1' || gradeKey === 'g2';
+  const isMid = gradeKey === 'g3' || gradeKey === 'g4';
+
+  if (subj === 'zh' || subj === 'zh_tone') {
+    if (subj === 'zh_tone' && typeof ZH_G1_TEXTBOOK_LESSONS !== 'undefined' && ZH_G1_TEXTBOOK_LESSONS.length) {
+      const it = ZH_G1_TEXTBOOK_LESSONS[randInt(0, ZH_G1_TEXTBOOK_LESSONS.length - 1)];
+      const tones = ['一聲（高平聲）', '二聲（上揚聲）', '三聲（轉折聲）', '四聲（下降聲）', '輕聲（˙）'].filter(t => t !== it.tone);
+      return {
+        prompt: `「${it.word}」裡的「${it.char}（${it.zy}）」，是哪一種聲調？`,
+        speak: `${it.word}}裡的${it.char}，是哪一種聲調？`,
+        options: shuffle([it.tone, ...shuffle(tones).slice(0, 3)]),
+        ans: it.tone,
+        source: `小一國語聲調特訓（${it.lesson}）`,
+        tag: 'zh'
+      };
+    }
+    if (isLow) {
+      const kind = randInt(1, 5);
+      if (kind === 1 && typeof ZH_PHONETIC_LOW !== 'undefined' && ZH_PHONETIC_LOW.length) {
+        const it = ZH_PHONETIC_LOW[randInt(0, ZH_PHONETIC_LOW.length - 1)];
+        return { prompt: `「${it.word}」的「${it.target}」，注音是哪一個？`, speak: `${it.word}的${it.target}，注音是哪一個？`, options: shuffle(it.opts), ans: it.ans, source: '低年級注音題庫', tag: 'zh' };
+      }
+      if (kind === 2 && typeof ZH_MEASURE_LOW !== 'undefined' && ZH_MEASURE_LOW.length) {
+        const it = ZH_MEASURE_LOW[randInt(0, ZH_MEASURE_LOW.length - 1)];
+        return { prompt: `${it.q}？（選正確量詞）`, speak: it.q.replace('（　）', '什麼'), options: shuffle(it.opts), ans: it.ans, source: '低年級量詞題庫', tag: 'zh' };
+      }
+      if (kind === 3 && typeof ZH_PUNCT_LOW !== 'undefined' && ZH_PUNCT_LOW.length) {
+        const it = ZH_PUNCT_LOW[randInt(0, ZH_PUNCT_LOW.length - 1)];
+        return { prompt: `標點符號：${it.q}`, speak: it.q.replace('（　）', '什麼'), options: shuffle(it.opts), ans: it.ans, source: '低年級標點題庫', tag: 'zh' };
+      }
+      if (kind === 4 && typeof ZH_G1_BOX4_CHARS !== 'undefined' && ZH_G1_BOX4_CHARS.length) {
+        const it = ZH_G1_BOX4_CHARS[randInt(0, ZH_G1_BOX4_CHARS.length - 1)];
+        return { prompt: `「${it.char}」字一共有幾畫？`, speak: `${it.char}字一共有幾畫？`, options: shuffle([`${it.tot} 畫`, `${it.tot + 1} 畫`, `${Math.max(1, it.tot - 1)} 畫`, `${it.tot + 2} 畫`]), ans: `${it.tot} 畫`, source: '語文百寶箱四筆畫', tag: 'zh' };
+      }
+      if (typeof ZH_SCHOOL_EXAM_PACK_LOW !== 'undefined' && ZH_SCHOOL_EXAM_PACK_LOW.length) {
+        const it = ZH_SCHOOL_EXAM_PACK_LOW[randInt(0, ZH_SCHOOL_EXAM_PACK_LOW.length - 1)];
+        return { prompt: it.q, speak: it.q, options: shuffle(it.opts), ans: it.ans, source: '國小段考練習', tag: 'zh' };
+      }
+    }
+    const midHighPool = isMid
+      ? [...(typeof ZH_BANK_MID !== 'undefined' ? ZH_BANK_MID : []), ...(typeof ZH_BANK_MID_EXTRA !== 'undefined' ? ZH_BANK_MID_EXTRA : [])]
+      : [...(typeof ZH_BANK_HIGH !== 'undefined' ? ZH_BANK_HIGH : []), ...(typeof ZH_BANK_HIGH_EXTRA !== 'undefined' ? ZH_BANK_HIGH_EXTRA : [])];
+    if (midHighPool.length) {
+      const q = midHighPool[randInt(0, midHighPool.length - 1)];
+      return { prompt: q.prompt, speak: q.speak || q.prompt, options: shuffle(q.options), ans: q.ans, source: isMid ? '中年級國文題庫' : '高年級國文題庫', tag: 'zh' };
+    }
   }
-  if (subj === 'en') {
-    const bank = [
-      { word: 'apple', zh: '蘋果', opts: ['apple', 'banana', 'book', 'dog'] },
-      { word: 'cat', zh: '小貓', opts: ['cat', 'cup', 'sun', 'hat'] },
-      { word: 'book', zh: '書本', opts: ['book', 'ball', 'bird', 'milk'] },
-      { word: 'star', zh: '星星', opts: ['star', 'desk', 'door', 'cake'] }
-    ];
-    const item = bank[Math.floor(Math.random() * bank.length)];
-    return { prompt: `Listen and pick: ${item.zh}`, speak: item.word, options: item.opts.sort(() => Math.random() - 0.5), ans: item.word, tag: 'en' };
+
+  if (subj === 'math' || subj === 'math_exam') {
+    if (subj === 'math_exam' && typeof G1_KANG_MATH_BANK !== 'undefined' && G1_KANG_MATH_BANK.length) {
+      const it = G1_KANG_MATH_BANK[randInt(0, G1_KANG_MATH_BANK.length - 1)];
+      return { prompt: it.prompt, speak: it.speak || it.prompt, options: shuffle(it.options), ans: it.ans, source: '小一數學段考特訓', tag: 'math' };
+    }
+    if (isLow) {
+      if (typeof MATH_SCHOOL_EXAM_PACK_LOW !== 'undefined' && MATH_SCHOOL_EXAM_PACK_LOW.length && Math.random() < 0.45) {
+        const it = MATH_SCHOOL_EXAM_PACK_LOW[randInt(0, MATH_SCHOOL_EXAM_PACK_LOW.length - 1)];
+        return { prompt: it.q, speak: it.q, options: shuffle(it.opts), ans: it.ans, source: '低年級數學段考', tag: 'math' };
+      }
+      const a = randInt(2, 12), b = randInt(1, 9), sub = Math.random() < 0.4;
+      const ans = sub ? Math.max(1, a - b) : a + b;
+      const opts = new Set([String(ans), String(ans + 1), String(Math.max(0, ans - 1)), String(ans + 2)]);
+      while (opts.size < 4) opts.add(String(ans + opts.size + 2));
+      return {
+        prompt: sub ? `算一算： ${Math.max(a, b)} － ${Math.min(a, b)} ＝ ？` : `算一算： ${a}} ＋ ${b} ＝ ？`,
+        speak: sub ? `${Math.max(a, b)}減${Math.min(a, b)}等於多少？` : `${a}加${b}等於多少？`,
+        options: shuffle(Array.from(opts)), ans: String(ans), source: '低年級數學加減', tag: 'math'
+      };
+    }
+    if (isMid) {
+      const x = randInt(2, 9), y = randInt(2, 9), ans = x * y;
+      const opts = new Set([String(ans), String(ans + x), String(Math.max(2, ans - y)), String(ans + 2)]);
+      while (opts.size < 4) opts.add(String(ans + opts.size + 3));
+      return { prompt: `乘法挑戰： ${x} × ${y} ＝ ？`, speak: `${x}乘以${y}等於多少？`, options: shuffle(Array.from(opts)), ans: String(ans), source: '中年級乘除題庫', tag: 'math' };
+    }
+    const b = randInt(2, 8), c = randInt(2, 8), a = randInt(10, 30), ans = a + b * c;
+    const opts = new Set([String(ans), String((a + b) * c), String(ans + b), String(Math.max(5, ans - c))]);
+    while (opts.size < 4) opts.add(String(ans + opts.size + 4));
+    return { prompt: `四則運算： ${a} ＋ ${b} × ${c} ＝ ？`, speak: `${a}加${b}乘以${c}等於多少？`, options: shuffle(Array.from(opts)), ans: String(ans), source: '高年級四則題庫', tag: 'math' };
   }
-  const zhBank = [
-    { prompt: '「書包」的「包」，注音是哪一個？', speak: '書包的包，注音是哪一個？', options: ['ㄅㄠ', 'ㄆㄠ', 'ㄉㄠ', 'ㄅㄠˋ'], ans: 'ㄅㄠ', tag: 'zh' },
-    { prompt: '「蘋果」的「果」，注音是哪一個？', speak: '蘋果的果，注音是哪一個？', options: ['ㄍㄨㄛˇ', 'ㄍㄨㄛˊ', 'ㄎㄨㄛˇ', 'ㄍㄜˇ'], ans: 'ㄍㄨㄛˇ', tag: 'zh' },
-    { prompt: '「下雨天」要帶一（　）雨傘？', speak: '下雨天要帶一把雨傘', options: ['把', '隻', '本', '顆'], ans: '把', tag: 'zh' },
-    { prompt: '草地上有一（　）小狗在跑？', speak: '草地上有一隻小狗在跑', options: ['隻', '把', '張', '棵'], ans: '隻', tag: 'zh' }
-  ];
-  return zhBank[Math.floor(Math.random() * zhBank.length)];
+
+  // English
+  if (subj === 'en_ho1' && typeof HANGOUT1_WORDS !== 'undefined' && HANGOUT1_WORDS.length) {
+    const it = HANGOUT1_WORDS[randInt(0, HANGOUT1_WORDS.length - 1)];
+    const others = shuffle(HANGOUT1_WORDS.filter(x => x.en !== it.en)).slice(0, 3).map(x => x.en);
+    return { prompt: `「${it.zh}」的英文是哪一個？`, speak: it.en, options: shuffle([it.en, ...others]), ans: it.en, source: `Hang Out 1 (${it.u})`, tag: 'en' };
+  }
+  if (isLow && typeof EN_DIALOGUE_BANK !== 'undefined' && EN_DIALOGUE_BANK.length && Math.random() < 0.4) {
+    const it = EN_DIALOGUE_BANK[randInt(0, EN_DIALOGUE_BANK.length - 1)];
+    return { prompt: `英語對話：${it.q}`, speak: it.q, options: shuffle(it.opts), ans: it.ans, source: '低年級生活對話', tag: 'en' };
+  }
+  if (isMid && typeof EN_MID_GRAMMAR_BANK !== 'undefined' && EN_MID_GRAMMAR_BANK.length) {
+    const it = EN_MID_GRAMMAR_BANK[randInt(0, EN_MID_GRAMMAR_BANK.length - 1)];
+    return { prompt: it.q, speak: it.q, options: shuffle(it.opts), ans: it.ans, source: '中年級英文文法', tag: 'en' };
+  }
+  if (!isLow && !isMid && typeof EN_HIGH_GRAMMAR_BANK !== 'undefined' && EN_HIGH_GRAMMAR_BANK.length) {
+    const it = EN_HIGH_GRAMMAR_BANK[randInt(0, EN_HIGH_GRAMMAR_BANK.length - 1)];
+    return { prompt: it.q, speak: it.q, options: shuffle(it.opts), ans: it.ans, source: '高年級英文文法', tag: 'en' };
+  }
+  if (typeof EN_VOCAB_BANK !== 'undefined' && EN_VOCAB_BANK.length) {
+    const it = EN_VOCAB_BANK[randInt(0, EN_VOCAB_BANK.length - 1)];
+    const others = shuffle(EN_VOCAB_BANK.filter(x => x.word !== it.word)).slice(0, 3).map(x => x.word);
+    return { prompt: `聽發音選單字：「${it.zh}」`, speak: it.word, options: shuffle([it.word, ...others]), ans: it.word, source: '雙語單字題庫', tag: 'en' };
+  }
+  return { prompt: '「apple」是什麼意思？', speak: 'apple', options: ['蘋果', '香蕉', '書本', '小狗'], ans: '蘋果', source: '雙語單字', tag: 'en' };
 }
 
 function startQuiz(subj) {
@@ -2438,8 +3459,19 @@ function loadQuizRound() {
   fb.className = 'feedback-bar';
   fb.innerHTML = '';
 
-  const q = makeQuestion(quiz.subject);
+  const q = makeIntegratedQuestion(quiz.subject, state.grade);
   quiz.current = q;
+
+  const srcEl = document.getElementById('q-source');
+  if (srcEl) {
+    if (q.source) {
+      srcEl.style.display = 'inline-block';
+      srcEl.innerHTML = `📌 ${renderZyHtml(q.source)}`;
+    } else {
+      srcEl.style.display = 'none';
+    }
+  }
+
   document.getElementById('q-prompt').innerHTML = renderZyHtml(q.prompt);
   const box = document.getElementById('q-options');
   box.innerHTML = '';
@@ -2508,7 +3540,7 @@ function checkAnswer(btn, chosen) {
 }
 
 function resetProgress() {
-  localStorage.removeItem('kids_learning_v7_full');
+  localStorage.removeItem('kids_learning_v7_integrated');
   location.reload();
 }
 
