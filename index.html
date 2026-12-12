@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="app-version" content="8.0">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>國小全科學習大冒險 9.4</title>
+<title>國小全科學習大冒險 9.7</title>
 <style>
 :root {
   --primary: #FF6B6B;
@@ -300,6 +300,13 @@ body.playing .bottom-nav { display: none; }
 .top-bar .icon-btn { padding: 3px 8px; font-size: .8rem; }
 .top-bar .profile-selector, .top-bar .pill { padding-top: 2px; padding-bottom: 2px; font-size: .82rem; }
 .pet-chip { max-width: 56%; border-radius: 22px; }
+.ho1-units{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.ho1-units button{min-width:44px;min-height:40px;border:2px solid #CBD5E0;border-radius:12px;background:#fff;color:#2D3748;font-weight:800}
+.ho1-units button.on{background:#805AD5;border-color:#805AD5;color:#fff}
+.ho1-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ho1-cards button{border:2px solid #D6BCFA;border-radius:14px;background:#FAF5FF;padding:8px 4px;color:#2D3748;font:inherit;overflow-wrap:anywhere}
+.ho1-cards b{display:block;font-size:1.1rem}
+.nav-item.warn::after{content:"⚠️";position:absolute;margin-left:18px;margin-top:-30px;font-size:.8rem}
 </style>
 </head>
 <body>
@@ -315,7 +322,7 @@ body.playing .bottom-nav { display: none; }
     <div class="pill pill-streak">🔥 <span id="stat-streak">0</span></div>
   </div>
   <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">
-    <span class="version-tag">9.4</span>
+    <span class="version-tag">9.7</span>
     <button type="button" class="icon-btn active" id="btn-sound" onclick="toggleSound()">🔊 聲音開</button>
     <button type="button" class="icon-btn active" id="btn-bopomofo" onclick="toggleBopomofo()">ㄅㄆㄇ 開</button>
     <button type="button" class="icon-btn" id="btn-timer" onclick="toggleTimer()">🌿 無壓力計時</button>
@@ -435,7 +442,7 @@ body.playing .bottom-nav { display: none; }
     <div class="focus-cat-section" style="background:#FAF5FF;border-color:#D6BCFA;">
       <div class="focus-cat-header" style="color:#553C9A;">🔤 四、英文單字與拼字特訓</div>
       <div class="focus-cat-grid">
-        <button type="button" class="focus-item-btn" onclick="closeModalById('focus-modal');startQuiz('en_ho1')">🔤 Hang Out 1 單字特訓</button>
+        <button type="button" class="focus-item-btn" onclick="closeModalById('focus-modal');openHo1()">🔤 Hang Out 1 單字卡＋測驗</button>
         <button type="button" class="focus-item-btn" onclick="closeModalById('focus-modal');startQuiz('en_blank')">✍️ 英文長單字缺字填空</button>
       </div>
     </div>
@@ -451,6 +458,17 @@ body.playing .bottom-nav { display: none; }
   </div>
 </div>
 
+<div class="modal-backdrop" id="ho1-modal">
+  <div class="modal-card">
+    <button type="button" class="close-modal" onclick="closeModalById('ho1-modal')">✕</button>
+    <h2 style="margin-top:0;text-align:center;">🔤 Hang Out 1</h2>
+    <p style="text-align:center;margin:4px 0;">先選單元，點卡片聽發音，再開始測驗</p>
+    <div id="ho1-units" class="ho1-units"></div>
+    <button type="button" class="btn-primary" style="width:100%;margin:8px 0;" onclick="closeModalById('ho1-modal');startQuiz('en_ho1')">🎯 開始測驗</button>
+    <div id="ho1-cards" class="ho1-cards"></div>
+  </div>
+</div>
+
 <div class="modal-backdrop" id="poetry-modal">
   <div class="modal-card">
     <button type="button" class="close-modal" onclick="closeModalById('poetry-modal')">✕</button>
@@ -460,7 +478,7 @@ body.playing .bottom-nav { display: none; }
       <button type="button" class="icon-btn" onclick="switchPoem(-1)">⬅️ 上一首</button>
       <button type="button" class="btn-secondary" onclick="readCurrentPoem()">🔊 朗讀本首</button>
       <button type="button" class="icon-btn" onclick="switchPoem(1)">下一首 ➡️</button>
-      <button type="button" class="btn-primary" onclick="closeModalById('poetry-modal');startQuiz('zh')">🎯 開始國文測驗</button>
+      <button type="button" class="btn-primary" onclick="closeModalById('poetry-modal');startQuiz('poem')">🏆 詩詞測驗（背背看）</button>
     </div>
   </div>
 </div>
@@ -583,6 +601,7 @@ body.playing .bottom-nav { display: none; }
       <input type="text" id="cloud-pin" placeholder="② 4 位數密碼" inputmode="numeric" autocomplete="off">
       <button type="button" class="btn-secondary" onclick="loginCloud()">登入並同步</button>
       <button type="button" class="icon-btn" onclick="logoutCloud()">取消同步</button>
+      <div id="cloud-usage" style="font-weight:800;margin-top:6px;"></div>
       <div id="cloud-status" style="font-size:0.9rem;"></div>
     </div>
     <div style="background:#FFF5F5;border:2px solid #FEB2B2;border-radius:16px;padding:12px;">
@@ -2503,11 +2522,11 @@ const ZH_G1_BOX4_CHARS = [
  radOpts:["言部","月部","青部","口部"],
  charOpts:["請","清","晴","情"],
  strokeNote:"左邊「言」7 畫 ＋ 右邊「青」8 畫 ＝ 總共 15 畫。" },
- { char:"問", zy:"ㄨㄣˋ", rad:"門部", ext:3, tot:11, word:"問題", emoji:"❓",
+ { char:"問", zy:"ㄨㄣˋ", rad:"口部", ext:8, tot:11, word:"問題", emoji:"❓",
  zyOpts:["ㄨㄣˋ","ㄨㄣˇ","ㄨㄣˊ","ㄨㄥˋ"],
- radOpts:["門部","口部","日部","目部"],
+ radOpts:["口部","門部","日部","目部"],
  charOpts:["問","門","間","聞"],
- strokeNote:"外框「門」8 畫 ＋ 裡面「口」3 畫 ＝ 總共 11 畫（第一筆直豎要寫長）。" },
+ strokeNote:"外框「門」8 畫 ＋ 裡面「口」3 畫 ＝ 總共 11 畫，部首是「口」（第一筆直豎要寫長）。" },
  { char:"草", zy:"ㄘㄠˇ", rad:"艸部", ext:6, tot:10, word:"草地", emoji:"🌿",
  zyOpts:["ㄘㄠˇ","ㄔㄠˇ","ㄘㄠˊ","ㄗㄠˇ"],
  radOpts:["艸部","木部","日部","十部"],
@@ -3301,7 +3320,7 @@ function renderStatsTab(tab) {
     body.innerHTML = cal + '<div style="margin-top:12px;background:#FFF5F5;padding:12px;border-radius:14px;line-height:1.85;"><b>👾 ' + renderZyHtml('近期錯題弱點') + '：</b><ul style="margin:6px 0;padding-left:18px;">' + (topErr || '<li>' + renderZyHtml('目前沒有錯題，繼續保持！') + '</li>') + '</ul></div>';
   }
 }
-function openParentModal() { document.getElementById('cloud-url').value = localStorage.getItem(SYNC_KEY) || ''; renderSaved(); document.getElementById('gemini-key').value = localStorage.getItem(KEY_STORE) || ''; document.getElementById('cloud-id').value = (links()[state.name] || {}).id || ''; document.getElementById('time-limit').value = limitMinutes(); document.getElementById('custom-words-input').value = state.customWords.map(w => w.word + '=' + w.zh).join(', '); openModalById('parent-modal'); }
+function openParentModal() { showUsage(); if (links()[state.name] && usagePct() >= 80) setTimeout(() => alert('⚠️ 雲端存檔用量 ' + usagePct() + '%，快滿了。請刪掉不用的題目。'), 300); document.getElementById('cloud-url').value = localStorage.getItem(SYNC_KEY) || ''; renderSaved(); document.getElementById('gemini-key').value = localStorage.getItem(KEY_STORE) || ''; document.getElementById('cloud-id').value = (links()[state.name] || {}).id || ''; document.getElementById('time-limit').value = limitMinutes(); document.getElementById('custom-words-input').value = state.customWords.map(w => w.word + '=' + w.zh).join(', '); openModalById('parent-modal'); }
 function saveCustomWords() {
   const box = document.getElementById('custom-words-input'), msg = document.getElementById('words-msg');
   const list = [], bad = [];
@@ -3373,7 +3392,12 @@ function buildDrillQuestion(mode, gradeKey) {
   }
   if (mode === 'zh_find_err' && typeof GRAND_EXAM_FIND_ERROR_ITEMS !== 'undefined' && GRAND_EXAM_FIND_ERROR_ITEMS.length) {
     const it = GRAND_EXAM_FIND_ERROR_ITEMS[randInt(0, GRAND_EXAM_FIND_ERROR_ITEMS.length - 1)];
-    return { prompt: '🔍 找錯誤注音：「' + it.word + '」的注音中，哪一個是「錯誤」的？', speak: it.word + '的注音中，哪一個是錯誤的？', visual: it.emoji + ' <b>' + it.word + '</b>', options: shuffle(it.opts), ans: it.wrongZy, source: '注音大會考・找錯誤注音', tag: 'zh' };
+    // 四個詞只有一個注音寫錯；用 plain 避免畫面自動標注洩漏答案
+    const line = (w, zy) => w + '：' + zy;
+    const right = w => zyReadings([...w]).join(' ');
+    const bad = line(it.word, right(it.word).replace(it.rightZy, it.wrongZy));
+    const others = GRAND_EXAM_FIND_ERROR_ITEMS.filter(x => x.word !== it.word).map(x => line(x.word, right(x.word)));
+    return { prompt: '🔍 哪一個詞語的注音寫「錯」了？', speak: '哪一個詞語的注音寫錯了？', options: shuffle([bad, ...others]), ans: bad, plain: true, source: '注音大會考・找錯誤注音', tag: 'zh' };
   }
   if (mode === 'zh_connect' && typeof ZH_CONNECT_WORD_PAIRS !== 'undefined' && ZH_CONNECT_WORD_PAIRS.length) {
     const it = ZH_CONNECT_WORD_PAIRS[randInt(0, ZH_CONNECT_WORD_PAIRS.length - 1)];
@@ -3468,6 +3492,9 @@ function restoredPool(subj, gradeKey) {
   return [];
 }
 function makeIntegratedQuestion(subj, gradeKey) {
+  const own = state.shared.questions.filter(x => x.subj === subj && x.grade === gradeKey); if (own.length && Math.random() < 0.35) return packQuestion(own[randInt(0, own.length - 1)]); const bk = bankQuestion(subj, gradeKey); if (bk) return bk;
+  if (subj === 'en_ho1') return ho1Question();
+  if (subj === 'poem') return poemQuestion();
   if (subj === 'school') { const all = schoolQuestions(), left = all.filter(x => !seenPrompts.has(x.q + x.ans)), pool = left.length ? left : all; return packQuestion(pool[randInt(0, pool.length - 1)]); }
   const drilled = buildDrillQuestion(subj, gradeKey);
   if (drilled) return drilled;
@@ -3536,7 +3563,7 @@ function makeIntegratedQuestion(subj, gradeKey) {
         return { prompt: it.q, speak: it.q, options: shuffle(it.opts), ans: it.ans, source: '低年級數學段考', tag: 'math' };
       }
       const a = randInt(2, 12), b = randInt(1, 9), sub = Math.random() < 0.4;
-      const ans = sub ? Math.max(1, a - b) : a + b;
+      const ans = sub ? Math.abs(a - b) : a + b;
       const opts = new Set([String(ans), String(ans + 1), String(Math.max(0, ans - 1)), String(ans + 2)]);
       while (opts.size < 4) opts.add(String(ans + opts.size + 2));
       return { prompt: sub ? '算一算： ' + Math.max(a, b) + ' － ' + Math.min(a, b) + ' ＝ ？' : '算一算： ' + a + ' ＋ ' + b + ' ＝ ？', speak: sub ? Math.max(a, b) + '減' + Math.min(a, b) + '等於多少？' : a + '加' + b + '等於多少？', options: shuffle(Array.from(opts)), ans: String(ans), source: '低年級數學加減', tag: 'math' };
@@ -3578,19 +3605,229 @@ function makeIntegratedQuestion(subj, gradeKey) {
 }
 let nextTimer = null, seenPrompts = new Set();
 function startQuiz(subj) {
+  state.mistakes = state.mistakes.filter(m => { const x = /^算一算： (\d+) － (\d+) ＝ ？$/.exec(m && m.prompt); return !x || String(x[1] - x[2]) === String(m.ans); })
+    .filter(m => !(m && /「問」是什麼部首/.test(m.prompt) && m.ans === '門部') && !/^🔍 找錯誤注音：/.test((m && m.prompt) || ''));
   if (subj === 'mistakes' && !state.mistakes.length) { alert('目前沒有錯題，太棒了！'); return; }
   if (subj === 'custom' && !state.customWords.length) { alert('還沒有自訂單字，請家長到 ⚙️ 新增。'); return; }
   if (subj === 'school' && !schoolQuestions().length) { alert('這個年級還沒有學校題目，請家長到 ⚙️ 拍照加入。'); return; }
   quiz.maxRounds = subj === 'school' ? Math.min(10, schoolQuestions().length) : 10;
   document.getElementById('q-total').textContent = quiz.maxRounds;
   clearTimeout(nextTimer); seenPrompts = new Set(); quiz.answered = 0; quiz.subject = subj; quiz.round = 1; quiz.correct = 0; showScreen('screen-play'); loadQuizRound(); startClock(); }
+const SEEN_KEY = 'kids_learning_seen';
+const qKey = q => [q.prompt, q.ans, q.visual || '', q.speak || ''].join('|').slice(0, 200);
+function pickFresh(subj, grade) {
+  let all = {}; try { all = JSON.parse(localStorage.getItem(SEEN_KEY)) || {}; } catch (e) {}
+  const hist = all[state.name] || [], last = new Map(hist.map((k, i) => [k, i]));
+  let best = null, score = Infinity;
+  for (let i = 0; i < 80; i++) {
+    const c = makeIntegratedQuestion(subj, grade), k = qKey(c);
+    // 沒看過 = -1；看過的越久以前越優先；本回合出過的排最後
+    const s = (seenPrompts.has(k) ? 1e9 : 0) + (last.has(k) ? last.get(k) : -1);
+    if (s < score) { best = c; score = s; }
+    if (s === -1) break;
+  }
+  const key = qKey(best); seenPrompts.add(key);
+  all[state.name] = hist.filter(k => k !== key).concat(key).slice(-1500);
+  try { localStorage.setItem(SEEN_KEY, JSON.stringify(all)); } catch (e) {}
+  return best;
+}
+function poemQuestion() {
+  const P = G1_SEM1_POEMS, pm = P[randInt(0, P.length - 1)], bare = l => l.replace(/[，。？！、]/g, '');
+  const pick = (ans, pool) => shuffle([ans, ...shuffle([...new Set(pool)].filter(x => x !== ans)).slice(0, 3)]);
+  const lines = P.filter(x => x !== pm).flatMap(x => x.lines.map(bare));
+  const mk = (prompt, ans, pool, plain) => ({ prompt: prompt, speak: prompt.replace('□', '什麼'), options: pick(ans, pool), ans: ans, plain: plain, source: '詩詞測驗', tag: 'zh' });
+  const kind = randInt(0, 4), i = randInt(0, pm.lines.length - 2);
+  if (kind === 0) return mk('〈' + pm.title + '〉「' + bare(pm.lines[i]) + '」的下一句是？', bare(pm.lines[i + 1]), lines);
+  if (kind === 1) return mk('〈' + pm.title + '〉「' + bare(pm.lines[i + 1]) + '」的上一句是？', bare(pm.lines[i]), lines);
+  if (kind === 2) return mk('〈' + pm.title + '〉的作者是誰？', pm.author, P.map(x => x.author));
+  if (kind === 3) return mk('「' + bare(pm.lines[i]) + '，' + bare(pm.lines[i + 1]) + '」出自哪一首詩？', pm.title, P.map(x => x.title));
+  const line = bare(pm.lines[randInt(0, pm.lines.length - 1)]), at = randInt(0, line.length - 1);
+  const chars = P.flatMap(x => x.lines.flatMap(l => [...bare(l)])).filter(c => !line.includes(c));
+  return mk('〈' + pm.title + '〉填字：' + line.slice(0, at) + '□' + line.slice(at + 1), line[at], chars, true);
+}
+let ho1Unit = 'all';
+const ho1List = () => HANGOUT1_WORDS.filter(x => ho1Unit === 'all' || x.u === ho1Unit);
+function openHo1() { renderHo1(); openModalById('ho1-modal'); }
+function pickHo1(u) { ho1Unit = u; renderHo1(); }
+function sayHo1(i) { speakRaw(ho1List()[i].en); }
+function renderHo1() {
+  const units = ['all', ...new Set(HANGOUT1_WORDS.map(x => x.u))];
+  document.getElementById('ho1-units').innerHTML = units.map(u => '<button type="button" class="' + (u === ho1Unit ? 'on' : '') + '" onclick="pickHo1(\'' + u + '\')">' + (u === 'all' ? '全部' : u) + '</button>').join('');
+  document.getElementById('ho1-cards').innerHTML = ho1List().map((w, i) => '<button type="button" onclick="sayHo1(' + i + ')"><span>' + w.emoji + ' 🔊</span><b>' + w.en + '</b><span>' + renderZyHtml(w.zh) + '</span></button>').join('');
+}
+function ho1Question() {
+  const list = ho1List(), w = list[randInt(0, list.length - 1)];
+  const pick = f => shuffle([f(w), ...shuffle([...new Set(HANGOUT1_WORDS.filter(x => x.en !== w.en && x.zh !== w.zh).map(f))]).slice(0, 3)]);
+  const mk = (kind, prompt, speak, f) => ({ prompt: prompt, speak: speak, options: pick(f), ans: f(w), source: 'Hang Out 1（' + w.u + '）' + kind, tag: 'en' });
+  const kinds = [0, 1];                       // 中翻英、英翻中
+  if (state.sound) kinds.push(2);             // 聽音辨字要開聲音
+  if (/^[a-z]{3,}$/.test(w.en)) kinds.push(3);
+  const k = kinds[randInt(0, kinds.length - 1)];
+  // 中翻英只唸中文，不能把英文答案唸出來
+  if (k === 0) return mk('中翻英', '「' + w.zh + '」的英文是哪一個？', w.zh, x => x.en);
+  if (k === 1) return mk('英翻中', '「' + w.en + '」是什麼意思？', w.en, x => x.zh);
+  if (k === 2) { const q = mk('聽音辨字', '🎧 聽一聽，選出你聽到的英文', w.en, x => x.en); q.visual = '<span style="font-size:2.4rem" data-w="' + w.en.replace(/[^a-z]/gi, '') + '">🎧</span>'; return q; }
+  const at = randInt(1, w.en.length - 1), ans = w.en[at];
+  const others = shuffle([...'abcdefghijklmnopqrstuvwxyz'].filter(c => c !== ans)).slice(0, 3);
+  return { prompt: '缺字母：' + w.zh + '　' + w.en.slice(0, at) + '_' + w.en.slice(at + 1), speak: w.en, options: shuffle([ans, ...others]), ans: ans, plain: true, source: 'Hang Out 1（' + w.u + '）拼字', tag: 'en' };
+}
+
+/* ==================== 擴充題庫 ==================== */
+// 詞:注音(空格用 _):圖
+const BK_WORDS = `蘋果:ㄆㄧㄥˊ_ㄍㄨㄛˇ:🍎 香蕉:ㄒㄧㄤ_ㄐㄧㄠ:🍌 西瓜:ㄒㄧ_ㄍㄨㄚ:🍉 草莓:ㄘㄠˇ_ㄇㄟˊ:🍓 葡萄:ㄆㄨˊ_ㄊㄠˊ:🍇 鳳梨:ㄈㄥˋ_ㄌㄧˊ:🍍 檸檬:ㄋㄧㄥˊ_ㄇㄥˊ:🍋 芒果:ㄇㄤˊ_ㄍㄨㄛˇ:🥭 櫻桃:ㄧㄥ_ㄊㄠˊ:🍒 玉米:ㄩˋ_ㄇㄧˇ:🌽
+番茄:ㄈㄢ_ㄑㄧㄝˊ:🍅 南瓜:ㄋㄢˊ_ㄍㄨㄚ:🎃 蘿蔔:ㄌㄨㄛˊ_˙ㄅㄛ:🥕 青菜:ㄑㄧㄥ_ㄘㄞˋ:🥬 麵包:ㄇㄧㄢˋ_ㄅㄠ:🍞 蛋糕:ㄉㄢˋ_ㄍㄠ:🍰 餅乾:ㄅㄧㄥˇ_ㄍㄢ:🍪 牛奶:ㄋㄧㄡˊ_ㄋㄞˇ:🥛 果汁:ㄍㄨㄛˇ_ㄓ:🧃 漢堡:ㄏㄢˋ_ㄅㄠˇ:🍔
+太陽:ㄊㄞˋ_ㄧㄤˊ:☀️ 月亮:ㄩㄝˋ_ㄌㄧㄤˋ:🌙 彩虹:ㄘㄞˇ_ㄏㄨㄥˊ:🌈 白雲:ㄅㄞˊ_ㄩㄣˊ:☁️ 雨傘:ㄩˇ_ㄙㄢˇ:☂️ 雪人:ㄒㄩㄝˇ_ㄖㄣˊ:⛄ 火山:ㄏㄨㄛˇ_ㄕㄢ:🌋 大海:ㄉㄚˋ_ㄏㄞˇ:🌊 高山:ㄍㄠ_ㄕㄢ:⛰️ 花朵:ㄏㄨㄚ_ㄉㄨㄛˇ:🌸
+大樹:ㄉㄚˋ_ㄕㄨˋ:🌳 樹葉:ㄕㄨˋ_ㄧㄝˋ:🍃 蝴蝶:ㄏㄨˊ_ㄉㄧㄝˊ:🦋 蜜蜂:ㄇㄧˋ_ㄈㄥ:🐝 螞蟻:ㄇㄚˇ_ㄧˇ:🐜 蝸牛:ㄍㄨㄚ_ㄋㄧㄡˊ:🐌 青蛙:ㄑㄧㄥ_ㄨㄚ:🐸 烏龜:ㄨ_ㄍㄨㄟ:🐢 白兔:ㄅㄞˊ_ㄊㄨˋ:🐰 小狗:ㄒㄧㄠˇ_ㄍㄡˇ:🐶
+花貓:ㄏㄨㄚ_ㄇㄠ:🐱 老虎:ㄌㄠˇ_ㄏㄨˇ:🐯 大象:ㄉㄚˋ_ㄒㄧㄤˋ:🐘 熊貓:ㄒㄩㄥˊ_ㄇㄠ:🐼 企鵝:ㄑㄧˋ_ㄜˊ:🐧 鯨魚:ㄐㄧㄥ_ㄩˊ:🐳 海豚:ㄏㄞˇ_ㄊㄨㄣˊ:🐬 螃蟹:ㄆㄤˊ_ㄒㄧㄝˋ:🦀 章魚:ㄓㄤ_ㄩˊ:🐙 公雞:ㄍㄨㄥ_ㄐㄧ:🐓
+鴨蛋:ㄧㄚ_ㄉㄢˋ:🥚 乳牛:ㄖㄨˇ_ㄋㄧㄡˊ:🐄 綿羊:ㄇㄧㄢˊ_ㄧㄤˊ:🐑 斑馬:ㄅㄢ_ㄇㄚˇ:🦓 長頸鹿:ㄔㄤˊ_ㄐㄧㄥˇ_ㄌㄨˋ:🦒 恐龍:ㄎㄨㄥˇ_ㄌㄨㄥˊ:🦕 鉛筆:ㄑㄧㄢ_ㄅㄧˇ:✏️ 書包:ㄕㄨ_ㄅㄠ:🎒 剪刀:ㄐㄧㄢˇ_ㄉㄠ:✂️ 電腦:ㄉㄧㄢˋ_ㄋㄠˇ:💻
+手機:ㄕㄡˇ_ㄐㄧ:📱 電話:ㄉㄧㄢˋ_ㄏㄨㄚˋ:☎️ 時鐘:ㄕˊ_ㄓㄨㄥ:🕒 眼鏡:ㄧㄢˇ_ㄐㄧㄥˋ:👓 雨鞋:ㄩˇ_ㄒㄧㄝˊ:👢 衣服:ㄧ_ㄈㄨˊ:👕 洋裝:ㄧㄤˊ_ㄓㄨㄤ:👗 汽車:ㄑㄧˋ_ㄔㄜ:🚗 公車:ㄍㄨㄥ_ㄔㄜ:🚌 火車:ㄏㄨㄛˇ_ㄔㄜ:🚆
+飛機:ㄈㄟ_ㄐㄧ:✈️ 輪船:ㄌㄨㄣˊ_ㄔㄨㄢˊ:🚢 學校:ㄒㄩㄝˊ_ㄒㄧㄠˋ:🏫 醫院:ㄧ_ㄩㄢˋ:🏥 公園:ㄍㄨㄥ_ㄩㄢˊ:🏞️ 房屋:ㄈㄤˊ_ㄨ:🏠 足球:ㄗㄨˊ_ㄑㄧㄡˊ:⚽ 籃球:ㄌㄢˊ_ㄑㄧㄡˊ:🏀 氣球:ㄑㄧˋ_ㄑㄧㄡˊ:🎈 禮物:ㄌㄧˇ_ㄨˋ:🎁
+鋼琴:ㄍㄤ_ㄑㄧㄣˊ:🎹 皇冠:ㄏㄨㄤˊ_ㄍㄨㄢ:👑 鑰匙:ㄧㄠˋ_˙ㄕ:🔑 牙刷:ㄧㄚˊ_ㄕㄨㄚ:🪥 雨天:ㄩˇ_ㄊㄧㄢ:🌧️ 星光:ㄒㄧㄥ_ㄍㄨㄤ:✨`.split(/\s+/).map(x => { const a = x.split(':'); return { w: a[0], z: a[1].split('_'), e: a[2] }; });
+// 量詞  詞組:正解:三個一定錯的
+const BK_MEASURE = `一（　）書:本:輛顆匹 一（　）汽車:輛:本朵張 一（　）小鳥:隻:本輛件 一（　）大樹:棵:張封雙 一（　）蘋果:顆:輛本封 一（　）紙:張:匹輛頂 一（　）衣服:件:匹棵艘 一（　）鞋子:雙:棵封艘 一（　）花:朵:輛本封 一（　）魚:條:本封頂
+一（　）船:艘:朵本雙 一（　）飛機:架:朵顆雙 一（　）帽子:頂:匹封艘 一（　）信:封:匹艘棵 一（　）馬:匹:本封頂 一（　）牛奶:杯:匹頂封 一（　）飯:碗:匹頂艘 一（　）鉛筆:枝:朵匹碗 一（　）雨傘:把:朵匹碗 一（　）橋:座:封雙杯
+一（　）房子:間:朵匹杯 一（　）彩虹:道:匹碗雙 一（　）井:口:朵雙封 一（　）電影:部:朵匹碗 一（　）歌:首:匹頂棵 一（　）畫:幅:匹頂艘 一（　）牛:頭:本封朵 一（　）眼鏡:副:匹棵艘 一（　）葡萄:串:匹頂封 一（　）蛋糕:塊:匹封艘
+一（　）路燈:盞:匹碗封 一（　）門:扇:匹碗朵 一（　）報紙:份:匹頂朵 一（　）椅子:張:朵封碗 一（　）閃電:道:匹朵碗 一（　）詩:首:匹碗頂`.split(/[ \n]+/).map(x => x.split(':'));
+// 相反詞  甲:乙（一組只收一種配法）
+const BK_OPP = `大:小 多:少 上:下 左:右 前:後 裡:外 高:矮 長:短 胖:瘦 快:慢 冷:熱 開:關 來:去 哭:笑 黑:白 新:舊 遠:近 深:淺 輕:重 厚:薄 寬:窄 真:假 好:壞 早:晚 進:出 明:暗 濕:乾 軟:硬 甜:苦 始:終 勤勞:懶惰 勇敢:膽小 美麗:醜陋 安靜:吵鬧 整齊:凌亂 寒冷:炎熱
+開心:難過 成功:失敗 前進:後退 增加:減少 容易:困難 危險:安全 節省:浪費 謙虛:驕傲 誠實:虛偽 熱鬧:冷清 清楚:模糊 喜歡:討厭 開始:結束 稱讚:責備 寬敞:狹窄 光明:黑暗 樂觀:悲觀 主動:被動 積極:消極 朋友:敵人`.split(/\s+/).map(x => x.split(':'));
+// 部首  部首:字
+const BK_RAD = [['口','吃喝唱叫吹呼吸問咬'],['手','打拍抱拉推提掃拋接'],['足','跑跳踢踩路距跌'],['水','河海洗游湖池波浪汗'],['木','樹林桌椅橋松柏板'],['女','媽姐妹姑娘奶婆'],['心','想念思忘怒忍急愛'],['言','說話語請讀謝課詩'],['日','明晴星春昨時暖晚'],['艸','花草葉菜芽荷蓮苗'],['火','燈燒炒炸煙燭爐'],['雨','雲雪雷電霜露霧'],['虫','蝶蜂蟲蛇蚊蝦蛙'],['犬','狗狼猴獅狐'],['金','銀銅鐵針鐘鍋鏡'],['目','眼睛看睡眨瞪'],['人','你他們住休作伴'],['糸','紅綠紙線絲網結'],['食','飯餅飽餓館飲'],['土','地城場坡塊堆']];
+// 成語  成語:意思
+const BK_IDIOM = `畫蛇添足:多做沒必要的事，反而壞事 守株待兔:不努力，只想靠運氣 亡羊補牢:出錯後趕快補救 井底之蛙:見識很狹小 雪中送炭:在別人困難時給予幫助 半途而廢:做到一半就放棄 一石二鳥:做一件事得到兩種好處 掩耳盜鈴:自己欺騙自己 揠苗助長:急著求快反而害了事情 杯弓蛇影:疑神疑鬼嚇自己
+對牛彈琴:對不懂的人講道理，白費力氣 胸有成竹:做事之前心裡已有把握 全神貫注:注意力非常集中 津津有味:很有興趣、覺得很有滋味 手忙腳亂:做事慌張沒有條理 七嘴八舌:很多人搶著說話 五花八門:種類很多、變化很多 一心一意:專心做一件事 三心二意:拿不定主意、不專心 狐假虎威:靠別人的權勢嚇唬人
+愚公移山:有毅力就能克服困難 鐵杵磨針:只要有恆心就能成功 熟能生巧:練習多了自然靈巧 自言自語:自己跟自己說話 眉開眼笑:非常高興的樣子 垂頭喪氣:失望沒精神的樣子 東張西望:向四處看來看去 爭先恐後:搶著向前怕落後 迫不及待:急得不能再等 一目了然:一看就很清楚
+舉一反三:學會一件就能推想其他 持之以恆:長久堅持下去 畫龍點睛:在關鍵處加一筆讓整體更生動 刻舟求劍:不知道情況改變，還用老方法 騎虎難下:事情做到一半想停也停不了 同舟共濟:大家一起度過困難 百聞不如一見:聽很多次不如親眼看一次 滴水穿石:力量雖小，持續就能成功`.split(/\s+/).map(x => x.split(':'));
+// 改錯字  句子:錯字:正字
+const BK_TYPO = `我們在超場上跑步。:超:操 請把門觀起來。:觀:關 今天天氣很青朗。:青:晴 我喜歡看固事書。:固:故 小鳥在樹上昌歌。:昌:唱 這顆蘋果好田。:田:甜 我和同雪一起玩。:雪:學 媽媽在廚房主飯。:主:煮 爸爸每天看抱紙。:抱:報 弟弟喜歡晝圖。:晝:畫
+上課要認直聽講。:直:真 我把玩具收近箱子。:近:進 天上有很多白雪般的雲朵，真漂量。:量:亮 吃飯前要先冼手。:冼:洗 老師教我們寫子。:子:字 他跑得很塊。:塊:快 我們要愛護花革。:革:草 過馬路要注意安權。:權:全 妹妹穿了一件新衣福。:福:服 我的生曰是五月。:曰:日
+晚上要早點水覺。:水:睡 圖書館裡要保持安青。:青:靜 我們一起去公圓。:圓:園 哥哥正在打藍球。:藍:籃 他做事很人真。:人:認 這本書很好着。:着:看 夏天天氣很執。:執:熱 我喜歡在海邊完水。:完:玩`.split(/\s+/).map(x => x.split(':'));
+// 閱讀短文  [最低年級, 短文, 問題, 正解, 錯1, 錯2, 錯3]
+const BK_READ = [
+ [1,'小美有一隻白色的小兔子，牠最愛吃紅蘿蔔。','小兔子最愛吃什麼？','紅蘿蔔','香蕉','魚','麵包'],
+ [1,'下雨了，弟弟穿上黃色雨鞋，拿著藍色雨傘去上學。','弟弟的雨傘是什麼顏色？','藍色','黃色','紅色','綠色'],
+ [1,'早上，爸爸在公園跑步，媽媽在家做早餐。','誰在做早餐？','媽媽','爸爸','弟弟','老師'],
+ [1,'小明把玩具收好以後，才去洗手吃點心。','小明吃點心前最後做了什麼？','洗手','收玩具','看電視','睡覺'],
+ [1,'花園裡有三朵紅花和兩朵黃花。','花園裡一共有幾朵花？','五朵','三朵','兩朵','六朵'],
+ [1,'小狗看到主人回家，一直搖尾巴。','小狗的心情怎麼樣？','很高興','很生氣','很害怕','很想睡'],
+ [2,'星期六，我和奶奶到市場買菜。奶奶挑了青菜和魚，我幫忙提袋子。','「我」幫奶奶做了什麼？','提袋子','付錢','煮菜','洗魚'],
+ [2,'冬天到了，樹上的葉子掉光了，小松鼠把果子藏進樹洞裡。','小松鼠為什麼要藏果子？','準備過冬時吃','果子壞掉了','想和果子玩','怕樹倒下來'],
+ [2,'小華本來不敢游泳，練習了一個夏天，現在可以游到對面了。','小華進步的原因是什麼？','不斷練習','天氣很熱','水變淺了','換了泳衣'],
+ [3,'螞蟻發現一塊餅乾，自己搬不動，就回去找同伴。大家一起把餅乾抬回家。','這個故事告訴我們什麼？','合作能完成困難的事','餅乾很好吃','螞蟻喜歡睡覺','自己的事不必別人幫'],
+ [3,'小芸寫完作業都會再檢查一遍，所以很少寫錯。','小芸很少寫錯的原因是什麼？','寫完會檢查','作業很少','寫得很快','同學幫她寫'],
+ [3,'天色突然變暗，燕子飛得很低，媽媽趕快把衣服收進屋裡。','媽媽為什麼收衣服？','快要下雨了','衣服太舊了','要出門旅行','天快亮了'],
+ [4,'阿德每天存十元，一個月後買了一本想要很久的書。他覺得這本書特別珍貴。','阿德為什麼覺得書特別珍貴？','是自己慢慢存錢買的','書很重','別人送他的','書店快關門了'],
+ [4,'河邊原本堆滿垃圾，居民每週一起清理。半年後，白鷺鷥又回來了。','白鷺鷥回來最可能是因為什麼？','環境變乾淨了','天氣變冷了','有人蓋高樓','河水乾掉了'],
+ [5,'蒲公英的種子長著細毛，風一吹就能飛到遠方，在新的地方發芽。','種子上的細毛有什麼作用？','幫助種子傳播','幫助吸收陽光','防止被雨淋','讓花更香'],
+ [5,'愛迪生試了很多種材料做燈絲。他認為每次失敗都讓他知道哪一種方法行不通。','愛迪生怎麼看待失敗？','失敗也是一種收穫','失敗就該放棄','失敗是別人的錯','失敗完全沒有用'],
+ [6,'手機讓聯絡變得方便，但一家人吃飯時若各看各的，距離反而變遠了。','作者想提醒我們什麼？','使用手機要注意時間和場合','手機應該全部丟掉','吃飯時不能說話','聯絡一點都不重要'],
+ [6,'沙漠中的仙人掌把葉子變成刺，可以減少水分散失。','仙人掌的刺主要有什麼好處？','減少水分流失','幫助游泳','吸引蝴蝶','讓身體變重']
+];
+// 英文  英:中:年級帶（3=中年級 5=高年級）
+const BK_EN = `red:紅色:1 blue:藍色:1 green:綠色:1 yellow:黃色:1 black:黑色:1 white:白色:1 pink:粉紅色:1 purple:紫色:1 one:一:1 two:二:1 three:三:1 four:四:1 five:五:1 six:六:1 seven:七:1 eight:八:1 nine:九:1 ten:十:1
+head:頭:1 eye:眼睛:1 ear:耳朵:1 nose:鼻子:1 mouth:嘴巴:1 hand:手:1 foot:腳:1 leg:腿:1 cat:貓:1 dog:狗:1 bird:鳥:1 fish:魚:1 pig:豬:1 cow:母牛:1 duck:鴨子:1 bear:熊:1 lion:獅子:1 monkey:猴子:1
+Monday:星期一:3 Wednesday:星期三:3 Thursday:星期四:3 Friday:星期五:3 Saturday:星期六:3 Sunday:星期日:3 spring:春天:3 summer:夏天:3 fall:秋天:3 winter:冬天:3 sunny:晴朗的:3 rainy:下雨的:3 cloudy:多雲的:3 windy:有風的:3 hot:熱的:3 cold:冷的:3 kitchen:廚房:3 bedroom:臥室:3 bathroom:浴室:3 garden:花園:3 window:窗戶:3 door:門:3
+library:圖書館:3 hospital:醫院:3 park:公園:3 market:市場:3 bakery:麵包店:3 farmer:農夫:3 doctor:醫生:3 nurse:護理師:3 cook:廚師:3 driver:司機:3 rice:米飯:3 noodles:麵:3 soup:湯:3 vegetable:蔬菜:3 fruit:水果:3 chicken:雞肉:3 water:水:3 tea:茶:3 happy:開心的:3 sad:難過的:3 angry:生氣的:3 tired:疲倦的:3 hungry:飢餓的:3 thirsty:口渴的:3 tall:高的:3 short:矮的:3 long:長的:3 heavy:重的:3 clean:乾淨的:3 dirty:髒的:3
+read:閱讀:3 write:寫:3 sing:唱歌:3 dance:跳舞:3 draw:畫圖:3 listen:聽:3 speak:說:3 open:打開:3 close:關上:3 wash:清洗:3 buy:買:3 give:給:3 take:拿:3 help:幫助:3 study:讀書:3
+airport:機場:5 station:車站:5 museum:博物館:5 restaurant:餐廳:5 supermarket:超級市場:5 post office:郵局:5 mountain:山:5 river:河流:5 island:島嶼:5 forest:森林:5 weather:天氣:5 season:季節:5 holiday:假日:5 vacation:長假:5 weekend:週末:5 yesterday:昨天:5 today:今天:5 tomorrow:明天:5
+always:總是:5 usually:通常:5 often:常常:5 sometimes:有時候:5 never:從不:5 expensive:昂貴的:5 cheap:便宜的:5 dangerous:危險的:5 beautiful:美麗的:5 delicious:美味的:5 difficult:困難的:5 easy:容易的:5 important:重要的:5 interesting:有趣的:5 boring:無聊的:5 famous:有名的:5 healthy:健康的:5 quiet:安靜的:5 noisy:吵鬧的:5 polite:有禮貌的:5
+travel:旅行:5 visit:拜訪:5 practice:練習:5 remember:記得:5 forget:忘記:5 invite:邀請:5 borrow:借入:5 arrive:抵達:5 leave:離開:5 believe:相信:5 decide:決定:5 protect:保護:5 recycle:回收:5 environment:環境:5 science:自然科學:5 language:語言:5 country:國家:5 message:訊息:5`.split('\n').join(' ').split(/(?<=:[135]) +/).map(x => { const a = x.trim().split(':'); return { en: a[0], zh: a[1], g: +a[2] }; });
+
+const bkOne = a => a[randInt(0, a.length - 1)];
+const bkMix = (ans, pool) => shuffle([ans, ...shuffle([...new Set(pool)].filter(x => x !== ans)).slice(0, 3)]);
+const bkQ = (prompt, ans, options, source, tag, extra) => Object.assign({ prompt: prompt, speak: prompt, ans: ans, options: options, plain: true, source: source, tag: tag }, extra || {});
+const BK_TONE = ['一聲', '二聲', '三聲', '四聲'];
+const bkTone = z => z.startsWith('˙') ? 0 : z.endsWith('ˊ') ? 2 : z.endsWith('ˇ') ? 3 : z.endsWith('ˋ') ? 4 : 1;
+const bkRetone = (z, t) => z.replace(/[ˊˇˋ]/g, '') + ['', '', 'ˊ', 'ˇ', 'ˋ'][t];
+const bkFinal = z => z.replace(/[˙ˊˇˋ]/g, '').replace(/^[ㄅ-ㄙ]/, '');
+function bkWrongZy(word) {               // 只改聲調，保證是錯的
+  const i = bkOne(word.z.map((z, n) => [z, n]).filter(x => bkTone(x[0])))[1], t = bkTone(word.z[i]);
+  const z = word.z.slice(); z[i] = bkRetone(z[i], bkOne([1, 2, 3, 4].filter(n => n !== t))); return z.join(' ');
+}
+const bkGen = {
+  zy() { const w = bkOne(BK_WORDS), ans = w.z.join(' '), set = new Set([ans]); while (set.size < 4) set.add(bkWrongZy(w)); return bkQ(w.e + '「' + w.w + '」的注音是哪一個？', ans, shuffle([...set]), '看詞選注音', 'zh', { speak: w.w + '的注音是哪一個' }); },
+  word() { const w = bkOne(BK_WORDS); return bkQ('「' + w.z.join(' ') + '」是哪一個詞語？', w.w, bkMix(w.w, BK_WORDS.filter(x => x.z.join() !== w.z.join()).map(x => x.w)), '看注音選詞語', 'zh', { speak: w.w }); },
+  pic() { const w = bkOne(BK_WORDS); return bkQ(w.e + ' 這是什麼？', w.w, bkMix(w.w, BK_WORDS.map(x => x.w)), '看圖選詞語', 'zh', { speak: '這是什麼' }); },
+  tone() { const w = bkOne(BK_WORDS), i = bkOne(w.z.map((z, n) => n).filter(n => bkTone(w.z[n]))); return bkQ(w.e + '「' + w.w + '」的「' + w.w[i] + '」是第幾聲？', BK_TONE[bkTone(w.z[i]) - 1], BK_TONE.slice(), '聲調判斷', 'zh'); },
+  wrong() { const four = shuffle(BK_WORDS).slice(0, 4), ans = four[0].w + '：' + bkWrongZy(four[0]); return bkQ('哪一個詞語的注音寫「錯」了？', ans, shuffle([ans, ...four.slice(1).map(w => w.w + '：' + w.z.join(' '))]), '找錯誤注音', 'zh'); },
+  rhyme() { for (;;) { const a = bkOne(BK_WORDS), i = randInt(0, a.w.length - 1), f = bkFinal(a.z[i]); if (!f || bkTone(a.z[i]) === 0) continue;
+      const all = BK_WORDS.flatMap(w => [...w.w].map((c, n) => ({ c: c, z: w.z[n] }))).filter(x => x.c !== a.w[i] && bkFinal(x.z));
+      const same = all.filter(x => bkFinal(x.z) === f); if (!same.length) continue;
+      const hit = bkOne(same), others = shuffle(all.filter(x => bkFinal(x.z).slice(-1) !== f.slice(-1))), set = new Set([hit.c]);
+      for (const x of others) { if (set.size === 4) break; set.add(x.c); }
+      return bkQ('哪個字和「' + a.w[i] + '」（' + a.z[i] + '）的韻母一樣？', hit.c, shuffle([...set]), '韻母找朋友', 'zh'); } },
+  measure() { const m = bkOne(BK_MEASURE); return bkQ(m[0] + '，要填哪個量詞？', m[1], shuffle([m[1], ...m[2]]), '量詞', 'zh'); },
+  opp() { const p = bkOne(BK_OPP), k = randInt(0, 1), q = p[k], a = p[1 - k];
+    const near = ['安靜吵鬧熱鬧冷清', '樂觀悲觀積極消極主動被動勤勞懶惰', '光明黑暗清楚模糊'].find(t => t.includes(a)) || '';   // 意思相近的不能當錯誤選項
+    return bkQ('「' + q + '」的相反詞是哪一個？', a, bkMix(a, BK_OPP.filter(x => x !== p).map(x => x[randInt(0, 1)]).filter(x => x.length === a.length && !near.includes(x))), '相反詞', 'zh'); },
+  rad() { const r = bkOne(BK_RAD), c = bkOne([...r[1]]); if (Math.random() < 0.5) return bkQ('「' + c + '」是什麼部首？', r[0] + '部', bkMix(r[0] + '部', BK_RAD.map(x => x[0] + '部')), '部首', 'zh');
+    return bkQ('哪一個字是「' + r[0] + '」部？', c, bkMix(c, BK_RAD.filter(x => x !== r).flatMap(x => [...x[1]])), '部首', 'zh'); },
+  idiom() { const p = bkOne(BK_IDIOM); return Math.random() < 0.5 ? bkQ('「' + p[0] + '」是什麼意思？', p[1], bkMix(p[1], BK_IDIOM.map(x => x[1])), '成語', 'zh') : bkQ('哪個成語的意思是「' + p[1] + '」？', p[0], bkMix(p[0], BK_IDIOM.filter(x => x[1] !== p[1] && !(/堅持|恆心|成功/.test(p[1]) && /堅持|恆心|成功/.test(x[1]))).map(x => x[0])), '成語', 'zh'); },
+  typo() { const t = bkOne(BK_TYPO); return bkQ('改錯字：「' + t[0] + '」哪個字寫錯了？', t[1], bkMix(t[1], [...t[0].replace(/[，。]/g, '').replace(t[1], '')]), '找錯字', 'zh'); },
+  fix() { const t = bkOne(BK_TYPO); return bkQ('「' + t[0] + '」的「' + t[1] + '」應該改成哪個字？', t[2], bkMix(t[2], BK_TYPO.map(x => x[2])), '改錯字', 'zh'); },
+  read(g) { const r = bkOne(BK_READ.filter(x => x[0] <= g && x[0] >= g - 3)); return bkQ('📖 ' + r[1] + ' ' + r[2], r[3], shuffle(r.slice(3)), '閱讀理解', 'zh'); }
+};
+function bankZh(g) {
+  const kinds = g <= 2 ? ['zy', 'zy', 'word', 'word', 'pic', 'tone', 'wrong', 'rhyme', 'measure', 'measure', 'opp', 'opp', 'typo', 'rad', 'read']
+    : g <= 4 ? ['opp', 'measure', 'rad', 'rad', 'idiom', 'idiom', 'typo', 'fix', 'read', 'read', 'zy', 'tone']
+    : ['idiom', 'idiom', 'idiom', 'rad', 'typo', 'fix', 'opp', 'read', 'read'];
+  return bkGen[bkOne(kinds)](g);
+}
+function bankEn(g) {
+  const pool = BK_EN.filter(x => g <= 2 ? x.g === 1 : g <= 4 ? x.g <= 3 : x.g >= 3), w = bkOne(pool), kinds = [0, 1];
+  if (state.sound) kinds.push(2);
+  if (/^[a-z]{3,}$/.test(w.en)) kinds.push(3);
+  const k = bkOne(kinds), others = pool.filter(x => x.en !== w.en && x.zh !== w.zh);
+  if (k === 0) return bkQ('「' + w.zh + '」的英文是哪一個？', w.en, bkMix(w.en, others.map(x => x.en)), '單字 中翻英', 'en', { speak: w.zh });
+  if (k === 1) return bkQ('「' + w.en + '」是什麼意思？', w.zh, bkMix(w.zh, others.map(x => x.zh)), '單字 英翻中', 'en', { speak: w.en });
+  if (k === 2) return bkQ('🎧 聽一聽，選出你聽到的英文', w.en, bkMix(w.en, others.map(x => x.en)), '單字 聽力', 'en', { speak: w.en, visual: '<span style="font-size:2.4rem" data-w="' + w.en.replace(/[^a-z]/gi, '') + '">🎧</span>' });
+  const at = randInt(1, w.en.length - 1), a = w.en[at];
+  return bkQ('缺字母：' + w.zh + '　' + w.en.slice(0, at) + '_' + w.en.slice(at + 1), a, bkMix(a, [...'abcdefghijklmnopqrstuvwxyz']), '單字 拼字', 'en', { speak: w.en });
+}
+function bankShape() {
+  const S = [['三角形','🔺',3,3],['正方形','🟦',4,4],['長方形','▭',4,4],['五邊形','⬟',5,5],['六邊形','⬢',6,6]];
+  const s = bkOne(S), k = randInt(0, 4), nums = ['0', '3', '4', '5', '6', '8'];
+  if (k === 0) return bkQ(s[1] + ' ' + s[0] + '有幾個角？', s[2] + ' 個', bkMix(s[2] + ' 個', nums.map(n => n + ' 個')), '認識形狀', 'math');
+  if (k === 1) return bkQ(s[1] + ' ' + s[0] + '有幾條邊？', s[3] + ' 條', bkMix(s[3] + ' 條', nums.map(n => n + ' 條')), '認識形狀', 'math');
+  const things = [['時鐘的鐘面','圓形'],['骰子的一個面','正方形'],['三明治切對角後','三角形'],['教室的門','長方形'],['蜂巢的小洞','六邊形'],['十元硬幣','圓形'],['黑板','長方形'],['交通三角錐從側面看','三角形']];
+  if (k < 4) { const t = bkOne(things); return bkQ('「' + t[0] + '」是什麼形狀？', t[1], bkMix(t[1], ['圓形','正方形','三角形','長方形','六邊形']), '生活中的形狀', 'math'); }
+  const n = randInt(2, 6), p = bkOne(S.filter(x => x[0] !== '長方形'));
+  return bkQ(n + ' 個' + p[0] + '一共有幾個角？', n * p[2] + ' 個', bkMix(n * p[2] + ' 個', [1, -1, 2, -2, p[2]].map(d => n * p[2] + d + ' 個')), '形狀數一數', 'math');
+}
+function bankWordProblem(g) {
+  const who = bkOne(['小明','小美','哥哥','妹妹','阿華','小安']), thing = bkOne([['顆','糖果'],['張','貼紙'],['枝','鉛筆'],['本','書'],['顆','彈珠']]), u = thing[0], t = thing[1];
+  const big = g <= 1 ? 10 : g <= 2 ? 50 : g <= 4 ? 300 : 900, a = randInt(3, big), b = randInt(2, big), k = randInt(0, g <= 1 ? 2 : 4);
+  let q, v, unit = ' ' + u;
+  if (k === 0) { q = who + '有 ' + a + ' ' + u + t + '，又得到 ' + b + ' ' + u + '，現在有幾' + u + '？'; v = a + b; }
+  else if (k === 1) { q = who + '有 ' + (a + b) + ' ' + u + t + '，送給同學 ' + b + ' ' + u + '，還剩幾' + u + '？'; v = a; }
+  else if (k === 2) { q = who + '有 ' + (a + b) + ' ' + u + t + '，朋友有 ' + a + ' ' + u + '，' + who + '多幾' + u + '？'; v = b; }
+  else { const m = randInt(2, 9), n = randInt(2, g <= 2 ? 5 : g <= 4 ? 9 : 25);
+    if (k === 3) { q = '每個袋子裝 ' + n + ' ' + u + t + '，' + m + ' 個袋子共裝幾' + u + '？'; v = m * n; }
+    else { q = '把 ' + m * n + ' ' + u + t + '平分給 ' + m + ' 個人，每人幾' + u + '？'; v = n; } }
+  return bkQ(q, v + unit, bkMix(v + unit, [v + 1, v + 2, Math.max(0, v - 1), v + 10].map(x => x + unit)), '生活應用題', 'math');
+}
+// 各題型要混入擴充題庫的比例
+function bankQuestion(subj, gradeKey) {
+  const mine = state.shared.questions.filter(x => x.subj === subj && x.grade === gradeKey);
+  if (mine.length && Math.random() < 0.4) return packQuestion(bkOne(mine));
+  const g = +String(gradeKey).slice(1) || 1, r = Math.random();
+  if (subj === 'zh') return r < 0.6 ? bankZh(g) : null;
+  if (subj === 'en') return r < 0.6 ? bankEn(g) : null;
+  if (subj === 'math') return r < 0.25 ? bankWordProblem(g) : null;
+  if (subj === 'math_exam') return r < 0.8 ? bankWordProblem(g) : null;
+  if (subj === 'math_shape') return r < 0.85 ? bankShape() : null;
+  const map = { zh_find_err: 'wrong', zh_pic_tap: 'word', zh_pic_spell: 'zy', zh_tone_judge: 'tone', zh_rhyme: 'rhyme', zh_reading: 'read', zh_make_word: 'pic', zh_sent_read: 'zy', zh_connect: 'word' };
+  if (map[subj]) return r < 0.9 ? bkGen[map[subj]](g) : null;
+  if (subj === 'zh_box4') return r < 0.6 ? bkGen.rad(g) : null;
+  if (subj === 'zh_grand_exam') return r < 0.6 ? bkGen[bkOne(['zy', 'word', 'tone', 'wrong', 'rhyme', 'measure'])](g) : null;
+  return null;
+}
+
 function loadQuizRound() {
   quiz.locked = false;
   document.getElementById('q-index').textContent = quiz.round;
   const fb = document.getElementById('q-feedback'); fb.className = 'feedback-bar'; fb.innerHTML = '';
-  let q = makeIntegratedQuestion(quiz.subject, state.grade);
-  for (let i = 0; i < 30 && seenPrompts.has(q.prompt + q.ans); i++) q = makeIntegratedQuestion(quiz.subject, state.grade);
-  seenPrompts.add(q.prompt + q.ans); quiz.current = q;
+  const q = pickFresh(quiz.subject, state.grade); quiz.current = q;
   const srcEl = document.getElementById('q-source');
   if (srcEl) { if (q.source) { srcEl.style.display = 'inline-block'; srcEl.innerHTML = '📌 ' + renderZyHtml(q.source); } else { srcEl.style.display = 'none'; } }
   const visEl = document.getElementById('q-visual');
@@ -4118,13 +4355,16 @@ const LINK_KEY = 'kids_learning_links';
 const PET_IDS = { '🐶':'dog', '🐱':'cat', '🐰':'rabbit', '🐼':'panda', '🦊':'fox', '🦁':'lion', '🦄':'unicorn', '🐉':'dragon', '🐻':'bear', '🐨':'koala', '🐯':'tiger', '🐷':'pig', '🐸':'frog', '🐵':'monkey', '🐧':'penguin', '🐥':'chick', '🦉':'owl', '🐹':'hamster', '🐢':'turtle', '🐬':'dolphin', '🐳':'whale', '🦋':'butterfly', '🦒':'giraffe', '🐘':'elephant' };
 function links() { try { return JSON.parse(localStorage.getItem(LINK_KEY)) || {}; } catch (e) { return {}; } }
 function setLink(name, link) { const all = links(); if (link) all[name] = link; else delete all[name]; try { localStorage.setItem(LINK_KEY, JSON.stringify(all)); } catch (e) {} }
-function cloudMsg(t) { const w = document.getElementById('words-msg'); if (w && w.dataset.on) w.textContent = t; const el = document.getElementById('cloud-status'); if (el) el.textContent = t; const tag = document.querySelector('.version-tag'); if (tag) tag.textContent = t.startsWith('☁️') ? '9.4 ☁️' : t.startsWith('⚠️') ? '9.4 ⚠️' : '9.4'; }
+function cloudMsg(t) { const w = document.getElementById('words-msg'); if (w && w.dataset.on) w.textContent = t; const el = document.getElementById('cloud-status'); if (el) el.textContent = t; const tag = document.querySelector('.version-tag'); if (tag) tag.textContent = t.startsWith('☁️') ? '9.7 ☁️' : t.startsWith('⚠️') ? '9.7 ⚠️' : '9.7'; }
+let lastReply = '';
 async function cloudGet(accountId, pin) {
   const res = await fetch(syncUrl() + '?accountId=' + encodeURIComponent(accountId) + '&pin=' + encodeURIComponent(pin) + '&_t=' + Date.now(), { cache: 'no-store' });
-  const out = await res.json();
-  if (out.status === 'found' && out.saveData) return typeof out.saveData === 'string' ? JSON.parse(out.saveData) : out.saveData;
-  if (out.status === 'not_found') return null;
-  throw new Error('雲端回應看不懂');
+  const text = await res.text(); lastReply = text.slice(0, 120);
+  let out; try { out = JSON.parse(text); } catch (e) { throw new Error('雲端回傳的不是資料：' + lastReply.slice(0, 60)); }
+  if (out && out.status === 'found' && out.saveData) return typeof out.saveData === 'string' ? JSON.parse(out.saveData) : out.saveData;
+  const why = String((out && out.status) || '') + ' ' + String((out && out.message) || '');
+  if (/error|fail|wrong|invalid|密碼|password|pin/i.test(why)) throw new Error('雲端拒絕：' + why.trim());
+  return null;   // 其他回覆＝這個帳號還沒有存檔（和舊版一致）
 }
 const mine = () => ({ coins: state.coins, stars: state.stars, streak: state.streak, dailyLog: copy(state.dailyLog) });
 // 雲端最新值 ＋ 這台裝置上次同步後的增減
@@ -4147,7 +4387,20 @@ function mergeSave(remote, base, now, link) {
   out.v8 = { grade: state.grade !== link.gBase ? state.grade : (v8.grade || state.grade), mistakes: changedM ? state.mistakes : (v8.mistakes || state.mistakes), questions: changedQ ? state.shared.questions : (v8.questions || state.shared.questions) };
   out.v8.mistakes = out.v8.mistakes.slice(-20);
   if (JSON.stringify(out).length > 45000) { delete out.v8.questions; cloudFull = true; }
+  noteUsage(JSON.stringify(out).length + (cloudFull ? JSON.stringify(state.shared.questions).length : 0));
   return out;
+}
+const USE_KEY = 'kids_learning_usage';
+const usagePct = () => Math.round((+((JSON.parse(localStorage.getItem(USE_KEY) || '{}'))[state.name]) || 0) / 45000 * 100);
+function noteUsage(n) {
+  try { const all = JSON.parse(localStorage.getItem(USE_KEY) || '{}'); all[state.name] = n; localStorage.setItem(USE_KEY, JSON.stringify(all)); } catch (e) {}
+  setTimeout(showUsage, 0);
+}
+function showUsage() {
+  const p = links()[state.name] ? usagePct() : 0;
+  const nav = document.querySelector('[onclick="openParentModal()"].nav-item'); if (nav) nav.classList.toggle('warn', p >= 80);
+  const el = document.getElementById('cloud-usage'); if (!el) return;
+  el.textContent = !p ? '' : p >= 100 ? '⚠️ 雲端存檔已滿（' + p + '%）：新加的題目只存在這台裝置，請刪掉舊題目' : p >= 80 ? '⚠️ 雲端存檔快滿了（' + p + '%），請刪掉不用的題目' : '雲端用量 ' + p + '%';
 }
 const mergeWords = (a, b) => { const map = new Map(); (a || []).concat(b || []).forEach(x => { if (x && x.word) map.set(x.word, x); }); return [...map.values()]; };
 function applyCloud(save, link) {
@@ -4212,8 +4465,9 @@ async function createCloud(id, pin) {
   cloudMsg('建立帳號中…');
   await fetch(syncUrl(), { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({
     action: 'backup_only', accountId: id, pin: pin, timestamp: new Date().toLocaleString('zh-TW'), profileName: id, grade: '低年級', subject: '', correct: 0, total: 10, coins: 60, stars: 0, streak: 0, saveData: JSON.stringify(save) }) });
-  const found = await cloudGet(id, pin);
-  if (!found) throw new Error('送出了，但雲端沒有建立成功');
+  let found = null;
+  for (let i = 0; i < 3 && !found; i++) { await new Promise(r => setTimeout(r, 1200)); found = await cloudGet(id, pin); }
+  if (!found) throw new Error('送出了，但讀不回來。雲端回覆：' + lastReply);
   return found;
 }
 async function loginCloud() {
