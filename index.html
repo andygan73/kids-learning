@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="app-version" content="8.0">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>國小全科學習大冒險 8.0</title>
+<title>國小全科學習大冒險 9.1</title>
 <style>
 :root {
   --primary: #FF6B6B;
@@ -251,21 +251,63 @@ input[type="text"], input[type="number"], textarea {
   width: 100%; padding: 9px 12px; border: 2px solid #CBD5E0; border-radius: 12px;
   font-size: 0.95rem; font-family: inherit; margin-top: 6px;
 }
+body:not(.hide-bopomofo) .grade-tab { font-size: 0.74rem; padding-left: 1px; padding-right: 1px; letter-spacing: 0; }
+body:not(.hide-bopomofo) .grade-tab small { font-size: 0.68rem; }
+
+/* ===== 9.0 ===== */
+.container { position: relative; z-index: 1; padding-bottom: 110px; max-width: 720px; }
+.top-bar { gap: 6px; }
+.banner { position: relative; height: 150px; border-radius: 22px; overflow: hidden; border: 3px solid #fff; box-shadow: 0 6px 16px rgba(74,59,82,.14); }
+#banner-art, #banner-art svg { width: 100%; height: 100%; display: block; }
+.banner-title { position: absolute; left: 10px; top: 10px; max-width: 58%; background: rgba(255,255,255,.93); border-radius: 14px; padding: 5px 11px; font-weight: 900; font-size: 1rem; color: #4A3B52; line-height: 1.9; }
+.pet-chip { position: absolute; left: 10px; bottom: 9px; max-width: 62%; display: flex; align-items: center; gap: 7px; background: #fff; border: 2px solid #F6E05E; border-radius: 999px; padding: 3px 12px 3px 8px; font: inherit; color: #4A3B52; cursor: pointer; text-align: left; line-height: 1.5; }
+#buddy-emoji { font-size: 2.2rem; line-height: 1; }
+.pet-text b, .pet-text small { display: block; font-size: .8rem; }
+.pet-text small { color: #718096; font-size: .72rem; }
+.task-card { margin-top: 12px; background: #fff; border-radius: 20px; padding: 12px 14px; box-shadow: 0 4px 12px rgba(74,59,82,.08); }
+.task-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.task-bar { height: 16px; background: #EDF2F7; border-radius: 9px; overflow: hidden; margin: 6px 0 4px; }
+#task-fill { height: 100%; width: 0; background: repeating-linear-gradient(45deg, #48BB78 0 10px, #68D391 10px 20px); transition: width .5s; }
+#task-note { color: #5A6577; }
+.task-claim { width: 100%; font: inherit; font-weight: 900; font-size: 1.1rem; background: #F6E05E; border: 3px solid #D69E2E; border-radius: 16px; padding: 10px; cursor: pointer; }
+.section-title { font-size: 1.05rem; margin: 16px 4px 8px; color: #4A3B52; }
+.tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.tile { font: inherit; color: #4A3B52; border: 3px solid #fff; border-radius: 22px; padding: 10px 6px 12px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; box-shadow: 0 6px 0 rgba(74,59,82,.14); transition: transform .08s; min-width: 0; }
+.tile:active { transform: translateY(4px); box-shadow: 0 2px 0 rgba(74,59,82,.14); }
+.tile span[data-art] { display: block; width: 100%; max-width: 150px; }
+.tile svg { width: 100%; height: auto; display: block; }
+.tile b { font-size: 1.25rem; line-height: 1.9; }
+.tile small { font-size: .8rem; color: #5A4A62; }
+.t-zh { background: #FFD9D2; } .t-math { background: #CFE8FF; } .t-en { background: #D3F4DF; } .t-school { background: #FFE9B8; } .t-miss { background: #E9DDFF; } .t-focus { background: #FFDDEB; }
+.bottom-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 110; display: flex; justify-content: center; background: #fff; border-top: 2px solid #EDE7F0; padding: 4px 4px calc(4px + env(safe-area-inset-bottom)); }
+.nav-item { flex: 1; max-width: 130px; min-width: 0; font: inherit; font-size: .78rem; font-weight: 800; color: #4A3B52; background: none; border: 0; border-radius: 14px; padding: 3px 0; cursor: pointer; line-height: 1.9; }
+.nav-item > span:first-child { display: block; font-size: 1.45rem; line-height: 1.3; }
+.nav-item:active { background: #F3EEF6; }
+body.playing .bottom-nav { display: none; }
+#sky { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+#sky i { position: absolute; top: -24px; width: 18px; height: 18px; opacity: .75; animation: fall linear infinite; }
+#sky svg { width: 100%; height: 100%; display: block; }
+@keyframes fall { to { transform: translateY(108vh) rotate(320deg); } }
+.burst { position: fixed; z-index: 300; pointer-events: none; }
+.burst i { position: absolute; width: 22px; height: 22px; margin: -11px; animation: pop .75s ease-out forwards; }
+.burst svg { width: 100%; height: 100%; }
+@keyframes pop { to { transform: translate(var(--x), var(--y)) scale(.4); opacity: 0; } }
+.machine svg { width: 120px; height: 120px; display: block; margin: 0 auto; }
+.machine.shake svg { animation: shake .5s; }
+@keyframes shake { 25% { transform: rotate(-8deg); } 50% { transform: rotate(8deg); } 75% { transform: rotate(-4deg); } }
+@media (prefers-reduced-motion: reduce) { #sky { display: none; } .machine.shake svg { animation: none; } #task-fill { transition: none; } }
+.top-bar { padding: 5px 8px; row-gap: 3px; }
+.top-bar .icon-btn { padding: 3px 8px; font-size: .8rem; }
+.top-bar .profile-selector, .top-bar .pill { padding-top: 2px; padding-bottom: 2px; font-size: .82rem; }
+.pet-chip { max-width: 56%; border-radius: 22px; }
 </style>
 </head>
 <body>
 
-<div class="top-marquee-bar" onclick="speakRaw('歡迎來到國小全科學習大冒險！今天一起開心闖關、賺金幣、抽萌寵吧！')">
-  <div class="top-marquee-track" id="top-marquee-track">
-    <span class="top-marquee-item" id="marquee-msg-1">🎈 歡迎來到國小全科學習大冒險！今天一起開心闖關、賺金幣、抽萌寵吧！</span>
-    <span class="top-marquee-item" id="marquee-msg-2">🎈 歡迎來到國小全科學習大冒險！今天一起開心闖關、賺金幣、抽萌寵吧！</span>
-  </div>
-</div>
-
 <header class="top-bar">
   <div class="profile-selector" onclick="renderPlayers();openModalById('account-modal')">
     <span id="active-avatar">👧</span>
-    <span id="active-name">妹妹 (小一)</span>
+    <span id="active-name">妹妹 (小一)</span><small>・<span id="current-grade-label">一年級</span></small>
   </div>
   <div class="stats-pills">
     <div class="pill pill-coins">🪙 <span id="stat-coins">60</span></div>
@@ -273,69 +315,50 @@ input[type="text"], input[type="number"], textarea {
     <div class="pill pill-streak">🔥 <span id="stat-streak">0</span></div>
   </div>
   <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">
-    <span class="version-tag">8.2</span>
+    <span class="version-tag">9.1</span>
     <button type="button" class="icon-btn active" id="btn-sound" onclick="toggleSound()">🔊 聲音開</button>
     <button type="button" class="icon-btn active" id="btn-bopomofo" onclick="toggleBopomofo()">ㄅㄆㄇ 開</button>
     <button type="button" class="icon-btn" id="btn-timer" onclick="toggleTimer()">🌿 無壓力計時</button>
-    <button type="button" class="icon-btn" onclick="openStatsModal()">📊</button>
-    <button type="button" class="icon-btn" onclick="openParentModal()">⚙️</button>
   </div>
 </header>
 
 <div class="container">
   <div id="screen-home" class="screen active">
-    <div class="grade-status-bar">
-      <span>🎯 目前年級：<span id="current-grade-label" style="color:#2B6CB0;">一年級</span></span>
-      <button type="button" class="icon-btn" onclick="toggleGradeGrid()">切換年級（1～6）</button>
+    <div class="banner">
+      <div id="banner-art"></div>
+      <div class="banner-title" id="banner-title">一起闖關吧！</div>
+      <button type="button" class="pet-chip" onclick="cheerBuddy()">
+        <span id="buddy-emoji">🐶</span>
+        <span class="pet-text"><b id="buddy-title">旺旺小狗</b><small id="buddy-say">點我加油！</small></span>
+      </button>
     </div>
 
-    <div class="grade-tabs" id="grade-tabs">
-      <div class="grade-tab active" data-grade="g1" onclick="selectGrade('g1')">🌱 一年級<br><small>小一精準版</small></div>
-      <div class="grade-tab" data-grade="g2" onclick="selectGrade('g2')">🌿 二年級<br><small>小二題庫</small></div>
-      <div class="grade-tab" data-grade="g3" onclick="selectGrade('g3')">🌳 三年級<br><small>小三題庫</small></div>
-      <div class="grade-tab" data-grade="g4" onclick="selectGrade('g4')">🏔️ 四年級<br><small>小四題庫</small></div>
-      <div class="grade-tab" data-grade="g5" onclick="selectGrade('g5')">🚀 五年級<br><small>小五題庫</small></div>
-      <div class="grade-tab" data-grade="g6" onclick="selectGrade('g6')">🏆 六年級<br><small>小六題庫</small></div>
+    <div class="task-card">
+      <div class="task-row"><b>🏆 今日任務：答對 20 題</b><span id="task-count">0 / 20</span></div>
+      <div class="task-bar"><div id="task-fill"></div></div>
+      <small id="task-note">完成可以免費轉一次扭蛋</small>
+      <button type="button" class="task-claim" id="task-claim" style="display:none" onclick="claimTask()">🎁 免費扭蛋！</button>
     </div>
 
-    <div class="subjects-grid">
-      <div class="subject-card zh" onclick="startQuiz('zh')">
-        <span class="subject-emoji">🏮</span>
-        <div class="subject-title">國文魔法館</div>
-        <div class="subject-desc">注音量詞、部首修辭、成語詩詞與閱讀聽力</div>
-      </div>
-      <div class="subject-card math" onclick="startQuiz('math')">
-        <span class="subject-emoji">🚀</span>
-        <div class="subject-title">數學冒險島</div>
-        <div class="subject-desc">加減乘除、時鐘錢幣、周長面積與應用題</div>
-      </div>
-      <div class="subject-card en" onclick="startQuiz('en')">
-        <span class="subject-emoji">🦄</span>
-        <div class="subject-title">ABC 雙語探險家</div>
-        <div class="subject-desc">字母拼讀、生活對話、文法時態與聽力</div>
-      </div>
-      <div class="subject-card focus" onclick="openFocusModal()">
-        <span class="subject-emoji">🎯</span>
-        <div class="subject-title">考前特訓營</div>
-        <div class="subject-desc">分類專攻注音、數學段考、英文單字與錯題本</div>
-      </div>
-      <div class="subject-card poetry" onclick="openPoetryModal()">
-        <span class="subject-emoji">📜</span>
-        <div class="subject-title">詩詞朗讀館</div>
-        <div class="subject-desc">國小一年級上學期五言絕句朗讀與測驗</div>
-      </div>
+    <h2 class="section-title">📚 學習</h2>
+    <div class="tiles">
+      <button type="button" class="tile t-zh" onclick="openModalById('zh-modal')"><span data-art="zh"></span><b>國語</b></button>
+      <button type="button" class="tile t-math" onclick="startQuiz('math')"><span data-art="math"></span><b>數學</b></button>
+      <button type="button" class="tile t-en" onclick="startQuiz('en')"><span data-art="en"></span><b>英文</b></button>
+      <button type="button" class="tile t-school" onclick="startQuiz('school')"><span data-art="school"></span><b>學校加強</b><small id="school-count"></small></button>
     </div>
 
-    <div class="nav-cards">
-      <div class="nav-card-btn" onclick="openGacha()">🎰 萌寵扭蛋機</div>
-      <div class="nav-card-btn" onclick="openRewards()">🎁 星星兌換券</div>
+    <h2 class="section-title">🔁 複習</h2>
+    <div class="tiles">
+      <button type="button" class="tile t-miss" onclick="startQuiz('mistakes')"><span data-art="mistakes"></span><b>錯題複習</b></button>
+      <button type="button" class="tile t-focus" onclick="openFocusModal()"><span data-art="focus"></span><b>考前特訓</b></button>
     </div>
   </div>
 
   <div id="screen-play" class="screen">
     <div class="game-header">
       <button type="button" class="btn-back-fun" onclick="goHomeScreen()">🏠 返回首頁</button>
-      <div class="round-timer-pill" id="timer-text">⏱️ 第 <span id="q-index">1</span> / 10 題<span id="time-left"></span></div>
+      <div class="round-timer-pill" id="timer-text">⏱️ 第 <span id="q-index">1</span> / <span id="q-total">10</span> 題<span id="time-left"></span></div>
     </div>
     <div class="question-box">
       <button type="button" class="icon-btn" onclick="speakPrompt()">🔊 聽題目發音</button>
@@ -348,11 +371,23 @@ input[type="text"], input[type="number"], textarea {
   </div>
 </div>
 
-<div class="buddy-widget" onclick="cheerBuddy()">
-  <span style="font-size:1.7rem;" id="buddy-emoji">🐶</span>
-  <div>
-    <div style="font-weight:900;font-size:0.85rem;" id="buddy-title">旺旺小狗</div>
-    <div style="font-size:0.75rem;color:#718096;" id="buddy-say">點我加油！</div>
+<div id="sky" aria-hidden="true"></div>
+<nav class="bottom-nav">
+  <button type="button" class="nav-item" onclick="goHomeScreen()"><span>🏠</span>首頁</button>
+  <button type="button" class="nav-item" onclick="openGacha()"><span>🎰</span>扭蛋</button>
+  <button type="button" class="nav-item" onclick="openRewards()"><span>🎁</span>兌換券</button>
+  <button type="button" class="nav-item" onclick="openStatsModal()"><span>📊</span>紀錄</button>
+  <button type="button" class="nav-item" onclick="openParentModal()"><span>⚙️</span>家長</button>
+</nav>
+
+<div class="modal-backdrop" id="zh-modal">
+  <div class="modal-card" style="text-align:center;">
+    <button type="button" class="close-modal" onclick="closeModalById('zh-modal')">✕</button>
+    <h2 style="margin-top:0;">🏮 國語</h2>
+    <div class="tiles">
+      <button type="button" class="tile t-zh" onclick="closeModalById('zh-modal');startQuiz('zh')"><span data-art="zh"></span><b>國語闖關</b></button>
+      <button type="button" class="tile t-school" onclick="closeModalById('zh-modal');openPoetryModal()"><span data-art="poem"></span><b>詩詞朗讀</b></button>
+    </div>
   </div>
 </div>
 
@@ -434,8 +469,9 @@ input[type="text"], input[type="number"], textarea {
   <div class="modal-card" style="text-align:center;">
     <button type="button" class="close-modal" onclick="closeModalById('gacha-modal')">✕</button>
     <h2 style="margin-top:0;">🎰 萌寵扭蛋機</h2>
+    <div class="machine" id="machine" data-art="gacha"></div>
     <p>花費 <b>30 🪙</b> 抽新夥伴（目前金幣：<b id="gacha-coins">60</b>）</p>
-    <div id="gacha-result" style="font-size:3.2rem;margin:10px 0;">🔮</div>
+    <div id="gacha-result" style="font-size:3.2rem;margin:4px 0;min-height:1.3em;"></div>
     <button type="button" class="btn-primary" onclick="doGachaPull()">✨ 轉動扭蛋 (30 🪙)</button>
     <div class="pet-row-grid" id="pet-grid"></div>
   </div>
@@ -491,6 +527,7 @@ input[type="text"], input[type="number"], textarea {
       <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;">
         <button type="button" class="btn-secondary" onclick="saveCustomWords()">✨ 儲存單字</button>
         <button type="button" class="icon-btn" onclick="clearCustomWords()">🗑️ 清空單字</button>
+      <div id="words-msg" style="font-size:0.9rem;"></div>
       </div>
     </div>
     <div style="background:#FFFBEB;border:2px solid #F6E05E;border-radius:16px;padding:12px;margin-bottom:12px;">
@@ -500,6 +537,20 @@ input[type="text"], input[type="number"], textarea {
         <input type="number" id="new-reward-cost" placeholder="星星數" min="1" style="width:90px;">
         <button type="button" class="btn-primary" onclick="addCustomReward()">新增</button>
       </div>
+    </div>
+    <div style="background:#F7FAFC;border:2px solid #CBD5E0;border-radius:16px;padding:12px;margin-bottom:12px;">
+      <b>🎓 目前年級</b>
+    <div class="grade-tabs" id="grade-tabs">
+      <div class="grade-tab active" data-grade="g1" onclick="selectGrade('g1')">🌱 一年級<br><small>小一精準版</small></div>
+      <div class="grade-tab" data-grade="g2" onclick="selectGrade('g2')">🌿 二年級<br><small>小二題庫</small></div>
+      <div class="grade-tab" data-grade="g3" onclick="selectGrade('g3')">🌳 三年級<br><small>小三題庫</small></div>
+      <div class="grade-tab" data-grade="g4" onclick="selectGrade('g4')">🏔️ 四年級<br><small>小四題庫</small></div>
+      <div class="grade-tab" data-grade="g5" onclick="selectGrade('g5')">🚀 五年級<br><small>小五題庫</small></div>
+      <div class="grade-tab" data-grade="g6" onclick="selectGrade('g6')">🏆 六年級<br><small>小六題庫</small></div>
+    </div>
+
+      <b>🎨 首頁背景</b><br>
+      <select id="theme-pref" onchange="setTheme(this.value)" style="padding:9px;border-radius:12px;border:2px solid #CBD5E0;font:inherit;"><option value="auto">依日期自動</option><option value="off">關閉節日背景</option><option value="christmas">聖誕節</option><option value="newyear">元旦</option><option value="cny">春節</option><option value="lantern">元宵</option><option value="children">兒童節</option><option value="mother">母親節</option><option value="dragonboat">端午</option><option value="father">父親節</option><option value="moon">中秋</option><option value="teacher">教師節</option><option value="national">國慶</option><option value="halloween">萬聖節</option><option value="spring">春</option><option value="summer">夏</option><option value="autumn">秋</option><option value="winter">冬</option></select>
     </div>
     <div style="background:#F7FAFC;border:2px solid #CBD5E0;border-radius:16px;padding:12px;margin-bottom:12px;">
       <b>⏱️ 整輪限時長度</b><br>
@@ -2974,8 +3025,9 @@ function renderZyHtml(text, hideChars) {
   if (!text) return '';
   if (!state.bopomofo) return String(text);
   const hidden = Array.isArray(hideChars) ? hideChars : [];
-  return [...String(text)].map(ch => {
-    const zy = ZY_DICT[ch];
+  const chars = [...String(text)], zys = zyReadings(chars);
+  return chars.map((ch, i) => {
+    const zy = zys[i];
     if (!zy || hidden.includes(ch)) return ch;
     return '<span class="zy-wrap"><span class="zy-char">' + ch + '</span><span class="zy-rt">' + zy + '</span></span>';
   }).join('');
@@ -3055,6 +3107,7 @@ function renderUI() {
   document.getElementById('stat-coins').textContent = state.coins;
   document.getElementById('stat-stars').textContent = state.stars;
   document.getElementById('stat-streak').textContent = state.streak;
+  renderHome();
   const gradeEl = document.getElementById('current-grade-label');
   gradeEl.textContent = GRADE_NAMES[state.grade] || '一年級';
   const petObj = PET_POOL.find(p => p.emoji === state.activePet) || PET_POOL[0];
@@ -3073,12 +3126,12 @@ function renderUI() {
   const sBtn = document.getElementById('btn-sound');
   if (sBtn) {
     sBtn.classList.toggle('active', state.sound);
-    sBtn.textContent = state.sound ? '🔊 聲音開' : '🔇 靜音';
+    sBtn.textContent = state.sound ? '🔊 聲音' : '🔇 靜音';
   }
   const tBtn = document.getElementById('btn-timer');
   if (tBtn) {
     tBtn.classList.toggle('active', state.timerMode);
-    tBtn.textContent = state.timerMode ? '⏱️ 限時 ' + limitMinutes() + ' 分' : '🌿 無壓力計時';
+    tBtn.textContent = state.timerMode ? '⏱️ ' + limitMinutes() + ' 分' : '🌿 不限時';
   }
 }
 function speakRaw(text) {
@@ -3146,6 +3199,7 @@ function cheerBuddy() {
   const msg = msgs[Math.floor(Math.random() * msgs.length)];
   const sayEl = document.getElementById('buddy-say');
   sayEl.innerHTML = renderZyHtml(msg);
+  clearTimeout(cheerBuddy.t); cheerBuddy.t = setTimeout(() => { sayEl.textContent = '點我加油！'; }, 3000);
   speakRaw(msg);
 }
 function openGacha() {
@@ -3161,12 +3215,15 @@ function openGacha() {
 function choosePet(emoji) { if (!state.pets.includes(emoji)) return; state.activePet = emoji; saveLocal(); renderUI(); openGacha(); }
 function doGachaPull() {
   if (state.coins < 30) { document.getElementById('gacha-result').textContent = '🪙'; speakRaw('金幣還差一點喔，再闖關賺金幣吧！'); return; }
-  state.coins -= 30;
+  state.coins -= 30; givePet();
+}
+function givePet() {
   const pet = PET_POOL[Math.floor(Math.random() * PET_POOL.length)];
   if (!state.pets.includes(pet.emoji)) state.pets.push(pet.emoji);
   state.activePet = pet.emoji;
+  const m = document.getElementById('machine'); m.classList.remove('shake'); void m.offsetWidth; m.classList.add('shake');
   document.getElementById('gacha-result').textContent = pet.emoji;
-  saveLocal(); renderUI(); openGacha(); speakRaw('恭喜抽中' + pet.name + '！');
+  sfx('gacha'); saveLocal(); renderUI(); openGacha(); speakRaw('恭喜抽中' + pet.name + '！');
 }
 function openRewards() {
   document.getElementById('reward-stars').textContent = state.stars;
@@ -3227,17 +3284,24 @@ function renderStatsTab(tab) {
 }
 function openParentModal() { document.getElementById('cloud-url').value = syncUrl(); renderSaved(); document.getElementById('gemini-key').value = localStorage.getItem(KEY_STORE) || ''; document.getElementById('cloud-id').value = (links()[state.name] || {}).id || ''; document.getElementById('time-limit').value = limitMinutes(); document.getElementById('custom-words-input').value = state.customWords.map(w => w.word + '=' + w.zh).join(', '); openModalById('parent-modal'); }
 function saveCustomWords() {
-  const raw = document.getElementById('custom-words-input').value.trim();
-  const list = [];
-  raw.split(/[,，\n]+/).map(s => s.trim()).filter(Boolean).forEach(item => {
-    const parts = item.split(/[=:：]/);
+  const box = document.getElementById('custom-words-input'), msg = document.getElementById('words-msg');
+  const list = [], bad = [];
+  box.value.split(/[,，\n]+/).map(s => s.trim()).filter(Boolean).forEach(item => {
+    const parts = item.split(/[=:：＝]/);
     const word = (parts[0] || '').trim().toLowerCase();
-    const zh = (parts[1] || '本週單字').trim();
-    if (word && !/[^a-z\s-]/.test(word)) list.push({ word, zh });
+    const zh = (parts[1] || '本週單字').trim().replace(/[<>]/g, '');
+    if (word && !/[^a-z\s-]/.test(word)) list.push({ word: word, zh: zh, emoji: '🌟' }); else bad.push(item);
   });
-  state.customWords = list; saveLocal(); renderUI(); speakRaw('已儲存 ' + list.length + ' 個自訂單字');
+  msg.dataset.on = '1';
+  if (!list.length) { msg.textContent = '沒有可儲存的單字，格式例如：ruler=尺'; return; }
+  state.customWords = mergeWords(state.customWords, list); box.value = bad.join(', '); saveLocal(); renderUI();
+  msg.textContent = '已存 ' + list.length + ' 個（共 ' + state.customWords.length + ' 個）' + (links()[state.name] ? '，上傳雲端中…' : '。尚未登入雲端，只存在這台裝置');
+  speakRaw('已儲存 ' + list.length + ' 個自訂單字');
 }
-function clearCustomWords() { state.customWords = []; document.getElementById('custom-words-input').value = ''; saveLocal(); renderUI(); }
+function clearCustomWords() {
+  if (!confirm('確定清空「' + state.name + '」的全部自訂單字？雲端的也會一起清掉。')) return;
+  state.customWords = []; document.getElementById('custom-words-input').value = ''; saveLocal(); renderUI();
+}
 function addCustomReward() {
   const title = document.getElementById('new-reward-title').value.trim();
   const cost = parseInt(document.getElementById('new-reward-cost').value, 10);
@@ -3247,7 +3311,7 @@ function addCustomReward() {
   document.getElementById('new-reward-cost').value = '';
   saveLocal(); renderUI(); speakRaw('已新增獎勵兌換券');
 }
-function showScreen(id) { document.querySelectorAll('.screen').forEach(s => s.classList.remove('active')); const t = document.getElementById(id); if (t) t.classList.add('active'); }
+function showScreen(id) { document.body.classList.toggle('playing', id === 'screen-play'); window.scrollTo(0, 0); document.querySelectorAll('.screen').forEach(s => s.classList.remove('active')); const t = document.getElementById(id); if (t) t.classList.add('active'); }
 function goHomeScreen() { clearTimeout(nextTimer); stopClock(); showScreen('screen-home'); renderUI(); }
 function buildDrillQuestion(mode, gradeKey) {
   if (mode === 'zh_tone' && typeof ZH_G1_TEXTBOOK_LESSONS !== 'undefined' && ZH_G1_TEXTBOOK_LESSONS.length) {
@@ -3385,6 +3449,7 @@ function restoredPool(subj, gradeKey) {
   return [];
 }
 function makeIntegratedQuestion(subj, gradeKey) {
+  if (subj === 'school') { const all = schoolQuestions(), left = all.filter(x => !seenPrompts.has(x.q + x.ans)), pool = left.length ? left : all; return packQuestion(pool[randInt(0, pool.length - 1)]); }
   const drilled = buildDrillQuestion(subj, gradeKey);
   if (drilled) return drilled;
   if (subj === 'mistakes' && state.mistakes.length > 0) {
@@ -3496,6 +3561,9 @@ let nextTimer = null, seenPrompts = new Set();
 function startQuiz(subj) {
   if (subj === 'mistakes' && !state.mistakes.length) { alert('目前沒有錯題，太棒了！'); return; }
   if (subj === 'custom' && !state.customWords.length) { alert('還沒有自訂單字，請家長到 ⚙️ 新增。'); return; }
+  if (subj === 'school' && !schoolQuestions().length) { alert('這個年級還沒有學校題目，請家長到 ⚙️ 拍照加入。'); return; }
+  quiz.maxRounds = subj === 'school' ? Math.min(10, schoolQuestions().length) : 10;
+  document.getElementById('q-total').textContent = quiz.maxRounds;
   clearTimeout(nextTimer); seenPrompts = new Set(); quiz.answered = 0; quiz.subject = subj; quiz.round = 1; quiz.correct = 0; showScreen('screen-play'); loadQuizRound(); startClock(); }
 function loadQuizRound() {
   quiz.locked = false;
@@ -3526,10 +3594,10 @@ function checkAnswer(btn, chosen) {
   today.total += 1; state.solved += 1; const t = quiz.current.tag || 'zh'; today[t] = (today[t] || 0) + 1;
   if (chosen === quiz.current.ans) {
     if (quiz.subject === 'mistakes') state.mistakes = state.mistakes.filter(m => m.prompt !== quiz.current.prompt);
-    btn.classList.add('correct'); state.coins += 2; state.streak += 1; today.correct += 1; quiz.correct += 1;
+    btn.classList.add('correct'); sfx('correct'); burst(btn); state.coins += 2; state.streak += 1; today.correct += 1; quiz.correct += 1;
     fb.className = 'feedback-bar ok'; fb.innerHTML = renderZyHtml('🎉 答對了！獲得 +2 金幣！'); speakRaw('答對了，太棒了！');
   } else {
-    btn.classList.add('wrong'); state.streak = 0;
+    btn.classList.add('wrong'); sfx('wrong'); state.streak = 0;
     if (!state.mistakes.some(m => m.prompt === quiz.current.prompt)) state.mistakes.push(quiz.current);
     fb.className = 'feedback-bar err'; fb.innerHTML = renderZyHtml('💡 正確答案是：') + '<b>' + renderZyHtml(quiz.current.ans) + '</b>'; speakRaw('正確答案是 ' + quiz.current.ans);
   }
@@ -3539,6 +3607,209 @@ function checkAnswer(btn, chosen) {
     else { quiz.round += 1; loadQuizRound(); }
   }, 1100);
 }
+/* ===== 注音補字、多音字詞、整頁標注 ===== */
+'例ㄌㄧˋ 卷ㄐㄩㄢˋ 姓ㄒㄧㄥˋ 鑰ㄧㄠˋ 季ㄐㄧˋ 泡ㄆㄠˋ 洞ㄉㄨㄥˋ 珍ㄓㄣ 溜ㄌㄧㄡ 陪ㄆㄟˊ 谷ㄍㄨˇ 捲ㄐㄩㄢˇ 蝌ㄎㄜ 蚪ㄉㄡˇ 撮ㄘㄨㄛ 茸ㄖㄨㄥˊ 耍ㄕㄨㄚˇ 擠ㄐㄧˇ 伊ㄧ 鴉ㄧㄚ 渴ㄎㄜˇ 銜ㄒㄧㄢˊ 搖ㄧㄠˊ 缸ㄍㄤ 突ㄊㄨˊ 撐ㄔㄥ 咪ㄇㄧ 附ㄈㄨˋ 謝ㄒㄧㄝˋ 飽ㄅㄠˇ 疲ㄆㄧˊ 倦ㄐㄩㄢˋ 譬ㄆㄧˋ 女ㄋㄩˇ 眨ㄓㄚˇ 輩ㄅㄟˋ 署ㄕㄨˇ 亡ㄨㄤˊ 補ㄅㄨˇ 牢ㄌㄠˊ 救ㄐㄧㄡˋ 狹ㄒㄧㄚˊ 恥ㄔˇ 翼ㄧˋ 祈ㄑㄧˊ 綢ㄔㄡˊ 繆ㄇㄡˊ 弓ㄍㄨㄥ 鬼ㄍㄨㄟˇ 嚇ㄒㄧㄚˋ 射ㄕㄜˋ 箭ㄐㄧㄢˋ 趁ㄔㄣˋ 勁ㄐㄧㄣˋ 莫ㄇㄛˋ 勿ㄨˋ 喧ㄒㄩㄢ 嘩ㄏㄨㄚˊ 繹ㄧˋ 尊ㄗㄨㄣ 禍ㄏㄨㄛˋ 福ㄈㄨˊ 互ㄏㄨˋ 憐ㄌㄧㄢˊ 拋ㄆㄠ 磚ㄓㄨㄢ 賣ㄇㄞˋ 浹ㄐㄧㄚˊ 住ㄓㄨˋ 執ㄓˊ 舍ㄕㄜˋ 護ㄏㄨˋ 奉ㄈㄥˋ 獻ㄒㄧㄢˋ 競ㄐㄧㄥˋ 爭ㄓㄥ 逃ㄊㄠˊ 檔ㄉㄤˇ 截ㄐㄧㄝˊ 仿ㄈㄤˇ 抄ㄔㄠ 忽ㄏㄨ 略ㄌㄩㄝˋ 欄ㄌㄢˊ 稿ㄍㄠˇ 唸ㄋㄧㄢˋ 洩ㄒㄧㄝˋ 漏ㄌㄡˋ 唯ㄨㄟˊ 插ㄔㄚ 著˙ㄓㄜ 垃ㄌㄜˋ 圾ㄙㄜˋ 播ㄅㄛˋ 儲ㄔㄨˊ 括ㄍㄨㄚ 綜ㄗㄨㄥˋ 數ㄕㄨˋ 樂ㄌㄜˋ'.split(' ').forEach(x => { ZY_DICT[x[0]] = x.slice(1); });
+// 詞:要改讀音的字:讀音
+const ZY_WORDS = ('音樂:樂:ㄩㄝˋ 樂器:樂:ㄩㄝˋ 樂曲:樂:ㄩㄝˋ 長大:長:ㄓㄤˇ 生長:長:ㄓㄤˇ 成長:長:ㄓㄤˇ 班長:長:ㄓㄤˇ 校長:長:ㄓㄤˇ 家長:長:ㄓㄤˇ 隊長:長:ㄓㄤˇ 長輩:長:ㄓㄤˇ 長得:長:ㄓㄤˇ ' +
+  '數一:數:ㄕㄨˇ 一數:數:ㄕㄨˇ 數數:數:ㄕㄨˇ 數起:數:ㄕㄨˇ 數到:數:ㄕㄨˇ 重新:重:ㄔㄨㄥˊ 重複:重:ㄔㄨㄥˊ 重來:重:ㄔㄨㄥˊ 歸還:還:ㄏㄨㄢˊ 還書:還:ㄏㄨㄢˊ 還給:還:ㄏㄨㄢˊ 睡覺:覺:ㄐㄧㄠˋ ' +
+  '銀行:行:ㄏㄤˊ 一行:行:ㄏㄤˊ 首都:都:ㄉㄨ 因為:為:ㄨㄟˋ 為了:為:ㄨㄟˋ 為什:為:ㄨㄟˋ 高興:興:ㄒㄧㄥˋ 興趣:興:ㄒㄧㄥˋ 假期:假:ㄐㄧㄚˋ 暑假:假:ㄐㄧㄚˋ 寒假:假:ㄐㄧㄚˋ 放假:假:ㄐㄧㄚˋ 請假:假:ㄐㄧㄚˋ ' +
+  '記得:得:˙ㄉㄜ 跑得:得:˙ㄉㄜ 跳得:得:˙ㄉㄜ 長得:得:˙ㄉㄜ 寫得:得:˙ㄉㄜ 說得:得:˙ㄉㄜ 走得:得:˙ㄉㄜ 了解:了:ㄌㄧㄠˇ 不了:了:ㄌㄧㄠˇ 著名:著:ㄓㄨˋ 睡著:著:ㄓㄠˊ 好奇:好:ㄏㄠˋ 愛好:好:ㄏㄠˋ ' +
+  '中獎:中:ㄓㄨㄥˋ 打中:中:ㄓㄨㄥˋ 少年:少:ㄕㄠˋ 教書:教:ㄐㄧㄠ 教我:教:ㄐㄧㄠ 有空:空:ㄎㄨㄥˋ 部分:分:ㄈㄣˋ 種花:種:ㄓㄨㄥˋ 種樹:種:ㄓㄨㄥˋ 種植:種:ㄓㄨㄥˋ 耕種:種:ㄓㄨㄥˋ 測量:量:ㄌㄧㄤˊ 量一量:量:ㄌㄧㄤˊ ' +
+  '和平:和:ㄏㄜˊ 彎曲:曲:ㄑㄩ 相處:處:ㄔㄨˇ 調整:調:ㄊㄧㄠˊ 照相:相:ㄒㄧㄤˋ 便宜:便:ㄆㄧㄢˊ 答應:答:ㄉㄚ 回應:應:ㄧㄥˋ 更新:更:ㄍㄥ 更改:更:ㄍㄥ 親切:切:ㄑㄧㄝˋ 一切:切:ㄑㄧㄝˋ 背面:背:ㄅㄟˋ 背書:背:ㄅㄟˋ 石頭:頭:˙ㄊㄡ 孔子:子:ㄗˇ 子女:子:ㄗˇ')
+  .split(' ').map(x => x.split(':'));
+function zyReadings(chars) {
+  const out = chars.map(c => ZY_DICT[c]), text = chars.join('');
+  ZY_WORDS.forEach(w => { for (let i = text.indexOf(w[0]); i >= 0; i = text.indexOf(w[0], i + 1)) out[i + w[0].indexOf(w[1])] = w[2]; });
+  return out;
+}
+const ZY_SKIP = '.zy-wrap,.zy-dom,script,style,select,option,textarea,input,ruby,svg,#q-prompt,#q-options,#q-source,#q-visual,#parent-modal';
+let zyWatch = null;
+function annotatePage() {
+  zyWatch.disconnect();
+  if (!state.bopomofo) document.querySelectorAll('.zy-dom').forEach(el => el.replaceWith(el.dataset.raw));
+  else {
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), nodes = [];
+    for (let n = walker.nextNode(); n; n = walker.nextNode()) if (/[一-鿿]/.test(n.nodeValue) && !n.parentElement.closest(ZY_SKIP)) nodes.push(n);
+    nodes.forEach(n => {
+      const span = document.createElement('span'); span.className = 'zy-dom'; span.dataset.raw = n.nodeValue;
+      span.innerHTML = renderZyHtml(n.nodeValue.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'));
+      n.replaceWith(span);
+    });
+  }
+  zyWatch.observe(document.body, { childList: true, subtree: true, characterData: true });
+}
+function startZhuyinWatch() { zyWatch = new MutationObserver(annotatePage); annotatePage(); }
+
+/* ===== 9.0 插圖（自繪 SVG） ===== */
+const INK = '#4A3B52';
+const svg = (vb, body, extra) => '<svg viewBox="' + vb + '" ' + (extra || '') + ' aria-hidden="true" focusable="false">' + body + '</svg>';
+const R = (x, y, w, h, f, r, s) => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (r || 0) + '" fill="' + f + '"' + (s === false ? '' : ' stroke="' + INK + '" stroke-width="2"') + '/>';
+const C = (x, y, r, f, s) => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + f + '"' + (s === false ? '' : ' stroke="' + INK + '" stroke-width="2"') + '/>';
+const P = (d, f, s, w) => '<path d="' + d + '" fill="' + f + '" stroke="' + (s === undefined ? INK : s) + '" stroke-width="' + (w || 2) + '" stroke-linejoin="round" stroke-linecap="round"/>';
+const T = (x, y, t, size, f) => '<text x="' + x + '" y="' + y + '" text-anchor="middle" font-size="' + size + '" font-weight="900" fill="' + (f || INK) + '" font-family="sans-serif">' + t + '</text>';
+const star = (x, y, r, f) => { let d = ''; for (let i = 0; i < 10; i++) { const a = Math.PI * i / 5 - Math.PI / 2, k = i % 2 ? r * 0.45 : r; d += (i ? 'L' : 'M') + (x + k * Math.cos(a)).toFixed(1) + ' ' + (y + k * Math.sin(a)).toFixed(1); } return P(d + 'Z', f, INK, 1.5); };
+const face = (x, y) => C(x - 5, y, 1.8, INK, false) + C(x + 5, y, 1.8, INK, false) + P('M' + (x - 4) + ' ' + (y + 5) + 'q4 4 8 0', 'none');
+const ART = {
+  zh: svg('0 0 100 70', P('M50 18C40 9 24 10 14 15v44c10-5 26-6 36 3 10-9 26-8 36-3V15C76 10 60 9 50 18z', '#FFF8E7') + P('M50 18v44', 'none') + T(32, 44, '字', 20, '#D9485F') + P('M60 30h18M60 39h18M60 48h12', 'none', '#B7A99A') + P('M80 6l10 6-16 30-7 5 1-9z', '#F6B73C')),
+  math: svg('0 0 100 70', R(12, 34, 30, 28, '#63B3ED', 5) + R(46, 34, 30, 28, '#F6AD55', 5) + R(29, 6, 30, 28, '#68D391', 5) + T(27, 55, '1', 20, '#fff') + T(61, 55, '2', 20, '#fff') + T(44, 27, '＋', 20, '#fff') + star(84, 16, 9, '#FFE066')),
+  en: svg('0 0 100 70', R(8, 28, 28, 34, '#F687B3', 5) + R(36, 12, 28, 34, '#FFE066', 5) + R(64, 28, 28, 34, '#81E6D9', 5) + T(22, 53, 'A', 22, '#fff') + T(50, 37, 'B', 22) + T(78, 53, 'C', 22) + star(82, 12, 8, '#B794F4')),
+  school: svg('0 0 100 70', P('M36 20v-4a14 10 0 0 1 28 0v4', 'none', INK, 4) + R(24, 16, 52, 48, '#F6AD55', 16) + R(33, 40, 34, 18, '#FBD38D', 7) + face(50, 28) + R(14, 30, 10, 24, '#ED8936', 5) + R(76, 30, 10, 24, '#ED8936', 5) + star(87, 13, 9, '#FFE066')),
+  mistakes: svg('0 0 100 70', R(16, 10, 48, 54, '#FFF', 6) + P('M25 24h30M25 34h30M25 44h18', 'none', '#B7A99A') + C(62, 40, 17, '#BEE3F8') + P('M74 53l13 12', 'none', INK, 7) + face(62, 37)),
+  focus: svg('0 0 100 70', C(46, 37, 28, '#FFF') + C(46, 37, 19, '#FC8181') + C(46, 37, 10, '#FFF') + C(46, 37, 3, '#E53E3E', false) + P('M46 37L80 9', 'none', INK, 4) + P('M76 5l2 10 10 2-6 5-10-2-2-10z', '#F6E05E')),
+  poem: svg('0 0 100 70', R(20, 12, 60, 48, '#FFF8E7', 3) + R(12, 8, 12, 56, '#C05621', 6) + R(76, 8, 12, 56, '#C05621', 6) + T(50, 36, '詩', 20, '#2F855A') + P('M34 48h32', 'none', '#B7A99A')),
+  gacha: svg('0 0 120 120', R(30, 66, 60, 46, '#F56565', 10) + C(60, 44, 36, '#E6FFFA') + C(46, 52, 10, '#F6E05E') + C(68, 56, 10, '#90CDF4') + C(58, 36, 10, '#FBB6CE') + C(78, 40, 9, '#9AE6B4') + C(42, 32, 8, '#D6BCFA') + R(26, 70, 68, 10, '#E53E3E', 5) + C(48, 95, 9, '#FFF') + P('M42 95h12', 'none', INK, 4) + R(66, 88, 16, 18, '#742A2A', 4))
+};
+
+/* ===== 節日與季節 ===== */
+function lunarDate(d) {
+  try {
+    const parts = new Intl.DateTimeFormat('en-u-ca-chinese', { month: 'numeric', day: 'numeric' }).formatToParts(d);
+    const get = t => (parts.find(p => p.type === t) || {}).value;
+    return { m: String(get('month')), d: Number(get('day')) };
+  } catch (e) { return { m: '', d: 0 }; }
+}
+function themeFor(date) {
+  const l = lunarDate(date), m = date.getMonth() + 1, d = date.getDate(), md = m * 100 + d;
+  const next = lunarDate(new Date(date.getFullYear(), m - 1, d + 1));
+  if ((l.m === '12' && l.d >= 25) || (next.m === '1' && next.d === 1) || (l.m === '1' && l.d <= 5)) return 'cny';
+  if (l.m === '1' && l.d >= 13 && l.d <= 15) return 'lantern';
+  if (l.m === '5' && l.d <= 5) return 'dragonboat';
+  if (l.m === '8' && l.d >= 10 && l.d <= 16) return 'moon';
+  if (md >= 1230 || md <= 102) return 'newyear';
+  if (md >= 401 && md <= 405) return 'children';
+  const secondSunday = 8 + (7 - new Date(date.getFullYear(), 4, 1).getDay()) % 7;
+  if (m === 5 && d <= secondSunday && d > secondSunday - 7) return 'mother';
+  if (md >= 802 && md <= 808) return 'father';
+  if (md >= 925 && md <= 928) return 'teacher';
+  if (md >= 1007 && md <= 1010) return 'national';
+  if (md >= 1024 && md <= 1031) return 'halloween';
+  if (md >= 1210 && md <= 1226) return 'christmas';
+  return m >= 3 && m <= 5 ? 'spring' : m >= 6 && m <= 8 ? 'summer' : m >= 9 && m <= 11 ? 'autumn' : 'winter';
+}
+const lantern = (x, y, s) => '<g transform="translate(' + x + ' ' + y + ') scale(' + (s || 1) + ')">' + P('M0 -30v10', 'none') + R(-9, -21, 18, 5, '#F6C445', 2) + '<ellipse cx="0" cy="0" rx="19" ry="17" fill="#E53E3E" stroke="' + INK + '" stroke-width="2"/>' + P('M-7 -15q-8 15 0 30M7 -15q8 15 0 30', 'none', '#FEB2B2') + R(-9, 16, 18, 5, '#F6C445', 2) + P('M-4 21v12M0 21v15M4 21v12', 'none', '#F6C445') + '</g>';
+const tree = (x, y, f) => R(x - 4, y - 8, 8, 14, '#975A16') + C(x, y - 22, 17, f);
+const flower = (x, y, f) => { let s = ''; for (let i = 0; i < 5; i++) { const a = i * 1.2566; s += C((x + 7 * Math.cos(a)).toFixed(1), (y + 7 * Math.sin(a)).toFixed(1), 5.5, f); } return s + C(x, y, 4.5, '#F6E05E'); };
+const firework = (x, y, f) => { let d = ''; for (let i = 0; i < 10; i++) { const a = i * 0.6283; d += 'M' + (x + 7 * Math.cos(a)).toFixed(1) + ' ' + (y + 7 * Math.sin(a)).toFixed(1) + 'L' + (x + 21 * Math.cos(a)).toFixed(1) + ' ' + (y + 21 * Math.sin(a)).toFixed(1); } return P(d, 'none', f, 3.5); };
+const balloon = (x, y, f) => P('M' + x + ' ' + (y + 17) + 'q-8 14 2 28', 'none') + '<ellipse cx="' + x + '" cy="' + y + '" rx="13" ry="17" fill="' + f + '" stroke="' + INK + '" stroke-width="2"/>';
+const zongzi = (x, y) => P('M' + x + ' ' + (y - 26) + 'L' + (x + 22) + ' ' + (y + 10) + 'Q' + x + ' ' + (y + 18) + ' ' + (x - 22) + ' ' + (y + 10) + 'Z', '#68A35A') + P('M' + (x - 14) + ' ' + (y - 4) + 'L' + (x + 17) + ' ' + (y + 3), 'none', '#F6E05E', 3) + face(x, y + 3);
+const rabbit = (x, y) => '<ellipse cx="' + (x - 6) + '" cy="' + (y - 20) + '" rx="4.5" ry="13" fill="#FFF" stroke="' + INK + '" stroke-width="2"/><ellipse cx="' + (x + 6) + '" cy="' + (y - 20) + '" rx="4.5" ry="13" fill="#FFF" stroke="' + INK + '" stroke-width="2"/>' + C(x, y, 14, '#FFF') + face(x, y - 2);
+const pumpkin = (x, y) => R(x - 3, y - 26, 6, 10, '#68A35A', 2) + '<ellipse cx="' + x + '" cy="' + y + '" rx="25" ry="20" fill="#F6893C" stroke="' + INK + '" stroke-width="2"/>' + P('M' + (x - 9) + ' ' + (y - 18) + 'q-9 18 0 36M' + (x + 9) + ' ' + (y - 18) + 'q9 18 0 36', 'none', '#C05621') + face(x, y - 3);
+const gift = (x, y, f) => R(x - 12, y - 18, 24, 20, f, 3) + P('M' + x + ' ' + (y - 18) + 'v20M' + (x - 12) + ' ' + (y - 10) + 'h24', 'none', '#FFF', 4) + P('M' + x + ' ' + (y - 19) + 'q-13 -12 -8 0M' + x + ' ' + (y - 19) + 'q13 -12 8 0', 'none');
+const xmasTree = x => R(x - 5, 92, 10, 12, '#975A16') + P('M' + x + ' 30l20 26h-10l18 22h-10l16 18h-68l16-18h-10l18-22h-10z', '#38A169') + star(x, 28, 10, '#F6E05E') + C(x - 9, 66, 4, '#F56565') + C(x + 10, 80, 4, '#63B3ED') + C(x + 4, 55, 4, '#F6E05E') + C(x - 14, 88, 4, '#F687B3');
+const snowman = x => C(x, 86, 17, '#FFF') + C(x, 60, 12, '#FFF') + face(x, 58) + R(x - 9, 41, 18, 9, '#4A5568', 2) + P('M' + (x - 11) + ' 71h22', 'none', '#E53E3E', 5);
+const sun = (x, y) => firework(x, y, '#F6AD55') + C(x, y, 14, '#F6E05E') + face(x, y - 2);
+const THEMES = {
+  christmas: { title: '聖誕快樂！', sky: '#CDE7FF', ground: '#FFFFFF', page: '#EAF6FF', fall: 'snow', art: xmasTree(300) + snowman(232) + gift(264, 104, '#F56565') + gift(338, 106, '#805AD5') + star(190, 24, 7, '#F6E05E') },
+  newyear: { title: '新年快樂！', sky: '#C9D4FF', ground: '#B8E0C2', page: '#EEF0FF', fall: 'star', art: firework(230, 38, '#F56565') + firework(312, 28, '#805AD5') + firework(278, 66, '#38A169') + balloon(340, 62, '#F6AD55') },
+  cny: { title: '恭喜發財！', sky: '#FFE3C2', ground: '#F6AD55', page: '#FFF3E6', fall: 'coin', art: lantern(258, 36, .9) + lantern(303, 48, 1.1) + lantern(344, 30, .75) + R(272, 80, 26, 28, '#E53E3E', 3) + T(285, 100, '福', 17, '#F6E05E') },
+  lantern: { title: '元宵節快樂！', sky: '#C3B9F0', ground: '#9F8FD9', page: '#F1EEFF', fall: 'star', art: lantern(214, 40, 0.8) + lantern(262, 58, 1.1) + lantern(318, 36, 1) + C(348, 20, 13, '#FFF3B0') + rabbit(342, 96) },
+  dragonboat: { title: '端午節安康！', sky: '#CDEFFF', ground: '#63B3ED', page: '#EAF9FF', fall: 'leaf', art: zongzi(232, 88) + P('M262 88h88l-14 18h-60z', '#E53E3E') + P('M262 88q-14-4-12-22 8 8 18 6z', '#F6E05E') + face(262, 76) + P('M288 88v-22M312 88v-22', 'none', INK, 4) + C(288, 62, 8, '#FBD38D') + C(312, 62, 8, '#FBD38D') + P('M10 108q12-9 24 0t24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0', 'none', '#FFF', 3) },
+  moon: { title: '中秋節快樂！', sky: '#B9C6EE', ground: '#8FB996', page: '#EEF1FF', fall: 'star', art: C(308, 46, 34, '#FFF3B0') + face(308, 40) + rabbit(238, 96) + C(276, 100, 13, '#D69E2E') + P('M270 100h12M276 94v12', 'none', '#975A16') },
+  children: { title: '兒童節快樂！', sky: '#CFF0FF', ground: '#B8E0A8', page: '#F2FBFF', fall: 'confetti', art: balloon(224, 42, '#F56565') + balloon(258, 28, '#F6E05E') + balloon(292, 48, '#63B3ED') + balloon(328, 32, '#B794F4') + gift(250, 108, '#ED8936') + gift(312, 108, '#38B2AC') },
+  mother: { title: '母親節快樂！', sky: '#FFE0EC', ground: '#C6E8B8', page: '#FFF3F8', fall: 'heart', art: P('M300 82c-44-28-30-62 0-40 30-22 44 12 0 40z', '#F687B3') + face(300, 52) + flower(230, 92, '#FBB6CE') + flower(258, 100, '#F56565') + flower(342, 96, '#D6BCFA') },
+  father: { title: '爸爸節快樂！', sky: '#D3EAFF', ground: '#B8E0C2', page: '#EFF8FF', fall: 'star', art: P('M262 30h60v20a30 30 0 0 1-60 0z', '#F6E05E') + P('M262 40h-14q0 22 18 24M322 40h14q0 22-18 24', 'none', INK, 3) + R(284, 80, 16, 14, '#D69E2E') + R(268, 94, 48, 12, '#975A16', 3) + face(292, 46) + gift(230, 108, '#4299E1') },
+  teacher: { title: '教師節快樂！', sky: '#FFF0C9', ground: '#C9A77C', page: '#FFFAEA', fall: 'leaf', art: R(226, 26, 116, 70, '#2F6B52', 6) + T(284, 68, '謝謝老師', 20, '#FFF') + C(246, 104, 12, '#F56565') + P('M246 92q2-9 10-9', 'none', '#38A169', 3) },
+  national: { title: '國慶日快樂！', sky: '#CFE3FF', ground: '#B8E0A8', page: '#F0F6FF', fall: 'confetti', art: firework(232, 36, '#E53E3E') + firework(300, 56, '#3182CE') + firework(336, 24, '#D69E2E') },
+  halloween: { title: '不給糖就搗蛋！', sky: '#C9B8E8', ground: '#8C7BB5', page: '#F4F0FF', fall: 'leaf', art: C(326, 30, 18, '#FFF3B0') + pumpkin(252, 88) + pumpkin(318, 96) + P('M220 36q8-9 14 0 4-6 8 0 4-6 8 0 6-9 14 0-12-2-14 8-4-6-8 0-4-6-8 0-2-10-14-8z', INK) },
+  spring: { title: '春天來了！', sky: '#D6F1FF', ground: '#B8E0A8', page: '#F3FBF1', fall: 'petal', art: sun(330, 30) + tree(240, 98, '#FBB6CE') + tree(284, 102, '#F9A8C4') + flower(316, 102, '#B794F4') + flower(342, 92, '#FC8181') },
+  summer: { title: '夏天好好玩！', sky: '#BFE9FF', ground: '#F6D98B', page: '#F0FBFF', fall: 'star', art: sun(318, 34) + P('M240 104q4-30 0-50', 'none', '#975A16', 6) + P('M240 54q-28-8-32 14 18-10 32-14q28-8 32 14-18-10-32-14q-6-24 14-28-2 18-14 28z', '#48BB78') + balloon(284, 62, '#F56565') },
+  autumn: { title: '秋天讀書樂！', sky: '#FFE8C7', ground: '#D9A066', page: '#FFF7EC', fall: 'leaf', art: tree(238, 98, '#F6AD55') + tree(284, 102, '#E8743B') + tree(330, 96, '#ECC94B') + sun(200, 26) },
+  winter: { title: '暖暖過冬天！', sky: '#D8E6F5', ground: '#FFFFFF', page: '#F1F6FC', fall: 'snow', art: tree(236, 98, '#81A99A') + snowman(292) + tree(340, 102, '#6F9C8C') }
+};
+const FALL = {
+  snow: '<circle cx="10" cy="10" r="6" fill="#FFF" stroke="#A9CBEA" stroke-width="1.5"/>', star: star(10, 10, 9, '#F6E05E'), coin: C(10, 10, 8, '#F6C445') + T(10, 14, '＄', 10),
+  leaf: P('M3 17C3 6 10 3 18 3c0 9-4 15-15 14z', '#E8A23B'), petal: P('M10 18C2 12 3 3 10 6c7-3 8 6 0 12z', '#FBB6CE'), heart: P('M10 17C0 10 3 2 10 7c7-5 10 3 0 10z', '#F687B3'), confetti: R(5, 3, 8, 13, '#63B3ED', 2)
+};
+function themeArt(id) {
+  const t = THEMES[id];
+  return svg('0 0 360 120', '<rect width="360" height="120" fill="' + t.sky + '"/><ellipse cx="90" cy="142" rx="190" ry="48" fill="' + t.ground + '"/><ellipse cx="290" cy="146" rx="160" ry="48" fill="' + t.ground + '"/>' + t.art, 'preserveAspectRatio="xMaxYMid slice"');
+}
+/* ===== 9.0 首頁、任務、音效 ===== */
+const TASK_GOAL = 20;
+let shownTheme = null;
+function currentTheme() { const p = state.themePref || 'auto'; return p === 'off' ? 'off' : THEMES[p] ? p : themeFor(new Date()); }
+function applyTheme() {
+  const id = currentTheme();
+  if (id === shownTheme) return;
+  shownTheme = id;
+  const banner = document.getElementById('banner-art'), title = document.getElementById('banner-title'), sky = document.getElementById('sky');
+  const t = THEMES[id] || THEMES.spring;
+  banner.innerHTML = themeArt(id === 'off' ? 'spring' : id);
+  title.textContent = id === 'off' ? '一起闖關吧！' : t.title;
+  document.body.style.background = id === 'off' ? '#F7FAFC' : t.page;
+  sky.innerHTML = '';
+  if (id === 'off') return;
+  for (let i = 0; i < 12; i++) {
+    const f = document.createElement('i');
+    f.style.left = (i * 8.3 + Math.random() * 6) + '%';
+    f.style.animationDuration = (11 + Math.random() * 9) + 's';
+    f.style.animationDelay = (-Math.random() * 18) + 's';
+    f.innerHTML = svg('0 0 20 20', FALL[t.fall]);
+    sky.appendChild(f);
+  }
+}
+function setTheme(v) { state.themePref = v; writeLocal(); renderUI(); }
+function renderHome() {
+  applyTheme();
+  const log = ensureTodayLog(), done = Math.min(TASK_GOAL, log.correct);
+  document.getElementById('task-count').textContent = done + ' / ' + TASK_GOAL;
+  document.getElementById('task-fill').style.width = (done / TASK_GOAL * 100) + '%';
+  const btn = document.getElementById('task-claim'), note = document.getElementById('task-note');
+  const ready = done >= TASK_GOAL && !log.taskClaimed;
+  btn.style.display = ready ? 'block' : 'none';
+  note.textContent = log.taskClaimed ? '今天的獎勵領到了，好棒！' : ready ? '任務完成！' : '完成可以免費轉一次扭蛋';
+  note.style.display = ready ? 'none' : 'block';
+  const school = state.shared ? state.shared.questions.filter(x => x.grade === state.grade).length : 0;
+  document.getElementById('school-count').textContent = school ? school + ' 題' : '還沒有題目';
+  document.getElementById('theme-pref').value = state.themePref || 'auto';
+}
+function claimTask() {
+  const log = ensureTodayLog();
+  if (log.correct < TASK_GOAL || log.taskClaimed) return;
+  log.taskClaimed = true;
+  document.getElementById('gacha-result').textContent = '';
+  openGacha(); givePet();
+}
+function schoolQuestions() { return state.shared.questions.filter(x => x.grade === state.grade); }
+function packQuestion(x) { return { prompt: x.q, speak: x.speak || x.q, options: shuffle([...x.opts]), ans: x.ans, type: x.type, plain: x.plain, source: x.kind ? '加強題：' + x.kind : '家長加強題', tag: x.subj }; }
+
+/* 音效（程式合成，不需音檔） */
+let audio = null;
+function sfx(name) {
+  if (!state.sound) return;
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    audio = audio || new AC();
+    if (audio.state === 'suspended') audio.resume();
+    const note = (f, at, len, vol, type, to) => {
+      const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + at;
+      o.type = type || 'sine'; o.frequency.setValueAtTime(f, t); if (to) o.frequency.exponentialRampToValueAtTime(to, t + len);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+      o.connect(g); g.connect(audio.destination); o.start(t); o.stop(t + len + 0.02);
+    };
+    if (name === 'tap') note(620, 0, 0.07, 0.06, 'triangle', 880);
+    else if (name === 'correct') [659, 880, 1319].forEach((f, i) => note(f, i * 0.09, 0.22, 0.14, 'triangle'));
+    else if (name === 'wrong') { note(330, 0, 0.18, 0.09, 'sine', 262); note(247, 0.16, 0.26, 0.08, 'sine'); }
+    else if (name === 'gacha') { for (let i = 0; i < 6; i++) note(300 + i * 60, i * 0.07, 0.06, 0.07, 'square'); [784, 1047, 1568].forEach((f, i) => note(f, 0.48 + i * 0.1, 0.25, 0.12, 'triangle')); }
+    else if (name === 'win') [523, 659, 784, 1047, 784, 1047].forEach((f, i) => note(f, i * 0.12, 0.24, 0.12, 'triangle'));
+  } catch (e) {}
+}
+function burst(from) {
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const r = from.getBoundingClientRect(), wrap = document.createElement('div');
+  wrap.className = 'burst'; wrap.style.left = (r.left + r.width / 2) + 'px'; wrap.style.top = (r.top + r.height / 2) + 'px';
+  for (let i = 0; i < 10; i++) {
+    const s = document.createElement('i'), a = i * 0.628;
+    s.style.setProperty('--x', Math.round(Math.cos(a) * 90) + 'px'); s.style.setProperty('--y', Math.round(Math.sin(a) * 70) + 'px');
+    s.innerHTML = svg('0 0 20 20', star(10, 10, 9, ['#F6E05E', '#F687B3', '#63B3ED'][i % 3]));
+    wrap.appendChild(s);
+  }
+  document.body.appendChild(wrap); setTimeout(() => wrap.remove(), 800);
+}
+document.addEventListener('click', e => { if (e.target.closest('button,.tile,.nav-item,.grade-tab,.pet-chip,.profile-selector')) sfx('tap'); }, true);
+document.querySelectorAll('[data-art]').forEach(el => { el.innerHTML = ART[el.dataset.art]; });
+
 /* ===== 8.0 擴充題庫：題目|正確答案|錯誤選項… ===== */
 const MORE_ZH = {
 g1:["一（　）小鳥|隻|本|把|件","一（　）雨鞋|雙|條|本|棵","「上」的相反詞是？|下|左|大|高","「前」的相反詞是？|後|右|中|上","哪一個是動物？|兔子|桌子|帽子|鞋子","哪一個是水果？|香蕉|蝴蝶|鉛筆|雨傘","「日」和「月」合起來是哪個字？|明|早|朋|晴","兩個「木」合起來是哪個字？|林|森|本|休","早上見到老師要說什麼？|老師早|晚安|再見了|對不起","別人幫助你，要說什麼？|謝謝|沒關係|請坐|晚安"],
@@ -3602,7 +3873,7 @@ function genMath(grade) {
 }
 function extraQuestion(subj, gradeKey) {
   const mine = state.shared.questions.filter(x => x.subj === subj && x.grade === gradeKey);
-  if (mine.length && Math.random() < 0.35) { const x = mine[randInt(0, mine.length - 1)]; return { prompt: x.q, speak: x.speak || x.q, options: shuffle([...x.opts]), ans: x.ans, type: x.type, plain: x.plain, source: x.kind ? '加強題：' + x.kind : '家長加強題', tag: subj }; }
+  if (mine.length && Math.random() < 0.35) { const x = mine[randInt(0, mine.length - 1)]; return packQuestion(x); }
   if (subj === 'math' && Math.random() < 0.8) return genMath(gradeKey);
   const bank = subj === 'zh' ? MORE_ZH : subj === 'en' ? MORE_EN : null;
   if (bank && Math.random() < 0.5) {
@@ -3680,7 +3951,7 @@ function startClock() {
 function finishRound(timeUp) {
   clearTimeout(nextTimer); stopClock(); quiz.locked = true;
   const answered = quiz.answered;
-  if (answered) state.stars += quiz.correct >= 6 ? 2 : 1;
+  if (answered) { state.stars += quiz.correct >= 6 ? 2 : 1; sfx('win'); }
   if (answered) pendingRound = { name: state.name, subject: quiz.subject, correct: quiz.correct, total: answered };
   saveLocal(); goHomeScreen();
   document.getElementById('stats-summary').style.display = 'none';
@@ -3826,7 +4097,7 @@ const LINK_KEY = 'kids_learning_links';
 const PET_IDS = { '🐶':'dog', '🐱':'cat', '🐰':'rabbit', '🐼':'panda', '🦊':'fox', '🦁':'lion', '🦄':'unicorn', '🐉':'dragon' };
 function links() { try { return JSON.parse(localStorage.getItem(LINK_KEY)) || {}; } catch (e) { return {}; } }
 function setLink(name, link) { const all = links(); if (link) all[name] = link; else delete all[name]; try { localStorage.setItem(LINK_KEY, JSON.stringify(all)); } catch (e) {} }
-function cloudMsg(t) { const el = document.getElementById('cloud-status'); if (el) el.textContent = t; const tag = document.querySelector('.version-tag'); if (tag) tag.textContent = t.startsWith('☁️') ? '8.2 ☁️' : t.startsWith('⚠️') ? '8.2 ⚠️' : '8.2'; }
+function cloudMsg(t) { const w = document.getElementById('words-msg'); if (w && w.dataset.on) w.textContent = t; const el = document.getElementById('cloud-status'); if (el) el.textContent = t; const tag = document.querySelector('.version-tag'); if (tag) tag.textContent = t.startsWith('☁️') ? '9.1 ☁️' : t.startsWith('⚠️') ? '9.1 ⚠️' : '9.1'; }
 async function cloudGet(accountId, pin) {
   const res = await fetch(syncUrl() + '?accountId=' + encodeURIComponent(accountId) + '&pin=' + encodeURIComponent(pin) + '&_t=' + Date.now(), { cache: 'no-store' });
   const out = await res.json();
@@ -3844,9 +4115,12 @@ function mergeSave(remote, base, now, link) {
   Object.keys(now.dailyLog).forEach(day => {
     const a = now.dailyLog[day], b = base.dailyLog[day] || {}, r = Object.assign({ total: 0, correct: 0, zh: 0, math: 0, en: 0 }, out.dailyLog[day]);
     ['total', 'correct', 'zh', 'math', 'en'].forEach(k => r[k] = (r[k] || 0) + (a[k] || 0) - (b[k] || 0));
+    if (a.taskClaimed) r.taskClaimed = true;
     out.dailyLog[day] = r;
   });
   out.pets = [...new Set([].concat(out.pets || [], state.pets.map(p => PET_IDS[p]).filter(Boolean)))];
+  const words = JSON.stringify(state.customWords);
+  out.customWords = copy(link.wBase === undefined ? mergeWords(remote.customWords, state.customWords) : words !== link.wBase ? state.customWords : (remote.customWords || []));
   const v8 = out.v8 || {}, localQ = JSON.stringify(state.shared.questions), changedQ = localQ !== link.qBase;
   const changedM = JSON.stringify(state.mistakes) !== link.mBase;
   out.v8 = { grade: state.grade !== link.gBase ? state.grade : (v8.grade || state.grade), mistakes: changedM ? state.mistakes : (v8.mistakes || state.mistakes), questions: changedQ ? state.shared.questions : (v8.questions || state.shared.questions) };
@@ -3854,7 +4128,11 @@ function mergeSave(remote, base, now, link) {
   if (JSON.stringify(out).length > 45000) { delete out.v8.questions; cloudFull = true; }
   return out;
 }
+const mergeWords = (a, b) => { const map = new Map(); (a || []).concat(b || []).forEach(x => { if (x && x.word) map.set(x.word, x); }); return [...map.values()]; };
 function applyCloud(save, link) {
+  const cloudWords = save.customWords || [];
+  state.customWords = copy(link.wBase === undefined ? mergeWords(cloudWords, state.customWords) : cloudWords);
+  link.wBase = JSON.stringify(cloudWords);
   const v8 = save.v8 || {};
   state.coins = Number(save.coins) || 0; state.stars = Number(save.stars) || 0; state.streak = Number(save.streak) || 0;
   state.dailyLog = copy(save.dailyLog || {});
@@ -3867,7 +4145,7 @@ function applyCloud(save, link) {
   if (!state.pets.includes(state.activePet)) state.activePet = state.pets[0];
   link.base = mine(); link.gBase = state.grade; link.mBase = JSON.stringify(state.mistakes); link.qBase = JSON.stringify(state.shared.questions);
 }
-function hasChanges(link) { return JSON.stringify(mine()) !== JSON.stringify(link.base) || state.grade !== link.gBase || JSON.stringify(state.mistakes) !== link.mBase || JSON.stringify(state.shared.questions) !== link.qBase; }
+function hasChanges(link) { return (link.wBase === undefined ? state.customWords.length > 0 : JSON.stringify(state.customWords) !== link.wBase) || JSON.stringify(mine()) !== JSON.stringify(link.base) || state.grade !== link.gBase || JSON.stringify(state.mistakes) !== link.mBase || JSON.stringify(state.shared.questions) !== link.qBase; }
 let cloudFull = false, syncTimer = null, syncing = false, again = false, pendingRound = null;
 function scheduleSync() { if (!links()[state.name]) return; clearTimeout(syncTimer); syncTimer = setTimeout(syncNow, 1500); }
 async function syncNow() {
@@ -3885,7 +4163,7 @@ async function syncNow() {
     delete link.pending;
     const round = pendingRound && pendingRound.name === name ? pendingRound : null;
     if (hasChanges(link) || round) {
-      const sent = { base: mine(), gBase: state.grade, mBase: JSON.stringify(state.mistakes), qBase: JSON.stringify(state.shared.questions) };
+      const sent = { wBase: JSON.stringify(state.customWords), base: mine(), gBase: state.grade, mBase: JSON.stringify(state.mistakes), qBase: JSON.stringify(state.shared.questions) };
       const out = mergeSave(remote, link.base, sent.base, link);
       const stamp = Date.now(); out.v8.stamp = stamp;
       link.pending = { stamp: stamp, marks: sent }; setLink(name, link);
@@ -3908,6 +4186,15 @@ async function syncNow() {
   } catch (e) { cloudMsg('⚠️ 同步失敗：' + e.message + '（紀錄仍保存在這台裝置）'); }
   finally { syncing = false; if (again) { again = false; scheduleSync(); } }
 }
+async function createCloud(id, pin) {
+  const save = { id: id, name: id, avatar: '👧', grade: 'low', coins: 60, stars: 0, streak: 0, pets: ['dog'], activePet: 'dog', dailyLog: {}, mistakes: [], customWords: [], rewards: copy(state.rewards) };
+  cloudMsg('建立帳號中…');
+  await fetch(syncUrl(), { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({
+    action: 'backup_only', accountId: id, pin: pin, timestamp: new Date().toLocaleString('zh-TW'), profileName: id, grade: '低年級', subject: '', correct: 0, total: 10, coins: 60, stars: 0, streak: 0, saveData: JSON.stringify(save) }) });
+  const found = await cloudGet(id, pin);
+  if (!found) throw new Error('送出了，但雲端沒有建立成功');
+  return found;
+}
 async function loginCloud() {
   const id = document.getElementById('cloud-id').value.trim(), pin = document.getElementById('cloud-pin').value.trim();
   if (!id || !pin || id === '__proto__') { cloudMsg('⚠️ 請輸入玩家代號和密碼'); return; }
@@ -3916,8 +4203,12 @@ async function loginCloud() {
   try { localStorage.setItem(SYNC_KEY, url); } catch (e) {}
   cloudMsg('登入中…');
   try {
-    const save = await cloudGet(id, pin);
-    if (!save) { cloudMsg('⚠️ 找不到帳號，請檢查代號和密碼（不會建立新帳號）'); return; }
+    let save = await cloudGet(id, pin);
+    if (!save) {
+      if (!/^\d{4}$/.test(pin)) { cloudMsg('⚠️ 找不到帳號；要建立新帳號，密碼請用 4 位數字'); return; }
+      if (!confirm('找不到「' + id + '」。要建立新帳號嗎？\n如果帳號早就有了，代表密碼打錯，請按取消。')) { cloudMsg('⚠️ 找不到帳號，沒有建立任何資料'); return; }
+      save = await createCloud(id, pin);
+    }
     switchPlayer(id, '👧', 'g1');
     const link = { id: id, pin: pin };
     const before = copy(state.shared.questions);
@@ -3951,6 +4242,7 @@ function cloudQuestion(subj, gradeKey) {
 loadLocal();
 ensureProfiles();
 renderUI();
+startZhuyinWatch();
 loadCloudBank();
 if (links()[state.name]) syncNow();
 </script>
