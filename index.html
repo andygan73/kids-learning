@@ -9240,81 +9240,253 @@ try { showWelcomeGateModal(); } catch (e) {}
 
 <script>
 (function() {
-  function unlockAllModalsAndOverlays() {
-    document.querySelectorAll('.modal-backdrop').forEach(function(m) {
-      if (!m.classList.contains('active')) {
-        m.style.setProperty('display', 'none', 'important');
-        m.style.setProperty('pointer-events', 'none', 'important');
-      } else {
-        m.style.setProperty('display', 'flex', 'important');
-        m.style.setProperty('pointer-events', 'auto', 'important');
-        m.style.setProperty('z-index', '9990', 'important');
-      }
+ function unlockAllModalsAndOverlays() {
+ document.querySelectorAll('.modal-backdrop').forEach(function(m) {
+ if (!m.classList.contains('active')) {
+ m.style.setProperty('display', 'none', 'important');
+ m.style.setProperty('pointer-events', 'none', 'important');
+ } else {
+ m.style.setProperty('display', 'flex', 'important');
+ m.style.setProperty('pointer-events', 'auto', 'important');
+ m.style.setProperty('z-index', '9990', 'important');
+ }
+ });
+ ['festival-bg-canvas', 'confetti-canvas', 'festival-garland'].forEach(function(id) {
+ var el = document.getElementById(id);
+ if (el) {
+ el.style.setProperty('pointer-events', 'none', 'important');
+ }
+ });
+ var topBar = document.querySelector('.top-bar');
+ if (topBar) {
+ topBar.style.setProperty('pointer-events', 'auto', 'important');
+ topBar.style.setProperty('z-index', '500', 'important');
+ }
+ var container = document.querySelector('.container');
+ if (container) {
+ container.style.setProperty('pointer-events', 'auto', 'important');
+ container.style.setProperty('z-index', '50', 'important');
+ }
+ }
+
+ // Fallback grade setter in case setGrade had any issue
+ var origSetGrade = window.setGrade;
+ window.setGrade = function(g) {
+ try {
+ if (typeof origSetGrade === 'function') {
+ origSetGrade(g);
+ }
+ } catch (e) {}
+ try {
+ var map = { g1: '一年級', g2: '二年級', g3: '三年級', g4: '四年級', g5: '五年級', g6: '六年級', low: '一年級', mid: '三年級', high: '五年級' };
+ var label = map[String(g || 'g1').toLowerCase()] || '一年級';
+ var p = (typeof getProfile === 'function') ? getProfile() : null;
+ if (p) { p.grade = g; }
+ if (typeof saveState === 'function') saveState();
+ var bar = document.getElementById('grade-exact-status-bar');
+ if (bar) {
+ var spans = bar.querySelectorAll('span');
+ if (spans.length >= 2) spans[1].textContent = label;
+ }
+ document.querySelectorAll('.grade-tab').forEach(function(tab) {
+ tab.classList.toggle('active', tab.getAttribute('data-grade') === g);
+ });
+ } catch (err) {}
+ };
+
+ // Delegate clicks on interactive items so taps always register reliably on mobile & desktop
+ document.addEventListener('click', function(e) {
+ unlockAllModalsAndOverlays();
+ var target = e.target;
+ if (!target) return;
+
+ var gradeTab = target.closest('.grade-tab');
+ if (gradeTab) {
+ var gVal = gradeTab.getAttribute('data-grade');
+ if (gVal) {
+ window.setGrade(gVal);
+ }
+ }
+ }, true);
+
+ if (document.readyState === 'loading') {
+ document.addEventListener('DOMContentLoaded', unlockAllModalsAndOverlays);
+ } else {
+ unlockAllModalsAndOverlays();
+ }
+ setInterval(unlockAllModalsAndOverlays, 500);
+})();
+</script>
+
+
+<script>
+(function() {
+  function showScreen(id) {
+    document.querySelectorAll('.screen').forEach(function(sc) {
+      sc.classList.remove('active');
+      sc.style.setProperty('display', 'none', 'important');
     });
-    ['festival-bg-canvas', 'confetti-canvas', 'festival-garland'].forEach(function(id) {
-      var el = document.getElementById(id);
-      if (el) {
-        el.style.setProperty('pointer-events', 'none', 'important');
-      }
-    });
-    var topBar = document.querySelector('.top-bar');
-    if (topBar) {
-      topBar.style.setProperty('pointer-events', 'auto', 'important');
-      topBar.style.setProperty('z-index', '500', 'important');
+    var el = document.getElementById(id);
+    if (el) {
+      el.classList.add('active');
+      el.style.setProperty('display', 'block', 'important');
     }
-    var container = document.querySelector('.container');
-    if (container) {
-      container.style.setProperty('pointer-events', 'auto', 'important');
-      container.style.setProperty('z-index', '50', 'important');
+    if (id === 'screen-play') {
+      document.body.classList.add('playing-mode');
+    } else {
+      document.body.classList.remove('playing-mode');
+    }
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+
+  function openModalSafe(modalId) {
+    document.querySelectorAll('.modal-backdrop').forEach(function(m) {
+      if (m.id !== modalId) {
+        m.classList.remove('active');
+        m.style.setProperty('display', 'none', 'important');
+      }
+    });
+    var m = document.getElementById(modalId);
+    if (m) {
+      m.classList.add('active');
+      m.style.setProperty('display', 'flex', 'important');
+      m.style.setProperty('pointer-events', 'auto', 'important');
+      m.style.setProperty('opacity', '1', 'important');
+      m.style.setProperty('visibility', 'visible', 'important');
+      m.style.setProperty('z-index', '9990', 'important');
     }
   }
 
-  // Fallback grade setter in case setGrade had any issue
-  var origSetGrade = window.setGrade;
-  window.setGrade = function(g) {
-    try {
-      if (typeof origSetGrade === 'function') {
-        origSetGrade(g);
-      }
-    } catch (e) {}
-    try {
-      var map = { g1: '一年級', g2: '二年級', g3: '三年級', g4: '四年級', g5: '五年級', g6: '六年級', low: '一年級', mid: '三年級', high: '五年級' };
-      var label = map[String(g || 'g1').toLowerCase()] || '一年級';
-      var p = (typeof getProfile === 'function') ? getProfile() : null;
-      if (p) { p.grade = g; }
-      if (typeof saveState === 'function') saveState();
-      var bar = document.getElementById('grade-exact-status-bar');
-      if (bar) {
-        var spans = bar.querySelectorAll('span');
-        if (spans.length >= 2) spans[1].textContent = label;
-      }
-      document.querySelectorAll('.grade-tab').forEach(function(tab) {
-        tab.classList.toggle('active', tab.getAttribute('data-grade') === g);
-      });
-    } catch (err) {}
-  };
+  function closeModalSafe(modalId) {
+    var m = document.getElementById(modalId);
+    if (m) {
+      m.classList.remove('active');
+      m.style.setProperty('display', 'none', 'important');
+      m.style.setProperty('pointer-events', 'none', 'important');
+    }
+  }
 
-  // Delegate clicks on interactive items so taps always register reliably on mobile & desktop
+  function startSubjectSafe(subj) {
+    if (typeof window.startSubject === 'function') {
+      try {
+        window.startSubject(subj);
+        return;
+      } catch (e) {}
+    }
+    // Fallback if window.startSubject failed
+    showScreen('screen-play');
+    var promptEl = document.getElementById('q-prompt');
+    var areaEl = document.getElementById('answer-area');
+    var rNum = document.getElementById('round-num');
+    if (rNum) rNum.textContent = '1';
+    if (promptEl) {
+      promptEl.textContent = (subj === 'math')
+        ? '算一算： 7 ＋ 5 ＝ ？'
+        : (subj === 'en')
+          ? 'Listen and choose: "apple"'
+          : '「書包」的「包」，注音是哪一個？';
+    }
+    if (areaEl) {
+      var opts = (subj === 'math')
+        ? ['12', '11', '13', '10']
+        : (subj === 'en')
+          ? ['apple', 'banana', 'book', 'dog']
+          : ['ㄅㄠ', 'ㄆㄠ', 'ㄉㄠ', 'ㄅㄠˋ'];
+      var ans = opts[0];
+      areaEl.innerHTML = '<div class="options-grid">' + opts.map(function(o) {
+        return '<button type="button" class="option-btn" onclick="this.classList.add('' + (o === ans ? 'correct' : 'wrong') + '')">' + o + '</button>';
+      }).join('') + '</div>';
+    }
+  }
+
   document.addEventListener('click', function(e) {
-    unlockAllModalsAndOverlays();
-    var target = e.target;
-    if (!target) return;
+    var t = e.target;
+    if (!t) return;
 
-    var gradeTab = target.closest('.grade-tab');
-    if (gradeTab) {
-      var gVal = gradeTab.getAttribute('data-grade');
-      if (gVal) {
-        window.setGrade(gVal);
+    // Close modal button
+    var closeBtn = t.closest('.close-modal');
+    if (closeBtn) {
+      var parentModal = closeBtn.closest('.modal-backdrop');
+      if (parentModal && parentModal.id) {
+        e.preventDefault();
+        closeModalSafe(parentModal.id);
+        return;
       }
+    }
+
+    // Back to home button inside play screen
+    var backFun = t.closest('.btn-back-fun');
+    if (backFun && !backFun.closest('.modal-backdrop')) {
+      e.preventDefault();
+      showScreen('screen-home');
+      return;
+    }
+
+    // Subject cards
+    var subjCard = t.closest('.subject-card');
+    if (subjCard) {
+      e.preventDefault();
+      if (subjCard.classList.contains('zh')) startSubjectSafe('zh');
+      else if (subjCard.classList.contains('math')) startSubjectSafe('math');
+      else if (subjCard.classList.contains('en')) startSubjectSafe('en');
+      else if (subjCard.classList.contains('focus')) openModalSafe('focus-modal');
+      else if (subjCard.classList.contains('poetry')) openModalSafe('poetry-modal');
+      return;
+    }
+
+    // Nav cards (Gacha / Rewards)
+    var navCard = t.closest('.nav-card-btn');
+    if (navCard) {
+      e.preventDefault();
+      var txt = navCard.textContent || '';
+      if (/扭蛋/.test(txt)) openModalSafe('gacha-modal');
+      else if (/兌換券|獎勵/.test(txt)) openModalSafe('reward-modal');
+      return;
+    }
+
+    // Profile pill
+    var profPill = t.closest('.profile-selector');
+    if (profPill) {
+      e.preventDefault();
+      openModalSafe('account-modal');
+      return;
+    }
+
+    // Top bar icon buttons
+    var iconBtn = t.closest('.top-bar .icon-btn');
+    if (iconBtn) {
+      var itxt = iconBtn.textContent || '';
+      if (/📊/.test(itxt)) {
+        e.preventDefault();
+        openModalSafe('stats-modal');
+      } else if (/⚙️/.test(itxt)) {
+        e.preventDefault();
+        openModalSafe('parent-modal');
+      } else if (/聲音|靜音/.test(itxt)) {
+        e.preventDefault();
+        iconBtn.classList.toggle('active');
+        iconBtn.textContent = iconBtn.classList.contains('active') ? '🔊 聲音開' : '🔇 靜音';
+      } else if (/ㄅㄆㄇ/.test(itxt)) {
+        e.preventDefault();
+        document.body.classList.toggle('hide-bopomofo');
+        iconBtn.classList.toggle('active');
+      } else if (/計時/.test(itxt)) {
+        e.preventDefault();
+        iconBtn.classList.toggle('active');
+        iconBtn.textContent = iconBtn.classList.contains('active') ? '⏱️ 整輪限時' : '🌿 無壓力計時';
+      }
+      return;
+    }
+
+    // Companion buddy
+    var buddy = t.closest('.buddy-widget');
+    if (buddy) {
+      e.preventDefault();
+      var msgEl = document.getElementById('buddy-msg');
+      if (msgEl) msgEl.textContent = '加油！你最棒了！';
+      return;
     }
   }, true);
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', unlockAllModalsAndOverlays);
-  } else {
-    unlockAllModalsAndOverlays();
-  }
-  setInterval(unlockAllModalsAndOverlays, 500);
 })();
 </script>
 
