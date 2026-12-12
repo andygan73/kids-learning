@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="app-version" content="8.0">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>國小全科學習大冒險 9.1</title>
+<title>國小全科學習大冒險 9.2</title>
 <style>
 :root {
   --primary: #FF6B6B;
@@ -307,7 +307,7 @@ body.playing .bottom-nav { display: none; }
 <header class="top-bar">
   <div class="profile-selector" onclick="renderPlayers();openModalById('account-modal')">
     <span id="active-avatar">👧</span>
-    <span id="active-name">妹妹 (小一)</span><small>・<span id="current-grade-label">一年級</span></small>
+    <span id="active-name">妹妹</span><small>・<span id="current-grade-label">一年級</span>題目</small>
   </div>
   <div class="stats-pills">
     <div class="pill pill-coins">🪙 <span id="stat-coins">60</span></div>
@@ -315,7 +315,7 @@ body.playing .bottom-nav { display: none; }
     <div class="pill pill-streak">🔥 <span id="stat-streak">0</span></div>
   </div>
   <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">
-    <span class="version-tag">9.1</span>
+    <span class="version-tag">9.2</span>
     <button type="button" class="icon-btn active" id="btn-sound" onclick="toggleSound()">🔊 聲音開</button>
     <button type="button" class="icon-btn active" id="btn-bopomofo" onclick="toggleBopomofo()">ㄅㄆㄇ 開</button>
     <button type="button" class="icon-btn" id="btn-timer" onclick="toggleTimer()">🌿 無壓力計時</button>
@@ -470,7 +470,7 @@ body.playing .bottom-nav { display: none; }
     <button type="button" class="close-modal" onclick="closeModalById('gacha-modal')">✕</button>
     <h2 style="margin-top:0;">🎰 萌寵扭蛋機</h2>
     <div class="machine" id="machine" data-art="gacha"></div>
-    <p>花費 <b>30 🪙</b> 抽新夥伴（目前金幣：<b id="gacha-coins">60</b>）</p>
+    <p>花費 <b>30 🪙</b> 抽新夥伴（目前金幣：<b id="gacha-coins">60</b>）<br>已收集 <b id="gacha-count">1</b></p>
     <div id="gacha-result" style="font-size:3.2rem;margin:4px 0;min-height:1.3em;"></div>
     <button type="button" class="btn-primary" onclick="doGachaPull()">✨ 轉動扭蛋 (30 🪙)</button>
     <div class="pet-row-grid" id="pet-grid"></div>
@@ -595,6 +595,7 @@ body.playing .bottom-nav { display: none; }
 
 <script>
 const ZY_DICT = {
+  "呱": "ㄍㄨㄚ", "啾": "ㄐㄧㄡ", "鯨": "ㄐㄧㄥ",
   "書": "ㄕㄨ",
   "包": "ㄅㄠ",
   "的": "˙ㄉㄜ",
@@ -3050,7 +3051,23 @@ const PET_POOL = [
   { emoji: '🦊', name: '聰明赤狐' },
   { emoji: '🦁', name: '勇氣小獅' },
   { emoji: '🦄', name: '彩虹獨角獸' },
-  { emoji: '🐉', name: '智慧神龍' }
+  { emoji: '🐉', name: '智慧神龍' },
+  { emoji: '🐻', name: '抱抱小熊' },
+  { emoji: '🐨', name: '愛睡無尾熊' },
+  { emoji: '🐯', name: '虎虎小老虎' },
+  { emoji: '🐷', name: '圓圓小豬' },
+  { emoji: '🐸', name: '呱呱青蛙' },
+  { emoji: '🐵', name: '調皮小猴' },
+  { emoji: '🐧', name: '搖擺企鵝' },
+  { emoji: '🐥', name: '啾啾小雞' },
+  { emoji: '🦉', name: '博士貓頭鷹' },
+  { emoji: '🐹', name: '滾滾倉鼠' },
+  { emoji: '🐢', name: '慢慢烏龜' },
+  { emoji: '🐬', name: '跳水海豚' },
+  { emoji: '🐳', name: '噴水鯨魚' },
+  { emoji: '🦋', name: '花花蝴蝶' },
+  { emoji: '🦒', name: '高高長頸鹿' },
+  { emoji: '🐘', name: '大力小象' }
 ];
 function getTodayKey() {
   const d = new Date();
@@ -3102,7 +3119,7 @@ function renderMarquee() {
 function renderUI() {
   ensureTodayLog();
   renderMarquee();
-  document.getElementById('active-name').textContent = state.name;
+  document.getElementById('active-name').textContent = shortName(state.name);
   document.getElementById('active-avatar').textContent = state.avatar;
   document.getElementById('stat-coins').textContent = state.coins;
   document.getElementById('stat-stars').textContent = state.stars;
@@ -3204,6 +3221,7 @@ function cheerBuddy() {
 }
 function openGacha() {
   document.getElementById('gacha-coins').textContent = state.coins;
+  document.getElementById('gacha-count').textContent = PET_POOL.filter(p => state.pets.includes(p.emoji)).length + ' / ' + PET_POOL.length;
   document.getElementById('pet-grid').innerHTML = PET_POOL.map(pet => {
     const owned = state.pets.includes(pet.emoji);
     const sel = state.activePet === pet.emoji;
@@ -3218,7 +3236,8 @@ function doGachaPull() {
   state.coins -= 30; givePet();
 }
 function givePet() {
-  const pet = PET_POOL[Math.floor(Math.random() * PET_POOL.length)];
+  const fresh = PET_POOL.filter(p => !state.pets.includes(p.emoji)), pool = fresh.length ? fresh : PET_POOL;
+  const pet = pool[Math.floor(Math.random() * pool.length)];
   if (!state.pets.includes(pet.emoji)) state.pets.push(pet.emoji);
   state.activePet = pet.emoji;
   const m = document.getElementById('machine'); m.classList.remove('shake'); void m.offsetWidth; m.classList.add('shake');
@@ -3902,6 +3921,7 @@ function stashProfile() {
   state.profiles[state.name] = Object.assign({}, old, now);
   if (JSON.stringify(state.shared.rewards) !== JSON.stringify(state.rewards)) { state.shared.rewards = copy(state.rewards); state.shared.updatedAt = Date.now(); }
 }
+function shortName(n) { return n.replace(/ \(小.\)$/, ''); }
 function useProfile(name) { state.name = name; const p = state.profiles[name]; PERSONAL.forEach(k => state[k] = copy(p[k])); }
 function saveLocal() { stashProfile(); writeLocal(); scheduleSync(); }
 function writeLocal() { try { localStorage.setItem('kids_learning_v7_stable', JSON.stringify(state)); } catch (e) {} }
@@ -3916,7 +3936,7 @@ function renderPlayers() {
   const all = Object.assign({ '妹妹 (小一)': freshProfile('g1', '👧'), '哥哥 (小三)': freshProfile('g3', '👦') }, state.profiles);
   Object.keys(all).forEach(n => {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'btn-secondary';
-    b.textContent = all[n].avatar + ' ' + n + '（⭐' + all[n].stars + '）' + (n === state.name ? ' ✔' : '');
+    b.textContent = all[n].avatar + ' ' + shortName(n) + '（⭐' + all[n].stars + '）' + (n === state.name ? ' ✔' : '');
     b.onclick = () => { switchPlayer(n, all[n].avatar, all[n].grade); closeModalById('account-modal'); };
     box.appendChild(b);
   });
@@ -4094,10 +4114,10 @@ function fillBox(box, q) {
 const SYNC_KEY = 'kids_learning_sync_url';
 const syncUrl = () => localStorage.getItem(SYNC_KEY) || '';
 const LINK_KEY = 'kids_learning_links';
-const PET_IDS = { '🐶':'dog', '🐱':'cat', '🐰':'rabbit', '🐼':'panda', '🦊':'fox', '🦁':'lion', '🦄':'unicorn', '🐉':'dragon' };
+const PET_IDS = { '🐶':'dog', '🐱':'cat', '🐰':'rabbit', '🐼':'panda', '🦊':'fox', '🦁':'lion', '🦄':'unicorn', '🐉':'dragon', '🐻':'bear', '🐨':'koala', '🐯':'tiger', '🐷':'pig', '🐸':'frog', '🐵':'monkey', '🐧':'penguin', '🐥':'chick', '🦉':'owl', '🐹':'hamster', '🐢':'turtle', '🐬':'dolphin', '🐳':'whale', '🦋':'butterfly', '🦒':'giraffe', '🐘':'elephant' };
 function links() { try { return JSON.parse(localStorage.getItem(LINK_KEY)) || {}; } catch (e) { return {}; } }
 function setLink(name, link) { const all = links(); if (link) all[name] = link; else delete all[name]; try { localStorage.setItem(LINK_KEY, JSON.stringify(all)); } catch (e) {} }
-function cloudMsg(t) { const w = document.getElementById('words-msg'); if (w && w.dataset.on) w.textContent = t; const el = document.getElementById('cloud-status'); if (el) el.textContent = t; const tag = document.querySelector('.version-tag'); if (tag) tag.textContent = t.startsWith('☁️') ? '9.1 ☁️' : t.startsWith('⚠️') ? '9.1 ⚠️' : '9.1'; }
+function cloudMsg(t) { const w = document.getElementById('words-msg'); if (w && w.dataset.on) w.textContent = t; const el = document.getElementById('cloud-status'); if (el) el.textContent = t; const tag = document.querySelector('.version-tag'); if (tag) tag.textContent = t.startsWith('☁️') ? '9.2 ☁️' : t.startsWith('⚠️') ? '9.2 ⚠️' : '9.2'; }
 async function cloudGet(accountId, pin) {
   const res = await fetch(syncUrl() + '?accountId=' + encodeURIComponent(accountId) + '&pin=' + encodeURIComponent(pin) + '&_t=' + Date.now(), { cache: 'no-store' });
   const out = await res.json();
