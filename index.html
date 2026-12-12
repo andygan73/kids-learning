@@ -23,6 +23,37 @@ body {
   color: var(--text-main);
   min-height: 100vh;
 }
+.top-marquee-bar {
+  width: 100%;
+  overflow: hidden;
+  background: linear-gradient(90deg, #FF6B6B 0%, #FF8E53 50%, #4ECDC4 100%);
+  color: #FFF;
+  font-weight: 900;
+  font-size: 0.96rem;
+  padding: 6px 0;
+  border-bottom: 2px solid rgba(255,255,255,0.65);
+  position: relative;
+  z-index: 101;
+}
+.top-marquee-track {
+  display: inline-flex;
+  white-space: nowrap;
+  will-change: transform;
+  animation: marqueeScroll 18s linear infinite;
+}
+.top-marquee-item {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 28px;
+  line-height: 1.85;
+}
+.top-marquee-bar .zy-rt {
+  color: #FFF5F5;
+}
+@keyframes marqueeScroll {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
 html.hide-bopomofo .zy-rt,
 body.hide-bopomofo .zy-rt,
 html.hide-bopomofo rt,
@@ -39,7 +70,7 @@ body.hide-bopomofo rt {
 .zy-rt {
   writing-mode: vertical-rl;
   text-orientation: upright;
-  font-size: 0.5em;
+  font-size: 0.52em;
   line-height: 1.02;
   color: #C53030;
   font-weight: 900;
@@ -223,6 +254,13 @@ input[type="text"], input[type="number"], textarea {
 </style>
 </head>
 <body>
+
+<div class="top-marquee-bar" onclick="speakRaw('歡迎來到國小全科學習大冒險！今天一起開心闖關、賺金幣、抽萌寵吧！')">
+  <div class="top-marquee-track" id="top-marquee-track">
+    <span class="top-marquee-item" id="marquee-msg-1">🎈 歡迎來到國小全科學習大冒險！今天一起開心闖關、賺金幣、抽萌寵吧！</span>
+    <span class="top-marquee-item" id="marquee-msg-2">🎈 歡迎來到國小全科學習大冒險！今天一起開心闖關、賺金幣、抽萌寵吧！</span>
+  </div>
+</div>
 
 <header class="top-bar">
   <div class="profile-selector" onclick="openModalById('account-modal')">
@@ -463,23 +501,6 @@ input[type="text"], input[type="number"], textarea {
       <p style="margin:6px 0;font-size:0.9rem;">資料皆儲存在此裝置瀏覽器中；若需重新開始可重置進度。</p>
       <button type="button" class="btn-primary" onclick="resetProgress()">🔄 重置本機進度</button>
     </div>
-  </div>
-</div>
-
-<div class="modal-backdrop active" id="hero-gate-modal" style="display:flex;z-index:260;background:rgba(15,23,42,0.62);backdrop-filter:blur(7px);">
-  <div class="modal-card" style="max-width:480px;text-align:center;border:4px solid #F6E05E;box-shadow:0 24px 54px rgba(15,23,42,0.36);background:linear-gradient(180deg,#FFFDF5 0%,#FFFFFF 100%);">
-    <div style="display:inline-flex;align-items:center;gap:6px;background:#FEFCBF;color:#975A16;border:2px solid #F6E05E;border-radius:999px;padding:4px 14px;font-size:0.84rem;font-weight:900;margin-bottom:8px;">
-      歡樂學習迎賓
-    </div>
-    <div style="font-size:3.3rem;line-height:1.15;margin-bottom:6px;">🌟</div>
-    <h2 style="margin:4px 0 8px;color:#744210;font-size:1.5rem;line-height:1.9;">歡迎小勇士！</h2>
-    <p style="color:#4A5568;font-size:1.02rem;font-weight:700;line-height:2.1;margin:0 0 14px;background:#FFFBEB;border:2px solid #FDE68A;border-radius:16px;padding:12px 14px;" id="hero-gate-sub">早安／你好呀！今天新的一天開始了，我們一起慢慢闖關、開心學國文、英文和數學吧！</p>
-    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:12px;">
-      <button type="button" class="speak-btn" onclick="replayDailyWelcomeVoice()">🔊 再聽一次歡迎語音</button>
-    </div>
-    <button type="button" class="btn-primary" style="width:100%;font-size:1.15rem;padding:13px 18px;border-radius:16px;background:linear-gradient(135deg,#2EC4B6 0%,#20A498 100%);" onclick="finishWelcomeAndStart()">
-      🚀 結束歡迎，開始闖關！
-    </button>
   </div>
 </div>
 
@@ -2000,6 +2021,7 @@ const ZY_DICT = {
   "＋": "－",
   "Content-Type": "text/plain;charset=utf-8",
   "bot": "ㄍㄨㄚ",
+  "束": "ㄕㄨˋ",
   "類": "ㄌㄟˋ",
   "綜": "ㄗㄨㄥ",
   "韻": "ㄩㄣˋ",
@@ -2921,6 +2943,7 @@ const ZH_CONNECT_WORD_PAIRS = [
 
 function renderZyHtml(text, hideChars) {
   if (!text) return '';
+  if (!state.bopomofo) return String(text);
   const hidden = Array.isArray(hideChars) ? hideChars : [];
   return [...String(text)].map(ch => {
     const zy = ZY_DICT[ch];
@@ -2928,36 +2951,12 @@ function renderZyHtml(text, hideChars) {
     return '<span class="zy-wrap"><span class="zy-char">' + ch + '</span><span class="zy-rt">' + zy + '</span></span>';
   }).join('');
 }
-function wrapAllChineseTextNodes(root) {
-  if (!root) return;
-  const skipTags = new Set(['SCRIPT', 'STYLE', 'RT', 'TEXTAREA', 'INPUT']);
-  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
-  const nodes = [];
-  let n;
-  while ((n = walker.nextNode())) {
-    const p = n.parentElement;
-    if (!p) continue;
-    if (skipTags.has(p.tagName)) continue;
-    if (p.closest('.zy-wrap, .zy-rt, rt, textarea, input')) continue;
-    if (!/[一-鿿]/.test(n.nodeValue || '')) continue;
-    nodes.push(n);
-  }
-  nodes.forEach(txtNode => {
-    const raw = txtNode.nodeValue;
-    const span = document.createElement('span');
-    span.className = 'zy-auto';
-    span.dataset.rawText = raw;
-    span.innerHTML = renderZyHtml(raw);
-    txtNode.parentNode.replaceChild(span, txtNode);
-  });
-}
 function applyZhuyinToDom(root) {
-  const scope = root || document.body;
+  const scope = root;
   if (!scope) return;
   scope.querySelectorAll('.zy-auto').forEach(el => {
     if (el.dataset.rawText) el.innerHTML = renderZyHtml(el.dataset.rawText);
   });
-  wrapAllChineseTextNodes(scope);
 }
 function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
 function shuffle(arr) { return [...arr].sort(() => Math.random() - 0.5); }
@@ -2971,10 +2970,6 @@ const PET_POOL = [
   { emoji: '🦁', name: '勇氣小獅' },
   { emoji: '🦄', name: '彩虹獨角獸' },
   { emoji: '🐉', name: '智慧神龍' }
-];
-const WELCOME_LINES = [
-  '早安／你好呀！今天新的一天開始了，我們一起慢慢闖關、開心學國文、英文和數學吧！',
-  '歡迎回來！今天只要一步一步來，答對答錯都沒關係，我們一起加油喔！'
 ];
 function getTodayKey() {
   const d = new Date();
@@ -2992,7 +2987,6 @@ const state = {
   redeemed: [], dailyLog: {}
 };
 const quiz = { subject: 'zh', round: 1, maxRounds: 10, correct: 0, current: null, locked: false };
-let lastWelcomeLine = WELCOME_LINES[0];
 let poemIdx = 0;
 function ensureTodayLog() {
   const k = getTodayKey();
@@ -3017,8 +3011,17 @@ function loadLocal() {
     }
   } catch (e) {}
 }
+function renderMarquee() {
+  const baseMsg = '🎈 歡迎來到國小全科學習大冒險！今天一起開心闖關、賺金幣、抽萌寵吧！';
+  const html = renderZyHtml(baseMsg);
+  const m1 = document.getElementById('marquee-msg-1');
+  const m2 = document.getElementById('marquee-msg-2');
+  if (m1) m1.innerHTML = html;
+  if (m2) m2.innerHTML = html;
+}
 function renderUI() {
   ensureTodayLog();
+  renderMarquee();
   document.getElementById('active-name').textContent = state.name;
   document.getElementById('active-avatar').textContent = state.avatar;
   document.getElementById('stat-coins').textContent = state.coins;
@@ -3049,7 +3052,6 @@ function renderUI() {
     tBtn.classList.toggle('active', state.timerMode);
     tBtn.textContent = state.timerMode ? '⏱️ 整輪限時' : '🌿 無壓力計時';
   }
-  applyZhuyinToDom(document.body);
 }
 function speakRaw(text) {
   if (!state.sound || !text) return;
@@ -3062,20 +3064,6 @@ function speakRaw(text) {
     }
   } catch (e) {}
 }
-function showWelcomeScreen() {
-  lastWelcomeLine = WELCOME_LINES[Math.floor(Math.random() * WELCOME_LINES.length)];
-  const sub = document.getElementById('hero-gate-sub');
-  if (sub) { sub.innerHTML = renderZyHtml(lastWelcomeLine); }
-  const modal = document.getElementById('hero-gate-modal');
-  if (modal) { modal.style.display = 'flex'; modal.style.pointerEvents = 'auto'; modal.classList.add('active'); applyZhuyinToDom(modal); }
-}
-function replayDailyWelcomeVoice() { speakRaw(lastWelcomeLine); }
-function finishWelcomeAndStart() {
-  try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
-  const modal = document.getElementById('hero-gate-modal');
-  if (modal) { modal.classList.remove('active'); modal.style.display = 'none'; modal.style.pointerEvents = 'none'; }
-  goHomeScreen();
-}
 function toggleGradeGrid() {
   const g = document.getElementById('grade-tabs');
   if (g) g.style.display = g.style.display === 'none' ? 'grid' : 'none';
@@ -3087,6 +3075,9 @@ function toggleBopomofo() {
   state.bopomofo = !state.bopomofo;
   saveLocal();
   renderUI();
+  if (quiz.current && document.getElementById('screen-play').classList.contains('active')) {
+    loadQuizRound();
+  }
 }
 function toggleTimer() {
   state.timerMode = !state.timerMode;
@@ -3094,7 +3085,7 @@ function toggleTimer() {
   renderUI();
   speakRaw(state.timerMode ? '已切換為整輪限時模式' : '已切換為無壓力計時');
 }
-function openModalById(id) { const m = document.getElementById(id); if (m) { m.classList.add('active'); applyZhuyinToDom(m); } }
+function openModalById(id) { const m = document.getElementById(id); if (m) m.classList.add('active'); }
 function closeModalById(id) { const m = document.getElementById(id); if (m) m.classList.remove('active'); }
 function openFocusModal() { renderUI(); openModalById('focus-modal'); }
 function openPoetryModal() { renderPoemView(); openModalById('poetry-modal'); }
@@ -3205,7 +3196,6 @@ function renderStatsTab(tab) {
     const topErr = state.mistakes.slice(-5).reverse().map(it => '<li style="margin-bottom:4px;">' + renderZyHtml(it.prompt) + ' ➔ <b>' + renderZyHtml(it.ans) + '</b></li>').join('');
     body.innerHTML = cal + '<div style="margin-top:12px;background:#FFF5F5;padding:12px;border-radius:14px;line-height:1.85;"><b>👾 ' + renderZyHtml('近期錯題弱點') + '：</b><ul style="margin:6px 0;padding-left:18px;">' + (topErr || '<li>' + renderZyHtml('目前沒有錯題，繼續保持！') + '</li>') + '</ul></div>';
   }
-  applyZhuyinToDom(body);
 }
 function openParentModal() { document.getElementById('custom-words-input').value = state.customWords.map(w => w.word + '=' + w.zh).join(', '); openModalById('parent-modal'); }
 function saveCustomWords() {
@@ -3230,7 +3220,7 @@ function addCustomReward() {
   document.getElementById('new-reward-cost').value = '';
   saveLocal(); renderUI(); speakRaw('已新增獎勵兌換券');
 }
-function showScreen(id) { document.querySelectorAll('.screen').forEach(s => s.classList.remove('active')); const t = document.getElementById(id); if (t) { t.classList.add('active'); applyZhuyinToDom(t); } }
+function showScreen(id) { document.querySelectorAll('.screen').forEach(s => s.classList.remove('active')); const t = document.getElementById(id); if (t) t.classList.add('active'); }
 function goHomeScreen() { showScreen('screen-home'); renderUI(); }
 function buildDrillQuestion(mode, gradeKey) {
   if (mode === 'zh_tone' && typeof ZH_G1_TEXTBOOK_LESSONS !== 'undefined' && ZH_G1_TEXTBOOK_LESSONS.length) {
@@ -3480,7 +3470,6 @@ function checkAnswer(btn, chosen) {
 function resetProgress() { localStorage.removeItem('kids_learning_v7_stable'); location.reload(); }
 loadLocal();
 renderUI();
-showWelcomeScreen();
 </script>
 </body>
 </html>
