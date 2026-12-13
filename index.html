@@ -346,6 +346,41 @@ body.playing .bottom-nav { display: none; }
   #screen-play .option-btn{min-height:44px;padding:4px 8px}
   #screen-play .visual-box{margin:2px auto;padding:4px}
 }
+
+/* ===== 10.1 整頁節日背景 ===== */
+body{background-attachment:fixed !important}
+#sky i{opacity:var(--o,.8)}
+#sky i.deco{animation:twinkle 5s ease-in-out infinite;opacity:.4}
+#sky i.rise{top:auto;bottom:-60px;animation:rise linear infinite}
+#sky b.fw{position:absolute;width:120px;height:120px;margin:-60px;animation:bloom 2.6s ease-out forwards}
+@keyframes twinkle{50%{transform:scale(1.25) rotate(12deg)}}
+@keyframes rise{to{transform:translateY(-115vh)}}
+@keyframes bloom{0%{transform:scale(.15);opacity:0}35%{opacity:.75}100%{transform:scale(1.1);opacity:0}}
+body.playing #sky{opacity:.3}
+body.playing #sky i:nth-child(n+9),body.playing #sky b{display:none}
+#stage{position:relative;margin:18px -12px 0;height:190px;overflow:hidden;border-radius:26px}
+#stage>svg{position:absolute;inset:0;width:100%;height:100%}
+.fest-row{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;align-items:flex-end;gap:14px}
+.fest{font:inherit;background:none;border:0;padding:0;cursor:pointer;width:66px;touch-action:manipulation}
+.fest svg{display:block;width:100%;height:auto;filter:drop-shadow(0 3px 3px rgba(0,0,0,.2))}
+.fest.bob svg{animation:bob 2.4s ease-in-out infinite}
+.fest.done svg{animation:hop .5s}
+@keyframes bob{50%{transform:translateY(-6px)}}
+@keyframes hop{30%{transform:translateY(-14px) rotate(-8deg)}60%{transform:rotate(8deg)}}
+.fest-tip{position:absolute;top:8px;left:50%;transform:translateX(-50%);background:rgba(255,255,255,.9);border-radius:999px;padding:2px 14px;font-weight:800;font-size:.9rem;white-space:nowrap;color:#4A3B52}
+.cracker.lit g{opacity:0;transition:opacity .2s}
+.fest.cracker g:nth-of-type(n){transition:opacity .2s}
+#stage.narrow{height:232px}
+#stage.narrow .fest.cracker{position:absolute;bottom:8px;left:14px}
+#stage.narrow .fest.cracker~.fest.cracker{left:auto;right:14px}
+.side{display:none}
+@media (min-width:1100px) and (min-height:600px){
+  .side{display:block;position:fixed;top:calc(64px * var(--z,1));z-index:1;width:62px}
+  .side.l{left:12px}.side.r{right:12px}
+  body.playing .side{display:none}
+}
+@media (max-height:500px) and (orientation:landscape){#stage,#stage.narrow{height:170px}.fest.cracker{width:36px !important}}
+@media (prefers-reduced-motion:reduce){.fest svg{animation:none !important}}
 </style>
 </head>
 <body>
@@ -361,8 +396,9 @@ body.playing .bottom-nav { display: none; }
     <div class="pill pill-streak">🔥 <span id="stat-streak">0</span></div>
   </div>
   <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">
-    <span class="version-tag">10.0</span>
+    <span class="version-tag">10.1</span>
     <button type="button" class="icon-btn active" id="btn-sound" onclick="toggleSound()">🔊 聲音開</button>
+    <button type="button" class="icon-btn" id="btn-music" onclick="toggleMusic()">🎵</button>
     <button type="button" class="icon-btn active" id="btn-bopomofo" onclick="toggleBopomofo()">ㄅㄆㄇ 開</button>
     <button type="button" class="icon-btn" id="btn-timer" onclick="toggleTimer()">🌿 無壓力計時</button>
   </div>
@@ -399,6 +435,7 @@ body.playing .bottom-nav { display: none; }
       <button type="button" class="tile t-miss" onclick="startQuiz('mistakes')"><span data-art="mistakes"></span><b>錯題複習</b></button>
       <button type="button" class="tile t-focus" onclick="openFocusModal()"><span data-art="focus"></span><b>考前特訓</b></button>
     </div>
+    <div id="stage"></div>
   </div>
 
   <div id="screen-play" class="screen">
@@ -418,6 +455,8 @@ body.playing .bottom-nav { display: none; }
 </div>
 
 <div id="sky" aria-hidden="true"></div>
+<button type="button" class="fest side l" id="side-l" aria-label="節日掛飾"></button>
+<button type="button" class="fest side r" id="side-r" aria-label="節日掛飾"></button>
 <nav class="bottom-nav">
   <button type="button" class="nav-item" onclick="goHomeScreen()"><span>🏠</span>首頁</button>
   <button type="button" class="nav-item" onclick="openGacha()"><span>🎰</span>扭蛋</button>
@@ -607,7 +646,7 @@ body.playing .bottom-nav { display: none; }
       <div class="grade-tab" data-grade="g6" onclick="selectGrade('g6')">🏆 六年級<br><small>小六題庫</small></div>
     </div>
 
-      <b>🎨 首頁背景</b><br>
+      <b>🎨 節日背景</b><br>
       <select id="theme-pref" onchange="setTheme(this.value)" style="padding:9px;border-radius:12px;border:2px solid #CBD5E0;font:inherit;"><option value="auto">依日期自動</option><option value="off">關閉節日背景</option><option value="christmas">聖誕節</option><option value="newyear">元旦</option><option value="cny">春節</option><option value="lantern">元宵</option><option value="children">兒童節</option><option value="mother">母親節</option><option value="dragonboat">端午</option><option value="father">父親節</option><option value="moon">中秋</option><option value="teacher">教師節</option><option value="national">國慶</option><option value="halloween">萬聖節</option><option value="spring">春</option><option value="summer">夏</option><option value="autumn">秋</option><option value="winter">冬</option></select>
     </div>
     <div style="background:#F7FAFC;border:2px solid #CBD5E0;border-radius:16px;padding:12px;margin-bottom:12px;">
@@ -3204,6 +3243,7 @@ function renderUI() {
     sBtn.classList.toggle('active', state.sound);
     sBtn.textContent = state.sound ? '🔊 聲音' : '🔇 靜音';
   }
+  renderMusicButton();
   const tBtn = document.getElementById('btn-timer');
   if (tBtn) {
     tBtn.classList.toggle('active', state.timerMode);
@@ -3396,7 +3436,7 @@ function addCustomReward() {
   saveLocal(); renderUI(); speakRaw('已新增獎勵兌換券');
 }
 function showScreen(id) { document.body.classList.toggle('playing', id === 'screen-play'); window.scrollTo(0, 0); document.querySelectorAll('.screen').forEach(s => s.classList.remove('active')); const t = document.getElementById(id); if (t) t.classList.add('active'); }
-function goHomeScreen() { clearTimeout(nextTimer); stopClock(); showScreen('screen-home'); renderUI(); }
+function goHomeScreen() { clearTimeout(nextTimer); stopClock(); showScreen('screen-home'); renderUI(); window.dispatchEvent(new Event('resize')); }
 function buildDrillQuestion(mode, gradeKey) {
   if (mode === 'zh_tone' && typeof ZH_G1_TEXTBOOK_LESSONS !== 'undefined' && ZH_G1_TEXTBOOK_LESSONS.length) {
     const it = ZH_G1_TEXTBOOK_LESSONS[randInt(0, ZH_G1_TEXTBOOK_LESSONS.length - 1)];
@@ -4060,16 +4100,7 @@ function applyTheme() {
   banner.innerHTML = themeArt(id === 'off' ? 'spring' : id);
   title.textContent = id === 'off' ? '一起闖關吧！' : t.title;
   document.body.style.background = id === 'off' ? '#F7FAFC' : t.page;
-  sky.innerHTML = '';
-  if (id === 'off') return;
-  for (let i = 0; i < 12; i++) {
-    const f = document.createElement('i');
-    f.style.left = (i * 8.3 + Math.random() * 6) + '%';
-    f.style.animationDuration = (11 + Math.random() * 9) + 's';
-    f.style.animationDelay = (-Math.random() * 18) + 's';
-    f.innerHTML = svg('0 0 20 20', FALL[t.fall]);
-    sky.appendChild(f);
-  }
+  buildScenery(id);
 }
 function setTheme(v) { state.themePref = v; writeLocal(); renderUI(); }
 function renderHome() {
@@ -4095,6 +4126,254 @@ function claimTask() {
 }
 function schoolQuestions() { return state.shared.questions.filter(x => x.grade === state.grade); }
 function packQuestion(x) { return { prompt: x.q, speak: x.speak || x.q, options: shuffle([...x.opts]), ans: x.ans, type: x.type, plain: x.plain, source: x.kind ? '加強題：' + x.kind : '家長加強題', tag: x.subj }; }
+
+
+/* ===== 10.1 整頁節日背景、互動、音樂 ===== */
+const reduceMotion = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const flake = (() => {
+  let d = '';
+  for (let i = 0; i < 6; i++) {
+    const a = i * Math.PI / 3, c = Math.cos(a), n = Math.sin(a), p = (r, t) => (12 + r * c - t * n).toFixed(1) + ' ' + (12 + r * n + t * c).toFixed(1);
+    d += 'M12 12L' + p(10.5, 0) + 'M' + p(5.5, 0) + 'L' + p(8.5, 3) + 'M' + p(5.5, 0) + 'L' + p(8.5, -3);
+  }
+  return svg('0 0 24 24', P(d, 'none', '#5B9BD5', 3.4) + P(d, 'none', '#FFF', 1.4));
+})();
+const fallArt = f => f === 'snow' ? flake : svg('0 0 20 20', FALL[f]);
+const BURST_COLORS = ['#E53E3E', '#F6C445', '#3182CE', '#38A169', '#D53F8C'];
+const bloomArt = color => {
+  let d = '', dots = '';
+  for (let i = 0; i < 14; i++) {
+    const a = i * Math.PI / 7, x = Math.cos(a), y = Math.sin(a);
+    d += 'M' + (60 + 16 * x).toFixed(1) + ' ' + (60 + 16 * y).toFixed(1) + 'L' + (60 + 46 * x).toFixed(1) + ' ' + (60 + 46 * y).toFixed(1);
+    dots += C(+(60 + 53 * x).toFixed(1), +(60 + 53 * y).toFixed(1), 3, color, false);
+  }
+  return svg('0 0 120 120', P(d, 'none', color, 3) + dots);
+};
+function bloom() {
+  const sky = document.getElementById('sky');
+  if (!sky || document.hidden || reduceMotion() || sky.querySelectorAll('b').length > 5) return;
+  const f = document.createElement('b');
+  f.className = 'fw'; f.style.left = (8 + Math.random() * 84) + '%'; f.style.top = (12 + Math.random() * 50) + '%';
+  f.innerHTML = bloomArt(BURST_COLORS[randInt(0, BURST_COLORS.length - 1)]);
+  sky.appendChild(f); setTimeout(() => f.remove(), 2700);
+}
+let bloomTimer = null, stageWidth = 0, resizeTimer = null;
+window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { const st = document.getElementById('stage'); if (shownTheme && st.clientWidth && Math.abs(st.clientWidth - stageWidth) > 30) buildScenery(shownTheme); }, 250); });
+
+const skyLantern = svg('0 0 40 52', P('M8 6q12-9 24 0l-4 34H12z', '#F6AD55') + R(14, 40, 12, 6, '#C53030', 2) + C(20, 24, 7, '#FFF3B0', false));
+const crackerArt = () => {
+  let body = P('M30 4v196', 'none', '#975A16', 3) + R(18, 2, 24, 16, '#F6C445', 4) + T(30, 15, '福', 12, '#C53030');
+  for (let i = 0; i < 7; i++) {
+    const y = 30 + i * 24;
+    body += '<g transform="rotate(38 17 ' + y + ')">' + R(11, y - 13, 12, 28, '#E53E3E', 3) + R(11, y - 13, 12, 5, '#F6C445', 1) + '</g>' +
+      '<g transform="rotate(-38 43 ' + y + ')">' + R(37, y - 13, 12, 28, '#E53E3E', 3) + R(37, y - 13, 12, 5, '#F6C445', 1) + '</g>';
+  }
+  return svg('0 0 60 205', body);
+};
+const balls = colors => svg('0 0 60 205', P('M30 0v170', 'none', '#A0AEC0', 2) + colors.map((c, i) => C(30, 34 + i * 46, i % 2 ? 14 : 19, c) + C(24, 28 + i * 46, 4, '#FFF', false)).join(''));
+const charms = shape => svg('0 0 60 205', P('M30 0v175', 'none', '#A0AEC0', 2) + [0, 1, 2, 3].map(i => '<g transform="translate(' + (i % 2 ? 24 : 12) + ' ' + (14 + i * 46) + ') scale(' + (i % 2 ? 1.2 : 1.8) + ')">' + FALL[shape] + '</g>').join(''));
+const icon = body => svg('0 0 64 64', body);
+const FEST = {
+  cracker: () => crackerArt(),
+  bell: () => icon(P('M32 8c-13 0-16 12-16 22 0 9-7 12-7 17h46c0-5-7-8-7-17 0-10-3-22-16-22z', '#F6C445') + C(32, 53, 5, '#D69E2E') + P('M32 10q-12-9-18 0 8 6 18 0 10 6 18 0-6-9-18 0z', '#E53E3E')),
+  gift: () => icon(R(10, 26, 44, 32, '#F56565', 4) + R(7, 18, 50, 12, '#FC8181', 3) + P('M32 18v40', 'none', '#FFF', 6) + P('M32 18q-18-16-14-2 4 4 14 2 10 2 14-2 4-14-14 2z', '#F6E05E')),
+  snow: () => icon(C(32, 45, 15, '#FFF') + C(32, 21, 11, '#FFF') + face(32, 19) + R(23, 4, 18, 8, '#4A5568', 2) + P('M22 31h20', 'none', '#E53E3E', 5)),
+  rocket: () => icon(P('M32 4q14 14 10 36H22Q18 18 32 4z', '#63B3ED') + P('M22 30l-9 16 10-3zM42 30l9 16-10-3z', '#E53E3E') + C(32, 22, 6, '#FFF') + P('M26 42q6 22 12 0z', '#F6AD55')),
+  lantern: () => icon(skyLantern.replace('<svg ', '<svg x="10" y="4" width="44" height="56" ')),
+  envelope: () => icon(R(14, 6, 36, 52, '#E53E3E', 5) + P('M14 12q18 20 36 0', 'none', '#F6C445', 3) + C(32, 33, 11, '#F6C445') + T(32, 38, '福', 14, '#C53030')),
+  pumpkin: () => icon('<ellipse cx="32" cy="38" rx="25" ry="20" fill="#F6AD55" stroke="#4A3B52" stroke-width="2"/>' + P('M32 18v-9', 'none', '#38A169', 6) + face(32, 34)),
+  balloon: () => icon('<ellipse cx="32" cy="24" rx="17" ry="21" fill="#F687B3" stroke="#4A3B52" stroke-width="2"/>' + P('M32 45l-4 6h8zM32 51q-7 6 0 11', 'none')),
+  heart: () => icon(P('M32 56C2 36 8 10 24 12q6 1 8 9 2-8 8-9c16-2 22 24-8 44z', '#F687B3') + face(32, 28)),
+  star: () => icon(star(32, 33, 28, '#F6E05E') + face(32, 30)),
+  flower: () => icon([0, 1, 2, 3, 4].map(i => C(+(32 + 17 * Math.cos(i * 1.2566 - 1.57)).toFixed(1), +(32 + 17 * Math.sin(i * 1.2566 - 1.57)).toFixed(1), 12, '#FBB6CE')).join('') + C(32, 32, 11, '#F6E05E') + face(32, 30)),
+  leaf: () => icon(P('M8 56C8 22 28 8 58 8c0 34-16 50-50 48z', '#E8A23B') + P('M8 56L44 22', 'none', '#975A16', 3))
+};
+const SCENES = {
+  christmas: { tip: '點鈴鐺聽聖誕鈴聲！', items: ['gift', 'bell', 'snow'], side: () => balls(['#E53E3E', '#38A169', '#F6C445', '#3182CE']), mood: 'bell' },
+  winter: { tip: '點雪人跟你打招呼！', items: ['snow', 'gift', 'snow'], side: () => charms('snow'), mood: 'bell' },
+  newyear: { tip: '點火箭放煙火！', items: ['rocket', 'balloon', 'rocket'], side: () => charms('star'), mood: 'happy', fireworks: true },
+  national: { tip: '點火箭放煙火！', items: ['rocket', 'star', 'rocket'], side: () => charms('confetti'), mood: 'happy', fireworks: true },
+  cny: { tip: '點鞭炮，劈哩啪啦！', items: ['cracker', 'envelope', 'cracker'], side: crackerArt, mood: 'penta' },
+  lantern: { tip: '點一下放天燈！', items: ['lantern', 'star', 'lantern'], side: () => charms('star'), mood: 'penta', rise: true },
+  moon: { tip: '點一下放天燈！', items: ['lantern', 'star', 'lantern'], side: () => charms('star'), mood: 'penta', rise: true },
+  dragonboat: { tip: '點一點，端午安康！', items: ['balloon', 'leaf', 'balloon'], side: () => charms('leaf'), mood: 'penta' },
+  children: { tip: '點氣球，砰！', items: ['balloon', 'gift', 'balloon'], side: () => balls(['#F56565', '#F6E05E', '#63B3ED', '#68D391']), mood: 'happy' },
+  mother: { tip: '點愛心，謝謝媽媽！', items: ['flower', 'heart', 'flower'], side: () => charms('heart'), mood: 'happy' },
+  father: { tip: '點星星，謝謝爸爸！', items: ['gift', 'star', 'gift'], side: () => charms('star'), mood: 'happy' },
+  teacher: { tip: '點一點，謝謝老師！', items: ['flower', 'heart', 'flower'], side: () => charms('leaf'), mood: 'happy' },
+  halloween: { tip: '點南瓜，不給糖就搗蛋！', items: ['pumpkin', 'gift', 'pumpkin'], side: () => charms('leaf'), mood: 'happy' },
+  spring: { tip: '點花朵開花囉！', items: ['flower', 'balloon', 'flower'], side: () => charms('petal'), mood: 'happy' },
+  summer: { tip: '點一點，夏天好好玩！', items: ['balloon', 'star', 'balloon'], side: () => charms('star'), mood: 'happy' },
+  autumn: { tip: '點落葉玩一玩！', items: ['leaf', 'star', 'leaf'], side: () => charms('leaf'), mood: 'happy' }
+};
+function buildScenery(id) {
+  const sky = document.getElementById('sky'), stage = document.getElementById('stage'), sides = [document.getElementById('side-l'), document.getElementById('side-r')];
+  clearInterval(bloomTimer);
+  sky.innerHTML = ''; stage.innerHTML = '';
+  sides.forEach(el => { el.innerHTML = ''; el.style.visibility = 'hidden'; });
+  if (id === 'off') return;
+  const t = THEMES[id], sc = SCENES[id], small = window.innerWidth < 700;
+  document.body.style.background = 'linear-gradient(180deg,' + t.page + ' 0%,' + t.sky + ' 100%)';
+  const add = (cls, html, css) => { const f = document.createElement('i'); f.className = cls; f.innerHTML = html; Object.assign(f.style, css); sky.appendChild(f); return f; };
+  const n = small ? 26 : 46;
+  for (let i = 0; i < n; i++) {
+    const size = 10 + Math.random() * (t.fall === 'snow' ? 20 : 12), dur = 10 + Math.random() * 12;
+    add('', fallArt(t.fall), { left: ((i * 37) % n) / n * 100 + '%', width: size + 'px', height: size + 'px', animationDuration: dur + 's', animationDelay: (-Math.random() * dur) + 's' }).style.setProperty('--o', (0.45 + size / 60).toFixed(2));
+  }
+  for (let i = 0; i < (small ? 8 : 16); i++) {
+    const size = 16 + Math.random() * 18, left = i % 2;
+    add('deco', i % 3 ? svg('0 0 20 20', star(10, 10, 9, BURST_COLORS[i % 5])) : fallArt(t.fall), { left: (left ? 90 + Math.random() * 7 : 1 + Math.random() * 7) + '%', top: (8 + i * 5.2 + Math.random() * 4) + '%', width: size + 'px', height: size + 'px', animationDelay: (-Math.random() * 5) + 's' });
+  }
+  if (sc.rise) for (let i = 0; i < (small ? 4 : 8); i++) add('rise', skyLantern, { left: (6 + i * (small ? 23 : 12)) + '%', width: '30px', height: '40px', animationDuration: (18 + Math.random() * 12) + 's', animationDelay: (-Math.random() * 25) + 's' });
+  if (sc.fireworks && !reduceMotion()) { bloom(); bloomTimer = setInterval(bloom, 2200); }
+  const scenery = themeArt(id).replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '').replace(/^<rect[^>]*\/>(<ellipse[^>]*\/>){2}/, '');
+  stageWidth = stage.clientWidth || Math.min(window.innerWidth - 24, 720);
+  const narrow = stageWidth < 560, W = Math.max(300, Math.round(stageWidth)), H = narrow ? 232 : 190;
+  stage.classList.toggle('narrow', narrow);
+  const place = (x, y) => '<g transform="translate(' + x + ' ' + y + ')">' + scenery + '</g>';
+  stage.innerHTML = svg('0 0 ' + W + ' ' + H, '<rect width="' + W + '" height="' + H + '" fill="' + t.sky + '"/><ellipse cx="' + W * 0.22 + '" cy="' + (H + 14) + '" rx="' + W * 0.5 + '" ry="62" fill="' + t.ground + '"/><ellipse cx="' + W * 0.8 + '" cy="' + (H + 20) + '" rx="' + W * 0.5 + '" ry="64" fill="' + t.ground + '"/>' +
+    (narrow ? place(W / 2 - 280, 34) : place(-190, H - 132) + place(W - 366, H - 132)), 'preserveAspectRatio="xMidYMax slice"') +
+    '<div class="fest-tip">' + sc.tip + '</div><div class="fest-row"></div>';
+  const row = stage.querySelector('.fest-row');
+  sc.items.forEach((kind, i) => {
+    const btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'fest' + (kind === 'cracker' ? ' cracker' : ' bob'); btn.dataset.kind = kind; btn.setAttribute('aria-label', sc.tip);
+    btn.innerHTML = FEST[kind]();
+    if (kind === 'cracker') btn.style.width = '42px';
+    btn.querySelector('svg').style.animationDelay = (-i * 0.7) + 's';
+    btn.onclick = () => play(btn);
+    row.appendChild(btn);
+  });
+  sides.forEach(el => { el.innerHTML = sc.side(); el.style.visibility = 'visible'; el.dataset.kind = id === 'cny' ? 'cracker' : 'side'; el.classList.toggle('cracker', id === 'cny'); el.onclick = () => play(el); });
+}
+function paper(x, y, colors) {
+  if (reduceMotion()) return;
+  const wrap = document.createElement('div');
+  wrap.className = 'burst'; wrap.style.left = x + 'px'; wrap.style.top = y + 'px';
+  for (let i = 0; i < 14; i++) {
+    const s = document.createElement('i'), a = i * 0.449, k = 40 + Math.random() * 70;
+    s.style.setProperty('--x', Math.round(Math.cos(a) * k) + 'px'); s.style.setProperty('--y', Math.round(Math.sin(a) * k - 25) + 'px');
+    s.innerHTML = svg('0 0 20 20', R(4, 4, 11, 13, colors[i % colors.length], 2, false));
+    wrap.appendChild(s);
+  }
+  document.body.appendChild(wrap); setTimeout(() => wrap.remove(), 800);
+}
+function audioContext() {
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return null;
+  audio = audio || new AC();
+  if (audio.state !== 'running') audio.resume();
+  return audio;
+}
+let noiseBuffer = null;
+function bang(at, vol, freq) {
+  if (!state.sound) return;
+  try {
+    const ctx = audioContext(); if (!ctx) return;
+    if (!noiseBuffer) {
+      noiseBuffer = ctx.createBuffer(1, Math.floor(ctx.sampleRate * 0.25), ctx.sampleRate);
+      const d = noiseBuffer.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 4);
+    }
+    const src = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+    src.buffer = noiseBuffer; f.type = 'bandpass'; f.frequency.value = freq || 1800; f.Q.value = 0.6; g.gain.value = vol;
+    src.connect(f); f.connect(g); g.connect(ctx.destination); src.start(ctx.currentTime + at);
+  } catch (e) {}
+}
+function chime(notes, step) {
+  if (!state.sound) return;
+  try { const ctx = audioContext(); if (ctx) notes.forEach((n, i) => tone(ctx, ctx.destination, n, ctx.currentTime + i * step, 0.45, 0.09, 'bell')); } catch (e) {}
+}
+function play(el) {
+  if (el.dataset.busy) return;
+  el.dataset.busy = '1';
+  const kind = el.dataset.kind, r = el.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+  let wait = 900;
+  el.classList.remove('done'); void el.offsetWidth; el.classList.add('done');
+  if (kind === 'cracker') {
+    wait = 2600;
+    for (let i = 0; i < 12; i++) {
+      bang(i * 0.11 + Math.random() * 0.04, 0.3, 1200 + Math.random() * 1600);
+      setTimeout(() => paper(x + (Math.random() - 0.5) * r.width, r.top + r.height * (1 - i / 12), ['#E53E3E', '#C53030', '#F6C445']), i * 110);
+    }
+    el.classList.remove('done'); setTimeout(() => el.classList.add('lit'), 1350);
+    setTimeout(() => el.classList.remove('lit'), 2500);
+  } else if (kind === 'rocket') {
+    for (let i = 0; i < 4; i++) setTimeout(() => { bloom(); bang(0, 0.35, 500 + Math.random() * 600); paper(Math.random() * window.innerWidth * 0.8 + window.innerWidth * 0.1, Math.random() * window.innerHeight * 0.4 + 90, BURST_COLORS); }, 250 + i * 280);
+    wait = 1600;
+  } else if (kind === 'lantern') {
+    const sky = document.getElementById('sky');
+    for (let i = 0; i < 5; i++) {
+      const f = document.createElement('i');
+      f.className = 'rise'; f.innerHTML = skyLantern;
+      Object.assign(f.style, { left: (10 + Math.random() * 80) + '%', width: '40px', height: '52px', animationDuration: (8 + Math.random() * 5) + 's', animationIterationCount: '1' });
+      sky.appendChild(f); setTimeout(() => f.remove(), 13500);
+    }
+    chime([523, 587, 659, 784, 880], 0.13); paper(x, y, ['#F6AD55', '#F6E05E']);
+  } else if (kind === 'bell') {
+    chime([1047, 1319, 1568, 1319, 1047, 1568], 0.14); paper(x, y, ['#F6C445', '#FFFFFF', '#63B3ED']);
+  } else {
+    chime([659, 784, 1047], 0.1); paper(x, y, BURST_COLORS);
+  }
+  setTimeout(() => { delete el.dataset.busy; el.classList.remove('done'); }, wait);
+}
+
+/* 背景音樂：程式合成的原創旋律，預設關閉 */
+const MUSIC_KEY = 'kids_learning_music';
+let musicOn = false, musicGain = null, musicStep = 0, musicNext = 0;
+try { musicOn = localStorage.getItem(MUSIC_KEY) === 'on'; } catch (e) {}
+function tone(ctx, out, freq, t, len, vol, timbre) {
+  const parts = timbre === 'bell' ? [[1, 1, 'sine'], [2, 0.35, 'sine'], [3, 0.12, 'sine']] : [[1, 1, timbre]];
+  parts.forEach(([mult, level, type]) => {
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type; o.frequency.value = freq * mult;
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol * level, t + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+    o.connect(g); g.connect(out); o.start(t); o.stop(t + len + 0.03);
+  });
+}
+/* 每格半拍，0 是休止；數字是 MIDI 音高 */
+const TUNES = {
+  bell: { beat: 0.27, timbre: 'bell', lead: [72,0,76,79,81,0,79,0, 77,0,74,77,76,0,72,0, 74,76,77,0,81,79,77,0, 76,74,79,0,72,0,0,0], bass: [48,55,48,55,53,57,48,55,50,57,53,57,55,50,48,55] },
+  penta: { beat: 0.25, timbre: 'triangle', lead: [79,81,79,76,74,0,76,0, 72,74,76,79,81,0,79,0, 84,0,81,79,76,79,81,0, 79,76,74,76,72,0,0,0], bass: [48,55,45,52,48,55,45,52,48,55,45,52,50,55,48,55] },
+  happy: { beat: 0.26, timbre: 'triangle', lead: [67,72,0,76,74,0,72,0, 69,74,0,77,76,0,74,0, 72,76,79,0,77,74,71,0, 72,0,76,74,72,0,0,0], bass: [48,55,48,55,50,57,55,50,53,57,55,50,48,55,48,55] }
+};
+function musicAllowed() {
+  if (!musicOn || !state.sound || document.hidden || document.body.classList.contains('playing')) return false;
+  if (window.speechSynthesis && window.speechSynthesis.speaking) return false;
+  return [...document.querySelectorAll('.modal-backdrop.active')].every(m => ['gacha-modal', 'reward-modal', 'account-modal'].includes(m.id));
+}
+function musicTick() {
+  if (!audio || !musicGain) { if (!musicAllowed() || !audio) return; }
+  if (!musicGain) { musicGain = audio.createGain(); musicGain.gain.value = 0; musicGain.connect(audio.destination); }
+  const on = musicAllowed() && audio.state === 'running';
+  musicGain.gain.setTargetAtTime(on ? 1 : 0, audio.currentTime, on ? 0.15 : 0.03);
+  if (!on) return;
+  const tune = TUNES[(SCENES[shownTheme] || SCENES.spring).mood], hz = m => 440 * Math.pow(2, (m - 69) / 12);
+  if (musicNext < audio.currentTime) musicNext = audio.currentTime + 0.06;
+  while (musicNext < audio.currentTime + 0.45) {
+    const i = musicStep % tune.lead.length;
+    if (tune.lead[i]) tone(audio, musicGain, hz(tune.lead[i]), musicNext, tune.beat * 1.7, 0.045, tune.timbre);
+    if (i % 2 === 0) tone(audio, musicGain, hz(tune.bass[i / 2]), musicNext, tune.beat * 1.6, 0.035, 'sine');
+    musicNext += tune.beat; musicStep++;
+  }
+}
+function renderMusicButton() {
+  const b = document.getElementById('btn-music');
+  if (!b) return;
+  const on = musicOn && state.sound;
+  b.classList.toggle('active', on); b.textContent = on ? '🎵' : '🔕'; b.setAttribute('aria-label', on ? '背景音樂開' : '背景音樂關');
+}
+function toggleMusic() {
+  const turnOn = !(musicOn && state.sound);
+  musicOn = turnOn;
+  try { localStorage.setItem(MUSIC_KEY, turnOn ? 'on' : 'off'); } catch (e) {}
+  if (turnOn) { if (!state.sound) { state.sound = true; saveLocal(); } audioContext(); renderUI(); musicTick(); }
+  else { renderUI(); musicTick(); }
+}
+setInterval(musicTick, 120);
+/* 手機瀏覽器要點過畫面才能出聲 */
+['pointerdown', 'keydown'].forEach(ev => document.addEventListener(ev, () => { if (musicOn && state.sound) audioContext(); }, true));
+document.addEventListener('visibilitychange', () => musicTick());
 
 /* 音效（程式合成，不需音檔） */
 let audio = null;
@@ -4422,7 +4701,7 @@ const LINK_KEY = 'kids_learning_links';
 const PET_IDS = { '🐶':'dog', '🐱':'cat', '🐰':'rabbit', '🐼':'panda', '🦊':'fox', '🦁':'lion', '🦄':'unicorn', '🐉':'dragon', '🐻':'bear', '🐨':'koala', '🐯':'tiger', '🐷':'pig', '🐸':'frog', '🐵':'monkey', '🐧':'penguin', '🐥':'chick', '🦉':'owl', '🐹':'hamster', '🐢':'turtle', '🐬':'dolphin', '🐳':'whale', '🦋':'butterfly', '🦒':'giraffe', '🐘':'elephant' };
 function links() { try { return JSON.parse(localStorage.getItem(LINK_KEY)) || {}; } catch (e) { return {}; } }
 function setLink(name, link) { const all = links(); if (link) all[name] = link; else delete all[name]; try { localStorage.setItem(LINK_KEY, JSON.stringify(all)); } catch (e) {} }
-function cloudMsg(t) { const w = document.getElementById('words-msg'); if (w && w.dataset.on) w.textContent = t; const el = document.getElementById('cloud-status'); if (el) el.textContent = t; const tag = document.querySelector('.version-tag'); if (tag) tag.textContent = t.startsWith('☁️') ? '10.0 ☁️' : t.startsWith('⚠️') ? '10.0 ⚠️' : '10.0'; }
+function cloudMsg(t) { const w = document.getElementById('words-msg'); if (w && w.dataset.on) w.textContent = t; const el = document.getElementById('cloud-status'); if (el) el.textContent = t; const tag = document.querySelector('.version-tag'); if (tag) tag.textContent = t.startsWith('☁️') ? '10.1 ☁️' : t.startsWith('⚠️') ? '10.1 ⚠️' : '10.1'; }
 let lastReply = '';
 async function cloudGet(accountId, pin) {
   const res = await fetch(syncUrl() + '?accountId=' + encodeURIComponent(accountId) + '&pin=' + encodeURIComponent(pin) + '&_t=' + Date.now(), { cache: 'no-store' });
