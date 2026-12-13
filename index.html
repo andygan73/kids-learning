@@ -295,7 +295,7 @@ body.playing .bottom-nav { display: none; }
 .machine svg { width: 120px; height: 120px; display: block; margin: 0 auto; }
 .machine.shake svg { animation: shake .5s; }
 @keyframes shake { 25% { transform: rotate(-8deg); } 50% { transform: rotate(8deg); } 75% { transform: rotate(-4deg); } }
-@media (prefers-reduced-motion: reduce) { #sky { display: none; } .machine.shake svg { animation: none; } #task-fill { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .machine.shake svg { animation: none; } #task-fill { transition: none; } }
 .top-bar { padding: 5px 8px; row-gap: 3px; }
 .top-bar .icon-btn { padding: 3px 8px; font-size: .8rem; }
 .top-bar .profile-selector, .top-bar .pill { padding-top: 2px; padding-bottom: 2px; font-size: .82rem; }
@@ -381,6 +381,20 @@ body.playing #sky i:nth-child(n+9),body.playing #sky b{display:none}
 }
 @media (max-height:500px) and (orientation:landscape){#stage,#stage.narrow{height:170px}.fest.cracker{width:36px !important}}
 @media (prefers-reduced-motion:reduce){.fest svg{animation:none !important}}
+
+/* ===== 10.2 前景飄落與節日角色 ===== */
+#front{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:105}
+#front i{position:absolute;top:-30px;opacity:.85;animation:fall linear infinite}
+#front i svg,#sky i:not(.deco) svg{animation:sway 3.2s ease-in-out infinite alternate}
+#front svg{display:block;width:100%;height:100%}
+#front i.up{top:auto;bottom:-70px;animation:rise linear infinite}
+#front u{position:absolute;left:0;text-decoration:none;animation:cross linear forwards}
+#front u>svg{animation:bob 1.6s ease-in-out infinite}
+#front u.back>svg{transform:scaleX(-1);animation:none}
+@keyframes sway{from{transform:translateX(-16px) rotate(-25deg)}to{transform:translateX(16px) rotate(25deg)}}
+@keyframes cross{from{transform:translateX(-200px)}to{transform:translateX(calc(100vw + 40px))}}
+body.playing #front{display:none}
+@media (prefers-reduced-motion:reduce){#sky{display:block}#front i svg,#sky i svg,#front u>svg{animation:none !important}#sky i.deco{animation:none}}
 </style>
 </head>
 <body>
@@ -396,7 +410,7 @@ body.playing #sky i:nth-child(n+9),body.playing #sky b{display:none}
     <div class="pill pill-streak">🔥 <span id="stat-streak">0</span></div>
   </div>
   <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">
-    <span class="version-tag">10.1</span>
+    <span class="version-tag">10.2</span>
     <button type="button" class="icon-btn active" id="btn-sound" onclick="toggleSound()">🔊 聲音開</button>
     <button type="button" class="icon-btn" id="btn-music" onclick="toggleMusic()">🎵</button>
     <button type="button" class="icon-btn active" id="btn-bopomofo" onclick="toggleBopomofo()">ㄅㄆㄇ 開</button>
@@ -455,6 +469,7 @@ body.playing #sky i:nth-child(n+9),body.playing #sky b{display:none}
 </div>
 
 <div id="sky" aria-hidden="true"></div>
+<div id="front" aria-hidden="true"></div>
 <button type="button" class="fest side l" id="side-l" aria-label="節日掛飾"></button>
 <button type="button" class="fest side r" id="side-r" aria-label="節日掛飾"></button>
 <nav class="bottom-nav">
@@ -3228,7 +3243,7 @@ function renderUI() {
   const petObj = PET_POOL.find(p => p.emoji === state.activePet) || PET_POOL[0];
   document.getElementById('buddy-emoji').textContent = petObj.emoji;
   document.getElementById('buddy-title').textContent = petObj.name;
-  document.getElementById('mistake-num').textContent = state.mistakes.length;
+  document.getElementById('mistake-num').textContent = askableMistakes().length;
   document.getElementById('custom-num').textContent = state.customWords.length;
   document.querySelectorAll('.grade-tab').forEach(el => el.classList.toggle('active', el.getAttribute('data-grade') === state.grade));
   document.documentElement.classList.toggle('hide-bopomofo', !state.bopomofo);
@@ -3250,13 +3265,22 @@ function renderUI() {
     tBtn.textContent = state.timerMode ? '⏱️ ' + limitMinutes() + ' 分' : '🌿 不限時';
   }
 }
+// 只有「有英文字母、沒有中文」才用英文語音；算式要唸成中文
+function speechLine(text) {
+  let t = String(text);
+  const latin = /[A-Za-z]/.test(t), zh = /[一-鿿]/.test(t);
+  if (latin && !zh) return [t, 'en-US'];
+  t = t.replace(/＝\s*[？?]/g, '等於多少').replace(/[＝=]/g, '等於').replace(/[＋+]/g, '加').replace(/[－−]|(\d)\s*-\s*(?=\d)/g, '$1減').replace(/×/g, '乘以').replace(/÷/g, '除以');
+  return [t, 'zh-TW'];
+}
 function speakRaw(text) {
   if (!state.sound || !text) return;
   try {
     if ('speechSynthesis' in window) {
       window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
-      u.lang = /[\u4e00-\u9fff]/.test(text) ? 'zh-TW' : 'en-US';
+      const [line, lang] = speechLine(text);
+      const u = new SpeechSynthesisUtterance(line);
+      u.lang = lang;
       window.speechSynthesis.speak(u);
     }
   } catch (e) {}
@@ -3577,15 +3601,97 @@ function restoredPool(subj, gradeKey) {
   }
   return [];
 }
+/* ===== 10.2 英文測驗全英文 ===== */
+const EN_SUBJECTS = ['en', 'en_blank', 'en_ho1', 'custom'];
+const hasZh = t => /[㄀-ㄯ㐀-鿿]/.test(String(t));
+const EN_PICS = {};
+('red:🔴 blue:🔵 green:🟢 yellow:🟡 black:⚫ white:⚪ purple:🟣 one:1 two:2 three:3 four:4 five:5 six:6 seven:7 eight:8 nine:9 ten:10 ' +
+ 'eye:👁️ ear:👂 nose:👃 mouth:👄 hand:✋ foot:🦶 leg:🦵 cat:🐱 dog:🐶 bird:🐦 fish:🐟 pig:🐷 cow:🐮 duck:🦆 bear:🐻 lion:🦁 monkey:🐵 elephant:🐘 rabbit:🐰 snake:🐍 tiger:🐯 panda:🐼 dolphin:🐬 frog:🐸 horse:🐴 sheep:🐑 ' +
+ 'apple:🍎 banana:🍌 bread:🍞 cake:🍰 milk:🥛 egg:🥚 pizza:🍕 cookie:🍪 rice:🍚 noodles:🍜 juice:🧃 grape:🍇 watermelon:🍉 strawberry:🍓 ' +
+ 'book:📕 backpack:🎒 pencil:✏️ crayon:🖍️ ruler:📏 chair:🪑 computer:💻 calendar:📅 airplane:✈️ puzzle:🧩 skateboard:🛹 boots:👢 umbrella:☂️ moon:🌙 sun:☀️ star:⭐ hat:🎩 bike:🚲 bus:🚌 car:🚗 ' +
+ 'school:🏫 hospital:🏥 rainy:🌧️ cloudy:☁️ windy:🌬️ hot:🥵 cold:🥶 happy:😊 sad:😢 swim:🏊 run:🏃 climb:🧗 sleep:😴 farmer:👨‍🌾 doctor:👨‍⚕️ cook:👨‍🍳 teacher:👩‍🏫').split(' ').forEach(p => { const i = p.indexOf(':'); EN_PICS[p.slice(0, i)] = p.slice(i + 1); });
+const enPic = w => EN_PICS[String(w).toLowerCase()] || '';
+const bigPic = p => '<span style="font-size:' + (/^\d+$/.test(p) ? '3.4rem;font-weight:900' : '3.4rem') + '">' + p + '</span>';
+function enWords(subj, gradeKey) {
+  if (subj === 'en_ho1') return ho1List().map(w => w.en);
+  if (subj === 'custom') return state.customWords.map(w => w.word);
+  const g = +String(gradeKey).slice(1) || 1;
+  const list = BK_EN.filter(x => g <= 2 ? x.g === 1 : g <= 4 ? x.g <= 3 : x.g >= 3).map(x => x.en)
+    .concat(EN_VOCAB_BANK.map(x => x.word), g <= 2 ? HANGOUT1_WORDS.map(x => x.en) : []);
+  const words = [...new Set(list)];
+  return subj === 'en_blank' ? words.filter(w => /^[a-z]{5,}$/i.test(w)) : words;
+}
+const EN_ALL_WORDS = () => [...new Set(HANGOUT1_WORDS.map(x => x.en).concat(EN_VOCAB_BANK.map(x => x.word), BK_EN.map(x => x.en)))];
+function misspell(w) {
+  const out = new Set();
+  for (let i = 0; i < 60 && out.size < 3; i++) {
+    const a = w.split(''), k = randInt(0, a.length - 1), how = randInt(0, 2);
+    if (how === 0 && k < a.length - 1) { const t = a[k]; a[k] = a[k + 1]; a[k + 1] = t; }
+    else if (how === 1) a[k] = 'aeiou'[randInt(0, 4)];
+    else a.splice(k, 0, a[k]);
+    const m = a.join('');
+    if (m !== w && !EN_ALL_WORDS().includes(m)) out.add(m);
+  }
+  return [...out];
+}
+function enWordQuestion(subj, gradeKey) {
+  let words = enWords(subj, gradeKey);
+  // 關聲音時，只能出看得出答案的題目
+  if (!state.sound && subj !== 'custom') words = words.filter(w => enPic(w));
+  if (!words.length) words = enWords('en', gradeKey).filter(w => enPic(w));
+  const w = words[randInt(0, words.length - 1)], pic = enPic(w), say = String(w).replace(/\s*\/\s*/g, ', ');
+  const others = shuffle(EN_ALL_WORDS().filter(x => x !== w && (!pic || enPic(x) !== pic)));
+  const pictured = others.filter(x => enPic(x));
+  const plainWord = /^[a-z]{3,}$/i.test(w);
+  const kinds = [];
+  if (plainWord && (pic || state.sound)) kinds.push('blank');
+  if (subj !== 'en_blank') {
+    if (state.sound) kinds.push('listen');
+    if (pic) kinds.push('name');
+    if (pic && pictured.length >= 3) { kinds.push('find'); if (state.sound) kinds.push('hear'); }
+    if (/^[a-z]{4,}$/i.test(w)) kinds.push('spell');
+  }
+  if (!kinds.length) kinds.push('spell');
+  const kind = kinds[randInt(0, kinds.length - 1)], label = subj === 'en_ho1' ? 'Hang Out 1 · ' : subj === 'custom' ? 'My words · ' : '';
+  const make = (prompt, ans, rest, speak, source, visual) => ({ prompt: prompt, speak: speak, options: shuffle([ans, ...rest.slice(0, 3)]), ans: ans, visual: visual || '', source: label + source, tag: 'en', plain: true });
+  if (kind === 'blank') {
+    const at = randInt(1, w.length - 1), a = w[at];
+    return make('Fill in the letter:  ' + w.slice(0, at) + '_' + w.slice(at + 1), a, shuffle([...'abcdefghijklmnopqrstuvwxyz'].filter(c => c !== a.toLowerCase())), say, 'Spelling', pic ? bigPic(pic) : '');
+  }
+  if (kind === 'name') return make('What is this?', w, pictured, 'What is this?', 'Picture', bigPic(pic));
+  if (kind === 'find') return Object.assign(make('Find the picture:  ' + w, pic, [...new Set(pictured.map(enPic))].filter(x => x !== pic), say, 'Reading'), { big: true });
+  if (kind === 'hear') return Object.assign(make('🎧 Listen and find the picture.', pic, [...new Set(pictured.map(enPic))].filter(x => x !== pic), say, 'Listening'), { big: true });
+  if (kind === 'listen') return make('🎧 Listen. Which word do you hear?', w, others, say, 'Listening');
+  return make(pic ? 'Which spelling is right?' : 'Which word is spelled right?', w, misspell(w), say, 'Spelling', pic ? bigPic(pic) : '');
+}
+// 既有的對話、文法題：拿掉中文說明；拿不掉就不出
+function englishOnly(q) {
+  if (!q || !q.options) return null;
+  let p = String(q.prompt).replace(/【[^】]*】/g, '').replace(/^英語對話：/, '').replace(/（要用 a 還是 an？）/, '')
+    .replace(/^哪一句的順序正確？.*$/, 'Which sentence is in the right order?').replace(/^數一數：(.*?)用英文怎麼說？$/, 'Count and say: $1').trim();
+  const visual = q.visual || '';
+  if (!/[A-Za-z]{2}/.test(p) || hasZh(p) || q.options.some(hasZh) || hasZh(visual.replace(/<[^>]*>/g, ''))) return null;
+  const speak = /_|Which sentence|Count and say/.test(p) ? p.replace(/_+/g, ' blank ') : p;
+  return { prompt: p, speak: speak, options: q.options, ans: q.ans, visual: visual, source: /order/.test(p) ? 'Sentences' : 'Talk & grammar', tag: 'en', plain: true };
+}
 function makeIntegratedQuestion(subj, gradeKey) {
+  if (!EN_SUBJECTS.includes(subj)) return legacyQuestion(subj, gradeKey);
+  const own = state.shared.questions.filter(x => x.subj === subj && x.grade === gradeKey);
+  if (own.length && Math.random() < 0.35) return packQuestion(own[randInt(0, own.length - 1)]);
+  if (subj === 'en' && Math.random() < 0.45) {
+    for (let i = 0; i < 20; i++) { const q = englishOnly(legacyQuestion(subj, gradeKey)); if (q) return q; }
+  }
+  return enWordQuestion(subj, gradeKey);
+}
+function legacyQuestion(subj, gradeKey) {
   const own = state.shared.questions.filter(x => x.subj === subj && x.grade === gradeKey); if (own.length && Math.random() < 0.35) return packQuestion(own[randInt(0, own.length - 1)]); const bk = bankQuestion(subj, gradeKey); if (bk) return bk;
   if (subj === 'en_ho1') return ho1Question();
   if (subj === 'poem') return poemQuestion();
   if (subj === 'school') { const all = schoolQuestions(), left = all.filter(x => !seenPrompts.has(x.q + x.ans)), pool = left.length ? left : all; return packQuestion(pool[randInt(0, pool.length - 1)]); }
   const drilled = buildDrillQuestion(subj, gradeKey);
   if (drilled) return drilled;
-  if (subj === 'mistakes' && state.mistakes.length > 0) {
-    const m = state.mistakes[Math.floor(Math.random() * state.mistakes.length)];
+  if (subj === 'mistakes' && askableMistakes().length > 0) {
+    const list = askableMistakes(), m = list[Math.floor(Math.random() * list.length)];
     return { ...m, source: '魔王錯題本特訓', tag: m.tag || 'zh' };
   }
   if (subj === 'custom' && state.customWords.length > 0) {
@@ -3690,10 +3796,11 @@ function makeIntegratedQuestion(subj, gradeKey) {
   return { prompt: '「apple」是什麼意思？', speak: 'apple', options: ['蘋果', '香蕉', '書本', '小狗'], ans: '蘋果', source: '雙語單字', tag: 'en' };
 }
 let nextTimer = null, seenPrompts = new Set();
+const askableMistakes = () => state.mistakes.filter(m => m && !(m.tag === 'en' && !/^家長|^加強題/.test(m.source || '') && hasZh(m.prompt + (m.options || []).join(''))));
 function startQuiz(subj) {
   state.mistakes = state.mistakes.filter(m => { const x = /^算一算： (\d+) － (\d+) ＝ ？$/.exec(m && m.prompt); return !x || String(x[1] - x[2]) === String(m.ans); })
     .filter(m => !(m && /「問」是什麼部首/.test(m.prompt) && m.ans === '門部') && !/^🔍 找錯誤注音：/.test((m && m.prompt) || ''));
-  if (subj === 'mistakes' && !state.mistakes.length) { notice('目前沒有錯題，太棒了！'); return; }
+  if (subj === 'mistakes' && !askableMistakes().length) { notice('目前沒有錯題，太棒了！'); return; }
   if (subj === 'custom' && !state.customWords.length) { notice('還沒有自訂單字，請家長到 ⚙️ 新增。'); return; }
   if (subj === 'school' && !schoolQuestions().length) { notice('這個年級還沒有學校題目，請家長到 ⚙️ 拍照加入。'); return; }
   quiz.maxRounds = subj === 'school' ? Math.min(10, schoolQuestions().length) : 10;
@@ -3911,12 +4018,7 @@ function bankQuestion(subj, gradeKey) {
 }
 
 const EN_ZH = [["How old are you?", "你幾歲？／我七歲。"], ["聽到「How old are you?」", "How old are you?＝你幾歲？"], ["「How are you?」要怎麼回答？", "你好嗎？／我很好。"], ["How are you?", "你好嗎？／我很好，謝謝。"], ["Is it an apple?", "這是蘋果嗎？／是的。"], ["Good morning!", "早安！"], ["What color is the sun?", "太陽是什麼顏色？／黃色。"], ["What's your name?", "你叫什麼名字？／我叫 Leo。"], ["Thank you very much!", "非常謝謝你！／不客氣。"], ["What color is a strawberry?", "草莓是什麼顏色？／紅色。"], ["What color is a banana?", "香蕉是什麼顏色？／黃色。"], ["Open your book.", "打開你的書。"], ["It's raining outside.", "外面在下雨，該帶什麼？／雨傘。"], ["You see your teacher in the morning.", "早上看到老師要說：老師早。"], ["Be quiet, please.", "請安靜。"], ["What color is it? B: It's", "A：它是什麼顏色？B：藍色。"], ["Sit down, please.", "請坐下。"], ["Stand up, please.", "請起立。"], ["Close your book", "Close your book.＝把書合起來。"], ["What is this? B:", "A：這是什麼？B：這是一個橡皮擦。"], ["Good night.", "Good night.＝晚安（睡覺前說）。"], ["This is ___ egg.", "這是一顆蛋。"], ["I ___ seven years old.", "我七歲。"], ["I have two ___.", "我有兩枝鉛筆。"], ["___ you like apples?", "你喜歡蘋果嗎？"], ["He ___ my brother.", "他是我的哥哥（弟弟）。"], ["What ____ you doing now?", "你現在在做什麼？我在看書。"], ["What time ____ you get up?", "你幾點起床？我七點起床。"], ["The cat is ____ the box.", "貓在箱子裡面。"], ["These ___ my books.", "這些是我的書。"], ["What color ___ it?", "它是什麼顏色？"], ["Tom is hungry", "Tom 餓了，所以想吃麵包。"], ["There ____ two apples", "書桌上有兩顆蘋果和一本書。"], ["is the weather today?", "今天天氣如何？晴朗又溫暖。"], ["to school by bike every morning.", "他每天早上騎腳踏車上學。"], ["Can she swim?", "她會游泳嗎？會。"], ["your name? — My name is Lisa.", "你叫什麼名字？我叫 Lisa。"], ["pencils do you have?", "你有幾枝鉛筆？"], ["She ___ a red bag.", "她有一個紅色的包包。"], ["He can ___ a bike.", "他會騎腳踏車。"], ["does he live?", "他住在哪裡？"], ["There ___ a book on the desk.", "書桌上有一本書。"], ["___ you watch TV yesterday?", "你昨天有看電視嗎？"], ["He usually ___ up at six.", "他通常六點起床。"], ["My bag is ___ than yours.", "我的包包比你的大。"], ["Tina was sick", "Tina 生病了，所以今天沒去上學。"], ["She is ___ her homework now.", "她現在正在寫功課。"], ["apples are there in the basket?", "籃子裡有幾顆蘋果？"], ["to the zoo last Sunday.", "我上星期天去了動物園。"], ["Mount Jade", "玉山是台灣最高的山。"], ["milk do we need for the cake?", "做蛋糕需要多少牛奶？"], ["basketball with his friends yesterday afternoon.", "我哥哥昨天下午和朋友打籃球。"], ["happily in the playground.", "看！孩子們正在操場開心地跑。"], ["wear a helmet.", "你一定要戴安全帽，這是規定。"], ["book of all.", "這是所有書裡最有趣的一本。"], ["I was reading when she ___.", "她打電話來的時候，我正在看書。"], ["We are going ___ swim tomorrow.", "我們明天要去游泳。"], ["If it is sunny", "如果天氣晴朗，我們就去健行。"]];
-function zhNote(q) {                       // 作答後才顯示中文，避免洩漏答案
-  if (!q || q.tag !== 'en') return '';
-  if (q.zhNote) return q.zhNote;
-  const hit = EN_ZH.find(p => String(q.prompt).includes(p[0]));
-  return hit ? hit[1] : '';
-}
+const hasPicOption = a => !/[A-Za-z]/.test(String(a));
 function popup(msg, buttons) {
   return new Promise(done => {
     const box = document.createElement('div'); box.className = 'ask-back';
@@ -3943,7 +4045,7 @@ function loadQuizRound() {
   const box = document.getElementById('q-options'); box.innerHTML = '';
   q.options.forEach(opt => {
     const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'option-btn';
-    if (q.plain || /看圖點一點/.test(q.source)) btn.textContent = opt; else btn.innerHTML = renderZyHtml(opt); btn.onclick = () => checkAnswer(btn, opt); box.appendChild(btn);
+    if (q.plain || /看圖點一點/.test(q.source)) { btn.textContent = opt; if (q.big) btn.style.fontSize = '2.6rem'; } else btn.innerHTML = renderZyHtml(opt); if (q.big) btn.style.fontSize = '2.6rem'; btn.onclick = () => checkAnswer(btn, opt); box.appendChild(btn);
   });
   if (q.type === 'fill') fillBox(box, q);
   speakRaw(q.speak || q.prompt);
@@ -3953,22 +4055,21 @@ function checkAnswer(btn, chosen) {
   if (quiz.locked) return; quiz.locked = true; quiz.answered += 1;
   const fb = document.getElementById('q-feedback'); const today = ensureTodayLog();
   today.total += 1; state.solved += 1; const t = quiz.current.tag || 'zh'; today[t] = (today[t] || 0) + 1;
+  const en = t === 'en' && !hasZh(quiz.current.prompt);
   if (chosen === quiz.current.ans) {
     if (quiz.subject === 'mistakes') state.mistakes = state.mistakes.filter(m => m.prompt !== quiz.current.prompt);
     btn.classList.add('correct'); sfx('correct'); burst(btn); state.coins += 2; state.streak += 1; today.correct += 1; quiz.correct += 1;
-    fb.className = 'feedback-bar ok'; fb.innerHTML = renderZyHtml('🎉 答對了！獲得 +2 金幣！'); speakRaw('答對了，太棒了！');
+    fb.className = 'feedback-bar ok'; fb.innerHTML = en ? '🎉 Great job! +2 🪙' : renderZyHtml('🎉 答對了！獲得 +2 金幣！'); speakRaw(en ? 'Great job!' : '答對了，太棒了！');
   } else {
     btn.classList.add('wrong'); sfx('wrong'); state.streak = 0;
     if (!state.mistakes.some(m => m.prompt === quiz.current.prompt)) state.mistakes.push(quiz.current);
-    fb.className = 'feedback-bar err'; fb.innerHTML = renderZyHtml('💡 正確答案是：') + '<b>' + renderZyHtml(quiz.current.ans) + '</b>'; speakRaw('正確答案是 ' + quiz.current.ans);
+    fb.className = 'feedback-bar err'; fb.innerHTML = (en ? '💡 Answer: ' : renderZyHtml('💡 正確答案是：')) + '<b>' + renderZyHtml(quiz.current.ans) + '</b>'; speakRaw(en ? (hasPicOption(quiz.current.ans) ? 'Try again next time.' : 'The answer is ' + quiz.current.ans) : '正確答案是 ' + quiz.current.ans);
   }
-  const note = zhNote(quiz.current);
-  if (note) { const d = document.createElement('div'); d.textContent = '📖 ' + note; fb.appendChild(d); }
   saveLocal(); renderUI();
   nextTimer = setTimeout(() => {
-    if (quiz.round >= quiz.maxRounds || (quiz.subject === 'mistakes' && !state.mistakes.length)) finishRound(false);
+    if (quiz.round >= quiz.maxRounds || (quiz.subject === 'mistakes' && !askableMistakes().length)) finishRound(false);
     else { quiz.round += 1; loadQuizRound(); }
-  }, note ? 2800 : 1100);
+  }, en && chosen !== quiz.current.ans ? 2200 : 1100);
 }
 /* ===== 注音補字、多音字詞、整頁標注 ===== */
 '例ㄌㄧˋ 卷ㄐㄩㄢˋ 姓ㄒㄧㄥˋ 鑰ㄧㄠˋ 季ㄐㄧˋ 泡ㄆㄠˋ 洞ㄉㄨㄥˋ 珍ㄓㄣ 溜ㄌㄧㄡ 陪ㄆㄟˊ 谷ㄍㄨˇ 捲ㄐㄩㄢˇ 蝌ㄎㄜ 蚪ㄉㄡˇ 撮ㄘㄨㄛ 茸ㄖㄨㄥˊ 耍ㄕㄨㄚˇ 擠ㄐㄧˇ 伊ㄧ 鴉ㄧㄚ 渴ㄎㄜˇ 銜ㄒㄧㄢˊ 搖ㄧㄠˊ 缸ㄍㄤ 突ㄊㄨˊ 撐ㄔㄥ 咪ㄇㄧ 附ㄈㄨˋ 謝ㄒㄧㄝˋ 飽ㄅㄠˇ 疲ㄆㄧˊ 倦ㄐㄩㄢˋ 譬ㄆㄧˋ 女ㄋㄩˇ 眨ㄓㄚˇ 輩ㄅㄟˋ 署ㄕㄨˇ 亡ㄨㄤˊ 補ㄅㄨˇ 牢ㄌㄠˊ 救ㄐㄧㄡˋ 狹ㄒㄧㄚˊ 恥ㄔˇ 翼ㄧˋ 祈ㄑㄧˊ 綢ㄔㄡˊ 繆ㄇㄡˊ 弓ㄍㄨㄥ 鬼ㄍㄨㄟˇ 嚇ㄒㄧㄚˋ 射ㄕㄜˋ 箭ㄐㄧㄢˋ 趁ㄔㄣˋ 勁ㄐㄧㄣˋ 莫ㄇㄛˋ 勿ㄨˋ 喧ㄒㄩㄢ 嘩ㄏㄨㄚˊ 繹ㄧˋ 尊ㄗㄨㄣ 禍ㄏㄨㄛˋ 福ㄈㄨˊ 互ㄏㄨˋ 憐ㄌㄧㄢˊ 拋ㄆㄠ 磚ㄓㄨㄢ 賣ㄇㄞˋ 浹ㄐㄧㄚˊ 住ㄓㄨˋ 執ㄓˊ 舍ㄕㄜˋ 護ㄏㄨˋ 奉ㄈㄥˋ 獻ㄒㄧㄢˋ 競ㄐㄧㄥˋ 爭ㄓㄥ 逃ㄊㄠˊ 檔ㄉㄤˇ 截ㄐㄧㄝˊ 仿ㄈㄤˇ 抄ㄔㄠ 忽ㄏㄨ 略ㄌㄩㄝˋ 欄ㄌㄢˊ 稿ㄍㄠˇ 唸ㄋㄧㄢˋ 洩ㄒㄧㄝˋ 漏ㄌㄡˋ 唯ㄨㄟˊ 插ㄔㄚ 著˙ㄓㄜ 垃ㄌㄜˋ 圾ㄙㄜˋ 播ㄅㄛˋ 儲ㄔㄨˊ 括ㄍㄨㄚ 綜ㄗㄨㄥˋ 數ㄕㄨˋ 樂ㄌㄜˋ'.split(' ').forEach(x => { ZY_DICT[x[0]] = x.slice(1); });
@@ -4209,6 +4310,7 @@ const SCENES = {
 function buildScenery(id) {
   const sky = document.getElementById('sky'), stage = document.getElementById('stage'), sides = [document.getElementById('side-l'), document.getElementById('side-r')];
   clearInterval(bloomTimer);
+  buildShow(id);
   sky.innerHTML = ''; stage.innerHTML = '';
   sides.forEach(el => { el.innerHTML = ''; el.style.visibility = 'hidden'; });
   if (id === 'off') return;
@@ -4316,6 +4418,61 @@ function play(el) {
     chime([659, 784, 1047], 0.1); paper(x, y, BURST_COLORS);
   }
   setTimeout(() => { delete el.dataset.busy; el.classList.remove('done'); }, wait);
+}
+
+
+/* ===== 10.2 節日角色：橫越畫面、前景飄落 ===== */
+const art2 = (w, h, body) => svg('0 0 ' + w + ' ' + h, body);
+const MOVERS = {
+  sleigh: [190, 62, () => [0, 1].map(i => '<g transform="translate(' + (108 + i * 42) + ' ' + (14 - i * 6) + ')">' + '<ellipse cx="17" cy="24" rx="15" ry="9" fill="#B7791F" stroke="#4A3B52" stroke-width="2"/>' + C(33, 13, 8, '#B7791F') + C(40, 15, 3, '#E53E3E', false) + P('M30 6l-4-6M34 6l4-6M8 31l-3 11M26 31l4 11', 'none') + '</g>').join('') +
+    P('M82 36L112 34', 'none', '#975A16') + P('M14 28h68q2 22-22 22H28Q14 48 14 28z', '#E53E3E') + P('M8 54h74q10 0 8-10', 'none', '#D69E2E', 4) + C(46, 20, 12, '#E53E3E') + C(48, 14, 8, '#FFE0BD') + P('M40 16q8 14 18 0', '#FFF') + P('M39 10q8-14 20-2z', '#E53E3E') + C(59, 8, 3, '#FFF') + C(22, 22, 10, '#38A169')],
+  dragon: [180, 60, () => [0, 1, 2, 3, 4].map(i => C(18 + i * 27, 34 + (i % 2 ? -8 : 8), 17, i % 2 ? '#F6C445' : '#E53E3E')).join('') + C(154, 28, 21, '#E53E3E') + face(154, 24) + P('M142 12l-6-11 13 6M164 10l8-10 1 14', '#F6C445')],
+  boat: [170, 66, () => P('M6 36h150q-14 26-40 26H42Q18 62 6 36z', '#E53E3E') + P('M150 38q22-8 12-32-20 4-20 30z', '#F6C445') + face(155, 18) + [40, 70, 100].map(x => C(x, 24, 10, '#FFE0BD') + face(x, 21) + P('M' + x + ' 34l-14 26', 'none', '#975A16', 4)).join('')],
+  witch: [110, 60, () => P('M4 46h86', 'none', '#975A16', 5) + P('M4 46l-2-10M4 46l-2 10M10 46l-10-4', 'none', '#D69E2E', 3) + P('M42 44l12-24 14 24z', '#805AD5') + C(57, 18, 9, '#C6F6D5') + face(57, 16) + P('M42 12h30L60 0z', '#4A3B52')],
+  bat: [70, 36, () => P('M35 16q-8-14-33-8 10 4 8 16 10-8 17 4 4-6 8-2 4-4 8 2 7-12 17-4-2-12 8-16-25-6-33 8z', '#4A3B52') + C(31, 16, 2, '#F6E05E', false) + C(39, 16, 2, '#F6E05E', false)],
+  butterfly: [56, 46, () => C(17, 15, 13, '#F687B3') + C(39, 15, 13, '#F687B3') + C(19, 33, 10, '#F6E05E') + C(37, 33, 10, '#F6E05E') + P('M28 10v30M28 10l-7-9M28 10l7-9', 'none', '#4A3B52', 3)],
+  plane: [74, 46, () => P('M2 22L72 4 46 44 34 28z', '#FFFFFF') + P('M34 28L72 4 28 24z', '#BEE3F8')],
+  balloons: [74, 90, () => [[20, 26, '#F56565'], [52, 22, '#63B3ED'], [36, 40, '#F6E05E']].map(b => P('M' + b[0] + ' ' + (b[1] + 18) + 'L37 86', 'none', '#718096') + '<ellipse cx="' + b[0] + '" cy="' + b[1] + '" rx="16" ry="19" fill="' + b[2] + '" stroke="#4A3B52" stroke-width="2"/>').join('')],
+  bunny: [80, 70, () => C(40, 46, 34, '#FFF3B0') + '<ellipse cx="32" cy="22" rx="6" ry="17" fill="#FFF" stroke="#4A3B52" stroke-width="2"/><ellipse cx="50" cy="22" rx="6" ry="17" fill="#FFF" stroke="#4A3B52" stroke-width="2"/>' + C(41, 44, 17, '#FFF') + face(41, 41)],
+  bird: [70, 40, () => P('M10 22q22-30 30 0 14-30 28-12-18-2-24 18z', '#63B3ED') + C(38, 24, 9, '#63B3ED') + face(38, 21)]
+};
+const bubble = art2(20, 20, '<circle cx="10" cy="10" r="8" fill="rgba(255,255,255,.35)" stroke="#63B3ED" stroke-width="1.5"/>' + C(7, 7, 2, '#FFF', false));
+const SHOW = {
+  christmas: { movers: ['sleigh'], fall: 'snow' }, winter: { movers: ['bird'], fall: 'snow' },
+  newyear: { movers: ['balloons', 'plane'], fall: 'confetti' }, national: { movers: ['plane', 'balloons'], fall: 'confetti' },
+  cny: { movers: ['dragon'], fall: 'coin' }, lantern: { movers: ['dragon', 'bunny'], fall: 'star' }, moon: { movers: ['bunny'], fall: 'star' },
+  dragonboat: { movers: ['boat'], fall: 'leaf' }, children: { movers: ['balloons', 'plane'], fall: 'confetti', up: bubble },
+  mother: { movers: ['butterfly'], fall: 'heart' }, father: { movers: ['plane'], fall: 'star' }, teacher: { movers: ['plane', 'bird'], fall: 'leaf' },
+  halloween: { movers: ['witch', 'bat', 'bat'], fall: 'leaf' }, spring: { movers: ['butterfly', 'bird'], fall: 'petal' },
+  summer: { movers: ['butterfly'], fall: 'star', up: bubble }, autumn: { movers: ['bird'], fall: 'leaf' }
+};
+let moverTimer = null, moverCount = 0;
+function sendMover(id) {
+  const front = document.getElementById('front'), show = SHOW[id];
+  if (!show || document.hidden || reduceMotion() || document.body.classList.contains('playing') || front.querySelector('u')) return;
+  const name = show.movers[moverCount % show.movers.length], m = MOVERS[name], small = window.innerWidth < 700, scale = small ? 0.8 : 1.25;
+  const el = document.createElement('u'), secs = small ? 9 : 14;
+  el.innerHTML = art2(m[0], m[1], m[2]());
+  Object.assign(el.style, { width: m[0] * scale + 'px', height: m[1] * scale + 'px', top: (name === 'boat' ? 68 + Math.random() * 10 : 9 + Math.random() * 22) + '%', animationDuration: secs + 's' });
+  front.appendChild(el); moverCount++;
+  setTimeout(() => el.remove(), secs * 1000 + 100);
+}
+function buildShow(id) {
+  const front = document.getElementById('front'), show = SHOW[id], small = window.innerWidth < 700;
+  clearInterval(moverTimer); front.innerHTML = ''; moverCount = 0;
+  if (!show) return;
+  const calm = reduceMotion(), n = calm ? 6 : small ? 12 : 22;
+  for (let i = 0; i < n + (show.up && !calm ? 7 : 0); i++) {
+    const up = i >= n, f = document.createElement('i'), size = up ? 16 + Math.random() * 22 : (show.fall === 'snow' ? 12 + Math.random() * 16 : 11 + Math.random() * 9);
+    const dur = (calm ? 24 : 9) + Math.random() * 10;
+    f.innerHTML = up ? show.up : fallArt(show.fall);
+    if (up) f.className = 'up';
+    Object.assign(f.style, { left: ((i * 29) % n) / n * 96 + Math.random() * 3 + '%', width: size + 'px', height: size + 'px', animationDuration: dur + 's', animationDelay: (up ? -Math.random() * dur : -dur * (i / n)) + 's' });
+    f.firstChild.style.animationDelay = (-Math.random() * 3) + 's';
+    front.appendChild(f);
+  }
+  setTimeout(() => { if (shownTheme === id) sendMover(id); }, 900);
+  moverTimer = setInterval(() => sendMover(id), 13000);
 }
 
 /* 背景音樂：程式合成的原創旋律，預設關閉 */
@@ -4701,7 +4858,7 @@ const LINK_KEY = 'kids_learning_links';
 const PET_IDS = { '🐶':'dog', '🐱':'cat', '🐰':'rabbit', '🐼':'panda', '🦊':'fox', '🦁':'lion', '🦄':'unicorn', '🐉':'dragon', '🐻':'bear', '🐨':'koala', '🐯':'tiger', '🐷':'pig', '🐸':'frog', '🐵':'monkey', '🐧':'penguin', '🐥':'chick', '🦉':'owl', '🐹':'hamster', '🐢':'turtle', '🐬':'dolphin', '🐳':'whale', '🦋':'butterfly', '🦒':'giraffe', '🐘':'elephant' };
 function links() { try { return JSON.parse(localStorage.getItem(LINK_KEY)) || {}; } catch (e) { return {}; } }
 function setLink(name, link) { const all = links(); if (link) all[name] = link; else delete all[name]; try { localStorage.setItem(LINK_KEY, JSON.stringify(all)); } catch (e) {} }
-function cloudMsg(t) { const w = document.getElementById('words-msg'); if (w && w.dataset.on) w.textContent = t; const el = document.getElementById('cloud-status'); if (el) el.textContent = t; const tag = document.querySelector('.version-tag'); if (tag) tag.textContent = t.startsWith('☁️') ? '10.1 ☁️' : t.startsWith('⚠️') ? '10.1 ⚠️' : '10.1'; }
+function cloudMsg(t) { const w = document.getElementById('words-msg'); if (w && w.dataset.on) w.textContent = t; const el = document.getElementById('cloud-status'); if (el) el.textContent = t; const tag = document.querySelector('.version-tag'); if (tag) tag.textContent = t.startsWith('☁️') ? '10.2 ☁️' : t.startsWith('⚠️') ? '10.2 ⚠️' : '10.2'; }
 let lastReply = '';
 async function cloudGet(accountId, pin) {
   const res = await fetch(syncUrl() + '?accountId=' + encodeURIComponent(accountId) + '&pin=' + encodeURIComponent(pin) + '&_t=' + Date.now(), { cache: 'no-store' });
