@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="app-version" content="8.0">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>國小全科學習大冒險 9.9</title>
+<title>國小全科學習大冒險 10.0</title>
 <style>
 :root {
   --primary: #FF6B6B;
@@ -307,6 +307,45 @@ body.playing .bottom-nav { display: none; }
 .ho1-cards button{border:2px solid #D6BCFA;border-radius:14px;background:#FAF5FF;padding:8px 4px;color:#2D3748;font:inherit;overflow-wrap:anywhere}
 .ho1-cards b{display:block;font-size:1.1rem}
 .nav-item.warn::after{content:"⚠️";position:absolute;margin-left:18px;margin-top:-30px;font-size:.8rem}
+.ask-back{position:fixed;inset:0;z-index:999;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:20px}
+.ask-card{background:#fff;color:#2D3748;border-radius:20px;padding:18px;max-width:340px;width:100%;text-align:center;white-space:pre-line;font-weight:700}
+.ask-card button{display:block;width:100%;margin-top:10px;min-height:48px}
+/* ===== 依螢幕調整：手機直橫、iPad、電腦 ===== */
+@media (min-width:740px) and (min-height:600px){ :root{--z:1.25} }
+@media (min-width:800px) and (min-height:900px){ :root{--z:1.35} }
+@media (min-width:1600px) and (min-height:900px){ :root{--z:1.5} }
+@media (min-width:740px) and (min-height:600px){
+  .container,.top-bar,.bottom-nav,.ask-card{zoom:var(--z)}
+  .modal-card{zoom:var(--z);max-height:calc(88vh / var(--z))}
+}
+@media (min-width:900px) and (orientation:landscape){
+  .container{max-width:780px}
+  #screen-home .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+/* 小手機直放：讓題目和四個選項一次看得到 */
+@media (max-height:760px) and (orientation:portrait){
+  body.playing .top-bar{display:none}
+  #screen-play .q-prompt{font-size:1.1rem;line-height:2;margin:4px 0}
+  #screen-play .option-btn{min-height:46px;padding:6px 10px}
+  #screen-play .options-grid{gap:7px;margin-top:8px}
+  #screen-play .visual-box{margin:4px auto;padding:6px}
+}
+/* 手機橫放 */
+@media (max-height:500px) and (orientation:landscape){
+  .top-bar{padding:2px 8px}
+  .banner{height:132px}
+  .pet-chip{bottom:4px}
+  .banner-title{font-size:.85rem;top:4px}
+  #screen-home .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .nav-item > span:first-child{display:inline;font-size:1.1rem;margin-right:4px}
+  body.playing .top-bar{display:none}
+  .container{padding-top:6px;padding-bottom:64px}
+  #screen-play{zoom:.78;max-width:900px;margin:0 auto}
+  #screen-play .options-grid{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:6px}
+  #screen-play .q-prompt{font-size:1.1rem;line-height:1.9;margin:2px 0}
+  #screen-play .option-btn{min-height:44px;padding:4px 8px}
+  #screen-play .visual-box{margin:2px auto;padding:4px}
+}
 </style>
 </head>
 <body>
@@ -322,7 +361,7 @@ body.playing .bottom-nav { display: none; }
     <div class="pill pill-streak">🔥 <span id="stat-streak">0</span></div>
   </div>
   <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">
-    <span class="version-tag">9.9</span>
+    <span class="version-tag">10.0</span>
     <button type="button" class="icon-btn active" id="btn-sound" onclick="toggleSound()">🔊 聲音開</button>
     <button type="button" class="icon-btn active" id="btn-bopomofo" onclick="toggleBopomofo()">ㄅㄆㄇ 開</button>
     <button type="button" class="icon-btn" id="btn-timer" onclick="toggleTimer()">🌿 無壓力計時</button>
@@ -3327,7 +3366,7 @@ function renderStatsTab(tab) {
     body.innerHTML = cal + '<div style="margin-top:12px;background:#FFF5F5;padding:12px;border-radius:14px;line-height:1.85;"><b>👾 ' + renderZyHtml('近期錯題弱點') + '：</b><ul style="margin:6px 0;padding-left:18px;">' + (topErr || '<li>' + renderZyHtml('目前沒有錯題，繼續保持！') + '</li>') + '</ul></div>';
   }
 }
-function openParentModal() { showUsage(); if (links()[state.name] && usagePct() >= 80) setTimeout(() => alert('⚠️ 雲端存檔用量 ' + usagePct() + '%，快滿了。請刪掉不用的題目。'), 300); document.getElementById('cloud-url').value = localStorage.getItem(SYNC_KEY) || ''; renderSaved(); document.getElementById('gemini-key').value = localStorage.getItem(KEY_STORE) || ''; document.getElementById('cloud-id').value = (links()[state.name] || {}).id || ''; document.getElementById('time-limit').value = limitMinutes(); document.getElementById('custom-words-input').value = state.customWords.map(w => w.word + '=' + w.zh).join(', '); openModalById('parent-modal'); }
+function openParentModal() { showUsage(); if (links()[state.name] && usagePct() >= 80) setTimeout(() => notice('⚠️ 雲端存檔用量 ' + usagePct() + '%，快滿了。請刪掉不用的題目。'), 300); document.getElementById('cloud-url').value = localStorage.getItem(SYNC_KEY) || ''; renderSaved(); document.getElementById('gemini-key').value = localStorage.getItem(KEY_STORE) || ''; document.getElementById('cloud-id').value = (links()[state.name] || {}).id || ''; document.getElementById('time-limit').value = limitMinutes(); document.getElementById('custom-words-input').value = state.customWords.map(w => w.word + '=' + w.zh).join(', '); openModalById('parent-modal'); }
 function saveCustomWords() {
   const box = document.getElementById('custom-words-input'), msg = document.getElementById('words-msg');
   const list = [], bad = [];
@@ -3343,8 +3382,8 @@ function saveCustomWords() {
   msg.textContent = '已存 ' + list.length + ' 個（共 ' + state.customWords.length + ' 個）' + (links()[state.name] ? '，上傳雲端中…' : '。尚未登入雲端，只存在這台裝置');
   speakRaw('已儲存 ' + list.length + ' 個自訂單字');
 }
-function clearCustomWords() {
-  if (!confirm('確定清空「' + state.name + '」的全部自訂單字？雲端的也會一起清掉。')) return;
+async function clearCustomWords() {
+  if (!await ask('確定清空「' + state.name + '」的全部自訂單字？雲端的也會一起清掉。')) return;
   state.customWords = []; document.getElementById('custom-words-input').value = ''; saveLocal(); renderUI();
 }
 function addCustomReward() {
@@ -3614,9 +3653,9 @@ let nextTimer = null, seenPrompts = new Set();
 function startQuiz(subj) {
   state.mistakes = state.mistakes.filter(m => { const x = /^算一算： (\d+) － (\d+) ＝ ？$/.exec(m && m.prompt); return !x || String(x[1] - x[2]) === String(m.ans); })
     .filter(m => !(m && /「問」是什麼部首/.test(m.prompt) && m.ans === '門部') && !/^🔍 找錯誤注音：/.test((m && m.prompt) || ''));
-  if (subj === 'mistakes' && !state.mistakes.length) { alert('目前沒有錯題，太棒了！'); return; }
-  if (subj === 'custom' && !state.customWords.length) { alert('還沒有自訂單字，請家長到 ⚙️ 新增。'); return; }
-  if (subj === 'school' && !schoolQuestions().length) { alert('這個年級還沒有學校題目，請家長到 ⚙️ 拍照加入。'); return; }
+  if (subj === 'mistakes' && !state.mistakes.length) { notice('目前沒有錯題，太棒了！'); return; }
+  if (subj === 'custom' && !state.customWords.length) { notice('還沒有自訂單字，請家長到 ⚙️ 新增。'); return; }
+  if (subj === 'school' && !schoolQuestions().length) { notice('這個年級還沒有學校題目，請家長到 ⚙️ 拍照加入。'); return; }
   quiz.maxRounds = subj === 'school' ? Math.min(10, schoolQuestions().length) : 10;
   document.getElementById('q-total').textContent = quiz.maxRounds;
   clearTimeout(nextTimer); seenPrompts = new Set(); quiz.answered = 0; quiz.subject = subj; quiz.round = 1; quiz.correct = 0; showScreen('screen-play'); loadQuizRound(); startClock(); }
@@ -3838,6 +3877,17 @@ function zhNote(q) {                       // 作答後才顯示中文，避免�
   const hit = EN_ZH.find(p => String(q.prompt).includes(p[0]));
   return hit ? hit[1] : '';
 }
+function popup(msg, buttons) {
+  return new Promise(done => {
+    const box = document.createElement('div'); box.className = 'ask-back';
+    const card = document.createElement('div'); card.className = 'ask-card';
+    const p = document.createElement('p'); p.textContent = msg; card.appendChild(p);
+    buttons.forEach(b => { const x = document.createElement('button'); x.type = 'button'; x.className = b[2]; x.textContent = b[0]; x.onclick = () => { box.remove(); done(b[1]); }; card.appendChild(x); });
+    box.appendChild(card); document.body.appendChild(box);
+  });
+}
+const ask = msg => popup(msg, [['✅ 確定', true, 'btn-primary'], ['取消', false, 'btn-secondary']]);
+const notice = msg => popup(msg, [['知道了', true, 'btn-primary']]);
 function loadQuizRound() {
   quiz.locked = false;
   document.getElementById('q-index').textContent = quiz.round;
@@ -4201,8 +4251,8 @@ function addPlayer() {
   switchPlayer(n, document.getElementById('new-player-avatar').value, document.getElementById('new-player-grade').value);
   input.value = ''; closeModalById('account-modal');
 }
-function resetProgress() {
-  if (!confirm('確定要清除「' + state.name + '」在這台裝置的紀錄嗎？雲端存檔不會刪除。')) return;
+async function resetProgress() {
+  if (!await ask('確定要清除「' + state.name + '」在這台裝置的紀錄嗎？雲端存檔不會刪除。')) return;
   setLink(state.name, null);
   const p = freshProfile(state.grade, state.avatar); p.updatedAt = Date.now();
   state.profiles[state.name] = p; useProfile(state.name); writeLocal(); scheduleSync(); renderUI();
@@ -4250,8 +4300,8 @@ function addParentQuestions() {
   document.getElementById('pq-input').value = bad.join('\n');
   msg.textContent = '已加入 ' + ok + ' 題' + (bad.length ? '；' + bad.length + ' 行格式不對，留在框裡請修改' : '') + '。目前共 ' + state.shared.questions.length + ' 題。';
 }
-function clearParentQuestions() {
-  if (!confirm('確定清空全部家長自訂題目？')) return;
+async function clearParentQuestions() {
+  if (!await ask('確定清空全部家長自訂題目？')) return;
   state.shared.questions = []; state.shared.updatedAt = Date.now(); writeLocal(); scheduleSync(); renderSaved();
   document.getElementById('pq-msg').textContent = '已清空。';
 }
@@ -4372,7 +4422,7 @@ const LINK_KEY = 'kids_learning_links';
 const PET_IDS = { '🐶':'dog', '🐱':'cat', '🐰':'rabbit', '🐼':'panda', '🦊':'fox', '🦁':'lion', '🦄':'unicorn', '🐉':'dragon', '🐻':'bear', '🐨':'koala', '🐯':'tiger', '🐷':'pig', '🐸':'frog', '🐵':'monkey', '🐧':'penguin', '🐥':'chick', '🦉':'owl', '🐹':'hamster', '🐢':'turtle', '🐬':'dolphin', '🐳':'whale', '🦋':'butterfly', '🦒':'giraffe', '🐘':'elephant' };
 function links() { try { return JSON.parse(localStorage.getItem(LINK_KEY)) || {}; } catch (e) { return {}; } }
 function setLink(name, link) { const all = links(); if (link) all[name] = link; else delete all[name]; try { localStorage.setItem(LINK_KEY, JSON.stringify(all)); } catch (e) {} }
-function cloudMsg(t) { const w = document.getElementById('words-msg'); if (w && w.dataset.on) w.textContent = t; const el = document.getElementById('cloud-status'); if (el) el.textContent = t; const tag = document.querySelector('.version-tag'); if (tag) tag.textContent = t.startsWith('☁️') ? '9.9 ☁️' : t.startsWith('⚠️') ? '9.9 ⚠️' : '9.9'; }
+function cloudMsg(t) { const w = document.getElementById('words-msg'); if (w && w.dataset.on) w.textContent = t; const el = document.getElementById('cloud-status'); if (el) el.textContent = t; const tag = document.querySelector('.version-tag'); if (tag) tag.textContent = t.startsWith('☁️') ? '10.0 ☁️' : t.startsWith('⚠️') ? '10.0 ⚠️' : '10.0'; }
 let lastReply = '';
 async function cloudGet(accountId, pin) {
   const res = await fetch(syncUrl() + '?accountId=' + encodeURIComponent(accountId) + '&pin=' + encodeURIComponent(pin) + '&_t=' + Date.now(), { cache: 'no-store' });
@@ -4510,7 +4560,7 @@ async function loginCloud() {
     if (!save) {
       if (/^0/.test(pin)) { cloudMsg('⚠️ 找不到帳號；要建立新帳號，密碼第一個數字請不要用 0'); return; }
       if (!/^\d{4}$/.test(pin)) { cloudMsg('⚠️ 找不到帳號；要建立新帳號，密碼請用 4 位數字'); return; }
-      if (!confirm('找不到「' + id + '」。要建立新帳號嗎？\n如果帳號早就有了，代表密碼打錯，請按取消。')) { cloudMsg('⚠️ 找不到帳號，沒有建立任何資料'); return; }
+      if (!await ask('找不到「' + id + '」。要建立新帳號嗎？\n如果帳號早就有了，代表代號打錯，請按取消。')) { cloudMsg('⚠️ 找不到帳號，沒有建立任何資料'); return; }
       save = await createCloud(id, used);
     }
     switchPlayer(id, '👧', 'g1');
