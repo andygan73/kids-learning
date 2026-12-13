@@ -2,9 +2,9 @@
 <html lang="zh-TW">
 <head>
 <meta charset="UTF-8">
-<meta name="app-version" content="8.0">
+<meta name="app-version" content="11.0">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>國小全科學習大冒險 10.0</title>
+<title>國小全科學習大冒險 11.0</title>
 <style>
 :root {
   --primary: #FF6B6B;
@@ -465,7 +465,7 @@ body:has(.modal-backdrop.active) #front{display:none}
     <div class="pill pill-streak">🔥 <span id="stat-streak">0</span></div>
   </div>
   <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">
-    <span class="version-tag">10.8</span>
+    <span class="version-tag">11.0</span>
     <button type="button" class="icon-btn" id="btn-quick" onclick="toggleQuick()" aria-label="聲音、注音、計時設定" aria-expanded="false">🎛️</button>
   </div>
   <div id="quick" hidden>
@@ -475,6 +475,7 @@ body:has(.modal-backdrop.active) #front{display:none}
     <button type="button" class="icon-btn" id="btn-timer" onclick="toggleTimer()">🌿 無壓力計時</button>
   
     <button type="button" class="icon-btn" id="btn-zyui" onclick="toggleZyUi()">按鈕注音 關</button>
+    <button type="button" class="icon-btn" id="btn-rate" onclick="toggleRate()">🐢 英文稍慢</button>
   </div>
 </header>
 
@@ -3327,6 +3328,7 @@ function renderUI() {
     sBtn.textContent = state.sound ? '🔊 聲音' : '🔇 靜音';
   }
   renderMusicButton();
+  renderRate();
   const zb = document.getElementById('btn-zyui');
   if (zb) { zb.textContent = state.zyUi ? '按鈕注音 開' : '按鈕注音 關'; zb.classList.toggle('active', !!state.zyUi); }
   const tBtn = document.getElementById('btn-timer');
@@ -3343,6 +3345,19 @@ function speechLine(text) {
   t = t.replace(/＝\s*[？?]/g, '等於多少').replace(/[＝=]/g, '等於').replace(/[＋+]/g, '加').replace(/[－−]|(\d)\s*-\s*(?=\d)/g, '$1減').replace(/×/g, '乘以').replace(/÷/g, '除以');
   return [t, 'zh-TW'];
 }
+/* 英文語速：存在這台裝置，中文維持正常速度 */
+const RATES = [[0.85, '🐢 英文稍慢'], [0.7, '🐌 英文慢速'], [1, '🐇 英文正常']];
+function rateIndex() { let v = 0; try { v = +localStorage.getItem('kids_learning_rate'); } catch (e) {} const i = RATES.findIndex(r => r[0] === v); return i < 0 ? 0 : i; }
+let enRate = null;
+const currentRate = () => enRate === null ? RATES[rateIndex()][0] : enRate;
+function renderRate() { const b = document.getElementById('btn-rate'), r = RATES.find(x => x[0] === currentRate()); if (b) b.textContent = r[1]; }
+function toggleRate() {
+  const i = RATES.findIndex(r => r[0] === currentRate());
+  enRate = RATES[(i + 1) % RATES.length][0];
+  try { localStorage.setItem('kids_learning_rate', String(enRate)); } catch (e) {}
+  renderRate();
+  speakRaw('How are you today?');   // 換速度時唸一句試聽
+}
 function speakRaw(text) {
   if (!state.sound || !text) return;
   try {
@@ -3351,6 +3366,7 @@ function speakRaw(text) {
       const [line, lang] = speechLine(text);
       const u = new SpeechSynthesisUtterance(line);
       u.lang = lang;
+      u.rate = lang === 'en-US' ? currentRate() : 1;
       window.speechSynthesis.speak(u);
     }
   } catch (e) {}
@@ -3815,6 +3831,8 @@ function makeRawQuestion(subj, gradeKey) {
   if (subj === 'en' && Math.random() < 0.45) {
     for (let i = 0; i < 20; i++) { const q = englishOnly(legacyQuestion(subj, gradeKey)); if (q) return q; }
   }
+  if (subj === 'en_ho1' && Math.random() < 0.5) return ho1Extra(ho1Unit);
+  if (subj === 'en' && /^g[12]$/.test(gradeKey) && Math.random() < 0.3) return ho1Extra('all');
   return enWordQuestion(subj, gradeKey);
 }
 function legacyQuestion(subj, gradeKey) {
@@ -3974,13 +3992,13 @@ function poemQuestion() {
   return mk('〈' + pm.title + '〉填字：' + line.slice(0, at) + '□' + line.slice(at + 1), line[at], chars, true);
 }
 let ho1Unit = 'all';
-const ho1List = () => HANGOUT1_WORDS.filter(x => ho1Unit === 'all' || x.u === ho1Unit);
+const ho1List = () => HANGOUT1_WORDS.filter(x => ho1Unit === 'all' || ho1InUnit(x, ho1Unit));
 function openHo1() { renderHo1(); openModalById('ho1-modal'); }
 function pickHo1(u) { ho1Unit = u; renderHo1(); }
 function sayHo1(i) { speakRaw(ho1List()[i].en); }
 function renderHo1() {
-  const units = ['all', ...new Set(HANGOUT1_WORDS.map(x => x.u))];
-  document.getElementById('ho1-units').innerHTML = units.map(u => '<button type="button" class="' + (u === ho1Unit ? 'on' : '') + '" onclick="pickHo1(\'' + u + '\')">' + (u === 'all' ? '全部' : u) + '</button>').join('');
+  const units = ['all', 'W', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
+  document.getElementById('ho1-units').innerHTML = units.map(u => '<button type="button" class="' + (u === ho1Unit ? 'on' : '') + '" onclick="pickHo1(\'' + u + '\')">' + (u === 'all' ? '全部' : (u === 'W' ? '' : 'U' + u + ' ') + HO1_TITLES[u]) + '</button>').join('');
   document.getElementById('ho1-cards').innerHTML = ho1List().map((w, i) => '<button type="button" onclick="sayHo1(' + i + ')"><span>' + w.emoji + ' 🔊</span><b>' + w.en + '</b><span>' + renderZyHtml(w.zh) + '</span></button>').join('');
 }
 function ho1Question() {
@@ -4002,6 +4020,128 @@ function ho1Question() {
 
 /* ==================== 擴充題庫 ==================== */
 // 詞:注音(空格用 _):圖
+/* ===== 10.9 Hang Out! 1 全 9 單元（依課本 Scope and Sequence；句子與題目為自編） ===== */
+const HO1_TITLES = { W:'入門', 1:'文具', 2:'玩具', 3:'教室', 4:'家人', 5:'動作動物', 6:'心情', 7:'生活', 8:'身體', 9:'職業' };
+const HO1_VOCAB = {
+  W:'pink:粉紅色 green:綠色 blue:藍色 yellow:黃色 black:黑色 orange:橘色 red:紅色 purple:紫色 square:正方形 circle:圓形 triangle:三角形 diamond:菱形 rectangle:長方形',
+  1:'backpack:後背包 crayon:蠟筆 eraser:橡皮擦 glue_stick:口紅膠 lunchbox:便當盒 marker:彩色筆 notebook:筆記本 paintbrush:水彩筆 pen:原子筆 pencil:鉛筆 pencil_case:鉛筆盒 pencil_sharpener:削鉛筆機 ruler:尺 stapler:釘書機 tape:膠帶 textbook:課本',
+  2:'airplane:飛機 baseball_glove:棒球手套 bike:腳踏車 blocks:積木 board_game:桌遊 cards:卡片 doll:娃娃 elephant:大象 hula_hoop:呼拉圈 jump_rope:跳繩 kite:風箏 puzzle:拼圖 rollerblades:直排輪 skateboard:滑板 soccer_ball:足球 video_game:電玩',
+  3:'bookcase:書櫃 calendar:月曆 chair:椅子 clock:時鐘 computer:電腦 cupboard:櫥櫃 desk:書桌 drawer:抽屜 drawing:圖畫 easel:畫架 map:地圖 mat:墊子 poster:海報 shelf:架子 wastebasket:垃圾桶 whiteboard:白板',
+  4:'aunt:阿姨 brother:兄弟 children:小孩們 cousin:堂表兄弟姊妹 family:家庭 father:爸爸 friend:朋友 grandfather:爺爺 grandmother:奶奶 grandparents:祖父母 mother:媽媽 neighbor:鄰居 parents:父母 sister:姊妹 teacher:老師 uncle:叔叔',
+  5:'drink:喝 eat:吃 fly:飛 jump:跳 run:跑 sleep:睡覺 swim:游泳 walk:走路 bird:鳥 cow:乳牛 fish:魚 horse:馬 mouse:老鼠 rabbit:兔子 sheep:綿羊 snake:蛇',
+  6:'angry:生氣 bored:無聊 cold:冷 excited:興奮 happy:開心 hot:熱 hungry:肚子餓 relaxed:放鬆 sad:難過 scared:害怕 sick:生病 surprised:驚訝 thirsty:口渴 tired:累 upset:不高興 worried:擔心',
+  7:'eat:吃 exercise:運動 listen_to_music:聽音樂 play_soccer:踢足球 read:閱讀 study:讀書 use_the_computer:用電腦 watch_TV:看電視 backyard:後院 bathroom:浴室 bedroom:臥室 dining_room:餐廳（家裡） garage:車庫 hall:走廊 kitchen:廚房 living_room:客廳',
+  8:'arm:手臂 ear:耳朵 eye:眼睛 face:臉 foot:腳 hair:頭髮 hand:手 head:頭 leg:腿 mouth:嘴巴 nose:鼻子 tooth:牙齒 curly_hair:捲髮 long_hair:長髮 short_hair:短髮 straight_hair:直髮',
+  9:'actor:演員 businessman:商人 cook:廚師 doctor:醫生 farmer:農夫 florist:花店老闆 pilot:飛行員 police_officer:警察 airport:機場 farm:農場 flower_shop:花店 hospital:醫院 office:辦公室 police_station:警察局 restaurant:餐廳 theater:劇院'
+};
+Object.keys(HO1_VOCAB).forEach(u => HO1_VOCAB[u] = HO1_VOCAB[u].split(' ').map(p => { const [en, zh] = p.split(':'); return [en.replace(/_/g, ' '), zh]; }));
+('square:🟦 circle:⭕ triangle:🔺 diamond:🔷 lunchbox:🍱 paintbrush:🖌️ kite:🪁 soccer_ball:⚽ cards:🃏 clock:🕒 map:🗺️ mouse:🐭 angry:😠 excited:🤩 scared:😨 sick:🤒 surprised:😲 tired:🥱 worried:😟 read:📖 watch_TV:📺 eat:🍽️ drink:🥤 walk:🚶 bathroom:🛁 bedroom:🛏️ living_room:🛋️ tooth:🦷 arm:💪 pilot:👨‍✈️ police_officer:👮 businessman:👨‍💼 farm:🚜 theater:🎭')
+  .split(' ').forEach(p => { const i = p.indexOf(':'), k = p.slice(0, i).replace(/_/g, ' ').toLowerCase(); if (!EN_PICS[k]) EN_PICS[k] = p.slice(i + 1); });
+/* 把課本單字補進單字表（已經有的不重複） */
+Object.keys(HO1_VOCAB).forEach(u => HO1_VOCAB[u].forEach(([en, zh]) => {
+  if (!HANGOUT1_WORDS.some(w => w.en.toLowerCase() === en.toLowerCase())) HANGOUT1_WORDS.push({ u: u, en: en, zh: zh, emoji: EN_PICS[en.toLowerCase()] || '🔤' });
+}));
+const ho1InUnit = (w, n) => String(w.u)[0] === n || HO1_VOCAB[n].some(x => x[0].toLowerCase() === w.en.toLowerCase());
+
+const HO1_PHONICS = {
+  1:[['long u', 'blue boots cute glue_stick ruler school Tuesday']],
+  2:[['long o', 'boat coat cold jump_rope nose pony video_game']],
+  3:[['long e', 'bee easel eraser leaf'], ['short e', 'desk pen pencil']],
+  4:[['soft c', 'celery cell_phone city'], ['hard c', 'Canada car color computer cupboard']],
+  5:[['long a', 'bay day rain skates snake table train']],
+  6:[['y says long e', 'angry baby happy hungry silly thirsty'], ['y says long i', 'cry dry fly fry sky why']],
+  7:[['long i', 'bike dining_room exercise kite light pie']],
+  8:[['soft g', 'Egypt gel gem giraffe gym'], ['hard g', 'gas gate gold golf gum']],
+  9:[['sk', 'ski sky'], ['sp', 'speak spoons'], ['st', 'stairs stapler'], ['sl', 'sleep slide']]
+};
+const ho1Words = s => s.split(' ').map(x => x.replace(/_/g, ' '));
+const ho1One = a => a[randInt(0, a.length - 1)];
+const ho1Mix = (ans, pool) => shuffle([ans, ...shuffle([...new Set(pool)].filter(x => x !== ans)).slice(0, 3)]);
+function ho1Q(u, kind, prompt, ans, pool, visual, why, speak) {
+  return { prompt: prompt, speak: speak || prompt.replace(/_{2,}/g, 'blank').replace(/[✅❌]/g, ''), options: ho1Mix(ans, pool), ans: ans,
+    visual: visual ? '<span style="font-size:3rem">' + visual + '</span>' : '', why: why || '', source: 'Hang Out 1 · Unit ' + u + ' ' + kind, tag: 'en', plain: true };
+}
+function ho1Phonics(u) {
+  const groups = HO1_PHONICS[u], g = ho1One(groups), label = g[0], w = ho1One(ho1Words(g[1])), kind = 'Phonics';
+  if (state.sound && Math.random() < 0.35) return ho1Q(u, kind, '🎧 Listen. Which word do you hear?', w, groups.flatMap(x => ho1Words(x[1])).concat(ho1Words('cat desk pig dog sun')), '', 'The word is "' + w + '".', w);
+  if (u === '9') {
+    const others = groups.filter(x => x[0] !== label).flatMap(x => ho1Words(x[1]));
+    return ho1Q(u, kind, 'Which word starts with "' + label + '"?', w, others, '', '"' + w + '" starts with ' + label + '.');
+  }
+  if (/soft|hard|y says/.test(label)) {
+    const others = groups.filter(x => x[0] !== label).flatMap(x => ho1Words(x[1]));
+    const ask = /^y/.test(label) ? 'In which word does y say ' + label.slice(7) + '?' : 'Which word has a ' + label + '?';
+    return ho1Q(u, kind, ask, w, others, '', 'Say "' + w + '": it has ' + (/^y/.test(label) ? 'a y that says ' + label.slice(7) : 'a ' + label) + '.');
+  }
+  // 干擾選項用短母音單字，裡面一定沒有要找的長母音
+  const safe = label === 'short e' ? 'cat hat map pig six dog box sun cup bus' : 'cat hat map desk bed pig six dog box sun cup bus';
+  return ho1Q(u, kind, 'Which word has the ' + label + ' sound?', w, ho1Words(safe), '', '"' + w + '" has the ' + label + ' sound.');
+}
+const HO1_NUM = 'one two three four five six seven eight nine ten eleven twelve'.split(' ');
+function ho1Sentence(u) {
+  const yes = Math.random() < 0.5, mark = yes ? '✅' : '❌', q = (...a) => ho1Q(u, ...a);
+  const pairs = list => list.split(' ').map(x => { const i = x.indexOf(':'); return [x.slice(0, i).replace(/_/g, ' '), x.slice(i + 1)]; });
+  const pick = randInt(0, 2);
+  if (u === 'W') {
+    if (pick === 0) { const l = pairs('square:🟦 circle:⭕ triangle:🔺 diamond:🔷'), x = ho1One(l); return q('Shapes', 'What shape is it?', 'It is a ' + x[0] + '.', l.map(y => 'It is a ' + y[0] + '.'), x[1]); }
+    if (pick === 1) { const l = pairs('red:🔴 blue:🔵 green:🟢 yellow:🟡 black:⚫ purple:🟣 orange:🟠'), x = ho1One(l); return q('Colors', 'What color is it?', 'It is ' + x[0] + '.', l.map(y => 'It is ' + y[0] + '.'), x[1]); }
+    const n = randInt(1, 12); return q('Numbers', 'How many stars?', HO1_NUM[n - 1], HO1_NUM, '⭐'.repeat(n));
+  }
+  if (u === '1') {
+    const l = pairs('ruler:📏 crayon:🖍️ pencil:✏️ backpack:🎒 paintbrush:🖌️ lunchbox:🍱'), x = ho1One(pick === 0 ? l.filter(y => y[0] !== 'backpack') : l);
+    if (pick === 0) return q('Have', 'What do you have in your backpack?', 'I have a ' + x[0] + '.', l.filter(y => y[0] !== 'backpack').map(y => 'I have a ' + y[0] + '.'), x[1]);
+    if (pick === 1) { const n = ho1One(['ruler', 'crayon', 'pencil']), e = l.find(y => y[0] === n)[1], k = randInt(2, 5); return q('Plurals', 'I have ' + HO1_NUM[k - 1] + ' ____.', n + 's', [n, n + 'es', 'a ' + n], e.repeat(k), 'More than one: add s. ' + HO1_NUM[k - 1] + ' ' + n + 's.'); }
+    return q('Yes / No', 'Do you have a ' + x[0] + '? ' + mark, yes ? 'Yes, I do.' : "No, I don't.", ['Yes, I do.', "No, I don't.", 'Yes, I am.', 'Yes, it is.', "No, it isn't."].filter(o => o !== (yes ? "No, I don't." : 'Yes, I do.')), x[1]);
+  }
+  if (u === '2') {
+    const l = pairs('kite:🪁 puzzle:🧩 skateboard:🛹 bike:🚲 airplane:✈️ soccer_ball:⚽'), x = ho1One(l), art = n => (/^[aeiou]/.test(n) ? 'an ' : 'a ') + n;
+    if (pick === 0) return q('What is it?', 'What is it?', 'It is ' + art(x[0]) + '.', l.map(y => 'It is ' + art(y[0]) + '.'), x[1]);
+    if (pick === 1) { const many = Math.random() < 0.5; return q('It / They', many ? '____ are rollerblades.' : '____ is a ' + x[0] + '.', many ? 'They' : 'It', many ? ['It', 'He', 'She'] : ['They', 'We', 'You'], many ? '🛼' : x[1]); }
+    const mine = Math.random() < 0.5; return q('My / Your', (mine ? 'I have ' : 'You have ') + art(x[0]) + '. It is ____ ' + x[0] + '.', mine ? 'my' : 'your', mine ? ['I', 'me', 'you'] : ['you', 'I', 'me'], x[1]);
+  }
+  if (u === '3') {
+    if (pick === 0) { const n = ho1One(['desk', 'chair', 'map', 'clock', 'computer', 'calendar']), a = Math.random() < 0.5 ? 'This' : 'That'; return q('This / That', '____ is a ' + n + '.', a, ['These', 'Those', 'They'], ''); }
+    if (pick === 1) { const n = ho1One(['posters', 'desks', 'chairs', 'maps', 'clocks']), a = Math.random() < 0.5 ? 'These' : 'Those'; return q('These / Those', '____ are ' + n + '.', a, ['This', 'That', 'It'], ''); }
+    const c = pairs('red:🔴 blue:🔵 green:🟢 yellow:🟡 black:⚫ purple:🟣'), x = ho1One(c), n = ho1One(['clock', 'chair', 'desk', 'mat']); return q('Colors', 'The ' + n + ' is ____.', x[0], c.map(y => y[0]), x[1]);
+  }
+  if (u === '4') {
+    const p = ho1One([['mother', 'she', '👩'], ['sister', 'she', '👧'], ['aunt', 'she', '👩'], ['father', 'he', '👨'], ['brother', 'he', '👦'], ['uncle', 'he', '👨']]);
+    if (pick === 0) { const a = (yes ? 'Yes, ' + p[1] + ' is.' : 'No, ' + p[1] + " isn't."), o = p[1] === 'she' ? 'he' : 'she'; return q('Yes / No', 'Is ' + p[1] + ' your ' + p[0] + '? ' + mark, a, [yes ? 'Yes, ' + o + ' is.' : 'No, ' + o + " isn't.", yes ? 'Yes, they are.' : "No, they aren't.", yes ? 'Yes, I am.' : "No, I'm not."], p[2]); }
+    if (pick === 1) { if (Math.random() < 0.3) return q('Pronouns', 'Are ____ your parents?', 'they', ['he', 'she', 'it'], '👫'); return q('Pronouns', 'Is ____ your ' + p[0] + '?', p[1], ['he', 'she', 'they', 'it'].filter(x => x !== p[1]), p[2]); }
+    const n = randInt(5, 12), who = ho1One(['She', 'He']); return q('Age', 'How old is ' + who.toLowerCase() + '?', who + ' is ' + HO1_NUM[n - 1] + ' years old.', HO1_NUM.slice(4).map(w => who + ' is ' + w + ' years old.'), '🎂 ' + n);
+  }
+  if (u === '5') {
+    const l = pairs('swimming:🏊 running:🏃 sleeping:😴 walking:🚶 eating:🍽️ drinking:🥤'), x = ho1One(l);
+    if (pick < 2) { const who = ho1One([['boy', 'He'], ['girl', 'She']]); return q('Doing', 'What is the ' + who[0] + ' doing?', who[1] + ' is ' + x[0] + '.', l.map(y => who[1] + ' is ' + y[0] + '.'), x[1]); }
+    return q('Yes / No', 'Are the birds flying? ' + mark, yes ? 'Yes, they are.' : "No, they aren't.", [yes ? 'Yes, it is.' : "No, it isn't.", yes ? 'Yes, I am.' : "No, I'm not.", yes ? 'Yes, he is.' : "No, he isn't."], '🐦🐦');
+  }
+  if (u === '6') {
+    const l = pairs('happy:😊 sad:😢 angry:😠 scared:😨 surprised:😲 sick:🤒 tired:🥱 excited:🤩'), x = ho1One(l);
+    if (pick < 2) return q('Feelings', 'How are you?', "I'm " + x[0] + '.', l.map(y => "I'm " + y[0] + '.'), x[1]);
+    return q('Yes / No', 'Are you ' + x[0] + '? ' + mark, yes ? 'Yes, I am.' : "No, I'm not.", [yes ? 'Yes, I do.' : "No, I don't.", yes ? 'Yes, it is.' : "No, it isn't.", yes ? 'Yes, they are.' : "No, they aren't."], x[1]);
+  }
+  if (u === '7') {
+    if (pick === 0) { const l = pairs('reading:📖 watching_TV:📺 playing_soccer:⚽ eating:🍽️ sleeping:😴'), x = ho1One(l); return q('Doing', 'What is Emma doing?', 'She is ' + x[0] + '.', l.map(y => 'She is ' + y[0] + '.'), x[1]); }
+    const l = pairs('bathroom:🛁 bedroom:🛏️ living_room:🛋️ garage:🚗 backyard:🌳 kitchen:🍳'), x = ho1One(l);
+    if (pick === 1) return q('Where', 'Where is Liz?', "She's in the " + x[0] + '.', l.map(y => "She's in the " + y[0] + '.'), x[1]);
+    return q('Prepositions', "She's ____ the " + x[0] + '.', 'in', ['on', 'at', 'to'], x[1]);
+  }
+  if (u === '8') {
+    if (pick === 0) { const k = randInt(2, 5); return q('Has', 'How many eyes does it have?', 'It has ' + HO1_NUM[k - 1] + ' eyes.', HO1_NUM.slice(0, 6).filter(w => w !== 'one').map(w => 'It has ' + w + ' eyes.'), '👾<br>' + '👁️'.repeat(k)); }
+    if (pick === 1) { const x = ho1One([['see', 'eyes', '👀'], ['hear', 'ears', '👂'], ['smell', 'nose', '👃']]); return q('Body', 'I ' + x[0] + ' with my ____.', x[1], ['eyes', 'ears', 'nose', 'feet', 'hair'], x[2]); }
+    const who = ho1One(['she', 'he']); return q('Yes / No', 'Does ' + who + ' have long hair? ' + mark, yes ? 'Yes, ' + who + ' does.' : 'No, ' + who + " doesn't.", [yes ? 'Yes, ' + who + ' is.' : 'No, ' + who + " isn't.", yes ? 'Yes, I do.' : "No, I don't.", yes ? 'Yes, they do.' : "No, they don't."], who === 'she' ? '👧' : '👦');
+  }
+  const jobs = [['doctor', '👨‍⚕️', 'at a hospital'], ['cook', '👨‍🍳', 'at a restaurant'], ['farmer', '👨‍🌾', 'on a farm'], ['pilot', '👨‍✈️', 'at an airport'], ['police officer', '👮', 'at a police station'], ['florist', '💐', 'at a flower shop'], ['actor', '🎭', 'at a theater']];
+  const x = ho1One(jobs);
+  if (pick === 0) return q('Jobs', 'What does he do?', "He's " + (x[0] === 'actor' ? 'an ' : 'a ') + x[0] + '.', jobs.map(j => "He's " + (j[0] === 'actor' ? 'an ' : 'a ') + j[0] + '.'), x[1]);
+  if (pick === 1) return q('Workplaces', 'Where does ' + (x[0] === 'actor' ? 'an ' : 'a ') + x[0] + ' work?', x[2], jobs.map(j => j[2]), x[1]);
+  return q('Prepositions', 'She works ____ a flower shop.', 'at', ['on', 'to', 'of'], '💐');
+}
+function ho1Extra(unit) {
+  const u = unit === 'all' ? ho1One(['W', '1', '2', '3', '4', '5', '6', '7', '8', '9']) : unit;
+  return u !== 'W' && Math.random() < 0.4 ? ho1Phonics(u) : ho1Sentence(u);
+}
+
 const BK_WORDS = `蘋果:ㄆㄧㄥˊ_ㄍㄨㄛˇ:🍎 香蕉:ㄒㄧㄤ_ㄐㄧㄠ:🍌 西瓜:ㄒㄧ_ㄍㄨㄚ:🍉 草莓:ㄘㄠˇ_ㄇㄟˊ:🍓 葡萄:ㄆㄨˊ_ㄊㄠˊ:🍇 鳳梨:ㄈㄥˋ_ㄌㄧˊ:🍍 檸檬:ㄋㄧㄥˊ_ㄇㄥˊ:🍋 芒果:ㄇㄤˊ_ㄍㄨㄛˇ:🥭 櫻桃:ㄧㄥ_ㄊㄠˊ:🍒 玉米:ㄩˋ_ㄇㄧˇ:🌽
 番茄:ㄈㄢ_ㄑㄧㄝˊ:🍅 南瓜:ㄋㄢˊ_ㄍㄨㄚ:🎃 蘿蔔:ㄌㄨㄛˊ_˙ㄅㄛ:🥕 青菜:ㄑㄧㄥ_ㄘㄞˋ:🥬 麵包:ㄇㄧㄢˋ_ㄅㄠ:🍞 蛋糕:ㄉㄢˋ_ㄍㄠ:🍰 餅乾:ㄅㄧㄥˇ_ㄍㄢ:🍪 牛奶:ㄋㄧㄡˊ_ㄋㄞˇ:🥛 果汁:ㄍㄨㄛˇ_ㄓ:🧃 漢堡:ㄏㄢˋ_ㄅㄠˇ:🍔
 太陽:ㄊㄞˋ_ㄧㄤˊ:☀️ 月亮:ㄩㄝˋ_ㄌㄧㄤˋ:🌙 彩虹:ㄘㄞˇ_ㄏㄨㄥˊ:🌈 白雲:ㄅㄞˊ_ㄩㄣˊ:☁️ 雨傘:ㄩˇ_ㄙㄢˇ:☂️ 雪人:ㄒㄩㄝˇ_ㄖㄣˊ:⛄ 火山:ㄏㄨㄛˇ_ㄕㄢ:🌋 大海:ㄉㄚˋ_ㄏㄞˇ:🌊 高山:ㄍㄠ_ㄕㄢ:⛰️ 花朵:ㄏㄨㄚ_ㄉㄨㄛˇ:🌸
