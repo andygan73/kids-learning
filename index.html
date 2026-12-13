@@ -433,8 +433,9 @@ h3.sec{font-size:1rem;margin:10px 0 6px}
 .pet-chip .pet-text b,.pet-chip .pet-text small{display:inline-block;margin-right:8px}
 #front i{opacity:.6}
 body:has(.modal-backdrop.active) #front{display:none}
-.ptabs{display:flex;gap:6px;margin-bottom:10px;position:sticky;top:0;background:#fff;z-index:2;padding:4px 0}
-.ptab{flex:1;font:inherit;font-weight:800;border:2px solid #CBD5E0;background:#F7FAFC;color:#2D3748;border-radius:12px;padding:8px 2px;cursor:pointer}
+.ptabs{display:flex;gap:6px;margin-bottom:10px;position:sticky;top:0;background:#fff;z-index:2;padding:4px 44px 4px 0}
+.ptab{flex:1;font:inherit;font-weight:800;border:2px solid #CBD5E0;background:#F7FAFC;color:#2D3748;border-radius:12px;padding:8px 0;cursor:pointer;white-space:nowrap;font-size:.86rem;min-width:0}
+@media(max-width:360px){.ptab{font-size:.76rem}}
 .ptab.active{background:#4ECDC4;border-color:#319795;color:#fff}
 .lock-box{background:#F7FAFC;border:2px solid #CBD5E0;border-radius:16px;padding:12px;margin-top:12px}
 @media (max-width:560px){.profile-selector small{display:none}}
@@ -464,7 +465,7 @@ body:has(.modal-backdrop.active) #front{display:none}
     <div class="pill pill-streak">🔥 <span id="stat-streak">0</span></div>
   </div>
   <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">
-    <span class="version-tag">10.7</span>
+    <span class="version-tag">10.8</span>
     <button type="button" class="icon-btn" id="btn-quick" onclick="toggleQuick()" aria-label="聲音、注音、計時設定" aria-expanded="false">🎛️</button>
   </div>
   <div id="quick" hidden>
