@@ -395,6 +395,35 @@ body.playing #sky i:nth-child(n+9),body.playing #sky b{display:none}
 @keyframes cross{from{transform:translateX(-200px)}to{transform:translateX(calc(100vw + 40px))}}
 body.playing #front{display:none}
 @media (prefers-reduced-motion:reduce){#sky{display:block}#front i svg,#sky i svg,#front u>svg{animation:none !important}#sky i.deco{animation:none}}
+
+/* ===== 10.3 夥伴與進化 ===== */
+#buddy-emoji{display:inline-block;width:56px;height:56px;flex:none;font-size:0}
+#buddy-emoji svg,.hero-pic svg,.now-art svg,.evo-stage svg{display:block;width:100%;height:100%}
+.partner-now{text-align:center;background:#FFFBEB;border:2px solid #F6E05E;border-radius:18px;padding:8px;margin-bottom:8px}
+.now-art{width:130px;height:130px;margin:0 auto}
+.xp-bar{height:14px;background:#EDF2F7;border-radius:999px;overflow:hidden;margin:6px auto;max-width:260px}
+.xp-bar span{display:block;height:100%;background:linear-gradient(90deg,#F6AD55,#F687B3)}
+h3.sec{font-size:1rem;margin:10px 0 6px}
+.hero-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.hero-card{font:inherit;font-size:.8rem;font-weight:800;color:#2D3748;background:#F7FAFC;border:2px solid #E2E8F0;border-radius:14px;padding:6px 2px;cursor:pointer}
+.hero-card.selected{border-color:#F56565;background:#FFF5F5}
+.hero-card:disabled{opacity:.55;cursor:default}
+.hero-pic{width:64px;height:64px;margin:0 auto;font-size:2rem;line-height:64px}
+.evo-back{position:fixed;inset:0;z-index:998;background:rgba(36,24,56,.85);display:flex;align-items:center;justify-content:center;padding:16px}
+.evo-card{background:#fff;color:#2D3748;border-radius:26px;padding:14px 18px 18px;width:min(340px,100%);max-height:96vh;overflow:auto;text-align:center;font-weight:800;animation:evo-in .4s ease-out}
+.evo-card h2{margin:4px 0}
+.evo-stage{position:relative;width:min(220px,44vh);height:min(220px,44vh);margin:0 auto}
+.evo-stage>div{position:absolute;inset:0}
+.evo-old{animation:evo-old 1.4s ease-in forwards}
+.evo-new{opacity:0;animation:evo-new .7s cubic-bezier(.2,1.6,.4,1) 1.35s forwards}
+.evo-stage.calm .evo-old{display:none}
+.evo-stage.calm .evo-new{opacity:1;animation:none}
+.evo-ok,.again-btn{display:block;width:100%;min-height:50px;margin-top:12px;font-size:1.15rem}
+@keyframes evo-in{from{transform:scale(.6);opacity:0}}
+@keyframes evo-old{15%,45%,75%{transform:rotate(-9deg)}30%,60%{transform:rotate(9deg)}85%{transform:scale(1.15);filter:brightness(1.6);opacity:1}100%{transform:scale(.3);filter:brightness(2);opacity:0}}
+@keyframes evo-new{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:scale(1)}}
+@media (min-width:740px) and (min-height:600px){.evo-card{zoom:var(--z);max-height:calc(96vh / var(--z))}.evo-stage{width:200px;height:200px}}
+#q-prompt{white-space:pre-line}
 </style>
 </head>
 <body>
@@ -410,7 +439,7 @@ body.playing #front{display:none}
     <div class="pill pill-streak">🔥 <span id="stat-streak">0</span></div>
   </div>
   <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">
-    <span class="version-tag">10.2</span>
+    <span class="version-tag">10.4</span>
     <button type="button" class="icon-btn active" id="btn-sound" onclick="toggleSound()">🔊 聲音開</button>
     <button type="button" class="icon-btn" id="btn-music" onclick="toggleMusic()">🎵</button>
     <button type="button" class="icon-btn active" id="btn-bopomofo" onclick="toggleBopomofo()">ㄅㄆㄇ 開</button>
@@ -581,6 +610,10 @@ body.playing #front{display:none}
   <div class="modal-card" style="text-align:center;">
     <button type="button" class="close-modal" onclick="closeModalById('gacha-modal')">✕</button>
     <h2 style="margin-top:0;">🎰 萌寵扭蛋機</h2>
+    <div id="partner-now" class="partner-now"></div>
+    <h3 class="sec">🌟 主角夥伴（會一直進化）</h3>
+    <div id="hero-grid" class="hero-grid"></div>
+    <h3 class="sec">🎰 扭蛋寵物</h3>
     <div class="machine" id="machine" data-art="gacha"></div>
     <p>花費 <b>30 🪙</b> 抽新夥伴（目前金幣：<b id="gacha-coins">60</b>）<br>已收集 <b id="gacha-count">1</b></p>
     <div id="gacha-result" style="font-size:3.2rem;margin:4px 0;min-height:1.3em;"></div>
@@ -665,6 +698,7 @@ body.playing #front{display:none}
       <select id="theme-pref" onchange="setTheme(this.value)" style="padding:9px;border-radius:12px;border:2px solid #CBD5E0;font:inherit;"><option value="auto">依日期自動</option><option value="off">關閉節日背景</option><option value="christmas">聖誕節</option><option value="newyear">元旦</option><option value="cny">春節</option><option value="lantern">元宵</option><option value="children">兒童節</option><option value="mother">母親節</option><option value="dragonboat">端午</option><option value="father">父親節</option><option value="moon">中秋</option><option value="teacher">教師節</option><option value="national">國慶</option><option value="halloween">萬聖節</option><option value="spring">春</option><option value="summer">夏</option><option value="autumn">秋</option><option value="winter">冬</option></select>
     </div>
     <div style="background:#F7FAFC;border:2px solid #CBD5E0;border-radius:16px;padding:12px;margin-bottom:12px;">
+      <label style="display:block;margin-bottom:8px;"><input type="checkbox" id="rest-pref" style="width:auto" onchange="setRest(this.checked)"> 👀 連續玩 30 分鐘提醒休息</label>
       <b>⏱️ 整輪限時長度</b><br>
       <select id="time-limit" style="padding:9px;border-radius:12px;border:2px solid #CBD5E0;font:inherit;" onchange="state.timeLimit=Number(this.value);writeLocal();renderUI()"><option value="1">1 分鐘</option><option value="2">2 分鐘</option><option value="3">3 分鐘</option><option value="5">5 分鐘</option><option value="10">10 分鐘</option></select>
     </div>
@@ -3243,6 +3277,7 @@ function renderUI() {
   const petObj = PET_POOL.find(p => p.emoji === state.activePet) || PET_POOL[0];
   document.getElementById('buddy-emoji').textContent = petObj.emoji;
   document.getElementById('buddy-title').textContent = petObj.name;
+  renderBuddy();
   document.getElementById('mistake-num').textContent = askableMistakes().length;
   document.getElementById('custom-num').textContent = state.customWords.length;
   document.querySelectorAll('.grade-tab').forEach(el => el.classList.toggle('active', el.getAttribute('data-grade') === state.grade));
@@ -3345,7 +3380,7 @@ function cheerBuddy() {
   const msg = msgs[Math.floor(Math.random() * msgs.length)];
   const sayEl = document.getElementById('buddy-say');
   sayEl.innerHTML = renderZyHtml(msg);
-  clearTimeout(cheerBuddy.t); cheerBuddy.t = setTimeout(() => { sayEl.textContent = '點我加油！'; }, 3000);
+  clearTimeout(cheerBuddy.t); cheerBuddy.t = setTimeout(renderBuddy, 3000);
   speakRaw(msg);
 }
 function openGacha() {
@@ -3353,13 +3388,14 @@ function openGacha() {
   document.getElementById('gacha-count').textContent = PET_POOL.filter(p => state.pets.includes(p.emoji)).length + ' / ' + PET_POOL.length;
   document.getElementById('pet-grid').innerHTML = PET_POOL.map(pet => {
     const owned = state.pets.includes(pet.emoji);
-    const sel = state.activePet === pet.emoji;
+    const sel = partnerId() === petId(pet.emoji), st = stageOf(petId(pet.emoji), xpOf(petId(pet.emoji)));
     const cls = 'pet-mini-card ' + (owned ? 'owned ' : '') + (sel ? 'selected' : '');
-    return '<div class="' + cls + '" onclick="choosePet(\'' + pet.emoji + '\')"><div style="font-size:1.7rem;">' + (owned ? pet.emoji : '❓') + '</div><div>' + (owned ? renderZyHtml(pet.name) : renderZyHtml('未解鎖')) + '</div></div>';
+    return '<div class="' + cls + '" onclick="choosePet(\'' + pet.emoji + '\')"><div style="font-size:1.7rem;">' + (owned ? pet.emoji + (st === 2 ? '👑' : st === 1 ? '✨' : '') : '❓') + '</div><div>' + (owned ? renderZyHtml(pet.name) : renderZyHtml('未解鎖')) + '</div></div>';
   }).join('');
+  renderPartners();
   openModalById('gacha-modal');
 }
-function choosePet(emoji) { if (!state.pets.includes(emoji)) return; state.activePet = emoji; saveLocal(); renderUI(); openGacha(); }
+function choosePet(emoji) { if (state.pets.includes(emoji)) choosePartner(petId(emoji)); }
 function doGachaPull() {
   if (state.coins < 30) { document.getElementById('gacha-result').textContent = '🪙'; speakRaw('金幣還差一點喔，再闖關賺金幣吧！'); return; }
   state.coins -= 30; givePet();
@@ -3430,7 +3466,7 @@ function renderStatsTab(tab) {
     body.innerHTML = cal + '<div style="margin-top:12px;background:#FFF5F5;padding:12px;border-radius:14px;line-height:1.85;"><b>👾 ' + renderZyHtml('近期錯題弱點') + '：</b><ul style="margin:6px 0;padding-left:18px;">' + (topErr || '<li>' + renderZyHtml('目前沒有錯題，繼續保持！') + '</li>') + '</ul></div>';
   }
 }
-function openParentModal() { showUsage(); if (links()[state.name] && usagePct() >= 80) setTimeout(() => notice('⚠️ 雲端存檔用量 ' + usagePct() + '%，快滿了。請刪掉不用的題目。'), 300); document.getElementById('cloud-url').value = localStorage.getItem(SYNC_KEY) || ''; renderSaved(); document.getElementById('gemini-key').value = localStorage.getItem(KEY_STORE) || ''; document.getElementById('cloud-id').value = (links()[state.name] || {}).id || ''; document.getElementById('time-limit').value = limitMinutes(); document.getElementById('custom-words-input').value = state.customWords.map(w => w.word + '=' + w.zh).join(', '); openModalById('parent-modal'); }
+function openParentModal() { document.getElementById('rest-pref').checked = grow().rest !== false; showUsage(); if (links()[state.name] && usagePct() >= 80) setTimeout(() => notice('⚠️ 雲端存檔用量 ' + usagePct() + '%，快滿了。請刪掉不用的題目。'), 300); document.getElementById('cloud-url').value = localStorage.getItem(SYNC_KEY) || ''; renderSaved(); document.getElementById('gemini-key').value = localStorage.getItem(KEY_STORE) || ''; document.getElementById('cloud-id').value = (links()[state.name] || {}).id || ''; document.getElementById('time-limit').value = limitMinutes(); document.getElementById('custom-words-input').value = state.customWords.map(w => w.word + '=' + w.zh).join(', '); openModalById('parent-modal'); }
 function saveCustomWords() {
   const box = document.getElementById('custom-words-input'), msg = document.getElementById('words-msg');
   const list = [], bad = [];
@@ -3675,6 +3711,7 @@ function englishOnly(q) {
   return { prompt: p, speak: speak, options: q.options, ans: q.ans, visual: visual, source: /order/.test(p) ? 'Sentences' : 'Talk & grammar', tag: 'en', plain: true };
 }
 function makeIntegratedQuestion(subj, gradeKey) {
+  if (LEVEL_TYPES[subj]) { const mine = state.shared.questions.filter(x => x.subj === subj && x.grade === gradeKey); if (mine.length && Math.random() < 0.35) return packQuestion(mine[randInt(0, mine.length - 1)]); if (Math.random() < 0.3) return levelQuestion(subj); }
   if (!EN_SUBJECTS.includes(subj)) return legacyQuestion(subj, gradeKey);
   const own = state.shared.questions.filter(x => x.subj === subj && x.grade === gradeKey);
   if (own.length && Math.random() < 0.35) return packQuestion(own[randInt(0, own.length - 1)]);
@@ -3985,7 +4022,9 @@ function bankShape() {
   if (k === 1) return bkQ(s[1] + ' ' + s[0] + '有幾條邊？', s[3] + ' 條', bkMix(s[3] + ' 條', nums.map(n => n + ' 條')), '認識形狀', 'math');
   const things = [['時鐘的鐘面','圓形'],['骰子的一個面','正方形'],['三明治切對角後','三角形'],['教室的門','長方形'],['蜂巢的小洞','六邊形'],['十元硬幣','圓形'],['黑板','長方形'],['交通三角錐從側面看','三角形']];
   if (k < 4) { const t = bkOne(things); return bkQ('「' + t[0] + '」是什麼形狀？', t[1], bkMix(t[1], ['圓形','正方形','三角形','長方形','六邊形']), '生活中的形狀', 'math'); }
-  const n = randInt(2, 6), p = bkOne(S.filter(x => x[0] !== '長方形'));
+  const n = randInt(2, 12), p = bkOne(S.filter(x => x[0] !== '長方形'));
+  if (Math.random() < 0.5) { const q = bkOne(S.filter(x => x[0] !== '長方形')), m = randInt(1, 6), total = n * p[2] + m * q[2], u = ' 條';
+    if (p !== q) return bkQ(n + ' 個' + p[0] + '和 ' + m + ' 個' + q[0] + '，一共有幾條邊？', total + u, bkMix(total + u, [1, -1, 2, -2, 3].map(d => total + d + u)), '形狀數一數', 'math'); }
   return bkQ(n + ' 個' + p[0] + '一共有幾個角？', n * p[2] + ' 個', bkMix(n * p[2] + ' 個', [1, -1, 2, -2, p[2]].map(d => n * p[2] + d + ' 個')), '形狀數一數', 'math');
 }
 function bankWordProblem(g) {
@@ -4001,6 +4040,40 @@ function bankWordProblem(g) {
   return bkQ(q, v + unit, bkMix(v + unit, [v + 1, v + 2, Math.max(0, v - 1), v + 10].map(x => x + unit)), '生活應用題', 'math');
 }
 // 各題型要混入擴充題庫的比例
+/* ===== 10.4 時鐘、形狀、閱讀理解補題 ===== */
+function clockFace(h, m) {
+  const at = (deg, r) => [(60 + r * Math.sin(deg * Math.PI / 180)).toFixed(1), (60 - r * Math.cos(deg * Math.PI / 180)).toFixed(1)];
+  let body = C(60, 60, 56, '#FFFFFF');
+  for (let i = 1; i <= 12; i++) { const p = at(i * 30, 44); body += T(+p[0], +p[1] + 4, i, 12); }
+  const hh = at((h % 12) * 30 + m / 2, 26), mm = at(m * 6, 38);
+  body += P('M60 60L' + hh.join(' '), 'none', INK, 6) + P('M60 60L' + mm.join(' '), 'none', '#E53E3E', 4) + C(60, 60, 4, INK);
+  return svg('0 0 120 120', body, 'style="width:150px;height:150px" data-t="' + h + ':' + m + '"');
+}
+const timeText = (h, m) => h + ' 點' + (m === 0 ? '整' : m === 30 ? '半' : ' ' + m + ' 分');
+const addMin = (h, m, d) => { const t = (((h % 12) * 60 + m + d) % 720 + 720) % 720; return [Math.floor(t / 60) || 12, t % 60]; };
+function bankClock(g) {
+  const h = randInt(1, 12), m = g <= 1 ? pickOne([0, 30]) : g <= 2 ? pickOne([0, 15, 30, 45]) : randInt(0, 11) * 5;
+  const later = Math.random() < 0.35, d = g <= 1 ? pickOne([60, 120, 30]) : g <= 2 ? pickOne([30, 60, 90]) : pickOne([15, 25, 40, 75, 100]);
+  const right = later ? addMin(h, m, d) : [h, m], text = timeText(right[0], right[1]), wrong = new Set();
+  [60, -60, 30, -30, 120, 5, -5].forEach(x => { const w = addMin(right[0], right[1], g <= 1 && Math.abs(x) < 30 ? 0 : x); const t = timeText(w[0], w[1]); if (t !== text && wrong.size < 3) wrong.add(t); });
+  const length = d % 60 === 0 ? d / 60 + ' 小時' : d > 60 ? '1 小時 ' + (d - 60) + ' 分鐘' : d + ' 分鐘';
+  const prompt = later ? '看時鐘，再過 ' + length + '是幾點？' : '看時鐘，現在是幾點？';
+  return { prompt: prompt, speak: prompt, visual: clockFace(h, m), options: shuffle([text, ...wrong]), ans: text, source: '認識時鐘', tag: 'math' };
+}
+const READ_WHO = ['小美', '小明', '安安', '樂樂', '妹妹', '哥哥'];
+const READ_DAY = ['星期一', '星期三', '星期五', '星期六', '星期日', '放學後', '早上', '下午'];
+const READ_PLACE = [['公園', '爸爸'], ['圖書館', '媽媽'], ['動物園', '爺爺'], ['超市', '奶奶'], ['海邊', '叔叔'], ['學校操場', '老師'], ['夜市', '阿姨'], ['植物園', '外公']];
+const READ_DO = { 公園: ['放風箏', '騎腳踏車', '餵魚', '盪鞦韆'], 圖書館: ['看故事書', '畫圖', '借書', '寫功課'], 動物園: ['看大象', '看企鵝', '拍照', '看長頸鹿'], 超市: ['買牛奶', '挑水果', '推購物車', '買麵包'], 海邊: ['撿貝殼', '堆沙堡', '踏浪', '看夕陽'], 學校操場: ['打球', '跑步', '跳繩', '踢毽子'], 夜市: ['吃小吃', '套圈圈', '喝果汁', '撈金魚'], 植物園: ['看荷花', '畫大樹', '找蝴蝶', '聞花香'] };
+function bankReading(g) {
+  const who = pickOne(READ_WHO), day = pickOne(READ_DAY), place = pickOne(READ_PLACE), acts = sample(READ_DO[place[0]], 2), mood = pickOne(['開心', '興奮', '滿足', '高興']);
+  const family = who === place[1];
+  const story = day + '，' + who + '和' + place[1] + '去' + place[0] + '。' + who + '先' + acts[0] + '，然後' + acts[1] + '。回家的時候，' + who + '覺得很' + mood + '。';
+  const others = key => sample(READ_PLACE.map(p => p[key]).filter(x => x !== place[key] && x !== who), 3);
+  const allActs = [].concat(...Object.values(READ_DO)).filter(x => !acts.includes(x) && !READ_DO[place[0]].includes(x));
+  const qs = [['去了哪裡？', place[0], others(0)], ['和誰一起去？', place[1], others(1)], ['先做了什麼？', acts[0], [acts[1], ...sample(allActs, 2)]], ['後來做了什麼？', acts[1], [acts[0], ...sample(allActs, 2)]], ['什麼時候去的？', day, sample(READ_DAY.filter(x => x !== day), 3)], ['回家時覺得怎麼樣？', mood, ['生氣', '難過', '害怕']]];
+  const q = pickOne(qs), prompt = story + '\n' + who + q[0];
+  return { prompt: prompt, speak: prompt, options: shuffle([q[1], ...q[2]]), ans: q[1], source: '閱讀理解', tag: 'zh' };
+}
 function bankQuestion(subj, gradeKey) {
   const mine = state.shared.questions.filter(x => x.subj === subj && x.grade === gradeKey);
   if (mine.length && Math.random() < 0.4) return packQuestion(bkOne(mine));
@@ -4010,6 +4083,8 @@ function bankQuestion(subj, gradeKey) {
   if (subj === 'math') return r < 0.25 ? bankWordProblem(g) : null;
   if (subj === 'math_exam') return r < 0.8 ? bankWordProblem(g) : null;
   if (subj === 'math_shape') return r < 0.85 ? bankShape() : null;
+  if (subj === 'math_clock') return r < 0.95 ? bankClock(g) : null;
+  if (subj === 'zh_reading') return r < 0.85 ? bankReading(g) : null;
   const map = { zh_find_err: 'wrong', zh_pic_tap: 'word', zh_pic_spell: 'zy', zh_tone_judge: 'tone', zh_rhyme: 'rhyme', zh_reading: 'read', zh_make_word: 'pic', zh_sent_read: 'zy', zh_connect: 'word' };
   if (map[subj]) return r < 0.9 ? bkGen[map[subj]](g) : null;
   if (subj === 'zh_box4') return r < 0.6 ? bkGen.rad(g) : null;
@@ -4054,11 +4129,12 @@ function speakPrompt() { if (quiz.current) speakRaw(quiz.current.speak || quiz.c
 function checkAnswer(btn, chosen) {
   if (quiz.locked) return; quiz.locked = true; quiz.answered += 1;
   const fb = document.getElementById('q-feedback'); const today = ensureTodayLog();
+  trackPlay();
   today.total += 1; state.solved += 1; const t = quiz.current.tag || 'zh'; today[t] = (today[t] || 0) + 1;
   const en = t === 'en' && !hasZh(quiz.current.prompt);
   if (chosen === quiz.current.ans) {
     if (quiz.subject === 'mistakes') state.mistakes = state.mistakes.filter(m => m.prompt !== quiz.current.prompt);
-    btn.classList.add('correct'); sfx('correct'); burst(btn); state.coins += 2; state.streak += 1; today.correct += 1; quiz.correct += 1;
+    btn.classList.add('correct'); sfx('correct'); burst(btn); state.coins += 2; state.streak += 1; today.correct += 1; quiz.correct += 1; gainXp(t);
     fb.className = 'feedback-bar ok'; fb.innerHTML = en ? '🎉 Great job! +2 🪙' : renderZyHtml('🎉 答對了！獲得 +2 金幣！'); speakRaw(en ? 'Great job!' : '答對了，太棒了！');
   } else {
     btn.classList.add('wrong'); sfx('wrong'); state.streak = 0;
@@ -4066,9 +4142,16 @@ function checkAnswer(btn, chosen) {
     fb.className = 'feedback-bar err'; fb.innerHTML = (en ? '💡 Answer: ' : renderZyHtml('💡 正確答案是：')) + '<b>' + renderZyHtml(quiz.current.ans) + '</b>'; speakRaw(en ? (hasPicOption(quiz.current.ans) ? 'Try again next time.' : 'The answer is ' + quiz.current.ans) : '正確答案是 ' + quiz.current.ans);
   }
   saveLocal(); renderUI();
-  nextTimer = setTimeout(() => {
+  const next = () => {
+    if (!document.getElementById('screen-play').classList.contains('active')) return;
     if (quiz.round >= quiz.maxRounds || (quiz.subject === 'mistakes' && !askableMistakes().length)) finishRound(false);
-    else { quiz.round += 1; loadQuizRound(); }
+    else { quiz.round += 1; restCheck(loadQuizRound); }
+  };
+  nextTimer = setTimeout(() => {
+    if (!celebrations.length) return next();
+    // 慶祝畫面期間暫停計時
+    const left = deadline - Date.now(), timed = !!clock; if (timed) clearInterval(clock);
+    showCelebration(() => { if (timed && document.getElementById('screen-play').classList.contains('active')) resumeClock(left); next(); });
   }, en && chosen !== quiz.current.ans ? 2200 : 1100);
 }
 /* ===== 注音補字、多音字詞、整頁標注 ===== */
@@ -4642,9 +4725,9 @@ function extraQuestion(subj, gradeKey) {
   return null;
 }
 /* ===== 8.0 加強：分人紀錄、限時、題庫、Google 雲端 ===== */
-const PERSONAL = ['grade','avatar','coins','stars','streak','solved','pets','activePet','mistakes','customWords','redeemed','dailyLog'];
+const PERSONAL = ['grade','avatar','coins','stars','streak','solved','pets','activePet','mistakes','customWords','redeemed','dailyLog','grow'];
 const copy = v => JSON.parse(JSON.stringify(v));
-function freshProfile(grade, avatar) { return { grade: grade || 'g1', avatar: avatar || '👧', coins: 60, stars: 0, streak: 0, solved: 0, pets: ['🐶'], activePet: '🐶', mistakes: [], customWords: [], redeemed: [], dailyLog: {}, updatedAt: 0 }; }
+function freshProfile(grade, avatar) { return { grade: grade || 'g1', avatar: avatar || '👧', coins: 60, stars: 0, streak: 0, solved: 0, pets: ['🐶'], activePet: '🐶', mistakes: [], customWords: [], redeemed: [], dailyLog: {}, grow: { on: '', xp: {}, sub: {}, rest: true }, updatedAt: 0 }; }
 function comparable(p) { const o = {}; PERSONAL.forEach(k => o[k] = p[k]); o.dailyLog = Object.fromEntries(Object.entries(o.dailyLog || {}).filter(e => e[1].total > 0)); return JSON.stringify(o); }
 function ensureProfiles() {
   if (!state.profiles) state.profiles = {};
@@ -4662,7 +4745,7 @@ function stashProfile() {
   if (JSON.stringify(state.shared.rewards) !== JSON.stringify(state.rewards)) { state.shared.rewards = copy(state.rewards); state.shared.updatedAt = Date.now(); }
 }
 function shortName(n) { return n.replace(/ \(小.\)$/, ''); }
-function useProfile(name) { state.name = name; const p = state.profiles[name]; PERSONAL.forEach(k => state[k] = copy(p[k])); }
+function useProfile(name) { state.name = name; const p = state.profiles[name]; PERSONAL.forEach(k => state[k] = copy(p[k] === undefined ? freshProfile()[k] : p[k])); }
 function saveLocal() { stashProfile(); writeLocal(); scheduleSync(); }
 function writeLocal() { try { localStorage.setItem('kids_learning_v7_stable', JSON.stringify(state)); } catch (e) {} }
 function switchPlayer(name, avatar, grade) {
@@ -4708,6 +4791,7 @@ function startClock() {
   };
   clock = setInterval(tick, 250); tick();
 }
+function resumeClock(left) { startClock(); if (clock) deadline = Date.now() + Math.max(1000, left); }
 function finishRound(timeUp) {
   clearTimeout(nextTimer); stopClock(); quiz.locked = true;
   const answered = quiz.answered;
@@ -4719,6 +4803,7 @@ function finishRound(timeUp) {
   const s = document.getElementById('stats-summary');
   s.style.display = 'block';
   s.innerHTML = renderZyHtml(timeUp ? '時間到！本輪答對' : '本輪答對') + ' <b>' + quiz.correct + ' / ' + answered + '</b> ' + renderZyHtml('題！目前累積') + ' <b>' + state.stars + '</b> ⭐、<b>' + state.coins + '</b> 🪙';
+  if (!timeUp) s.innerHTML += '<button type="button" class="btn-primary again-btn" onclick="playAgain(\'' + String(quiz.subject).replace(/[^a-z0-9_]/gi, '') + '\')">▶️ 再玩 10 題</button>';
   openModalById('stats-modal');
   if (timeUp) speakRaw('時間到了，休息一下吧！');
 }
@@ -4858,7 +4943,7 @@ const LINK_KEY = 'kids_learning_links';
 const PET_IDS = { '🐶':'dog', '🐱':'cat', '🐰':'rabbit', '🐼':'panda', '🦊':'fox', '🦁':'lion', '🦄':'unicorn', '🐉':'dragon', '🐻':'bear', '🐨':'koala', '🐯':'tiger', '🐷':'pig', '🐸':'frog', '🐵':'monkey', '🐧':'penguin', '🐥':'chick', '🦉':'owl', '🐹':'hamster', '🐢':'turtle', '🐬':'dolphin', '🐳':'whale', '🦋':'butterfly', '🦒':'giraffe', '🐘':'elephant' };
 function links() { try { return JSON.parse(localStorage.getItem(LINK_KEY)) || {}; } catch (e) { return {}; } }
 function setLink(name, link) { const all = links(); if (link) all[name] = link; else delete all[name]; try { localStorage.setItem(LINK_KEY, JSON.stringify(all)); } catch (e) {} }
-function cloudMsg(t) { const w = document.getElementById('words-msg'); if (w && w.dataset.on) w.textContent = t; const el = document.getElementById('cloud-status'); if (el) el.textContent = t; const tag = document.querySelector('.version-tag'); if (tag) tag.textContent = t.startsWith('☁️') ? '10.2 ☁️' : t.startsWith('⚠️') ? '10.2 ⚠️' : '10.2'; }
+function cloudMsg(t) { const w = document.getElementById('words-msg'); if (w && w.dataset.on) w.textContent = t; const el = document.getElementById('cloud-status'); if (el) el.textContent = t; const tag = document.querySelector('.version-tag'); if (tag) tag.textContent = t.startsWith('☁️') ? '10.4 ☁️' : t.startsWith('⚠️') ? '10.4 ⚠️' : '10.4'; }
 let lastReply = '';
 async function cloudGet(accountId, pin) {
   const res = await fetch(syncUrl() + '?accountId=' + encodeURIComponent(accountId) + '&pin=' + encodeURIComponent(pin) + '&_t=' + Date.now(), { cache: 'no-store' });
@@ -4869,7 +4954,7 @@ async function cloudGet(accountId, pin) {
   if (/error|fail|wrong|invalid|密碼|password|pin/i.test(why)) throw new Error('雲端拒絕：' + why.trim());
   return null;   // 其他回覆＝這個帳號還沒有存檔（和舊版一致）
 }
-const mine = () => ({ coins: state.coins, stars: state.stars, streak: state.streak, dailyLog: copy(state.dailyLog) });
+const mine = () => ({ coins: state.coins, stars: state.stars, streak: state.streak, dailyLog: copy(state.dailyLog), grow: copy(grow()), redeemed: state.redeemed.length, rewards: JSON.stringify(state.rewards) });
 // 雲端最新值 ＋ 這台裝置上次同步後的增減
 function mergeSave(remote, base, now, link) {
   const out = copy(remote);
@@ -4889,6 +4974,11 @@ function mergeSave(remote, base, now, link) {
   const changedM = JSON.stringify(state.mistakes) !== link.mBase;
   out.v8 = { grade: state.grade !== link.gBase ? state.grade : (v8.grade || state.grade), mistakes: changedM ? state.mistakes : (v8.mistakes || state.mistakes), questions: changedQ ? state.shared.questions : (v8.questions || state.shared.questions) };
   out.v8.mistakes = out.v8.mistakes.slice(-20);
+  out.v8.grow = mergeGrow(v8.grow, link.base.grow);
+  const freshly = state.redeemed.slice(link.base.redeemed || 0);
+  out.v8.redeemed = (v8.redeemed || []).concat(freshly).slice(-30);
+  out.v8.rewards = !v8.rewards || (link.base.rewards !== undefined && JSON.stringify(state.rewards) !== link.base.rewards) ? state.rewards : v8.rewards;
+  compactLog(out.dailyLog);
   if (JSON.stringify(out).length > 45000) { delete out.v8.questions; cloudFull = true; }
   noteUsage(JSON.stringify(out).length + (cloudFull ? JSON.stringify(state.shared.questions).length : 0));
   return out;
@@ -4920,6 +5010,9 @@ function applyCloud(save, link) {
   const emoji = (save.pets || []).map(id => Object.keys(PET_IDS).find(k => PET_IDS[k] === id)).filter(Boolean);
   state.pets = [...new Set(emoji.concat('🐶'))];
   if (!state.pets.includes(state.activePet)) state.activePet = state.pets[0];
+  if (v8.grow) state.grow = Object.assign(freshGrow(), copy(v8.grow));
+  if (v8.redeemed) state.redeemed = copy(v8.redeemed);
+  if (v8.rewards) { state.rewards = copy(v8.rewards); state.shared.rewards = copy(v8.rewards); }
   link.base = mine(); link.gBase = state.grade; link.mBase = JSON.stringify(state.mistakes); link.qBase = JSON.stringify(state.shared.questions);
 }
 function hasChanges(link) { return (link.wBase === undefined ? state.customWords.length > 0 : JSON.stringify(state.customWords) !== link.wBase) || JSON.stringify(mine()) !== JSON.stringify(link.base) || state.grade !== link.gBase || JSON.stringify(state.mistakes) !== link.mBase || JSON.stringify(state.shared.questions) !== link.qBase; }
@@ -5029,7 +5122,327 @@ function cloudQuestion(subj, gradeKey) {
   const q = list[randInt(0, list.length - 1)];
   return { prompt: clean(q.prompt), speak: clean(q.speakEn || q.speak || q.prompt), options: shuffle(q.options.map(clean)), ans: clean(q.ans), source: '雲端課本題庫', tag: subj };
 }
+/* ===== 10.3 夥伴進化 ===== */
+const HEROES = [
+  { id: 'h:dragon', name: '注音小龍', grade: 1, color: '#68D391', belly: '#F0FFF4', ears: 'horns', wings: 'bat', tail: 'spike', mark: 'ㄅ' },
+  { id: 'h:cat', name: '數字機器貓', grade: 2, color: '#90CDF4', belly: '#EBF8FF', ears: 'cat', wings: 'jet', tail: 'curl', mark: '7' },
+  { id: 'h:unicorn', name: 'ABC 獨角獸', grade: 3, color: '#FBB6CE', belly: '#FFF5F7', ears: 'uni', wings: 'feather', tail: 'mane', mark: 'A' },
+  { id: 'h:whale', name: '雲朵鯨魚', grade: 4, color: '#63B3ED', belly: '#FFFFFF', ears: 'spout', wings: 'cloud', tail: 'fluke', mark: '～' },
+  { id: 'h:fox', name: '星星狐狸', grade: 5, color: '#F6AD55', belly: '#FFFAF0', ears: 'fox', wings: 'star', tail: 'bushy', mark: '★' },
+  { id: 'h:owl', name: '書本貓頭鷹', grade: 6, color: '#B794F4', belly: '#FAF5FF', ears: 'tuft', wings: 'book', tail: 'fan', mark: '書' }
+];
+const HERO_STEPS = [0, 50, 500, 2000, 6000], HERO_FORMS = ['蛋', '寶寶', '成長型', '完全體', '傳說型'];
+const PET_STEPS = [0, 50, 200], PET_FORMS = ['寶寶', '成長型', '傳說型'];
+const isHero = id => String(id).startsWith('h:');
+const heroOf = id => HEROES.find(h => h.id === id);
+const stageOf = (id, xp) => (isHero(id) ? HERO_STEPS : PET_STEPS).filter(n => xp >= n).length - 1;
+const heroStars = xp => xp >= 6000 ? 1 + Math.floor((xp - 6000) / 500) : 0;
+const gradeNo = () => +String(state.grade).slice(1) || 1;
+const freshGrow = () => ({ on: '', xp: {}, sub: {}, rest: true });
+function grow() {
+  if (!state.grow || typeof state.grow !== 'object') state.grow = freshGrow();
+  if (!state.grow.xp) state.grow.xp = {};
+  if (!state.grow.sub) state.grow.sub = {};
+  return state.grow;
+}
+const petId = emoji => PET_IDS[emoji] || 'dog';
+const petByid = id => PET_POOL.find(p => petId(p.emoji) === id) || PET_POOL[0];
+const partnerId = () => { const on = grow().on; return on && (!isHero(on) || heroOf(on)) ? on : 'h:dragon'; };
+const xpOf = id => +grow().xp[id] || 0;
+const partnerName = id => isHero(id) ? heroOf(id).name : petByid(id).name;
+const formName = id => (isHero(id) ? HERO_FORMS : PET_FORMS)[stageOf(id, xpOf(id))];
+
+/* 自繪角色：同一套骨架，依階段長出耳朵、翅膀、尾巴、皇冠 */
+function heroArt(h, stage) {
+  const c = h.color, b = h.belly, ell = (x, y, rx, ry, f) => '<ellipse cx="' + x + '" cy="' + y + '" rx="' + rx + '" ry="' + ry + '" fill="' + f + '" stroke="' + INK + '" stroke-width="2"/>';
+  if (stage === 0) return svg('0 0 120 120', ell(60, 108, 28, 6, '#CBD5E0') + P('M60 16C36 16 26 54 26 72c0 22 15 36 34 36s34-14 34-36c0-18-10-56-34-56z', b) +
+    C(45, 52, 8, c, false) + C(76, 70, 10, c, false) + C(50, 88, 7, c, false) + C(72, 36, 6, c, false) + T(60, 74, h.mark, 20) );
+  let body = '';
+  const big = [0, 0, 1, 2, 3][stage];
+  if (stage >= 4) body += '<circle cx="60" cy="62" r="56" fill="#FFF3B0" opacity=".75"/>' + star(14, 24, 7, '#F6C445') + star(106, 20, 6, '#F6C445') + star(108, 92, 7, '#F6C445') + star(12, 90, 5, '#F6C445');
+  if (stage >= 2) {
+    const s = 0.55 + big * 0.2;
+    const wing = {
+      bat: P('M0 0q-28-28-44-4 12 0 14 10 8-8 14 2 6-8 16 4z', '#38A169'),
+      jet: R(-30, -10, 26, 14, '#A0AEC0', 6) + P('M-28 6l-8 16 10-6 6 8 2-18', '#F6AD55'),
+      feather: P('M0 0q-20-36-46-24 12 4 6 12 14-2 8 12 14-4 14 10z', '#FFFFFF'),
+      cloud: C(-24, -4, 13, '#FFF') + C(-36, 4, 9, '#FFF') + C(-12, 4, 10, '#FFF'),
+      star: star(-26, -6, 18, '#F6E05E'),
+      book: P('M-2-2l-34-16v30l34 14z', '#F6E05E') + P('M-10 2l-20-10M-10 10l-20-10', 'none', '#975A16')
+    }[h.wings];
+    body += '<g transform="translate(36 72) scale(' + s + ')">' + wing + '</g><g transform="translate(84 72) scale(' + (-s) + ' ' + s + ')">' + wing + '</g>';
+    body += {
+      spike: P('M80 96q28 6 30-18l-4-8-6 12q-6 8-20 2z', c), curl: P('M82 96q30 4 24-24', 'none', c, 8),
+      mane: P('M82 90q28-4 24 18-8-8-12 0-4-10-14-6z', '#B794F4'), fluke: P('M82 96q14-2 20-12-4-14 4-16 4 8 10 2 4 14-12 18-6 12-20 16z', c),
+      bushy: P('M80 98q36 6 32-34-6 4-8 14-8-8-24 8z', c) + P('M112 64q-6 4-8 14l8 0z', '#FFF'), fan: P('M76 100l20 14-4-16 14 6-10-18z', c)
+    }[h.tail];
+  }
+  const cy = stage === 1 ? 70 : 68, rx = [0, 30, 32, 35, 36][stage], ry = [0, 30, 36, 39, 40][stage];
+  const top = cy - ry;
+  body += {
+    horns: P('M44 ' + (top + 10) + 'l-8-' + (12 + big * 3) + ' 18 6zM76 ' + (top + 10) + 'l8-' + (12 + big * 3) + '-18 6z', '#F6E05E'),
+    cat: P('M36 ' + (top + 16) + 'l-2-' + (24 + big * 2) + ' 22 12zM84 ' + (top + 16) + 'l2-' + (24 + big * 2) + '-22 12z', c) + P('M60 ' + top + 'v-14', 'none') + C(60, top - 16, 5, '#F56565'),
+    uni: P('M40 ' + (top + 14) + 'l0-20 16 12zM80 ' + (top + 14) + 'l0-20-16 12z', c) + P('M53 ' + (top + 6) + 'l7-' + (20 + big * 7) + ' 7 ' + (20 + big * 7) + 'z', '#F6E05E'),
+    spout: P('M60 ' + (top + 2) + 'v-12M60 ' + (top - 10) + 'q-12-12-20 2M60 ' + (top - 10) + 'q12-12 20 2', 'none', '#4299E1', 4),
+    fox: P('M34 ' + (top + 18) + 'l-6-' + (28 + big * 3) + ' 30 14zM86 ' + (top + 18) + 'l6-' + (28 + big * 3) + '-30 14z', c),
+    tuft: P('M36 ' + (top + 16) + 'l-8-' + (20 + big * 3) + ' 24 10zM84 ' + (top + 16) + 'l8-' + (20 + big * 3) + '-24 10z', c)
+  }[h.ears];
+  body += ell(46, cy + ry - 2, 10, 7, c) + ell(74, cy + ry - 2, 10, 7, c) + ell(60, cy, rx, ry, c) + ell(60, cy + ry * 0.36, rx * 0.62, ry * 0.52, b);
+  const ey = cy - ry * 0.3;
+  body += C(47, ey, stage === 1 ? 7 : 6, '#FFF') + C(73, ey, stage === 1 ? 7 : 6, '#FFF') + C(48, ey + 1, 3.6, INK, false) + C(72, ey + 1, 3.6, INK, false) + C(49.5, ey - 1, 1.3, '#FFF', false) + C(73.5, ey - 1, 1.3, '#FFF', false) +
+    C(37, ey + 11, 4, '#FC8181', false) + C(83, ey + 11, 4, '#FC8181', false) + P('M54 ' + (ey + 10) + 'q6 7 12 0', 'none') + T(60, cy + ry * 0.62, h.mark, 14);
+  if (stage === 1) body += P('M26 92l10 8 8-10 9 11 8-10 9 10 9-11 7 9 8-8q-2 26-34 26t-34-25z', '#FFFDF5');
+  if (stage >= 3) body += P('M' + (60 - rx + 8) + ' ' + (cy + 1) + 'q' + (rx - 8) + ' 14 ' + (2 * rx - 16) + ' 0', 'none', '#E53E3E', 6) + C(60, cy + 9, 5, '#F6E05E');
+  if (stage >= 4) body += P('M44 ' + (top + 5) + 'l-2-18 10 9 8-13 8 13 10-9-2 18z', '#F6C445') + C(60, top - 2, 3, '#E53E3E');
+  return svg('-10 -12 140 140', body);
+}
+function partnerArt(id, stage) {
+  if (isHero(id)) return heroArt(heroOf(id), stage);
+  const e = petByid(id).emoji;
+  let body = '';
+  if (stage >= 2) body += '<circle cx="60" cy="66" r="52" fill="#FFF3B0"/>' + star(16, 30, 7, '#F6C445') + star(104, 30, 7, '#F6C445');
+  body += '<text x="60" y="' + (stage ? 92 : 88) + '" text-anchor="middle" font-size="' + [64, 76, 80][stage] + '">' + e + '</text>';
+  if (stage === 1) body += star(96, 28, 10, '#F6E05E');
+  if (stage >= 2) body += P('M40 30l-3-22 13 11 10-16 10 16 13-11-3 22z', '#F6C445');
+  return svg('0 0 120 120', body);
+}
+function nextGoal(id) {
+  const xp = xpOf(id), steps = isHero(id) ? HERO_STEPS : PET_STEPS, i = stageOf(id, xp);
+  if (i + 1 < steps.length) return { need: steps[i + 1] - xp, pct: (xp - steps[i]) / (steps[i + 1] - steps[i]), text: '再答對 ' + (steps[i + 1] - xp) + ' 題' + (i === 0 && isHero(id) ? '就孵化' : '就進化') };
+  if (isHero(id)) { const left = 500 - (xp - 6000) % 500; return { need: left, pct: 1 - left / 500, text: '⭐' + heroStars(xp) + '　再 ' + left + ' 題升星' }; }
+  return { need: 0, pct: 1, text: '已經是最強型態' };
+}
+function renderBuddy() {
+  const id = partnerId(), pic = document.getElementById('buddy-emoji');
+  pic.innerHTML = partnerArt(id, stageOf(id, xpOf(id)));
+  document.getElementById('buddy-title').textContent = partnerName(id) + '・' + formName(id);
+  document.getElementById('buddy-say').textContent = nextGoal(id).text;
+}
+function choosePartner(id) { grow().on = id; if (!isHero(id)) state.activePet = petByid(id).emoji; saveLocal(); renderUI(); openGacha(); }
+function renderPartners() {
+  const box = document.getElementById('hero-grid'), now = partnerId();
+  document.getElementById('partner-now').innerHTML = '<div class="now-art">' + partnerArt(now, stageOf(now, xpOf(now))) + '</div><b>' + renderZyHtml(partnerName(now) + '・' + formName(now)) + '</b>' +
+    '<div class="xp-bar"><span style="width:' + Math.round(nextGoal(now).pct * 100) + '%"></span></div><div>' + renderZyHtml(nextGoal(now).text) + '</div><small>' + renderZyHtml('累積答對') + ' ' + xpOf(now) + ' ' + renderZyHtml('題') + '</small>';
+  box.innerHTML = HEROES.map(h => {
+    const open = gradeNo() >= h.grade || xpOf(h.id) > 0, st = stageOf(h.id, xpOf(h.id));
+    return '<button type="button" class="hero-card' + (now === h.id ? ' selected' : '') + '"' + (open ? ' onclick="choosePartner(\'' + h.id + '\')"' : ' disabled') + '><div class="hero-pic">' + (open ? heroArt(h, st) : '🔒') + '</div><div>' +
+      renderZyHtml(open ? h.name : GRADE_NAMES['g' + h.grade] + '開放') + '</div></button>';
+  }).join('');
+}
+
+/* 彈出慶祝：進化、解鎖新題型 */
+const celebrations = [];
+function showCelebration(done) {
+  const item = celebrations.shift();
+  if (!item) { done && done(); return; }
+  const back = document.createElement('div'); back.className = 'evo-back';
+  const card = document.createElement('div'); card.className = 'evo-card';
+  const calm = reduceMotion();
+  if (item.type === 'evolve') {
+    card.innerHTML = '<h2>' + (item.stage === 1 && isHero(item.id) ? '🐣 孵化了！' : item.star ? '🌟 升星了！' : '✨ 進化了！') + '</h2><div class="evo-stage' + (calm ? ' calm' : '') + '"><div class="evo-old">' + partnerArt(item.id, item.from) + '</div><div class="evo-new">' + partnerArt(item.id, item.stage) + '</div></div>' +
+      '<b>' + partnerName(item.id) + '・' + (isHero(item.id) ? HERO_FORMS : PET_FORMS)[item.stage] + (item.star ? ' ⭐' + item.star : '') + '</b>';
+  } else card.innerHTML = '<h2>🎉 解鎖新題型！</h2><div style="font-size:3.5rem">🔓</div><b>' + item.label + '</b>';
+  const ok = document.createElement('button'); ok.type = 'button'; ok.className = 'btn-primary evo-ok'; ok.textContent = '太棒了！';
+  ok.onclick = () => { back.remove(); showCelebration(done); };
+  card.appendChild(ok); back.appendChild(card); document.body.appendChild(back);
+  sfx('gacha'); setTimeout(() => sfx('win'), calm ? 100 : 1300);
+  if (!calm) setTimeout(() => { if (back.isConnected) paper(window.innerWidth / 2, window.innerHeight / 2 - 40, ['#F6E05E', '#F687B3', '#63B3ED', '#68D391']); }, 1500);
+}
+
+/* 每答對一題：夥伴加經驗、該科累積 */
+function gainXp(subject) {
+  const g = grow(), id = partnerId(), before = stageOf(id, xpOf(id)), starBefore = isHero(id) ? heroStars(xpOf(id)) : 0;
+  g.on = id; g.xp[id] = xpOf(id) + 1;
+  const after = stageOf(id, g.xp[id]), starAfter = isHero(id) ? heroStars(g.xp[id]) : 0;
+  if (after > before) celebrations.push({ type: 'evolve', id: id, from: before, stage: after });
+  else if (starAfter > starBefore && starBefore > 0) celebrations.push({ type: 'evolve', id: id, from: after, stage: after, star: starAfter });
+  if (LEVEL_TYPES[subject]) {
+    const n = (+g.sub[subject] || 0) + 1; g.sub[subject] = n;
+    LEVEL_TYPES[subject].filter(t => t.at === n).forEach(t => celebrations.push({ type: 'unlock', label: t.label }));
+  }
+}
+
+/* ===== 隨累積答對數解鎖的新題型 ===== */
+const pickOne = a => a[randInt(0, a.length - 1)];
+const sample = (a, n) => shuffle([...a]).slice(0, n);
+const askQ = (prompt, ans, wrong, source, tag, extra) => Object.assign({ prompt: prompt, speak: prompt, options: shuffle([String(ans), ...wrong.map(String)]), ans: String(ans), source: '⭐ ' + source, tag: tag }, extra || {});
+const nearNums = (v, n) => { const s = new Set(); for (const d of shuffle([1, -1, 2, -2, 10, -10, 3, 5])) { if (v + d >= 0) s.add(v + d); if (s.size === (n || 3)) break; } return [...s]; };
+const distinctNums = (n, lo, hi) => { const s = new Set(); for (let i = 0; i < 200 && s.size < n; i++) s.add(randInt(lo, hi)); for (let v = lo; s.size < n; v++) s.add(v); return [...s]; };
+
+const mathSize = g => [0, 20, 100, 1000, 10000, 100000, 1000000][g];
+function qCompare(g) {
+  const v = distinctNums(4, 1, mathSize(g)), big = Math.random() < 0.5;
+  const ans = big ? Math.max(...v) : Math.min(...v);
+  return askQ('哪一個數字最' + (big ? '大' : '小') + '？', ans, v.filter(x => x !== ans), '比大小', 'math', { speak: '哪一個數字最' + (big ? '大' : '小') + '？' });
+}
+function qSequence(g) {
+  const step = pickOne(g <= 1 ? [1, 2, 5, 10] : g <= 2 ? [2, 3, 5, 10, 100] : [4, 6, 8, 9, 25, 50]), down = Math.random() < 0.3;
+  const start = down ? randInt(4, 12) * step : randInt(0, g <= 1 ? 5 : 20) * (g <= 1 ? 1 : step);
+  const list = [0, 1, 2, 3].map(i => start + (down ? -i : i) * step), hide = randInt(1, 3), ans = list[hide];
+  return askQ('找規律：' + list.map((x, i) => i === hide ? '？' : x).join('、'), ans, nearNums(ans), '找規律', 'math', { speak: '找規律，問號是多少？' });
+}
+function qMissing(g) {
+  const top = g <= 1 ? 18 : g <= 2 ? 100 : 1000, total = randInt(6, top), a = randInt(1, total - 1), ans = total - a;
+  return Math.random() < 0.5 ? askQ('☐ ＋ ' + a + ' ＝ ' + total + '，☐ 是多少？', ans, nearNums(ans), '找出空格', 'math')
+    : askQ(total + ' － ☐ ＝ ' + a + '，☐ 是多少？', ans, nearNums(ans), '找出空格', 'math');
+}
+function qThree(g) {
+  const top = g <= 1 ? 9 : g <= 2 ? 40 : 300, a = randInt(2, top), b = randInt(1, top), c = randInt(1, Math.min(top, a + b)), minus = Math.random() < 0.5;
+  const ans = minus ? a + b - c : a + b + c;
+  return askQ('算一算：' + a + ' ＋ ' + b + (minus ? ' － ' : ' ＋ ') + c + ' ＝ ？', ans, nearNums(ans), '三個數的計算', 'math');
+}
+function qCoins(g) {
+  const kinds = g <= 1 ? [1, 5, 10] : [1, 5, 10, 50], use = kinds.map(v => [v, randInt(0, v === 1 ? 4 : 3)]).filter(x => x[1]);
+  if (!use.length) use.push([10, 2]);
+  const ans = use.reduce((s, x) => s + x[0] * x[1], 0);
+  return askQ(use.map(x => x[1] + ' 個 ' + x[0] + ' 元').join('，') + '，一共是多少元？', ans + ' 元', nearNums(ans).map(x => x + ' 元'), '認識錢幣', 'math');
+}
+function qTwoStep(g) {
+  const top = g <= 1 ? 9 : g <= 2 ? 30 : 200, a = randInt(3, top), b = randInt(2, top), c = randInt(1, a + b - 1), who = pickOne(['小明', '小美', '哥哥', '妹妹']), t = pickOne([['顆', '糖果'], ['張', '貼紙'], ['枝', '鉛筆'], ['顆', '彈珠']]);
+  const ans = a + b - c;
+  return askQ(who + '有 ' + a + ' ' + t[0] + t[1] + '，媽媽又給他 ' + b + ' ' + t[0] + '，後來送人 ' + c + ' ' + t[0] + '，還有幾' + t[0] + '？', ans + ' ' + t[0], nearNums(ans).map(x => x + ' ' + t[0]), '兩步驟應用題', 'math');
+}
+function qWeekday(g) {
+  const W = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'], i = randInt(0, 6), n = g <= 2 ? pickOne([-2, -1, 1, 2, 3]) : randInt(5, 30);
+  const ans = W[((i + n) % 7 + 7) % 7];
+  return askQ('今天是' + W[i] + '，' + Math.abs(n) + ' 天' + (n > 0 ? '後' : '前') + '是星期幾？', ans, sample(W.filter(x => x !== ans), 3), '日期推算', 'math');
+}
+function qBiggest(g) {
+  const top = g <= 1 ? 9 : g <= 2 ? 50 : 200, made = new Map();
+  for (let i = 0; i < 200 && made.size < 4; i++) { const a = randInt(1, top), b = randInt(1, top), add = Math.random() < 0.5 || a === b, v = add ? a + b : Math.abs(a - b); if (!made.has(v)) made.set(v, add ? a + ' ＋ ' + b : Math.max(a, b) + ' － ' + Math.min(a, b)); }
+  for (let n = 1; made.size < 4; n++) if (!made.has(n + 1)) made.set(n + 1, n + ' ＋ 1');
+  const big = Math.random() < 0.5, v = [...made.keys()], want = big ? Math.max(...v) : Math.min(...v);
+  return askQ('哪一個算式的答案最' + (big ? '大' : '小') + '？', made.get(want), v.filter(x => x !== want).map(x => made.get(x)), '算式比一比', 'math');
+}
+function qGroups(g) {
+  const a = randInt(2, g <= 2 ? 5 : 12), b = randInt(2, g <= 2 ? 5 : 12);
+  if (g <= 2) return askQ(a + ' 盤蘋果，每盤 ' + b + ' 顆，一共幾顆？', a * b + ' 顆', nearNums(a * b).map(x => x + ' 顆'), '幾個一數（乘法啟蒙）', 'math');
+  const area = Math.random() < 0.5, ans = area ? a * b : 2 * (a + b), unit = area ? ' 平方公分' : ' 公分';
+  return askQ('長方形長 ' + a + ' 公分、寬 ' + b + ' 公分，' + (area ? '面積' : '周長') + '是多少？', ans + unit, nearNums(ans).map(x => x + unit), '周長與面積', 'math');
+}
+
+const ZH_SETS = { 水果: ['蘋果', '香蕉', '西瓜', '葡萄', '草莓', '鳳梨', '芒果'], 動物: ['老虎', '大象', '兔子', '猴子', '長頸鹿', '綿羊', '松鼠'], 交通工具: ['火車', '公車', '飛機', '輪船', '腳踏車', '計程車'], 文具: ['鉛筆', '橡皮擦', '直尺', '彩色筆', '剪刀', '膠水'], 身體部位: ['眼睛', '耳朵', '鼻子', '嘴巴', '肩膀', '膝蓋'], 家具: ['桌子', '椅子', '沙發', '衣櫃', '書櫃'], 天氣: ['晴天', '雨天', '陰天', '颱風', '下雪'] };
+function qOddZh() {
+  const names = Object.keys(ZH_SETS), main = pickOne(names), other = pickOne(names.filter(x => x !== main)), ans = pickOne(ZH_SETS[other]);
+  return askQ('哪一個不是' + main + '？', ans, sample(ZH_SETS[main], 3), '分類找一找', 'zh');
+}
+const CHAINS = '天空 空氣 氣球 球場 場地 地圖 圖書 書包 包子 子女 女兒 兒歌 歌聲 聲音 音樂 水果 果汁 汁液 花園 園丁 開心 心情 情人 人民 火山 山水 水牛 牛奶 奶油 油畫 畫家 家人 人口 口水 水池 池塘 上學 學生 生日 日記 記得 得到 到達 明天 天才 才能 能力 力氣 氣溫 溫水 白雲 雲朵 朵朵 大海 海洋 洋裝 電話 話題 題目 目光 光明 明亮 木馬 馬車 車站 站立 故事 事情 國王 王子 小鳥 鳥巢'.split(' ');
+function qChain() {
+  const heads = CHAINS.filter(w => CHAINS.some(x => x[0] === w[1] && x !== w));
+  const w = pickOne(heads), ans = pickOne(CHAINS.filter(x => x[0] === w[1] && x !== w));
+  return askQ('詞語接龍：「' + w + '」後面可以接哪一個？', ans, sample(CHAINS.filter(x => x[0] !== w[1]), 3), '詞語接龍', 'zh');
+}
+const ZH_SENT = ['我|喜歡|看|故事書。', '弟弟|在公園|玩|溜滑梯。', '媽媽|每天|幫我|準備早餐。', '小鳥|在樹上|開心地|唱歌。', '爸爸|開車|帶我們|去海邊。', '老師|教我們|寫|國字。', '妹妹|把玩具|收進|箱子裡。', '下雨了，|我們|撐著雨傘|回家。', '哥哥|正在|房間裡|寫功課。', '小狗|看到主人|就|搖尾巴。', '春天到了，|花園裡|開滿了|美麗的花。', '我和同學|一起|在操場上|跑步。', '奶奶|種的|番茄|又大又紅。', '晚上的天空|有|很多|亮晶晶的星星。', '他|因為感冒，|所以|沒有去上學。', '雖然天氣很熱，|農夫|還是|在田裡工作。'];
+function qOrderZh() {
+  const parts = pickOne(ZH_SENT).split('|'), right = parts.join(''), wrong = new Set();
+  const idx = parts.map((_, i) => i);
+  for (let k = 0; k < 80 && wrong.size < 3; k++) {
+    const o = shuffle([...idx]).map(i => parts[i].replace('。', '')).join('') + '。';
+    // 只留明顯不通的排列：句尾詞跑到最前面
+    if (o !== right && o.startsWith(parts[parts.length - 1].replace('。', ''))) wrong.add(o);
+  }
+  return askQ('哪一句話排得最通順？', right, [...wrong], '句子排一排', 'zh');
+}
+const PATTERNS = { AABB: ['高高興興', '開開心心', '乾乾淨淨', '大大小小', '上上下下', '快快樂樂', '整整齊齊', '漂漂亮亮'], ABB: ['亮晶晶', '綠油油', '白花花', '胖嘟嘟', '香噴噴', '紅通通', '笑咪咪', '軟綿綿'], ABAB: ['研究研究', '休息休息', '商量商量', '打掃打掃', '考慮考慮', '整理整理'], AAB: ['毛毛雨', '泡泡糖', '棒棒糖', '碰碰車', '呱呱叫', '跳跳床'] };
+function qPattern() {
+  const names = Object.keys(PATTERNS), p = pickOne(names), pair = sample(PATTERNS[p], 2);
+  return askQ('哪一個詞和「' + pair[0] + '」的排法一樣？', pair[1], names.filter(x => x !== p).map(x => pickOne(PATTERNS[x])), '疊字詞', 'zh');
+}
+const OPP_PAIRS = ['大,小', '高,矮', '長,短', '快,慢', '冷,熱', '新,舊', '開,關', '前,後', '胖,瘦', '遠,近', '輕,重', '深,淺', '明亮,黑暗', '安靜,吵鬧', '勇敢,膽小', '勤勞,懶惰', '乾淨,骯髒', '寒冷,炎熱', '喜歡,討厭', '成功,失敗'];
+const SYN_PAIRS = ['開心,高興', '美麗,漂亮', '立刻,馬上', '寒冷,冰冷', '認真,專心', '著名,有名', '幫助,協助', '喜歡,喜愛', '忽然,突然', '仔細,細心', '勇敢,英勇', '安靜,寧靜'];
+function qPairs() {
+  const opp = Math.random() < 0.5, right = pickOne(opp ? OPP_PAIRS : SYN_PAIRS).replace(',', '—');
+  return askQ('哪一組是' + (opp ? '相反詞' : '意思相近的詞') + '？', right, sample(opp ? SYN_PAIRS : OPP_PAIRS, 3).map(x => x.replace(',', '—')), '詞義配對', 'zh');
+}
+const PUNCT = [['你今天要去哪裡', '？'], ['哇，好漂亮的彩虹', '！'], ['我每天早上七點起床', '。'], ['你喜歡吃蘋果嗎', '？'], ['生日快樂', '！'], ['弟弟正在睡午覺', '。'], ['這本書是誰的呢', '？'], ['太好了，我們贏了', '！'], ['圖書館裡有很多書', '。'], ['為什麼天空是藍色的', '？'], ['小心，前面有車', '！'], ['我的書包是紅色的', '。'], ['媽媽問我：「功課寫完了嗎', '？'], ['他喜歡唱歌、畫畫和游泳', '。']];
+function qPunct() {
+  const it = pickOne(PUNCT), tail = it[0].includes('「') ? '」' : '';
+  return askQ('句尾要用哪一個標點：「' + it[0].replace('「', '『') + '（　）' + (tail ? '』' : '') + '」', it[1], ['。', '？', '！', '、', '，'].filter(x => x !== it[1] && x !== '，' && !(it[1] === '！' && x === '。') && !(it[1] === '。' && x === '！')).slice(0, 3), '標點符號', 'zh');
+}
+
+const EN_SETS = { fruit: ['apple', 'banana', 'grape', 'strawberry', 'watermelon'], animal: ['cat', 'dog', 'lion', 'monkey', 'rabbit', 'tiger', 'duck'], color: ['red', 'blue', 'green', 'yellow', 'black', 'white'], number: ['one', 'two', 'three', 'seven', 'nine'], body: ['eye', 'ear', 'nose', 'mouth', 'leg'], school: ['pencil', 'ruler', 'chair', 'book', 'crayon'] };
+const EN_EXTRA = { plain: true };
+const askEn = (prompt, ans, wrong, source, extra) => askQ(prompt, ans, wrong, source, 'en', Object.assign({ plain: true }, extra || {}));
+function qOddEn() {
+  const names = Object.keys(EN_SETS), main = pickOne(names), other = pickOne(names.filter(x => x !== main)), ans = pickOne(EN_SETS[other]);
+  return askEn('Which one is different?', ans, sample(EN_SETS[main], 3), 'Odd one out');
+}
+function qFirstLetter() {
+  const all = [...new Set([].concat(...Object.values(EN_SETS)))], ans = pickOne(all), c = ans[0];
+  return askEn('Which word starts with "' + c + '"?', ans, sample(all.filter(x => x[0] !== c), 3), 'First letter');
+}
+const NUM_EN = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'];
+function qNumberEn() {
+  const minus = Math.random() < 0.4, a = randInt(2, 10), b = randInt(1, minus ? a - 1 : 10), v = minus ? a - b : a + b;
+  return askEn(NUM_EN[a] + (minus ? ' minus ' : ' plus ') + NUM_EN[b] + ' is…', NUM_EN[v], sample(NUM_EN.filter((_, i) => i !== v && Math.abs(i - v) <= 4), 3), 'Number words', { speak: NUM_EN[a] + (minus ? ' minus ' : ' plus ') + NUM_EN[b] + ' is what?' });
+}
+const EN_ORDER = ['I like red apples.', 'This is my new bag.', 'She can swim very fast.', 'My father is a doctor.', 'We go to school by bus.', 'The cat is under the chair.', 'He has two big dogs.', 'I get up at seven.', 'They are playing in the park.', 'What is your favorite color?', 'Can you help me, please?', 'My sister likes to read books.', 'There is a bird in the tree.', 'I want to eat some noodles.'];
+function qOrderEn() {
+  const right = pickOne(EN_ORDER), end = right.slice(-1), words = right.slice(0, -1).split(' '), wrong = new Set();
+  const low = w => w === 'I' ? w : w.toLowerCase(), cap = w => w[0].toUpperCase() + w.slice(1);
+  for (let k = 0; k < 80 && wrong.size < 3; k++) {
+    const o = shuffle([...words]).map(low);
+    if (o[0] !== low(words[0])) { o[0] = cap(o[0]); const s = o.join(' ') + end; if (s !== right) wrong.add(s); }
+  }
+  return askEn('Which sentence is correct?', right, [...wrong], 'Word order');
+}
+const EN_OPP = ['big,small', 'tall,short', 'hot,cold', 'happy,sad', 'fast,slow', 'new,old', 'long,short', 'up,down', 'open,close', 'day,night', 'good,bad', 'clean,dirty', 'full,empty', 'light,heavy', 'early,late'];
+function qOppEn() {
+  const pair = pickOne(EN_OPP).split(','), flip = Math.random() < 0.5, word = pair[flip ? 1 : 0], ans = pair[flip ? 0 : 1];
+  const taken = EN_OPP.map(p => p.split(',')).filter(p => p.includes(word)).flat();
+  return askEn('What is the opposite of "' + word + '"?', ans, sample([...new Set(EN_OPP.join(',').split(','))].filter(x => !taken.includes(x)), 3), 'Opposites');
+}
+const PLURALS = [['cat', 'cats'], ['dog', 'dogs'], ['book', 'books'], ['box', 'boxes'], ['bus', 'buses'], ['watch', 'watches'], ['dish', 'dishes'], ['baby', 'babies'], ['city', 'cities'], ['leaf', 'leaves'], ['knife', 'knives'], ['child', 'children'], ['man', 'men'], ['foot', 'feet'], ['tooth', 'teeth'], ['mouse', 'mice'], ['fish', 'fish'], ['sheep', 'sheep']];
+function qPlural() {
+  const p = pickOne(PLURALS), w = p[0];
+  const wrong = [...new Set([w + 's', w + 'es', w + 'ies', w.slice(0, -1) + 'ies', w + 'ses', w])].filter(x => x !== p[1]);
+  return askEn('one ' + w + ', two ___', p[1], sample(wrong, 3), 'Plurals', { speak: 'one ' + w + ', two blank' });
+}
+
+const LEVEL_TYPES = {
+  math: [{ at: 0, label: '數學：比大小、找規律', make: g => pickOne([qCompare, qSequence])(g) }, { at: 30, label: '數學：找出空格', make: qMissing }, { at: 100, label: '數學：三個數的計算、認識錢幣', make: g => pickOne([qThree, qCoins])(g) },
+    { at: 300, label: '數學：兩步驟應用題、日期推算', make: g => pickOne([qTwoStep, qWeekday])(g) }, { at: 600, label: '數學：算式比一比', make: qBiggest }, { at: 1200, label: '數學：乘法與圖形挑戰', make: qGroups }],
+  zh: [{ at: 0, label: '國語：分類找一找', make: qOddZh }, { at: 30, label: '國語：詞語接龍', make: qChain }, { at: 100, label: '國語：句子排一排', make: qOrderZh }, { at: 300, label: '國語：疊字詞', make: qPattern }, { at: 600, label: '國語：詞義配對', make: qPairs }, { at: 1200, label: '國語：標點符號', make: qPunct }],
+  en: [{ at: 0, label: 'English: Odd one out', make: qOddEn }, { at: 30, label: 'English: First letter', make: qFirstLetter }, { at: 100, label: 'English: Number words', make: qNumberEn }, { at: 300, label: 'English: Word order', make: qOrderEn }, { at: 600, label: 'English: Opposites', make: qOppEn }, { at: 1200, label: 'English: Plurals', make: qPlural }]
+};
+function levelQuestion(subj) {
+  const n = +grow().sub[subj] || 0, open = LEVEL_TYPES[subj].filter(t => n >= t.at);
+  // 剛解鎖的題型出現機會多一點
+  const t = open.length > 1 && Math.random() < 0.35 ? open[open.length - 1] : pickOne(open);
+  return t.make(gradeNo());
+}
+
+/* 再玩一輪、休息提醒 */
+let lastAnswerAt = 0, playedMs = 0;
+function trackPlay() { const now = Date.now(); if (lastAnswerAt && now - lastAnswerAt < 120000) playedMs += now - lastAnswerAt; lastAnswerAt = now; }
+function restCheck(done) {
+  if (grow().rest !== false && playedMs >= 30 * 60000) { playedMs = 0; notice('👀 已經玩 30 分鐘囉！\n看看遠方、喝口水，休息一下眼睛。').then(done); } else done();
+}
+function playAgain(subject) { closeModalById('stats-modal'); restCheck(() => startQuiz(subject)); }
+function setRest(on) { grow().rest = !!on; saveLocal(); }
+
+/* 太久以前的每日紀錄按月彙整，雲端才放得下很多年 */
+function compactLog(log) {
+  const d = new Date(); d.setDate(d.getDate() - 62);
+  const cut = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  Object.keys(log).filter(k => k.length === 10 && k < cut).forEach(k => {
+    const m = k.slice(0, 7), r = log[m] || (log[m] = { total: 0, correct: 0, zh: 0, math: 0, en: 0 });
+    ['total', 'correct', 'zh', 'math', 'en'].forEach(f => r[f] = (r[f] || 0) + (log[k][f] || 0));
+    delete log[k];
+  });
+  return log;
+}
+/* 雲端合併：經驗值用增減合併，兩台裝置一起玩也不會互蓋 */
+function mergeGrow(remote, base) {
+  const r = Object.assign(freshGrow(), copy(remote || {})), now = grow(), b = base || freshGrow();
+  ['xp', 'sub'].forEach(f => { r[f] = r[f] || {}; Object.keys(now[f]).forEach(k => r[f][k] = Math.max(0, (+r[f][k] || 0) + (+now[f][k] || 0) - (+((b[f] || {})[k]) || 0))); });
+  if (now.on !== b.on || !r.on) r.on = now.on;
+  if (now.rest !== b.rest) r.rest = now.rest;
+  return r;
+}
+
 loadLocal();
+grow();
 ensureProfiles();
 renderUI();
 startZhuyinWatch();
