@@ -2,9 +2,9 @@
 <html lang="zh-TW">
 <head>
 <meta charset="UTF-8">
-<meta name="app-version" content="11.3">
+<meta name="app-version" content="11.4">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>國小全科學習大冒險 11.3</title>
+<title>國小全科學習大冒險 11.4</title>
 <style>
 :root {
   --primary: #FF6B6B;
@@ -466,7 +466,7 @@ body:has(.modal-backdrop.active) #front{display:none}
     <div class="pill pill-streak">🔥 <span id="stat-streak">0</span></div>
   </div>
   <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">
-    <span class="version-tag">11.3</span>
+    <span class="version-tag">11.4</span>
     <button type="button" class="icon-btn" id="btn-quick" onclick="toggleQuick()" aria-label="聲音、注音、計時設定" aria-expanded="false">🎛️</button>
   </div>
   <div id="quick" hidden>
@@ -5969,6 +5969,30 @@ renderUI();
 startZhuyinWatch();
 loadCloudBank();
 if (links()[state.name]) syncNow();
+
+/* ===== 11.4 自動更新：瀏覽器拿到舊暫存時，自動換成 GitHub 上的新版 ===== */
+const verNum = v => String(v).split('.').reduce((n, x) => n * 1000 + (+x || 0), 0);
+function updateBusy() {
+  const ids = ['screen-play', 'zh-modal', 'focus-modal', 'ho1-modal', 'poetry-modal', 'gacha-modal', 'reward-modal', 'stats-modal', 'account-modal', 'parent-modal'];
+  return ids.some(id => { const el = document.getElementById(id); return el && el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden'; });
+}
+async function checkUpdate() {
+  if (!/^https?:$/.test(location.protocol)) return;
+  try {
+    // cache:'reload' 會一併更新沒有參數的網址暫存
+    const res = await fetch(location.pathname, { cache: 'reload' });
+    if (!res.ok) return;
+    const found = (await res.text()).match(/<meta name="app-version" content="([0-9.]+)"/);
+    const now = document.querySelector('meta[name="app-version"]').content;
+    if (!found || verNum(found[1]) <= verNum(now) || updateBusy()) return;
+    // 同一個版本只自動跳一次，避免一直重新整理
+    if (sessionStorage.getItem('kids_learning_updated') === found[1]) return;
+    sessionStorage.setItem('kids_learning_updated', found[1]);
+    location.replace(location.pathname + '?v=' + found[1]);
+  } catch (e) {}
+}
+checkUpdate();
+document.addEventListener('visibilitychange', () => { if (!document.hidden) checkUpdate(); });
 </script>
 </body>
 </html>
