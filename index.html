@@ -2,9 +2,9 @@
 <html lang="zh-TW">
 <head>
 <meta charset="UTF-8">
-<meta name="app-version" content="11.0">
+<meta name="app-version" content="11.2">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>國小全科學習大冒險 11.0</title>
+<title>國小全科學習大冒險 11.2</title>
 <style>
 :root {
   --primary: #FF6B6B;
@@ -465,7 +465,7 @@ body:has(.modal-backdrop.active) #front{display:none}
     <div class="pill pill-streak">🔥 <span id="stat-streak">0</span></div>
   </div>
   <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">
-    <span class="version-tag">11.0</span>
+    <span class="version-tag">11.2</span>
     <button type="button" class="icon-btn" id="btn-quick" onclick="toggleQuick()" aria-label="聲音、注音、計時設定" aria-expanded="false">🎛️</button>
   </div>
   <div id="quick" hidden>
@@ -3573,7 +3573,7 @@ function askParentPin() {
   document.body.appendChild(back);
 }
 function openParentModal() { if (parentLock()) askParentPin(); else showParent(); }
-function showParent() { parentTab('kid'); renderWeak(); document.getElementById('rest-pref').checked = grow().rest !== false; showUsage(); if (links()[state.name] && usagePct() >= 80) setTimeout(() => notice('⚠️ 雲端存檔用量 ' + usagePct() + '%，快滿了。請刪掉不用的題目。'), 300); document.getElementById('cloud-url').value = localStorage.getItem(SYNC_KEY) || ''; renderSaved(); document.getElementById('gemini-key').value = localStorage.getItem(KEY_STORE) || ''; document.getElementById('cloud-id').value = (links()[state.name] || {}).id || ''; document.getElementById('time-limit').value = limitMinutes(); document.getElementById('custom-words-input').value = state.customWords.map(w => w.word + '=' + w.zh).join(', '); openModalById('parent-modal'); }
+function showParent() { document.getElementById('pq-grade').value = state.grade; parentTab('kid'); renderWeak(); document.getElementById('rest-pref').checked = grow().rest !== false; showUsage(); if (links()[state.name] && usagePct() >= 80) setTimeout(() => notice('⚠️ 雲端存檔用量 ' + usagePct() + '%，快滿了。請刪掉不用的題目。'), 300); document.getElementById('cloud-url').value = localStorage.getItem(SYNC_KEY) || ''; renderSaved(); document.getElementById('gemini-key').value = localStorage.getItem(KEY_STORE) || ''; document.getElementById('cloud-id').value = (links()[state.name] || {}).id || ''; document.getElementById('time-limit').value = limitMinutes(); document.getElementById('custom-words-input').value = state.customWords.map(w => w.word + '=' + w.zh).join(', '); openModalById('parent-modal'); }
 function saveCustomWords() {
   const box = document.getElementById('custom-words-input'), msg = document.getElementById('words-msg');
   const list = [], bad = [];
@@ -3581,12 +3581,12 @@ function saveCustomWords() {
     const parts = item.split(/[=:：＝]/);
     const word = (parts[0] || '').trim().toLowerCase();
     const zh = (parts[1] || '本週單字').trim().replace(/[<>]/g, '');
-    if (word && !/[^a-z\s-]/.test(word)) list.push({ word: word, zh: zh, emoji: '🌟' }); else bad.push(item);
+    if (word && !/[^a-z\s-]/.test(word)) list.push({ word: word, zh: zh, emoji: '🌟', g: state.grade }); else bad.push(item);
   });
   msg.dataset.on = '1';
   if (!list.length) { msg.textContent = '沒有可儲存的單字，格式例如：ruler=尺'; return; }
   state.customWords = mergeWords(state.customWords, list); box.value = bad.join(', '); saveLocal(); renderUI();
-  msg.textContent = '已存 ' + list.length + ' 個（共 ' + state.customWords.length + ' 個）' + (links()[state.name] ? '，上傳雲端中…' : '。尚未登入雲端，只存在這台裝置');
+  msg.textContent = '已存 ' + list.length + ' 個，會出現在' + GRADE_NAMES[state.grade] + '的英文測驗（共 ' + state.customWords.length + ' 個）' + (links()[state.name] ? '，上傳雲端中…' : '。尚未登入雲端，只存在這台裝置');
   speakRaw('已儲存 ' + list.length + ' 個自訂單字');
 }
 async function clearCustomWords() {
@@ -3755,12 +3755,27 @@ const EN_PICS = {};
  'school:🏫 hospital:🏥 rainy:🌧️ cloudy:☁️ windy:🌬️ hot:🥵 cold:🥶 happy:😊 sad:😢 swim:🏊 run:🏃 climb:🧗 sleep:😴 farmer:👨‍🌾 doctor:👨‍⚕️ cook:👨‍🍳 teacher:👩‍🏫').split(' ').forEach(p => { const i = p.indexOf(':'); EN_PICS[p.slice(0, i)] = p.slice(i + 1); });
 const enPic = w => EN_PICS[String(w).toLowerCase()] || '';
 const bigPic = p => '<span style="font-size:' + (/^\d+$/.test(p) ? '3.4rem;font-weight:900' : '3.4rem') + '">' + p + '</span>';
+const ASKED_KEY = 'kids_learning_asked';
+let askedMemo = null;
+function nextOf(kind, list, idOf) {
+  if (!askedMemo) { try { askedMemo = JSON.parse(localStorage.getItem(ASKED_KEY)) || {}; } catch (e) { askedMemo = {}; } }
+  const key = state.name + '|' + kind, done = new Set(askedMemo[key] || []);
+  let left = list.filter(x => !done.has(idOf(x)));
+  if (!left.length) { list.forEach(x => done.delete(idOf(x))); left = list; }
+  const x = left[randInt(0, left.length - 1)];
+  done.add(idOf(x)); askedMemo[key] = [...done].slice(-600);
+  try { localStorage.setItem(ASKED_KEY, JSON.stringify(askedMemo)); } catch (e) {}
+  return x;
+}
+const pickOwn = list => nextOf('q', list, x => x.subj + x.grade + x.q + x.ans);
+// 自訂單字依輸入時的年級出題；舊資料沒有年級的算一年級
+const myWords = gradeKey => state.customWords.filter(w => (w.g || 'g1') === gradeKey);
 function enWords(subj, gradeKey) {
   if (subj === 'en_ho1') return ho1List().map(w => w.en);
   if (subj === 'custom') return state.customWords.map(w => w.word);
   const g = +String(gradeKey).slice(1) || 1;
   const list = BK_EN.filter(x => g <= 2 ? x.g === 1 : g <= 4 ? x.g <= 3 : x.g >= 3).map(x => x.en)
-    .concat(EN_VOCAB_BANK.map(x => x.word), g <= 2 ? HANGOUT1_WORDS.map(x => x.en) : []);
+    .concat(EN_VOCAB_BANK.map(x => x.word), g <= 2 ? HANGOUT1_WORDS.map(x => x.en) : [], myWords(gradeKey).map(x => x.word));
   const words = [...new Set(list)];
   return subj === 'en_blank' ? words.filter(w => /^[a-z]{5,}$/i.test(w)) : words;
 }
@@ -3777,12 +3792,12 @@ function misspell(w) {
   }
   return [...out];
 }
-function enWordQuestion(subj, gradeKey) {
+function enWordQuestion(subj, gradeKey, force) {
   let words = enWords(subj, gradeKey);
   // 關聲音時，只能出看得出答案的題目
   if (!state.sound && subj !== 'custom') words = words.filter(w => enPic(w));
   if (!words.length) words = enWords('en', gradeKey).filter(w => enPic(w));
-  const w = words[randInt(0, words.length - 1)], pic = enPic(w), say = String(w).replace(/\s*\/\s*/g, ', ');
+  const w = force || words[randInt(0, words.length - 1)], pic = enPic(w), say = String(w).replace(/\s*\/\s*/g, ', ');
   const others = shuffle(EN_ALL_WORDS().filter(x => x !== w && (!pic || enPic(x) !== pic)));
   const pictured = others.filter(x => enPic(x));
   const plainWord = /^[a-z]{3,}$/i.test(w);
@@ -3795,7 +3810,7 @@ function enWordQuestion(subj, gradeKey) {
     if (/^[a-z]{4,}$/i.test(w)) kinds.push('spell');
   }
   if (!kinds.length) kinds.push('spell');
-  const kind = kinds[randInt(0, kinds.length - 1)], label = subj === 'en_ho1' ? 'Hang Out 1 · ' : subj === 'custom' ? 'My words · ' : '';
+  const kind = kinds[randInt(0, kinds.length - 1)], label = subj === 'en_ho1' ? 'Hang Out 1 · ' : subj === 'custom' || force ? 'My words · ' : '';
   const make = (prompt, ans, rest, speak, source, visual) => ({ prompt: prompt, speak: speak, options: shuffle([ans, ...rest.slice(0, 3)]), ans: ans, visual: visual || '', source: label + source, tag: 'en', plain: true });
   if (kind === 'blank') {
     const at = randInt(1, w.length - 1), a = w[at];
@@ -3824,19 +3839,20 @@ function makeIntegratedQuestion(subj, gradeKey) {
 }
 function makeRawQuestion(subj, gradeKey) {
   if (LEVEL_TYPES[subj]) { const old = dueReview(subj); if (old) return old; }
-  if (LEVEL_TYPES[subj]) { const mine = state.shared.questions.filter(x => x.subj === subj && x.grade === gradeKey); if (mine.length && Math.random() < 0.35) return packQuestion(mine[randInt(0, mine.length - 1)]); if (Math.random() < 0.3) return levelQuestion(subj); }
+  if (LEVEL_TYPES[subj]) { const mine = state.shared.questions.filter(x => x.subj === subj && x.grade === gradeKey); if (mine.length && Math.random() < 0.35) return packQuestion(pickOwn(mine)); if (Math.random() < 0.3) return levelQuestion(subj); }
   if (!EN_SUBJECTS.includes(subj)) return legacyQuestion(subj, gradeKey);
   const own = state.shared.questions.filter(x => x.subj === subj && x.grade === gradeKey);
-  if (own.length && Math.random() < 0.35) return packQuestion(own[randInt(0, own.length - 1)]);
+  if (own.length && Math.random() < 0.35) return packQuestion(pickOwn(own));
+  if (subj === 'en' && myWords(gradeKey).length && Math.random() < 0.2) return enWordQuestion('en', gradeKey, nextOf('w', myWords(gradeKey), x => x.word).word);
   if (subj === 'en' && Math.random() < 0.45) {
     for (let i = 0; i < 20; i++) { const q = englishOnly(legacyQuestion(subj, gradeKey)); if (q) return q; }
   }
-  if (subj === 'en_ho1' && Math.random() < 0.5) return ho1Extra(ho1Unit);
+  if (subj === 'en_ho1' && ho1Unit.length !== 2 && Math.random() < 0.5) return ho1Extra(ho1Unit);
   if (subj === 'en' && /^g[12]$/.test(gradeKey) && Math.random() < 0.3) return ho1Extra('all');
   return enWordQuestion(subj, gradeKey);
 }
 function legacyQuestion(subj, gradeKey) {
-  const own = state.shared.questions.filter(x => x.subj === subj && x.grade === gradeKey); if (own.length && Math.random() < 0.35) return packQuestion(own[randInt(0, own.length - 1)]); const bk = bankQuestion(subj, gradeKey); if (bk) return bk;
+  const own = state.shared.questions.filter(x => x.subj === subj && x.grade === gradeKey); if (own.length && Math.random() < 0.35) return packQuestion(pickOwn(own)); const bk = bankQuestion(subj, gradeKey); if (bk) return bk;
   if (subj === 'en_ho1') return ho1Question();
   if (subj === 'poem') return poemQuestion();
   if (subj === 'school') { const all = schoolQuestions(), left = all.filter(x => !seenPrompts.has(x.q + x.ans)), pool = left.length ? left : all; return packQuestion(pool[randInt(0, pool.length - 1)]); }
@@ -3992,13 +4008,16 @@ function poemQuestion() {
   return mk('〈' + pm.title + '〉填字：' + line.slice(0, at) + '□' + line.slice(at + 1), line[at], chars, true);
 }
 let ho1Unit = 'all';
-const ho1List = () => HANGOUT1_WORDS.filter(x => ho1Unit === 'all' || ho1InUnit(x, ho1Unit));
+const HO1_LISTS = ['1a', '1b', '2a', '2b', '3a', '3b', '4a', '4b', '5a', '5b'];   // 學校拼字表（每組 10 字）
+const ho1List = () => HANGOUT1_WORDS.filter(x => ho1Unit === 'all' || (ho1Unit.length === 2 ? x.u === ho1Unit : ho1InUnit(x, ho1Unit)));
 function openHo1() { renderHo1(); openModalById('ho1-modal'); }
 function pickHo1(u) { ho1Unit = u; renderHo1(); }
 function sayHo1(i) { speakRaw(ho1List()[i].en); }
 function renderHo1() {
   const units = ['all', 'W', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
-  document.getElementById('ho1-units').innerHTML = units.map(u => '<button type="button" class="' + (u === ho1Unit ? 'on' : '') + '" onclick="pickHo1(\'' + u + '\')">' + (u === 'all' ? '全部' : (u === 'W' ? '' : 'U' + u + ' ') + HO1_TITLES[u]) + '</button>').join('');
+  const btn = (u, text) => '<button type="button" class="' + (u === ho1Unit ? 'on' : '') + '" onclick="pickHo1(\'' + u + '\')">' + text + '</button>';
+  document.getElementById('ho1-units').innerHTML = units.map(u => btn(u, u === 'all' ? '全部' : (u === 'W' ? '' : 'U' + u + ' ') + HO1_TITLES[u])).join('')
+    + '<div style="width:100%;text-align:center;font-weight:800;margin-top:4px;">📝 學校拼字表</div>' + HO1_LISTS.map(u => btn(u, u)).join('');
   document.getElementById('ho1-cards').innerHTML = ho1List().map((w, i) => '<button type="button" onclick="sayHo1(' + i + ')"><span>' + w.emoji + ' 🔊</span><b>' + w.en + '</b><span>' + renderZyHtml(w.zh) + '</span></button>').join('');
 }
 function ho1Question() {
@@ -4316,7 +4335,7 @@ function bankReading(g) {
 }
 function bankQuestion(subj, gradeKey) {
   const mine = state.shared.questions.filter(x => x.subj === subj && x.grade === gradeKey);
-  if (mine.length && Math.random() < 0.4) return packQuestion(bkOne(mine));
+  if (mine.length && Math.random() < 0.4) return packQuestion(pickOwn(mine));
   const g = +String(gradeKey).slice(1) || 1, r = Math.random();
   if (subj === 'zh') return r < 0.6 ? bankZh(g) : null;
   if (subj === 'en') return r < 0.6 ? bankEn(g) : null;
@@ -4970,7 +4989,7 @@ function genMath(grade) {
 }
 function extraQuestion(subj, gradeKey) {
   const mine = state.shared.questions.filter(x => x.subj === subj && x.grade === gradeKey);
-  if (mine.length && Math.random() < 0.35) { const x = mine[randInt(0, mine.length - 1)]; return packQuestion(x); }
+  if (mine.length && Math.random() < 0.35) return packQuestion(pickOwn(mine));
   if (subj === 'math' && Math.random() < 0.8) return genMath(gradeKey);
   const bank = subj === 'zh' ? MORE_ZH : subj === 'en' ? MORE_EN : null;
   if (bank && Math.random() < 0.5) {
