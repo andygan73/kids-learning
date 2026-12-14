@@ -2,9 +2,9 @@
 <html lang="zh-TW">
 <head>
 <meta charset="UTF-8">
-<meta name="app-version" content="11.4">
+<meta name="app-version" content="11.5">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>國小全科學習大冒險 11.4</title>
+<title>國小全科學習大冒險 11.5</title>
 <style>
 :root {
   --primary: #FF6B6B;
@@ -466,7 +466,7 @@ body:has(.modal-backdrop.active) #front{display:none}
     <div class="pill pill-streak">🔥 <span id="stat-streak">0</span></div>
   </div>
   <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">
-    <span class="version-tag">11.4</span>
+    <span class="version-tag">11.5</span>
     <button type="button" class="icon-btn" id="btn-quick" onclick="toggleQuick()" aria-label="聲音、注音、計時設定" aria-expanded="false">🎛️</button>
   </div>
   <div id="quick" hidden>
@@ -636,6 +636,15 @@ body:has(.modal-backdrop.active) #front{display:none}
       <button type="button" class="btn-secondary" onclick="explainPoem()">💡 解釋意思</button>
       <button type="button" class="icon-btn" onclick="switchPoem(1)">下一首 ➡️</button>
       <button type="button" class="btn-primary" onclick="closeModalById('poetry-modal');startQuiz('poem')">🏆 詩詞測驗（背背看）</button>
+    </div>
+    <div style="margin-top:14px;border-top:2px dashed #F6E05E;padding-top:10px;text-align:center;">
+      <div style="font-weight:900;color:#744210;">📌 勾選要考的詩（<span id="poem-count">24</span> 首）</div>
+      <div style="display:flex;gap:8px;justify-content:center;margin:8px 0;">
+        <button type="button" class="icon-btn" onclick="setAllPoems(true)">全部勾選</button>
+        <button type="button" class="icon-btn" onclick="setAllPoems(false)">全部取消</button>
+      </div>
+      <div id="poem-picks" style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;"></div>
+      <label style="display:block;margin-top:10px;font-weight:800;cursor:pointer;"><input type="checkbox" id="poem-zh" onchange="setPoemZh(this.checked)" style="width:20px;height:20px;vertical-align:middle;"> 勾選的詩也出現在「國語」測驗</label>
     </div>
   </div>
 </div>
@@ -3394,7 +3403,24 @@ function toggleTimer() {
 function openModalById(id) { const m = document.getElementById(id); if (m) m.classList.add('active'); }
 function closeModalById(id) { const m = document.getElementById(id); if (m) m.classList.remove('active'); }
 function openFocusModal() { renderUI(); openModalById('focus-modal'); }
-function openPoetryModal() { renderPoemView(); openModalById('poetry-modal'); }
+/* 11.5 自選要考的詩；沒選過就是全部 */
+const pickedPoems = () => { const p = grow().poems; return p ? G1_SEM1_POEMS.filter(x => p.includes(x.title)) : G1_SEM1_POEMS.slice(); };
+function renderPoemPicks() {
+  const on = new Set(pickedPoems().map(x => x.title));
+  document.getElementById('poem-count').textContent = on.size;
+  document.getElementById('poem-zh').checked = !!grow().poemZh;
+  document.getElementById('poem-picks').innerHTML = G1_SEM1_POEMS.map((x, i) =>
+    '<button type="button" class="icon-btn" aria-pressed="' + on.has(x.title) + '" onclick="togglePoem(' + i + ')" style="' + (on.has(x.title) ? 'background:#FEFCBF;border-color:#D69E2E;' : 'opacity:.55;') + '">' + (on.has(x.title) ? '✅ ' : '⬜ ') + renderZyHtml(x.title) + '</button>').join('');
+}
+function savePoems(titles) { grow().poems = titles; saveLocal(); renderPoemPicks(); }
+function togglePoem(i) {
+  const t = G1_SEM1_POEMS[i].title, set = new Set(pickedPoems().map(x => x.title));
+  if (set.has(t)) set.delete(t); else { set.add(t); poemIdx = i; renderPoemView(); }
+  savePoems(G1_SEM1_POEMS.map(x => x.title).filter(x => set.has(x)));
+}
+function setAllPoems(all) { savePoems(all ? G1_SEM1_POEMS.map(x => x.title) : []); }
+function setPoemZh(v) { grow().poemZh = v; saveLocal(); }
+function openPoetryModal() { renderPoemView(); renderPoemPicks(); openModalById('poetry-modal'); }
 function renderPoemView() {
   const pool = (typeof G1_SEM1_POEMS !== 'undefined' && Array.isArray(G1_SEM1_POEMS) && G1_SEM1_POEMS.length) ? G1_SEM1_POEMS : [];
   if (!pool.length) return;
@@ -3837,6 +3863,7 @@ function makeIntegratedQuestion(subj, gradeKey) {
   return q;
 }
 function makeRawQuestion(subj, gradeKey) {
+  if (subj === 'zh' && grow().poemZh && pickedPoems().length && Math.random() < 0.1) return poemQuestion();
   if (LEVEL_TYPES[subj]) { const old = dueReview(subj); if (old) return old; }
   if (LEVEL_TYPES[subj]) { const mine = state.shared.questions.filter(x => x.subj === subj && x.grade === gradeKey); if (mine.length && Math.random() < 0.35) return packQuestion(pickOwn(mine)); if (Math.random() < 0.3) return levelQuestion(subj); }
   if (!EN_SUBJECTS.includes(subj)) return legacyQuestion(subj, gradeKey);
@@ -3969,6 +3996,7 @@ function startQuiz(subj) {
   state.mistakes = state.mistakes.filter(m => { const x = /^算一算： (\d+) － (\d+) ＝ ？$/.exec(m && m.prompt); return !x || String(x[1] - x[2]) === String(m.ans); })
     .filter(m => !(m && /「問」是什麼部首/.test(m.prompt) && m.ans === '門部') && !/^🔍 找錯誤注音：/.test((m && m.prompt) || ''));
   if (subj === 'mistakes' && !dueMistakes().length) { notice('今天沒有要複習的錯題，太棒了！'); return; }
+  if (subj === 'poem' && !pickedPoems().length) { notice('還沒有勾選詩詞，請先在詩詞朗讀館勾選。'); return; }
   if (subj === 'custom' && !state.customWords.length) { notice('還沒有自訂單字，請家長到 ⚙️ 新增。'); return; }
   if (subj === 'school' && !schoolQuestions().length) { notice('這個年級還沒有學校題目，請家長到 ⚙️ 拍照加入。'); return; }
   quiz.maxRounds = subj === 'school' ? Math.min(10, schoolQuestions().length) : 10;
@@ -3993,7 +4021,7 @@ function pickFresh(subj, grade) {
   return best;
 }
 function poemQuestion() {
-  const P = G1_SEM1_POEMS, pm = P[randInt(0, P.length - 1)], bare = l => l.replace(/[，。？！、]/g, '');
+  const P = G1_SEM1_POEMS, chosen = pickedPoems(), pm = nextOf('p', chosen.length ? chosen : P, x => x.title), bare = l => l.replace(/[，。？！、]/g, '');
   const pick = (ans, pool) => shuffle([ans, ...shuffle([...new Set(pool)].filter(x => x !== ans)).slice(0, 3)]);
   const lines = P.filter(x => x !== pm).flatMap(x => x.lines.map(bare));
   const mk = (prompt, ans, pool, plain) => ({ prompt: prompt, speak: prompt.replace('□', '什麼'), options: pick(ans, pool), ans: ans, plain: plain, source: '詩詞測驗', tag: 'zh' });
@@ -5713,6 +5741,7 @@ function mergeGrow(remote, base) {
   ['xp', 'sub', 'wt', 'wc'].forEach(f => { r[f] = r[f] || {}; Object.keys(now[f] || {}).forEach(k => r[f][k] = Math.max(0, (+r[f][k] || 0) + (+now[f][k] || 0) - (+((b[f] || {})[k]) || 0))); });
   if (now.on !== b.on || !r.on) r.on = now.on;
   if (now.rest !== b.rest) r.rest = now.rest;
+  ['poems', 'poemZh'].forEach(k => { if (JSON.stringify(now[k]) !== JSON.stringify(b[k])) r[k] = now[k]; });
   const flags = Object.assign({}, r.flags, now.flags);
   Object.keys(b.flags || {}).forEach(k => { if (!(now.flags || {})[k]) delete flags[k]; });
   r.flags = trimFlags(flags);
