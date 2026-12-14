@@ -2,9 +2,9 @@
 <html lang="zh-TW">
 <head>
 <meta charset="UTF-8">
-<meta name="app-version" content="11.2">
+<meta name="app-version" content="11.3">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>國小全科學習大冒險 11.2</title>
+<title>國小全科學習大冒險 11.3</title>
 <style>
 :root {
   --primary: #FF6B6B;
@@ -450,6 +450,7 @@ body:has(.modal-backdrop.active) #front{display:none}
 .weak-bar{height:8px;background:#EDF2F7;border-radius:99px;overflow:hidden;margin-bottom:6px}
 .weak-bar span{display:block;height:100%;background:#FC8181}
 .weak-foot{margin-top:6px;font-weight:800}
+@media(max-width:360px){nav button{white-space:nowrap;padding-left:0!important;padding-right:0!important;font-size:.72rem!important;letter-spacing:0}nav button .zy-rt{font-size:.42em}}
 </style>
 </head>
 <body>
@@ -465,7 +466,7 @@ body:has(.modal-backdrop.active) #front{display:none}
     <div class="pill pill-streak">🔥 <span id="stat-streak">0</span></div>
   </div>
   <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">
-    <span class="version-tag">11.2</span>
+    <span class="version-tag">11.3</span>
     <button type="button" class="icon-btn" id="btn-quick" onclick="toggleQuick()" aria-label="聲音、注音、計時設定" aria-expanded="false">🎛️</button>
   </div>
   <div id="quick" hidden>
@@ -474,7 +475,6 @@ body:has(.modal-backdrop.active) #front{display:none}
     <button type="button" class="icon-btn active" id="btn-bopomofo" onclick="toggleBopomofo()">ㄅㄆㄇ 開</button>
     <button type="button" class="icon-btn" id="btn-timer" onclick="toggleTimer()">🌿 無壓力計時</button>
   
-    <button type="button" class="icon-btn" id="btn-zyui" onclick="toggleZyUi()">按鈕注音 關</button>
     <button type="button" class="icon-btn" id="btn-rate" onclick="toggleRate()">🐢 英文稍慢</button>
   </div>
 </header>
@@ -776,6 +776,7 @@ body:has(.modal-backdrop.active) #front{display:none}
 
 <script>
 const ZY_DICT = {
+  /* 11.3 補字 */ '丁':'ㄉㄧㄥ', '乳':'ㄖㄨˇ', '亂':'ㄌㄨㄢˋ', '健':'ㄐㄧㄢˋ', '偽':'ㄨㄟˋ', '兄':'ㄒㄩㄥ', '冼':'ㄒㄧㄢˇ', '凌':'ㄌㄧㄥˊ', '刺':'ㄘˋ', '削':'ㄒㄧㄠ', '副':'ㄈㄨˋ', '創':'ㄔㄨㄤˋ', '劇':'ㄐㄩˋ', '劈':'ㄆㄧ', '劍':'ㄐㄧㄢˋ', '務':'ㄨˋ', '匙':'ㄔˊ', '司':'ㄙ', '咬':'ㄧㄠˇ', '哩':'ㄌㄧ', '唬':'ㄏㄨˇ', '啟':'ㄑㄧˇ', '啪':'ㄆㄚ', '喪':'ㄙㄤˋ', '坡':'ㄆㄛ', '垂':'ㄔㄨㄟˊ', '夏':'ㄒㄧㄚˋ', '奇':'ㄑㄧˊ', '奮':'ㄈㄣˋ', '姐':'ㄐㄧㄝˇ', '威':'ㄨㄟ', '孔':'ㄎㄨㄥˇ', '孵':'ㄈㄨ', '宜':'ㄧˊ', '宵':'ㄒㄧㄠ', '寧':'ㄋㄧㄥˊ', '審':'ㄕㄣˇ', '封':'ㄈㄥ', '局':'ㄐㄩˊ', '嶼':'ㄩˇ', '巢':'ㄔㄠˊ', '干':'ㄍㄢ', '康':'ㄎㄤ', '忍':'ㄖㄣˇ', '怒':'ㄋㄨˋ', '怪':'ㄍㄨㄞˋ', '恢':'ㄏㄨㄟ', '悲':'ㄅㄟ', '惜':'ㄒㄧˊ', '惰':'ㄉㄨㄛˋ', '愚':'ㄩˊ', '慌':'ㄏㄨㄤ', '慮':'ㄌㄩˋ', '懶':'ㄌㄢˇ', '扇':'ㄕㄢˋ', '抵':'ㄉㄧˇ', '拒':'ㄐㄩˋ', '掃':'ㄙㄠˇ', '掌':'ㄓㄤˇ', '握':'ㄨㄛˋ', '搗':'ㄉㄠˇ', '搬':'ㄅㄢ', '搶':'ㄑㄧㄤˇ', '撈':'ㄌㄠ', '撿':'ㄐㄧㄢˇ', '擔':'ㄉㄢ', '擾':'ㄖㄠˇ', '敞':'ㄔㄤˇ', '斑':'ㄅㄢ', '旅':'ㄌㄩˇ', '旋':'ㄒㄩㄢˊ', '既':'ㄐㄧˋ', '昂':'ㄤˊ', '晝':'ㄓㄡˋ', '暑':'ㄕㄨˇ', '暫':'ㄓㄢˋ', '曰':'ㄩㄝ', '材':'ㄘㄞˊ', '杵':'ㄔㄨˇ', '柏':'ㄅㄛˊ', '桃':'ㄊㄠˊ', '橋':'ㄑㄧㄠˊ', '櫻':'ㄧㄥ', '欺':'ㄑㄧ', '止':'ㄓˇ', '殼':'ㄎㄜˊ', '毅':'ㄧˋ', '毽':'ㄐㄧㄢˋ', '民':'ㄇㄧㄣˊ', '津':'ㄐㄧㄣ', '液':'ㄧㄝˋ', '混':'ㄏㄨㄣˋ', '滋':'ㄗ', '漠':'ㄇㄛˋ', '濟':'ㄐㄧˋ', '炎':'ㄧㄢˊ', '炒':'ㄔㄠˇ', '炮':'ㄆㄠˋ', '炸':'ㄓㄚˋ', '燒':'ㄕㄠ', '燕':'ㄧㄢˋ', '燭':'ㄓㄨˊ', '爾':'ㄦˇ', '狼':'ㄌㄤˊ', '甲':'ㄐㄧㄚˇ', '番':'ㄈㄢ', '皇':'ㄏㄨㄤˊ', '盜':'ㄉㄠˋ', '盞':'ㄓㄢˇ', '盪':'ㄉㄤˋ', '省':'ㄕㄥˇ', '眉':'ㄇㄟˊ', '着':'˙ㄓㄜ', '瞪':'ㄉㄥˋ', '研':'ㄧㄢˊ', '砰':'ㄆㄥ', '碰':'ㄆㄥˋ', '祝':'ㄓㄨˋ', '穫':'ㄏㄨㄛˋ', '究':'ㄐㄧㄡˋ', '糸':'ㄇㄧˋ', '紫':'ㄗˇ', '編':'ㄅㄧㄢ', '繪':'ㄏㄨㄟˋ', '聊':'ㄌㄧㄠˊ', '聖':'ㄕㄥˋ', '肩':'ㄐㄧㄢ', '胸':'ㄒㄩㄥ', '腿':'ㄊㄨㄟˇ', '膝':'ㄒㄧ', '臂':'ㄅㄧˋ', '臥':'ㄨㄛˋ', '舞':'ㄨˇ', '芒':'ㄇㄤˊ', '茄':'ㄑㄧㄝˊ', '菱':'ㄌㄧㄥˊ', '蒙':'ㄇㄥˊ', '蒲':'ㄆㄨˊ', '蓮':'ㄌㄧㄢˊ', '蔔':'˙ㄅㄛ', '蔬':'ㄕㄨ', '藏':'ㄘㄤˊ', '蘿':'ㄌㄨㄛˊ', '虫':'ㄏㄨㄟˇ', '蚊':'ㄨㄣˊ', '蝦':'ㄒㄧㄚ', '蝸':'ㄍㄨㄚ', '螃':'ㄆㄤˊ', '蟲':'ㄔㄨㄥˊ', '蟹':'ㄒㄧㄝˋ', '訊':'ㄒㄩㄣˋ', '討':'ㄊㄠˇ', '訝':'ㄧㄚˋ', '誕':'ㄉㄢˋ', '警':'ㄐㄧㄥˇ', '貝':'ㄅㄟˋ', '財':'ㄘㄞˊ', '貫':'ㄍㄨㄢˋ', '貴':'ㄍㄨㄟˋ', '贏':'ㄧㄥˊ', '趕':'ㄍㄢˇ', '跌':'ㄉㄧㄝˊ', '踏':'ㄊㄚˋ', '踩':'ㄘㄞˇ', '迪':'ㄉㄧˊ', '郵':'ㄧㄡˊ', '鈕':'ㄋㄧㄡˇ', '鈴':'ㄌㄧㄥˊ', '銅':'ㄊㄨㄥˊ', '鋼':'ㄍㄤ', '錐':'ㄓㄨㄟ', '鐵':'ㄊㄧㄝˇ', '鐺':'ㄉㄤ', '閉':'ㄅㄧˋ', '闆':'ㄅㄢˇ', '陋':'ㄌㄡˋ', '陰':'ㄧㄣ', '階':'ㄐㄧㄝ', '靈':'ㄌㄧㄥˊ', '革':'ㄍㄜˊ', '鞦':'ㄑㄧㄡ', '鞭':'ㄅㄧㄢ', '韆':'ㄑㄧㄢ', '颱':'ㄊㄞˊ', '飢':'ㄐㄧ', '餵':'ㄨㄟˋ', '騙':'ㄆㄧㄢˋ', '骨':'ㄍㄨˇ', '骯':'ㄤ', '髒':'ㄗㄤ', '鷥':'ㄙ', '鷺':'ㄌㄨˋ', '齒':'ㄔˇ',
   "呱": "ㄍㄨㄚ", "啾": "ㄐㄧㄡ", "鯨": "ㄐㄧㄥ",
   "書": "ㄕㄨ",
   "包": "ㄅㄠ",
@@ -1384,7 +1385,7 @@ const ZY_DICT = {
   "紀": "ㄐㄧˋ",
   "純": "ㄔㄨㄣˊ",
   "級": "ㄐㄧˊ",
-  "累": "ㄌㄟˇ",
+  "累": "ㄌㄟˋ",
   "細": "ㄒㄧˋ",
   "組": "ㄗㄨˇ",
   "結": "ㄐㄧㄝˊ",
@@ -3329,8 +3330,6 @@ function renderUI() {
   }
   renderMusicButton();
   renderRate();
-  const zb = document.getElementById('btn-zyui');
-  if (zb) { zb.textContent = state.zyUi ? '按鈕注音 開' : '按鈕注音 關'; zb.classList.toggle('active', !!state.zyUi); }
   const tBtn = document.getElementById('btn-timer');
   if (tBtn) {
     tBtn.classList.toggle('active', state.timerMode);
@@ -4432,25 +4431,23 @@ const ZY_WORDS = ('音樂:樂:ㄩㄝˋ 樂器:樂:ㄩㄝˋ 樂曲:樂:ㄩㄝˋ �
   '銀行:行:ㄏㄤˊ 一行:行:ㄏㄤˊ 首都:都:ㄉㄨ 因為:為:ㄨㄟˋ 為了:為:ㄨㄟˋ 為什:為:ㄨㄟˋ 高興:興:ㄒㄧㄥˋ 興趣:興:ㄒㄧㄥˋ 假期:假:ㄐㄧㄚˋ 暑假:假:ㄐㄧㄚˋ 寒假:假:ㄐㄧㄚˋ 放假:假:ㄐㄧㄚˋ 請假:假:ㄐㄧㄚˋ ' +
   '記得:得:˙ㄉㄜ 跑得:得:˙ㄉㄜ 跳得:得:˙ㄉㄜ 長得:得:˙ㄉㄜ 寫得:得:˙ㄉㄜ 說得:得:˙ㄉㄜ 走得:得:˙ㄉㄜ 了解:了:ㄌㄧㄠˇ 不了:了:ㄌㄧㄠˇ 著名:著:ㄓㄨˋ 睡著:著:ㄓㄠˊ 好奇:好:ㄏㄠˋ 愛好:好:ㄏㄠˋ ' +
   '中獎:中:ㄓㄨㄥˋ 打中:中:ㄓㄨㄥˋ 少年:少:ㄕㄠˋ 教書:教:ㄐㄧㄠ 教我:教:ㄐㄧㄠ 有空:空:ㄎㄨㄥˋ 部分:分:ㄈㄣˋ 種花:種:ㄓㄨㄥˋ 種樹:種:ㄓㄨㄥˋ 種植:種:ㄓㄨㄥˋ 耕種:種:ㄓㄨㄥˋ 測量:量:ㄌㄧㄤˊ 量一量:量:ㄌㄧㄤˊ ' +
-  '和平:和:ㄏㄜˊ 彎曲:曲:ㄑㄩ 相處:處:ㄔㄨˇ 調整:調:ㄊㄧㄠˊ 照相:相:ㄒㄧㄤˋ 便宜:便:ㄆㄧㄢˊ 答應:答:ㄉㄚ 回應:應:ㄧㄥˋ 更新:更:ㄍㄥ 更改:更:ㄍㄥ 親切:切:ㄑㄧㄝˋ 一切:切:ㄑㄧㄝˋ 背面:背:ㄅㄟˋ 背書:背:ㄅㄟˋ 石頭:頭:˙ㄊㄡ 孔子:子:ㄗˇ 子女:子:ㄗˇ')
+  '和平:和:ㄏㄜˊ 彎曲:曲:ㄑㄩ 相處:處:ㄔㄨˇ 調整:調:ㄊㄧㄠˊ 照相:相:ㄒㄧㄤˋ 便宜:便:ㄆㄧㄢˊ 答應:答:ㄉㄚ 回應:應:ㄧㄥˋ 更新:更:ㄍㄥ 更改:更:ㄍㄥ 親切:切:ㄑㄧㄝˋ 一切:切:ㄑㄧㄝˋ 背面:背:ㄅㄟˋ 背書:背:ㄅㄟˋ 石頭:頭:˙ㄊㄡ 孔子:子:ㄗˇ 子女:子:ㄗˇ 原子筆:子:ㄗˇ 填空:空:ㄎㄨㄥˋ 應用:應:ㄧㄥˋ 累積:累:ㄌㄟˇ 累計:累:ㄌㄟˇ 彈跳:彈:ㄊㄢˊ')
   .split(' ').map(x => x.split(':'));
 function zyReadings(chars) {
   const out = chars.map(c => ZY_DICT[c]), text = chars.join('');
-  ZY_WORDS.forEach(w => { for (let i = text.indexOf(w[0]); i >= 0; i = text.indexOf(w[0], i + 1)) out[i + w[0].indexOf(w[1])] = w[2]; });
+  ZY_WORDS.forEach(w => { for (let i = text.indexOf(w[0]); i >= 0; i = text.indexOf(w[0], i + 1)) out[[...text.slice(0, i)].length + w[0].indexOf(w[1])] = w[2]; });
+  for (let i = 0; i < chars.length; i++) if (chars[i] === '背' && (chars[i + 1] === '背' || chars[i - 1] === '背')) out[i] = 'ㄅㄟˋ';
   return out;
 }
-const ZY_SKIP = '.zy-wrap,.zy-dom,script,style,select,option,textarea,input,ruby,svg,#q-prompt,#q-options,#q-source,#q-visual,#q-flag,#parent-modal';
+const ZY_SKIP = '.zy-wrap,.zy-dom,script,style,select,option,textarea,input,ruby,svg,#q-prompt,#q-options,#q-source,#q-visual,#parent-modal';
 let zyWatch = null;
-/* 預設只在題目、科目按鈕和讀本內容標注音；「按鈕注音」打開才全部標 */
-const ZY_ALWAYS = '.tile,#zh-modal,#poetry-modal,#focus-modal,#ho1-modal';
-function toggleZyUi() { state.zyUi = !state.zyUi; saveLocal(); renderUI(); annotatePage(); }
+/* ㄅㄆㄇ 打開時，家長區以外的中文都標注音 */
 function annotatePage() {
   zyWatch.disconnect();
   if (!state.bopomofo) document.querySelectorAll('.zy-dom').forEach(el => el.replaceWith(el.dataset.raw));
   else {
-    if (!state.zyUi) document.querySelectorAll('.zy-dom').forEach(el => { if (!el.closest(ZY_ALWAYS)) el.replaceWith(el.dataset.raw); });
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), nodes = [];
-    for (let n = walker.nextNode(); n; n = walker.nextNode()) if (/[一-鿿]/.test(n.nodeValue) && !n.parentElement.closest(ZY_SKIP) && (state.zyUi || n.parentElement.closest(ZY_ALWAYS))) nodes.push(n);
+    for (let n = walker.nextNode(); n; n = walker.nextNode()) if (/[一-鿿]/.test(n.nodeValue) && !n.parentElement.closest(ZY_SKIP)) nodes.push(n);
     nodes.forEach(n => {
       const span = document.createElement('span'); span.className = 'zy-dom'; span.dataset.raw = n.nodeValue;
       span.innerHTML = renderZyHtml(n.nodeValue.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'));
