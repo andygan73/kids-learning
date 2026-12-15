@@ -2,9 +2,9 @@
 <html lang="zh-TW">
 <head>
 <meta charset="UTF-8">
-<meta name="app-version" content="12.6">
+<meta name="app-version" content="12.7">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>國小全科學習大冒險 12.6</title>
+<title>國小全科學習大冒險 12.7</title>
 <style>
 :root {
   --primary: #FF6B6B;
@@ -502,7 +502,7 @@ body:has(.modal-backdrop.active) #front{display:none}
     <div class="pill pill-streak">🔥 <span id="stat-streak">0</span></div>
   </div>
   <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">
-    <span class="version-tag">12.6</span>
+    <span class="version-tag">12.7</span>
     <button type="button" class="icon-btn" id="btn-quick" onclick="toggleQuick()" aria-label="聲音、注音、計時設定" aria-expanded="false">🎛️</button>
   </div>
   <div id="quick" hidden>
@@ -3635,7 +3635,11 @@ async function saveKey() {
     try { localStorage.setItem(KEY_STORE, key); } catch (e) {}
     const g = document.getElementById('gemini-key'); if (g) g.value = key;
     keyStatus(); msg.textContent = '✅ 金鑰可以用，已儲存。孩子打開故事屋就會自動備故事。';
-  } catch (e) { msg.textContent = '⚠️ 金鑰不能用：' + (e.name === 'AbortError' ? '等太久了，請檢查網路' : e.message); }
+  } catch (e) {
+    msg.textContent = e.name === 'AbortError' ? '⚠️ 等太久了，請檢查網路後再按一次。'
+      : /load failed|failed to fetch|networkerror/i.test(e.message) ? '⚠️ 連不到 Google（' + e.message + '）。請試：① 用 Safari 或 Chrome 開，不要用 Google App ② 關掉 VPN、廣告攔截或「私密轉送」③ 換 Wi-Fi 或行動網路 ④ 改用 aistudio.google.com/apikey 建立的金鑰'
+      : '⚠️ 金鑰不能用：' + e.message;
+  }
   finally { btn.disabled = false; }
 }
 function setupAiStories() {
@@ -5541,18 +5545,22 @@ function checkDraft(x) {
   return item;
 }
 async function askGemini(key, parts) {
+  const attempts = [];
+  /* AQ. 開頭是 Google Cloud 新格式金鑰，先走 Vertex 快速模式入口；其餘或失敗時走 Gemini API */
+  if (key.startsWith('AQ.')) attempts.push({ url: 'https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash:generateContent?key=' + encodeURIComponent(key), headers: { 'Content-Type': 'application/json' }, soft: true });
+  ['gemini-flash-latest', 'gemini-3.8-flash'].forEach(m => attempts.push({ url: 'https://generativelanguage.googleapis.com/v1beta/models/' + m + ':generateContent', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key } }));
   let last;
-  for (const model of ['gemini-flash-latest', 'gemini-3.8-flash']) {
+  for (const at of attempts) {
     const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 90000);
     try {
-      const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent', { method: 'POST', signal: stop.signal,
-        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-        body: JSON.stringify({ contents: [{ parts: parts }], generationConfig: { responseMimeType: 'application/json' } }) });
+      const res = await fetch(at.url, { method: 'POST', signal: stop.signal, headers: at.headers,
+        body: JSON.stringify({ contents: [{ role: 'user', parts: parts }], generationConfig: { responseMimeType: 'application/json' } }) });
       const out = await res.json();
       if (res.ok) return JSON.parse(out.candidates[0].content.parts.map(p => p.text || '').join(''));
       last = new Error((out.error && out.error.message) || ('HTTP ' + res.status));
-      if (res.status !== 404) break;
-    } finally { clearTimeout(timer); }
+      if (!at.soft && res.status !== 404) break;
+    } catch (e) { last = e; if (e.name === 'AbortError') break; }
+    finally { clearTimeout(timer); }
   }
   throw last;
 }
