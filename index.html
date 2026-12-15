@@ -2,9 +2,9 @@
 <html lang="zh-TW">
 <head>
 <meta charset="UTF-8">
-<meta name="app-version" content="11.5">
+<meta name="app-version" content="12.0">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>國小全科學習大冒險 11.5</title>
+<title>國小全科學習大冒險 12.0</title>
 <style>
 :root {
   --primary: #FF6B6B;
@@ -451,6 +451,42 @@ body:has(.modal-backdrop.active) #front{display:none}
 .weak-bar span{display:block;height:100%;background:#FC8181}
 .weak-foot{margin-top:6px;font-weight:800}
 @media(max-width:360px){nav button{white-space:nowrap;padding-left:0!important;padding-right:0!important;font-size:.72rem!important;letter-spacing:0}nav button .zy-rt{font-size:.42em}}
+.story-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.story-line{font-size:1.2rem;font-weight:700;line-height:2.2;margin:6px 0;padding:4px 8px;border-radius:12px;cursor:pointer}
+.follow-switch{display:inline-flex;align-items:center;gap:8px}.follow-switch .knob{width:40px;height:22px;border-radius:11px;background:#CBD5E0;position:relative;flex:none}.follow-switch .knob::after{content:'';position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff}.follow-switch.on .knob{background:#38A169}.follow-switch.on .knob::after{left:21px}
+#q-visual>span{min-width:0;max-width:100%;overflow-wrap:anywhere;line-break:anywhere}
+.follow-line{font-size:1.6rem;text-align:center}.follow-stars{text-align:center;font-size:1.4rem;color:#CBD5E0;letter-spacing:2px}.follow-stars .on{color:#ECC94B}.follow-done{text-align:center;font-size:1.3rem;font-weight:900;line-height:2.4;margin:12px 0}
+.story-line.reading{background:#FEFCBF;box-shadow:0 0 0 2px #F6E05E}
+.story-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.story-word{font-family:inherit;border:3px solid #9AE6B4;background:#F0FFF4;border-radius:16px;padding:8px 14px;min-width:92px;cursor:pointer}
+.story-word>span{display:block;font-size:2.4rem;font-weight:900}
+.story-word>small{display:block;font-size:.95rem;color:#4A5568}
+.scene{height:150px;border-radius:18px;margin:8px 0;display:flex;align-items:flex-end;justify-content:center;gap:10px;padding:0 8px 14px;overflow:hidden;border:3px solid #4A3B52}
+#story-scene{position:sticky;top:0;z-index:2}
+.actor{font-size:3.4rem;line-height:1;display:inline-block;animation:actorIn .5s ease-out both}
+.actor.a1{animation:actorIn .5s ease-out both,actorHop 1.4s ease-in-out .5s infinite}
+.actor.a2{animation:actorIn .5s ease-out both,actorSway 2.2s ease-in-out .5s infinite}
+@keyframes actorIn{from{opacity:0;transform:translateY(30px) scale(.4)}to{opacity:1;transform:none}}
+@keyframes actorHop{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+@keyframes actorSway{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+@media (prefers-reduced-motion:reduce){.actor,.actor.a1,.actor.a2{animation:none}}
+.bg-forest{background:linear-gradient(#cdeffd 55%,#7cc576 55% 68%,#4f9d55 68%)}
+.bg-field{background:linear-gradient(#cfeeff 62%,#b9e28c 62% 80%,#98cc63 80%)}
+.bg-river{background:linear-gradient(#d8f1ff 50%,#63b3ed 50% 75%,#3182ce 75%)}
+.bg-sea{background:linear-gradient(#bee3f8 40%,#4299e1 40% 70%,#2b6cb0 70%)}
+.bg-sky{background:linear-gradient(#90cdf4,#e6f6ff)}
+.bg-night{background:radial-gradient(circle at 80% 22%,#fff8c5 0 16px,transparent 17px),linear-gradient(#2a3166 68%,#3c4a6b 68%)}
+.bg-snow{background:linear-gradient(#cbdcf0 64%,#fff 64%)}
+.bg-house{background:linear-gradient(#ffe8c2 70%,#c69c6d 70%)}
+.bg-castle{background:linear-gradient(#e9d8fd 68%,#b794f4 68% 74%,#d6bcfa 74%)}
+.bg-street{background:linear-gradient(#d6efff 66%,#cbd5e0 66% 82%,#a0aec0 82%)}
+.bg-mountain{background:linear-gradient(135deg,transparent 0 30%,#8fbf9f 30% 55%,transparent 55%),linear-gradient(#d4efff 72%,#6fa86f 72%)}
+.story-tab{font-family:inherit;font-weight:800;border:2px solid #CBD5E0;background:#fff;border-radius:14px;padding:6px 10px;cursor:pointer}
+.story-tab.on{background:#FEFCBF;border-color:#D69E2E}
+.story-card{font-family:inherit;border:3px solid #BEE3F8;background:#fff;border-radius:18px;padding:10px 6px;cursor:pointer}
+.story-card>span{display:block;font-size:2.8rem}
+.story-card>b{display:block;font-size:1rem}
+.story-card>small{display:block;color:#718096}
 </style>
 </head>
 <body>
@@ -466,7 +502,7 @@ body:has(.modal-backdrop.active) #front{display:none}
     <div class="pill pill-streak">🔥 <span id="stat-streak">0</span></div>
   </div>
   <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">
-    <span class="version-tag">11.5</span>
+    <span class="version-tag">12.0</span>
     <button type="button" class="icon-btn" id="btn-quick" onclick="toggleQuick()" aria-label="聲音、注音、計時設定" aria-expanded="false">🎛️</button>
   </div>
   <div id="quick" hidden>
@@ -503,7 +539,7 @@ body:has(.modal-backdrop.active) #front{display:none}
       <button type="button" class="tile t-zh" onclick="openModalById('zh-modal')"><span data-art="zh"></span><b>國語</b></button>
       <button type="button" class="tile t-math" onclick="startQuiz('math')"><span data-art="math"></span><b>數學</b></button>
       <button type="button" class="tile t-en" onclick="startQuiz('en')"><span data-art="en"></span><b>英文</b></button>
-      <button type="button" class="tile t-school" onclick="startQuiz('school')"><span data-art="school"></span><b>學校加強</b><small id="school-count"></small></button>
+      <button type="button" class="tile t-school" onclick="openStories()"><span data-art="story"></span><b>故事屋</b></button>
     </div>
 
     <h2 class="section-title">🔁 複習</h2>
@@ -550,7 +586,16 @@ body:has(.modal-backdrop.active) #front{display:none}
     <div class="tiles">
       <button type="button" class="tile t-zh" onclick="closeModalById('zh-modal');startQuiz('zh')"><span data-art="zh"></span><b>國語闖關</b></button>
       <button type="button" class="tile t-school" onclick="closeModalById('zh-modal');openPoetryModal()"><span data-art="poem"></span><b>詩詞朗讀</b></button>
+      <button type="button" class="tile t-focus" onclick="closeModalById('zh-modal');openStories()"><span data-art="story"></span><b>故事屋</b></button>
     </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="story-modal">
+  <div class="modal-card">
+    <button type="button" class="close-modal" onclick="closeModalById('story-modal')">✕</button>
+    <h2 style="margin-top:0;text-align:center;">📚 故事屋</h2>
+    <div id="story-box"></div>
   </div>
 </div>
 
@@ -558,6 +603,14 @@ body:has(.modal-backdrop.active) #front{display:none}
   <div class="modal-card">
     <button type="button" class="close-modal" onclick="closeModalById('focus-modal')">✕</button>
     <h2 style="margin-top:0;text-align:center;">🎯 考前特訓營</h2>
+
+    <div class="focus-cat-section" style="background:#FFF9E6;border-color:#F6E05E;">
+      <div class="focus-cat-header" style="color:#744210;">🎒 我加入的學校內容</div>
+      <div class="focus-cat-grid">
+        <button type="button" class="focus-item-btn" onclick="closeModalById('focus-modal');startQuiz('school')">📷 學校題目 (<span id="school-count"></span>)</button>
+        <button type="button" class="focus-item-btn" onclick="closeModalById('focus-modal');startQuiz('custom')">⭐ 自訂單字特訓 (<span id="custom-num">0</span>)</button>
+      </div>
+    </div>
 
     <div class="focus-cat-section" style="background:#FFF5F5;border-color:#FEB2B2;">
       <div class="focus-cat-header" style="color:#C53030;">🎵 一、注音與聲調專攻</div>
@@ -604,10 +657,9 @@ body:has(.modal-backdrop.active) #front{display:none}
     </div>
 
     <div class="focus-cat-section" style="background:#FFFBEB;border-color:#FBD38D;margin-bottom:0;">
-      <div class="focus-cat-header" style="color:#975A16;">📜 五、詩詞、自訂單字與錯題本</div>
+      <div class="focus-cat-header" style="color:#975A16;">📜 五、詩詞與錯題本</div>
       <div class="focus-cat-grid">
         <button type="button" class="focus-item-btn span2" onclick="closeModalById('focus-modal');openPoetryModal()">📜 國小一年級上學期詩詞選（24首五言絕句）</button>
-        <button type="button" class="focus-item-btn" onclick="closeModalById('focus-modal');startQuiz('custom')">⭐ 自訂單字特訓 (<span id="custom-num">0</span>)</button>
         <button type="button" class="focus-item-btn" onclick="closeModalById('focus-modal');startQuiz('mistakes')">👾 魔王錯題本 (<span id="mistake-num">0</span>)</button>
       </div>
     </div>
@@ -785,6 +837,9 @@ body:has(.modal-backdrop.active) #front{display:none}
 
 <script>
 const ZY_DICT = {
+  /* 11.9 補字 */ '攏':'ㄌㄨㄥˇ', '勸':'ㄑㄩㄢˋ', '抖':'ㄉㄡˇ', '腰':'ㄧㄠ', '睜':'ㄓㄥ', '麻':'ㄇㄚˊ', '牽':'ㄑㄧㄢ', '挨':'ㄞˊ', '垮':'ㄎㄨㄚˇ',
+  /* 11.7 補字 */ '乖':'ㄍㄨㄞ', '兵':'ㄅㄧㄥ', '后':'ㄏㄡˋ', '媧':'ㄨㄚ', '巨':'ㄐㄩˋ', '扮':'ㄅㄢˋ', '敲':'ㄑㄧㄠ', '斧':'ㄈㄨˇ', '晨':'ㄔㄣˊ', '村':'ㄘㄨㄣ', '樵':'ㄑㄧㄠˊ', '洪':'ㄏㄨㄥˊ', '漿':'ㄐㄧㄤ', '瀑':'ㄆㄨˋ', '煉':'ㄌㄧㄢˋ', '獵':'ㄌㄧㄝˋ', '瑜':'ㄩˊ', '窩':'ㄨㄛ', '竿':'ㄍㄢ', '笨':'ㄅㄣˋ', '篷':'ㄆㄥˊ', '簾':'ㄌㄧㄢˊ', '粥':'ㄓㄡ', '織':'ㄓ', '羿':'ㄧˋ', '肯':'ㄎㄣˇ', '臣':'ㄔㄣˊ', '莊':'ㄓㄨㄤ', '莖':'ㄐㄧㄥ', '蟀':'ㄕㄨㄞˋ', '蟋':'ㄒㄧ', '裂':'ㄌㄧㄝˋ', '追':'ㄓㄨㄟ', '逞':'ㄔㄥˇ', '陌':'ㄇㄛˋ', '韓':'ㄏㄢˊ', '顧':'ㄍㄨˋ', '驢':'ㄌㄩˊ', '莫':'ㄇㄛˋ', '稿':'ㄍㄠˇ',
+  /* 11.6 補字 */ '撞':'ㄓㄨㄤˋ', '喊':'ㄏㄢˇ', '牆':'ㄑㄧㄤˊ', '壁':'ㄅㄧˋ', '籬':'ㄌㄧˊ', '笆':'ㄅㄚ', '砍':'ㄎㄢˇ', '稻':'ㄉㄠˋ', '謊':'ㄏㄨㄤˇ', '脫':'ㄊㄨㄛ', '躺':'ㄊㄤˇ', '嫌':'ㄒㄧㄢˊ', '世':'ㄕˋ', '融':'ㄖㄨㄥˊ', '曹':'ㄘㄠˊ', '秤':'ㄔㄥˋ', '沉':'ㄔㄣˊ', '嗓':'ㄙㄤˇ', '叼':'ㄉㄧㄠ', '筷':'ㄎㄨㄞˋ', '筋':'ㄐㄧㄣ',
   /* 11.3 補字 */ '丁':'ㄉㄧㄥ', '乳':'ㄖㄨˇ', '亂':'ㄌㄨㄢˋ', '健':'ㄐㄧㄢˋ', '偽':'ㄨㄟˋ', '兄':'ㄒㄩㄥ', '冼':'ㄒㄧㄢˇ', '凌':'ㄌㄧㄥˊ', '刺':'ㄘˋ', '削':'ㄒㄧㄠ', '副':'ㄈㄨˋ', '創':'ㄔㄨㄤˋ', '劇':'ㄐㄩˋ', '劈':'ㄆㄧ', '劍':'ㄐㄧㄢˋ', '務':'ㄨˋ', '匙':'ㄔˊ', '司':'ㄙ', '咬':'ㄧㄠˇ', '哩':'ㄌㄧ', '唬':'ㄏㄨˇ', '啟':'ㄑㄧˇ', '啪':'ㄆㄚ', '喪':'ㄙㄤˋ', '坡':'ㄆㄛ', '垂':'ㄔㄨㄟˊ', '夏':'ㄒㄧㄚˋ', '奇':'ㄑㄧˊ', '奮':'ㄈㄣˋ', '姐':'ㄐㄧㄝˇ', '威':'ㄨㄟ', '孔':'ㄎㄨㄥˇ', '孵':'ㄈㄨ', '宜':'ㄧˊ', '宵':'ㄒㄧㄠ', '寧':'ㄋㄧㄥˊ', '審':'ㄕㄣˇ', '封':'ㄈㄥ', '局':'ㄐㄩˊ', '嶼':'ㄩˇ', '巢':'ㄔㄠˊ', '干':'ㄍㄢ', '康':'ㄎㄤ', '忍':'ㄖㄣˇ', '怒':'ㄋㄨˋ', '怪':'ㄍㄨㄞˋ', '恢':'ㄏㄨㄟ', '悲':'ㄅㄟ', '惜':'ㄒㄧˊ', '惰':'ㄉㄨㄛˋ', '愚':'ㄩˊ', '慌':'ㄏㄨㄤ', '慮':'ㄌㄩˋ', '懶':'ㄌㄢˇ', '扇':'ㄕㄢˋ', '抵':'ㄉㄧˇ', '拒':'ㄐㄩˋ', '掃':'ㄙㄠˇ', '掌':'ㄓㄤˇ', '握':'ㄨㄛˋ', '搗':'ㄉㄠˇ', '搬':'ㄅㄢ', '搶':'ㄑㄧㄤˇ', '撈':'ㄌㄠ', '撿':'ㄐㄧㄢˇ', '擔':'ㄉㄢ', '擾':'ㄖㄠˇ', '敞':'ㄔㄤˇ', '斑':'ㄅㄢ', '旅':'ㄌㄩˇ', '旋':'ㄒㄩㄢˊ', '既':'ㄐㄧˋ', '昂':'ㄤˊ', '晝':'ㄓㄡˋ', '暑':'ㄕㄨˇ', '暫':'ㄓㄢˋ', '曰':'ㄩㄝ', '材':'ㄘㄞˊ', '杵':'ㄔㄨˇ', '柏':'ㄅㄛˊ', '桃':'ㄊㄠˊ', '橋':'ㄑㄧㄠˊ', '櫻':'ㄧㄥ', '欺':'ㄑㄧ', '止':'ㄓˇ', '殼':'ㄎㄜˊ', '毅':'ㄧˋ', '毽':'ㄐㄧㄢˋ', '民':'ㄇㄧㄣˊ', '津':'ㄐㄧㄣ', '液':'ㄧㄝˋ', '混':'ㄏㄨㄣˋ', '滋':'ㄗ', '漠':'ㄇㄛˋ', '濟':'ㄐㄧˋ', '炎':'ㄧㄢˊ', '炒':'ㄔㄠˇ', '炮':'ㄆㄠˋ', '炸':'ㄓㄚˋ', '燒':'ㄕㄠ', '燕':'ㄧㄢˋ', '燭':'ㄓㄨˊ', '爾':'ㄦˇ', '狼':'ㄌㄤˊ', '甲':'ㄐㄧㄚˇ', '番':'ㄈㄢ', '皇':'ㄏㄨㄤˊ', '盜':'ㄉㄠˋ', '盞':'ㄓㄢˇ', '盪':'ㄉㄤˋ', '省':'ㄕㄥˇ', '眉':'ㄇㄟˊ', '着':'˙ㄓㄜ', '瞪':'ㄉㄥˋ', '研':'ㄧㄢˊ', '砰':'ㄆㄥ', '碰':'ㄆㄥˋ', '祝':'ㄓㄨˋ', '穫':'ㄏㄨㄛˋ', '究':'ㄐㄧㄡˋ', '糸':'ㄇㄧˋ', '紫':'ㄗˇ', '編':'ㄅㄧㄢ', '繪':'ㄏㄨㄟˋ', '聊':'ㄌㄧㄠˊ', '聖':'ㄕㄥˋ', '肩':'ㄐㄧㄢ', '胸':'ㄒㄩㄥ', '腿':'ㄊㄨㄟˇ', '膝':'ㄒㄧ', '臂':'ㄅㄧˋ', '臥':'ㄨㄛˋ', '舞':'ㄨˇ', '芒':'ㄇㄤˊ', '茄':'ㄑㄧㄝˊ', '菱':'ㄌㄧㄥˊ', '蒙':'ㄇㄥˊ', '蒲':'ㄆㄨˊ', '蓮':'ㄌㄧㄢˊ', '蔔':'˙ㄅㄛ', '蔬':'ㄕㄨ', '藏':'ㄘㄤˊ', '蘿':'ㄌㄨㄛˊ', '虫':'ㄏㄨㄟˇ', '蚊':'ㄨㄣˊ', '蝦':'ㄒㄧㄚ', '蝸':'ㄍㄨㄚ', '螃':'ㄆㄤˊ', '蟲':'ㄔㄨㄥˊ', '蟹':'ㄒㄧㄝˋ', '訊':'ㄒㄩㄣˋ', '討':'ㄊㄠˇ', '訝':'ㄧㄚˋ', '誕':'ㄉㄢˋ', '警':'ㄐㄧㄥˇ', '貝':'ㄅㄟˋ', '財':'ㄘㄞˊ', '貫':'ㄍㄨㄢˋ', '貴':'ㄍㄨㄟˋ', '贏':'ㄧㄥˊ', '趕':'ㄍㄢˇ', '跌':'ㄉㄧㄝˊ', '踏':'ㄊㄚˋ', '踩':'ㄘㄞˇ', '迪':'ㄉㄧˊ', '郵':'ㄧㄡˊ', '鈕':'ㄋㄧㄡˇ', '鈴':'ㄌㄧㄥˊ', '銅':'ㄊㄨㄥˊ', '鋼':'ㄍㄤ', '錐':'ㄓㄨㄟ', '鐵':'ㄊㄧㄝˇ', '鐺':'ㄉㄤ', '閉':'ㄅㄧˋ', '闆':'ㄅㄢˇ', '陋':'ㄌㄡˋ', '陰':'ㄧㄣ', '階':'ㄐㄧㄝ', '靈':'ㄌㄧㄥˊ', '革':'ㄍㄜˊ', '鞦':'ㄑㄧㄡ', '鞭':'ㄅㄧㄢ', '韆':'ㄑㄧㄢ', '颱':'ㄊㄞˊ', '飢':'ㄐㄧ', '餵':'ㄨㄟˋ', '騙':'ㄆㄧㄢˋ', '骨':'ㄍㄨˇ', '骯':'ㄤ', '髒':'ㄗㄤ', '鷥':'ㄙ', '鷺':'ㄌㄨˋ', '齒':'ㄔˇ',
   "呱": "ㄍㄨㄚ", "啾": "ㄐㄧㄡ", "鯨": "ㄐㄧㄥ",
   "書": "ㄕㄨ",
@@ -1844,7 +1899,7 @@ const ZY_DICT = {
   "促": "ㄘㄨˋ",
   "信": "ㄒㄧㄣˋ",
   "修": "ㄒㄧㄡ",
-  "倒": "ㄉㄠˋ",
+  "倒": "ㄉㄠˇ",
   "候": "ㄏㄡˋ",
   "偉": "ㄨㄟˇ",
   "停": "ㄊㄧㄥˊ",
@@ -3400,8 +3455,276 @@ function toggleTimer() {
   if (document.getElementById('screen-play').classList.contains('active')) startClock();
   speakRaw(state.timerMode ? '已切換為整輪限時模式，限時' + limitMinutes() + '分鐘' : '已切換為無壓力計時');
 }
+/* ===== 11.6 故事屋：公版寓言與成語故事，文字自行改寫 ===== */
+const STORIES = [
+ { id:'rabbit', lv:1, src:'伊索寓言', sc:["field:🐰🐢", "field:🐰🐢🏁", "forest:🐰💤", "field:🐢➡️", "field:🐢🏁🎉"], icon:'🐢', title:'龜兔賽跑', words:['兔子','烏龜','睡覺'], lines:['兔子跑得很快，常常笑烏龜走得慢。','有一天，他們決定比賽跑步。','兔子跑到一半，心想：「我先睡一下。」','烏龜沒有停下來，一步一步往前走。','兔子醒來時，烏龜已經到終點了。'],
+   qs:[['比賽跑到一半，兔子做了什麼？','睡覺',['吃飯','唱歌','游泳']],['最後誰贏了比賽？','烏龜',['兔子','兩個都贏','沒有人']],['這個故事告訴我們什麼？','不放棄就能成功',['跑得快一定贏','比賽時可以睡覺','走路最好玩']]] },
+ { id:'crow', lv:1, src:'伊索寓言', sc:["field:🐦‍⬛🥵", "field:🐦‍⬛🏺", "field:🐦‍⬛❓🏺", "field:🐦‍⬛🪨🏺", "field:🐦‍⬛💧😊"], icon:'🐦', title:'烏鴉喝水', words:['喝水','瓶子','石頭'], lines:['一隻烏鴉口很渴，到處找水喝。','他看見一個瓶子，裡面有一點水。','可是瓶口很小，他喝不到。','烏鴉把小石頭一顆一顆放進瓶子裡。','水慢慢升高，烏鴉終於喝到水了。'],
+   qs:[['烏鴉把什麼放進瓶子裡？','小石頭',['樹葉','沙子','果子']],['放了東西以後，水怎麼了？','升高了',['變少了','不見了','變熱了']],['烏鴉是怎麼喝到水的？','動腦筋想辦法',['把瓶子打破','請朋友幫忙','等天下雨']]] },
+ { id:'wait', lv:1, src:'韓非子', sc:["field:🧑‍🌾🌾", "field:🐇💥🌳", "field:🧑‍🌾🐇😄", "field:🧑‍🌾🌳💤", "field:🧑‍🌾🌿🌿"], icon:'🐇', title:'守株待兔', words:['農夫','大樹','田地'], lines:['從前有一位農夫，每天在田裡工作。','有一天，一隻兔子跑過來，撞到大樹昏倒了。','農夫很高興，把兔子帶回家。','從那天起，他不再種田，每天坐在樹下等兔子。','兔子沒有再來，田裡卻長滿了雜草。'],
+   qs:[['兔子撞到了什麼？','大樹',['大石頭','牆壁','籬笆']],['後來農夫每天做什麼？','坐在樹下等兔子',['認真種田','上山砍柴','到河邊釣魚']],['最後田地變成怎樣？','長滿雜草',['結滿稻米','開滿鮮花','蓋了房子']]] },
+ { id:'wolf', lv:1, src:'伊索寓言', sc:["mountain:👦🐑🐑", "mountain:👦📢", "mountain:👨👩❓", "mountain:👦😆", "mountain:🐺🐑😭"], icon:'🐺', title:'放羊的孩子', words:['山羊','大喊','說謊'], lines:['有個孩子在山上放羊。','他覺得很無聊，就大喊：「狼來了！」','大家趕來幫忙，卻沒有看到狼。','他騙了大家好幾次。','後來狼真的來了，再也沒有人相信他。'],
+   qs:[['孩子大喊什麼？','狼來了',['火燒山了','下雨了','羊跑了']],['他為什麼大喊？','覺得無聊想騙人',['真的看到狼','肚子餓了','找不到家']],['這個故事告訴我們什麼？','不可以說謊',['放羊很輕鬆','狼很可愛','喊越大聲越好']]] },
+ { id:'mouse', lv:1, src:'伊索寓言', sc:["forest:🦁💤🐭", "forest:🦁✋🐭", "forest:🐭🙏🦁", "forest:🦁🕸️", "forest:🐭✂️🦁"], icon:'🦁', title:'獅子和老鼠', words:['獅子','老鼠','朋友'], lines:['獅子正在睡覺，一隻老鼠跑到他身上。','獅子醒來，抓住了老鼠。','老鼠說：「放了我，我以後會幫你。」','有一天，獅子被網子綁住了。','老鼠把繩子咬斷，救了獅子。'],
+   qs:[['獅子被什麼綁住了？','網子',['頭髮','樹枝','鐵門']],['老鼠怎麼救獅子？','把繩子咬斷',['叫別人來','拿剪刀剪','用力推']],['這個故事告訴我們什麼？','小小的朋友也能幫大忙',['獅子不用睡覺','老鼠力氣最大','不要交朋友']]] },
+ { id:'sun', lv:1, src:'伊索寓言', sc:["sky:🌬️☀️", "street:🚶🧥", "street:🌬️🚶🧥", "street:☀️🚶🥵", "street:☀️🏆"], icon:'☀️', title:'北風和太陽', words:['太陽','北風','衣服'], lines:['北風和太陽比誰的本事大。','他們看誰能讓路人脫下外衣。','北風用力地吹，路人把衣服抓得更緊。','太陽溫暖地照著，路人覺得很熱。','路人脫下了外衣，太陽贏了。'],
+   qs:[['他們比賽讓路人做什麼？','脫下外衣',['跑步回家','唱一首歌','戴上帽子']],['北風吹的時候，路人怎麼做？','把衣服抓得更緊',['脫下鞋子','躺下睡覺','開心跳舞']],['誰贏了比賽？','太陽',['北風','路人','月亮']]] },
+ { id:'seed', lv:1, src:'孟子', sc:["field:🧑‍🌾🌱", "field:🧑‍🌾💭", "field:🧑‍🌾🤏🌱", "house:🧑‍🌾😮‍💨", "field:👦🥀🥀"], icon:'🌱', title:'拔苗助長', words:['禾苗','幫忙','心急'], lines:['有個人嫌田裡的禾苗長得太慢。','他很心急，想幫它們長高。','他把禾苗一棵一棵往上拔。','回家後他說：「今天好累，禾苗都長高了！」','兒子跑去一看，禾苗全都枯死了。'],
+   qs:[['那個人怎麼「幫」禾苗？','把禾苗往上拔',['澆很多水','蓋上被子','唱歌給它聽']],['最後禾苗怎麼了？','枯死了',['長得很高','結了果子','變成大樹']],['這個故事告訴我們什麼？','做事不能太心急',['種田要很快','拔草最重要','睡覺能長高']]] },
+ { id:'frog', lv:1, src:'莊子', sc:["night:🐸🕳️", "sky:🐸👀⭕", "sea:🐢🌊", "night:🐸🙅", "sea:🐸🌊😲"], icon:'🐸', title:'井底之蛙', words:['青蛙','天空','大海'], lines:['一隻青蛙住在井底。','他抬頭看，以為天空只有井口那麼大。','海龜告訴他：「大海又寬又深。」','青蛙不相信。','等他跳出井口，才知道世界真大。'],
+   qs:[['青蛙住在哪裡？','井底',['樹上','山洞','大海']],['誰告訴青蛙大海很大？','海龜',['小魚','白鳥','兔子']],['這個故事告訴我們什麼？','要多看多學',['井裡最好','天空很小','青蛙不能跳']]] },
+ { id:'pear', lv:1, src:'三字經故事', sc:["house:👦👨‍👩‍👦‍👦", "house:👨🍐🍐🍐", "house:👦🍐", "house:👨❓👦", "house:👏👦"], icon:'🍐', title:'孔融讓梨', words:['哥哥','兄弟','禮讓'], lines:['孔融小時候，家裡有很多兄弟。','有一天，爸爸拿出一盤梨。','孔融只拿了一個最小的。','爸爸問他為什麼，他說：「大的給哥哥吃。」','大家都稱讚他很懂得禮讓。'],
+   qs:[['孔融拿了怎樣的梨？','最小的',['最大的','最紅的','兩個']],['大的梨要給誰？','哥哥',['老師','鄰居','小狗']],['大家稱讚孔融什麼？','懂得禮讓',['跑得很快','力氣很大','很會畫畫']]] },
+ { id:'elephant', lv:1, src:'三國故事', sc:["street:🐘👥", "street:🐘❓", "river:👦🐘⛵", "river:🪨🪨⛵", "street:👦⚖️🐘"], icon:'🐘', title:'曹沖秤象', words:['大象','小船','重量'], lines:['有人送來一頭大象，大家想知道牠有多重。','可是沒有那麼大的秤。','小孩曹沖請人把大象趕上船，在船邊畫上記號。','再把大象換成石頭，讓船沉到記號的地方。','秤一秤石頭，就知道大象有多重了。'],
+   qs:[['曹沖先把大象趕到哪裡？','船上',['山上','屋頂','橋下']],['後來用什麼代替大象？','石頭',['木頭','棉花','水']],['曹沖的方法很棒，因為他會怎樣？','動腦筋想辦法',['力氣很大','跑得很快','嗓門很大']]] },
+ { id:'sheep', lv:1, src:'戰國策', sc:["field:🧑‍🌾🐑🐑", "field:🚧🕳️", "night:🐺🐑", "field:🧑‍🌾🔨", "field:🐑🐑🐑😊"], icon:'🐑', title:'亡羊補牢', words:['羊圈','破洞','修理'], lines:['有個人養了一群羊。','羊圈破了一個洞，他沒有修理。','晚上，野狼從破洞進來，叼走了一隻羊。','他很後悔，趕快把洞補好。','從此以後，羊再也沒有少過。'],
+   qs:[['野狼從哪裡進來？','破洞',['大門','窗戶','屋頂']],['丟了羊以後，他做了什麼？','把洞補好',['把羊賣掉','搬到城裡','什麼都不做']],['這個故事告訴我們什麼？','有錯趕快改就不晚',['羊很難養','晚上不要睡','破洞不用管']]] },
+ { id:'iron', lv:1, src:'民間傳說', sc:["house:👦📖😪", "river:👵🪨", "river:👵🪡", "river:👵💪", "house:👦📚✨"], icon:'🪡', title:'鐵杵磨成針', words:['讀書','婆婆','用功'], lines:['李白小時候不愛讀書。','有一天，他看見一位婆婆在磨鐵棒。','婆婆說：「我要把它磨成一根針。」','只要天天磨，一定會成功。','李白聽了很感動，從此用功讀書。'],
+   qs:[['婆婆想把鐵棒磨成什麼？','針',['刀','筷子','鑰匙']],['李白聽了以後怎麼做？','用功讀書',['回家睡覺','出去玩耍','學磨鐵棒']],['這個故事告訴我們什麼？','有恆心就能成功',['鐵棒很軟','讀書不重要','做事做一半就好']]] },
+ {"id": "hood", "icon": "🧢", "title": "小紅帽", "src": "格林童話", "lv": 1, "words": ["紅色", "森林", "奶奶"], "lines": ["媽媽請小紅帽送點心給奶奶。", "小紅帽走進森林，停下來採花。", "大野狼問她要去哪裡。", "野狼先跑到奶奶家，假扮成奶奶。", "獵人趕來救了她們，野狼嚇得逃走了。"], "sc": ["house:👧👩", "forest:👧🧺🌷", "forest:👧🐺", "house:🐺🛏️", "house:👧👵🧔"], "qs": [["小紅帽要送點心給誰？", "奶奶", ["老師", "同學", "爸爸"]], ["誰假扮成奶奶？", "大野狼", ["小狗", "獵人", "媽媽"]], ["這個故事提醒我們什麼？", "不要隨便相信陌生人", ["花要天天採", "走路要很慢", "點心自己吃"]]]},
+ {"id": "pigs", "icon": "🐷", "title": "三隻小豬", "src": "英國童話", "lv": 1, "words": ["小豬", "房子", "木頭"], "lines": ["三隻小豬長大了，要自己蓋房子。", "大哥用稻草蓋房子，二哥用木頭蓋房子。", "小弟很認真，用磚塊蓋房子。", "大野狼把稻草屋和木頭屋都吹倒了。", "野狼吹不倒磚屋，三隻小豬平安了。"], "sc": ["field:🐷🐷🐷", "field:🐷🌾🏚️", "field:🐷🧱🏠", "field:🐺💨🏚️", "house:🐷🐷🐷🏠"], "qs": [["小弟用什麼蓋房子？", "磚塊", ["稻草", "樹葉", "紙"]], ["野狼吹不倒哪一間？", "磚屋", ["稻草屋", "木頭屋", "帳篷"]], ["這個故事告訴我們什麼？", "做事認真才可靠", ["房子越快蓋好越好", "不用幫兄弟", "野狼很乖"]]]},
+ {"id": "duck", "icon": "🦢", "title": "醜小鴨", "src": "安徒生童話", "lv": 1, "words": ["天鵝", "鴨子", "春天"], "lines": ["鴨媽媽孵出一窩小鴨，其中一隻長得很不一樣。", "大家笑他很醜，他難過地離開了家。", "冬天很冷，他一個人忍耐著。", "春天到了，他在水裡看見自己的樣子。", "原來他是一隻美麗的天鵝！"], "sc": ["river:🥚🐣🦆", "river:🐥😢", "snow:🐥❄️", "river:🦢🌸", "river:🦢🦢🦢"], "qs": [["大家為什麼笑他？", "覺得他很醜", ["覺得他很高", "他太會唱歌", "他不會走路"]], ["最後他變成什麼？", "天鵝", ["公雞", "老鷹", "青蛙"]], ["這個故事告訴我們什麼？", "不要用外表看人", ["冬天不要出門", "鴨子不會游泳", "笑別人很好"]]]},
+ {"id": "beans", "icon": "🌱", "title": "傑克與豆莖", "src": "英國童話", "lv": 1, "words": ["豆子", "雲朵", "母雞"], "lines": ["傑克家很窮，他用牛換了幾顆豆子。", "媽媽把豆子丟到窗外，晚上長出好高的豆莖。", "傑克爬上豆莖，看到雲上有一座城堡。", "他帶回一隻會下金蛋的母雞。", "巨人追下來，傑克砍斷豆莖，全家平安了。"], "sc": ["house:👦🐄", "night:🌱🌙", "sky:👦🌿☁️", "castle:👦🐔🥚", "field:👦🪓🌿"], "qs": [["傑克用什麼換豆子？", "牛", ["羊", "書", "鞋子"]], ["雲上有什麼？", "城堡", ["大海", "學校", "沙漠"]], ["母雞會下什麼蛋？", "金蛋", ["石頭蛋", "彩色蛋", "冰蛋"]]]},
+ {"id": "bears", "icon": "🐻", "title": "三隻小熊", "src": "英國童話", "lv": 1, "words": ["小熊", "椅子", "睡覺"], "lines": ["三隻熊出門散步，桌上留著熱熱的粥。", "一個小女孩走進來，把小熊的粥吃光了。", "她坐壞了小熊的椅子。", "然後她躺在小熊的床上睡覺。", "熊回到家，小女孩嚇得趕快跑走了。"], "sc": ["forest:🐻🐻🧸", "house:👧🥣", "house:👧🪑", "house:👧🛏️💤", "forest:👧💨🐻"], "qs": [["桌上放著什麼？", "粥", ["蛋糕", "西瓜", "麵包"]], ["小女孩弄壞了什麼？", "椅子", ["窗戶", "杯子", "書包"]], ["到別人家應該怎樣？", "先得到同意", ["自己拿東西吃", "直接上床睡覺", "弄壞就跑"]]]},
+ {"id": "brem", "icon": "🎺", "title": "不來梅的樂手", "src": "格林童話", "lv": 1, "words": ["驢子", "唱歌", "公雞"], "lines": ["一頭老驢子決定去城裡當樂手。", "路上，狗、貓和公雞也加入了他。", "晚上，他們看見屋子裡有一群強盜。", "四個朋友疊在一起，大聲唱歌。", "強盜嚇跑了，他們快樂地住了下來。"], "sc": ["field:🫏🎵", "forest:🫏🐶🐱🐓", "night:🏠💰🌙", "night:🫏🐶🐱🐓🎶", "house:🫏🐶🐱🐓"], "qs": [["驢子想去城裡做什麼？", "當樂手", ["當廚師", "賣東西", "蓋房子"]], ["誰被嚇跑了？", "強盜", ["農夫", "國王", "老師"]], ["他們靠什麼成功？", "大家合作", ["一個人逞強", "一直睡覺", "躲起來"]]]},
+ {"id": "ant", "icon": "🐜", "title": "螞蟻和蟋蟀", "src": "伊索寓言", "lv": 1, "words": ["螞蟻", "食物", "冬天"], "lines": ["夏天很熱，螞蟻忙著搬食物。", "蟋蟀每天唱歌玩耍，笑螞蟻太辛苦。", "冬天來了，地上什麼食物都沒有。", "蟋蟀又冷又餓，去敲螞蟻的門。", "螞蟻分給他食物，蟋蟀決定以後要勤勞。"], "sc": ["field:🐜🌾☀️", "field:🦗🎻", "snow:🦗❄️", "snow:🦗🚪🐜", "house:🐜🦗🍞"], "qs": [["夏天螞蟻在做什麼？", "搬食物", ["唱歌", "睡覺", "游泳"]], ["冬天誰沒有食物？", "蟋蟀", ["螞蟻", "蜜蜂", "松鼠"]], ["這個故事告訴我們什麼？", "平時要先做準備", ["唱歌最重要", "冬天很熱", "不用工作"]]]},
+ {"id": "axe", "icon": "🪓", "title": "金斧頭銀斧頭", "src": "伊索寓言", "lv": 1, "words": ["斧頭", "誠實", "河水"], "lines": ["樵夫在河邊砍樹，斧頭掉進河裡。", "河神出現了，拿起一把金斧頭問他。", "樵夫搖搖頭說：「那不是我的。」", "河神又拿出他的鐵斧頭，他才點頭。", "河神稱讚他誠實，把三把斧頭都送給他。"], "sc": ["forest:🧔🪓🌲", "river:🧓✨", "river:🧔🙅", "river:🧓🪓", "forest:🧔🪓🪓🪓"], "qs": [["什麼東西掉進河裡？", "斧頭", ["帽子", "鞋子", "魚竿"]], ["河神先拿出哪一把？", "金斧頭", ["木斧頭", "鐵斧頭", "石斧頭"]], ["樵夫得到獎勵是因為他怎樣？", "很誠實", ["很會游泳", "力氣很大", "很會唱歌"]]]},
+ {"id": "clothes", "icon": "👑", "title": "國王的新衣", "src": "安徒生童話", "lv": 3, "words": ["國王", "衣服", "布料"], "lines": ["從前有一位國王，最喜歡穿漂亮的新衣服。", "兩個騙子說，他們能織出一種神奇的布。", "他們說笨人看不見這塊布，其實織布機上什麼也沒有。", "大臣怕別人說自己笨，都假裝看見了。", "國王穿著看不見的新衣，走到街上遊行。", "一個小孩大聲說：「國王沒有穿新衣服！」", "大家這才敢說實話，國王覺得非常丟臉。"], "sc": ["castle:🤴👘👘", "castle:🧵🤥🤥", "castle:🧵❓", "castle:🧓😓", "street:🤴👥", "street:👦❗", "street:🤴😳"], "qs": [["騙子說哪一種人看不見布？", "笨人", ["好人", "老人", "高個子"]], ["誰最先說出實話？", "一個小孩", ["大臣", "騙子", "國王"]], ["這個故事告訴我們什麼？", "要勇敢說實話", ["新衣服越多越好", "大人說的都對", "假裝看見就好"]]]},
+ {"id": "monkey", "icon": "🐵", "title": "石猴出世", "src": "西遊記", "lv": 3, "words": ["猴子", "石頭", "水果"], "lines": ["花果山上有一塊大石頭，有一天忽然裂開。", "石頭裡跳出一隻猴子，眼睛亮亮的。", "他和山裡的猴子一起玩耍，一起吃水果。", "猴子們發現一道大瀑布，不知道後面有什麼。", "石猴閉上眼睛，勇敢地跳了進去。", "瀑布後面是一個漂亮的水簾洞，可以給大家住。", "猴子們很佩服他，請他當美猴王。"], "sc": ["mountain:🪨⚡", "mountain:🐵✨", "forest:🐵🐒🍑", "river:🐒💦❓", "river:🐵💨💦", "mountain:🐵🏞️", "mountain:🐵👑🐒🐒"], "qs": [["石猴是從哪裡出來的？", "大石頭", ["大樹", "大海", "雲裡"]], ["瀑布後面是什麼？", "水簾洞", ["城堡", "學校", "沙漠"]], ["猴子們為什麼請他當王？", "他很勇敢", ["他睡得多", "他年紀最大", "他跑去躲起來"]]]},
+ {"id": "boat", "icon": "⛵", "title": "草船借箭", "src": "三國故事", "lv": 3, "words": ["稻草", "大霧", "弓箭"], "lines": ["周瑜想為難諸葛亮，要他很快做出十萬枝箭。", "諸葛亮準備了二十條船，船上綁滿稻草人。", "到了第三天清晨，江面上起了大霧。", "船隊靠近曹軍，士兵用力打鼓大喊。", "曹操看不清楚，下令放箭，箭都射在稻草上。", "船回來時，上面插滿了箭。", "周瑜不得不佩服諸葛亮的聰明。"], "sc": ["castle:🧔🪶😠", "river:⛵🌾⛵", "river:🌫️⛵", "river:⛵🥁🌫️", "river:🏹🏹⛵", "river:⛵🎯😄", "castle:🧔👏🪶"], "qs": [["諸葛亮在船上綁了什麼？", "稻草人", ["大石頭", "燈籠", "漁網"]], ["那天江面上有什麼？", "大霧", ["大雪", "彩虹", "火山"]], ["諸葛亮成功是因為什麼？", "事先想得周到", ["船跑得最快", "箭自己飛來", "他的力氣很大"]]]},
+ {"id": "yi", "icon": "🏹", "title": "后羿射日", "src": "中國神話", "lv": 3, "words": ["太陽", "弓箭", "河流"], "lines": ["很久以前，天上同時出現了十個太陽。", "河水乾了，稻田枯了，大家熱得受不了。", "有一位叫后羿的神射手，決定幫助大家。", "他爬上高山，拉開大弓，一箭射下一個太陽。", "他一口氣射下九個太陽。", "天上只留下一個太陽，給大地光和熱。", "河水又流動了，大家又能種田過日子。"], "sc": ["sky:☀️☀️☀️☀️", "field:🌾🔥🥵", "mountain:🧔🏹", "mountain:🏹☀️💥", "sky:☀️💥💥", "field:☀️🌱", "river:🌾💧😊"], "qs": [["原來天上有幾個太陽？", "十個", ["兩個", "五個", "一百個"]], ["后羿射下了幾個太陽？", "九個", ["十個", "三個", "一個"]], ["為什麼要留一個太陽？", "大地需要光和熱", ["箭不夠漂亮", "太陽跑走了", "天黑比較好"]]]},
+ {"id": "nian", "icon": "🧨", "title": "年獸的故事", "src": "民間傳說", "lv": 3, "words": ["鞭炮", "紅色", "過年"], "lines": ["傳說有一隻叫「年」的怪獸，住在深山裡。", "每到除夕夜，他就下山嚇人。", "村民很害怕，都躲起來不敢出門。", "有位老爺爺發現，年獸怕紅色、怕火光，也怕大聲音。", "大家貼紅紙、點燈火、放鞭炮。", "年獸嚇得逃回山裡。", "從此過年要貼春聯、放鞭炮，互相道恭喜。"], "sc": ["mountain:👹", "night:👹🏘️", "night:🏃🏃🚪", "house:👴🏮🧧", "night:🏮🧨💥", "night:👹💨", "house:🧧🎉👨‍👩‍👧"], "qs": [["年獸什麼時候下山？", "除夕夜", ["中秋節", "端午節", "兒童節"]], ["年獸怕什麼顏色？", "紅色", ["藍色", "綠色", "黑色"]], ["大家用什麼方法趕走年獸？", "放鞭炮", ["送他禮物", "請他吃飯", "躲著不動"]]]},
+ {"id": "nvwa", "icon": "🌈", "title": "女媧補天", "src": "中國神話", "lv": 3, "words": ["天空", "石頭", "洪水"], "lines": ["很久以前，天空破了一個大洞。", "大雨不停地下，洪水淹沒了田地。", "女媧看見大家受苦，心裡很不忍。", "她到河邊找來五種顏色的石頭。", "她用大火把石頭煉成漿。", "然後一點一點把天上的破洞補好。", "雨停了，天邊出現美麗的彩虹。"], "sc": ["sky:⛈️⚡", "river:🌊🏚️", "mountain:👩‍🦱💗", "river:👩‍🦱🪨🌈", "night:🔥🪨✨", "sky:👩‍🦱🩹☁️", "field:🌈☀️😊"], "qs": [["天空怎麼了？", "破了一個洞", ["變成綠色", "掉下糖果", "永遠天黑"]], ["女媧用什麼補天？", "五色石頭", ["白紙", "樹葉", "棉花"]], ["女媧是怎樣的人？", "關心別人又肯付出", ["只顧自己", "喜歡下雨", "什麼都不做"]]]},
+ {"id": "e_hare", "icon": "🐢", "title": "The Hare and the Tortoise", "src": "Aesop", "lv": 1, "en": 1, "words": [], "lines": ["A hare and a tortoise have a race.", "The hare runs very fast.", "He stops and takes a nap.", "The tortoise does not stop.", "The tortoise wins the race!"], "sc": ["field:🐰🐢", "field:🐰💨", "forest:🐰💤", "field:🐢➡️", "field:🐢🏁"], "qs": [["Who runs very fast?", "The hare", ["The tortoise", "A fish", "A bird"]], ["What does the hare do?", "He takes a nap", ["He eats a cake", "He reads a book", "He swims"]], ["Who wins the race?", "The tortoise", ["The hare", "A dog", "No one"]]]},
+ {"id": "e_lion", "icon": "🦁", "title": "The Lion and the Mouse", "src": "Aesop", "lv": 1, "en": 1, "words": [], "lines": ["A big lion is sleeping.", "A little mouse wakes him up.", "The lion lets the mouse go.", "One day, the lion is in a net.", "The mouse bites the net and helps him."], "sc": ["forest:🦁💤", "forest:🐭🦁", "forest:🦁✋🐭", "forest:🦁🕸️", "forest:🐭✂️🦁"], "qs": [["Who is sleeping?", "The lion", ["The mouse", "The fox", "The bear"]], ["Where is the lion one day?", "In a net", ["In a car", "In a school", "In a boat"]], ["Who helps the lion?", "The mouse", ["The king", "A cat", "A duck"]]]},
+ {"id": "e_bears", "icon": "🐻", "title": "The Three Bears", "src": "English folk tale", "lv": 1, "en": 1, "words": [], "lines": ["Three bears go for a walk.", "A girl comes into their house.", "She sits on a small chair and breaks it.", "She sleeps in a small bed.", "The bears come home, and she runs away."], "sc": ["forest:🐻🐻🧸", "house:👧🥣", "house:👧🪑", "house:👧🛏️", "forest:👧💨"], "qs": [["How many bears are there?", "Three", ["Two", "Five", "Ten"]], ["What does the girl break?", "A chair", ["A cup", "A door", "A window"]], ["What does she do at the end?", "She runs away", ["She cooks dinner", "She sings", "She stays"]]]},
+ {"id": "e_wind", "icon": "🌞", "title": "The North Wind and the Sun", "src": "Aesop", "lv": 3, "en": 1, "words": [], "lines": ["The North Wind and the Sun want to know who is stronger.", "They see a man walking with a warm coat.", "The wind blows hard, but the man holds his coat tightly.", "Then the sun shines gently on him.", "The man feels hot and takes off his coat.", "Being kind can work better than using force."], "sc": ["sky:🌬️☀️", "street:🚶🧥", "street:🌬️🚶", "street:☀️🚶", "street:☀️😊🧥", "sky:☀️🏆"], "qs": [["What is the man wearing?", "A warm coat", ["A red hat", "New shoes", "A mask"]], ["Who makes him take off the coat?", "The sun", ["The wind", "The rain", "A dog"]], ["What is the lesson?", "Kindness works better than force", ["Wind is always best", "Never wear a coat", "Walk very fast"]]]},
+ {"id": "e_duck", "icon": "🦢", "title": "The Ugly Duckling", "src": "Andersen", "lv": 3, "en": 1, "words": [], "lines": ["A mother duck has some eggs, and they soon hatch.", "One baby looks different, and the others laugh at him.", "He leaves home and spends a cold winter alone.", "When spring comes, he looks into the water.", "He is not an ugly duck. He is a beautiful swan!"], "sc": ["river:🥚🐣", "river:🐥😢", "snow:🐥❄️", "river:🌸💧", "river:🦢✨"], "qs": [["Why do the others laugh?", "He looks different", ["He sings well", "He is too tall", "He can fly"]], ["When does he see himself?", "In spring", ["In winter", "At night", "At lunch"]], ["What is he really?", "A swan", ["A chicken", "An eagle", "A frog"]]]}
+];
+/* ===== 11.7 AI 出新故事：用這台裝置的 Gemini 金鑰；家長看過才加入，保留最新 10 則輪替 ===== */
+/* 11.9 低年級故事加長：每句原文後面接一句新的情節 */
+const LONGER = {"rabbit": [["烏龜笑一笑說：「我們來比一比吧！」"], ["森林裡的動物都跑來看熱鬧。", "field:🦊🐿️🐦"], ["他回頭一看，烏龜還在很遠的地方。", "field:🐰👀"], ["烏龜流了好多汗，可是他一直告訴自己：「加油！」", "field:🐢💦"], ["大家拍拍手，兔子紅著臉說：「下次我不敢偷懶了。」", "field:🐰😳👏"]], "crow": [["太陽好大，他飛了很久，翅膀都沒有力氣了。", "sky:🐦‍⬛☀️"], ["他好高興，急忙把嘴巴伸進瓶子裡。"], ["烏鴉沒有放棄，他停下來想一想。", "field:🐦‍⬛💭"], ["他飛來飛去，撿了一次又一次。"], ["他喝得飽飽的，開開心心地飛回家了。", "sky:🐦‍⬛🎉"]], "wait": [["太陽出來他就下田，太陽下山他才回家。", "field:🧑‍🌾🌅"], ["農夫看了看地上的兔子，笑得合不攏嘴。"], ["他心裡想：「不用工作就有兔子，真是太好了！」", "house:🧑‍🌾💭"], ["鄰居勸他快回去種田，他卻搖搖頭不肯聽。", "field:🧑‍🌾🙅"], ["到了秋天，別人都收成了，他什麼也沒有。", "field:🍂🧑‍🌾😢"]], "wolf": [["每天看著羊吃草，日子過得很安靜。"], ["村裡的人聽見了，放下工作就往山上跑。", "mountain:🏃🏃"], ["孩子看大家跑得滿身大汗，在一旁哈哈大笑。", "mountain:👦😆"], ["大家很生氣，搖搖頭走下山去。", "mountain:👨👩💢"], ["孩子哭著回家，決定以後再也不說謊了。", "house:👦😢"]], "mouse": [["老鼠跑來跑去，把獅子吵醒了。"], ["老鼠嚇得發抖，小聲地求他。"], ["獅子笑了笑，心想：「這麼小能幫我什麼？」可是還是放他走了。"], ["他用力叫了好幾聲，老鼠聽見了，趕快跑過來。"], ["從此以後，獅子和老鼠成了好朋友。", "forest:🦁🤝🐭"]], "sun": [["兩個人都說自己最厲害，誰也不讓誰。"], ["這時候，路上走來一個穿著外衣的人。", "street:🚶🧥"], ["風越大，路人覺得越冷，衣服也抓得越緊。"], ["北風吹得沒有力氣了，只好換太陽試一試。", "sky:🌬️😮‍💨☀️"], ["北風這才知道，溫和的方法有時候比用力更有用。", "sky:🌬️💭☀️"]], "seed": [["他每天跑到田裡看好幾次，總覺得禾苗沒有變高。"], ["他想來想去，想到了一個辦法。"], ["從早上忙到晚上，他累得腰都直不起來。"], ["家裡的人聽了，覺得很奇怪。", "house:👩👦❓"], ["農夫看了很後悔，原來做事要一步一步慢慢來。", "field:🧑‍🌾😢"]], "frog": [["他每天在井裡游泳、唱歌，覺得自己過得最快樂。", "night:🐸🎵"], ["有一天，一隻海龜從井邊走過。", "sky:🐢👋"], ["青蛙聽了笑著說：「天下哪裡有比井更大的地方？」"], ["他想了好幾天，決定自己出去看一看。", "night:🐸💭"], ["從此他知道，不能只看自己眼前的小地方。", "sea:🐸🐢😊"]], "pear": [["他每天和哥哥弟弟一起讀書、一起玩。"], ["黃黃的梨看起來又香又甜，大家都很想吃。"], ["哥哥們看了，覺得很奇怪。"], ["孔融又說：「我年紀小，吃小的就好了。」", "house:👦🍐😊"], ["兄弟們互相禮讓，一家人吃得好開心。", "house:👨👩👦👦🍐"]], "elephant": [["大象的腿像大柱子，走起路來地都在動。", "street:🐘💥"], ["大人們想了半天，還是想不出辦法。", "street:👨👨💭"], ["大象一上船，船身就往下沉了一些。"], ["工人一塊一塊把石頭搬上船，忙得滿頭大汗。"], ["大家都拍手叫好，稱讚曹沖真聰明。", "street:👏👦🎉"]], "sheep": [["他每天早上帶羊去吃草，晚上再把羊趕回羊圈。"], ["鄰居勸他快點修好，他卻說：「沒關係，明天再說。」", "field:👨💬🧑‍🌾"], ["第二天早上，他數一數，發現少了一隻羊。", "field:🧑‍🌾❓🐑"], ["他找來木頭和繩子，把羊圈修得很牢固。"], ["知道錯了馬上改，一點也不會太晚。", "field:🧑‍🌾👍🐑"]], "iron": [["他常常坐不住，書看到一半就跑出去玩。", "river:👦🦋"], ["李白覺得很好奇，走過去問：「您在做什麼？」", "river:👦❓👵"], ["李白睜大眼睛說：「這麼粗的鐵棒，要磨到什麼時候？」", "river:👦😲🪨"], ["婆婆笑著說完，又低下頭繼續磨。"], ["後來李白寫了很多好詩，大家都很喜歡。", "sky:👨📜✨"]], "hood": [["她總是戴著一頂紅色的帽子，所以大家叫她小紅帽。", "house:👧❤️"], ["路邊的花好漂亮，她想摘一些送給奶奶。"], ["小紅帽忘了媽媽的話，把奶奶家在哪裡告訴了他。"], ["他戴上奶奶的帽子，躲在被子裡等小紅帽。", "house:🐺👒🛏️"], ["小紅帽抱著奶奶說：「以後我一定聽媽媽的話。」", "house:👧🤗👵"]], "pigs": [["媽媽對他們說：「房子要蓋得牢固喔！」", "house:🐷👩"], ["他們很快就蓋好了，跑出去玩耍。", "field:🐷🎈"], ["他每天搬磚頭，很辛苦也不休息。"], ["兩個哥哥嚇得趕快跑到弟弟家躲起來。", "house:🐷🐷💨🏠"], ["哥哥們說：「做事不能怕麻煩，我們要向弟弟學習。」", "house:🐷🐷🐷😊"]], "duck": [["那隻小鴨灰灰的，身子也比別人大。", "river:🐥❓"], ["他一個人走在路上，不知道要去哪裡。", "field:🐥🚶"], ["他又冷又餓，只能躲在草裡等天氣變暖。"], ["水裡出現一隻白色的大鳥，他嚇了一跳。", "river:🦢❗"], ["別的天鵝游過來歡迎他，他終於有了自己的家。", "river:🦢🤝🦢"]], "beans": [["家裡沒有東西吃了，媽媽叫他把牛牽去賣。", "house:👩🐄"], ["媽媽看了很生氣，覺得他被騙了。", "house:👩💢🫘"], ["豆莖一直長一直長，高得看不到頂端。", "sky:🌿☁️"], ["城堡裡住著一個很大的巨人，正在打呼睡覺。", "castle:🧌💤"], ["從此他們不再挨餓，傑克也學會幫媽媽做事。", "house:👦👩😊"]], "bears": [["熊爸爸、熊媽媽和小熊想等粥涼一點再吃。", "forest:🐻🐻🧸"], ["她看見門沒有關，就自己走了進去。"], ["小小的椅子一下子就垮了。"], ["熊回家後發現東西不一樣了，覺得很奇怪。", "house:🐻❓🧸"], ["她以後知道了，到別人家要先敲門，得到同意才能進去。", "house:👧✊🚪"]], "brem": [["主人嫌他年紀大，不想再養他了。", "house:👨🙅🫏"], ["大家都說：「我們一起去唱歌吧！」", "field:🫏🐶🐱🐓💬"], ["他們又冷又餓，很想進屋子休息。"], ["驢子在最下面，狗、貓和公雞一個一個往上站。"], ["大家發現，只要互相幫忙，就能做到很多事。", "house:🫏🐶🐱🐓❤️"]], "ant": [["他們排成一排，把米一粒一粒搬回家。", "field:🐜🐜🍚"], ["螞蟻說：「現在不準備，冬天就沒有東西吃了。」", "field:🐜💬🦗"], ["大雪蓋住了花和草，到處白白的。"], ["螞蟻打開門，看見他冷得一直發抖。", "snow:🐜🚪🦗"], ["第二年夏天，蟋蟀和螞蟻一起努力搬食物。", "field:🐜🦗🌾"]], "axe": [["他很窮，全靠這把斧頭砍柴過日子。", "forest:🧔🪓"], ["樵夫急得坐在河邊哭了起來。", "river:🧔😢"], ["河神又拿出一把銀斧頭，樵夫還是說不是。", "river:🧓🥈"], ["他開心地說：「這把舊的才是我的！」", "river:🧔😄🪓"], ["不是自己的東西不能拿，做人誠實最重要。", "forest:🧔👍"]], "e_hare": [["\"Let's race!\" says the tortoise."], ["All the animals come to watch.", "field:🦊🐿️🐦"], ["\"I have a lot of time,\" he says."], ["He walks slowly, step by step."], ["The hare wakes up, but it is too late.", "field:🐰😲"]], "e_lion": [["He is very tired today."], ["The lion is angry and catches the mouse.", "forest:🦁💢🐭"], ["\"Thank you! I will help you one day,\" says the mouse."], ["He cannot get out, so he roars loudly."], ["Now the lion and the mouse are good friends.", "forest:🦁🤝🐭"]], "e_bears": [["They want their soup to get cool."], ["She is hungry and eats the little bear's soup."], ["Then she feels very tired."], ["The bears say, \"Who is in our house?\"", "house:🐻🐻🧸❓"], ["Next time, she will knock on the door first.", "house:👧✊🚪"]]};
+STORIES.forEach(st => {
+  const more = LONGER[st.id];
+  if (!more) return;
+  const lines = [], sc = [];
+  st.lines.forEach((l, i) => { lines.push(l); sc.push(st.sc[i]); if (more[i]) { lines.push(more[i][0]); sc.push(more[i][1] || st.sc[i]); } });
+  st.lines = lines; st.sc = sc;
+});
+const AI_MAX = 10, BUILTIN_STORIES = STORIES.length;
+const AI_SCENES = ['forest', 'field', 'river', 'sea', 'sky', 'night', 'snow', 'house', 'castle', 'street', 'mountain'];
+let aiDraft = null;
+function checkStory(x, en, lv) {
+  if (!x || !Array.isArray(x.lines) || !Array.isArray(x.questions)) return null;
+  const clip = (v, n) => safeText(v).replace(/["'\\]/g, '’').slice(0, n);
+  const lines = x.lines.map(l => ({ t: clip(l && l.text, en ? 160 : 60), sc: (AI_SCENES.includes(l && l.scene) ? l.scene : 'field') + ':' + [...clip(l && l.actors, 16)].filter(c => !/[\w\s<>&]/.test(c)).join('') })).filter(l => l.t).slice(0, 14);
+  const qs = x.questions.map(q => {
+    const ans = clip(q && q.answer, 40), wrong = [...new Set((q && Array.isArray(q.wrong) ? q.wrong : []).map(w => clip(w, 40)))].filter(w => w && w !== ans).slice(0, 3);
+    const ask = clip(q && q.question, 80);
+    return ask && ans && wrong.length === 3 ? [ask, ans, wrong] : null;
+  }).filter(Boolean).slice(0, 3);
+  const all = lines.map(l => l.t).join('');
+  const words = en ? [] : [...new Set((Array.isArray(x.words) ? x.words : []).map(w => safeText(w)))].filter(w => /^[\u4e00-\u9fff]{2,4}$/.test(w) && all.includes(w)).slice(0, 3);
+  const title = clip(x.title, 30);
+  if (!title || lines.length < 4 || qs.length < 2) return null;
+  const st = { id: 'ai_' + Date.now(), icon: '✨', title: title, src: clip(x.source, 20) || '經典故事', lv: lv, words: words, lines: lines.map(l => l.t), sc: lines.map(l => l.sc), qs: qs };
+  if (en) st.en = 1;
+  if (!en && x.zhuyin && typeof x.zhuyin === 'object') Object.entries(x.zhuyin).forEach(([c, z]) => {
+    if (/^[\u4e00-\u9fff]$/.test(c) && /^˙?[ㄅ-ㄩ]{1,3}[ˊˇˋ]?$/.test(z) && !ZY_DICT[c]) (st.zy = st.zy || {})[c] = z;
+  });
+  return st;
+}
+const addZy = st => Object.entries(st.zy || {}).forEach(([c, z]) => { if (!ZY_DICT[c]) ZY_DICT[c] = z; });
+function syncStories() { STORIES.length = BUILTIN_STORIES; (grow().ai || []).forEach(st => { addZy(st); STORIES.push(st); }); }
+const aiMsg = t => { document.getElementById('ai-msg').textContent = t; };
+function missingZy(st) {
+  const text = st.title + st.src + st.lines.join('') + st.words.join('') + st.qs.map(q => q[0] + q[1] + q[2].join('')).join('');
+  return [...new Set([...text].filter(c => /[\u4e00-\u9fff]/.test(c) && !ZY_DICT[c] && !(st.zy || {})[c]))];
+}
+async function makeStory() {
+  const key = (document.getElementById('gemini-key').value || '').trim() || (function () { try { return localStorage.getItem(KEY_STORE) || ''; } catch (e) { return ''; } })();
+  if (!key) { aiMsg('請先在上面「拍照出題」的欄位貼上 Gemini API 金鑰。沒有金鑰時，故事屋會用內建故事。'); return; }
+  try { localStorage.setItem(KEY_STORE, key); } catch (e) {}
+  const kind = document.getElementById('ai-kind').value, en = kind === 'en', lv = storyLv(), btn = document.getElementById('ai-go');
+  syncStories();
+  const have = STORIES.map(s => s.title).join('、');
+  const level = en ? (lv === 1 ? '台灣國小一二年級學英文的孩子：10~12 句，每句 4~10 個簡單單字' : '台灣國小三到六年級：12~14 句，每句不超過 18 個單字') : (lv === 1 ? '國小一二年級：10~12 句，每句 12~28 字，只用常用字' : '國小三到六年級：12~14 句，每句 15~35 字');
+  const prompt = '請挑一則已進入公共領域的經典童話、寓言、神話、成語故事或古典名著片段，用你自己的話改寫給' + level + '。' + (en ? '故事、問題、選項全部用簡單英文。' : '全部用臺灣繁體中文。')
+    + '內容要溫和適合小孩，不要血腥、死亡、恐怖，不要使用迪士尼或現代有版權的作品與角色。不要挑這些已經有的：' + have + '。'
+    + '只輸出一個 JSON 物件：{"title":"書名","source":"出處","lines":[{"text":"一句故事","scene":"從 ' + AI_SCENES.join('/') + ' 選一個","actors":"1~4 個表情符號"}],'
+    + (en ? '' : '"words":["3 個故事裡出現的兩字常用詞"],') + '"questions":[{"question":"理解問題","answer":"正確答案","wrong":["錯1","錯2","錯3"]}]}。questions 出 3 題，答案要能從故事裡找到且唯一。';
+  btn.disabled = true; aiDraft = null; renderAiDraft();
+  const ask = async text => { const o = await askGemini(key, [{ text: text }]); return Array.isArray(o) ? o[0] : o; };
+  try {
+    for (let n = 1; n <= 3 && !aiDraft; n++) {
+      aiMsg('寫故事中…（第 ' + n + ' 次，大約一分鐘）');
+      const first = await ask(prompt), draft = checkStory(first, en, lv);
+      if (!draft) continue;
+      aiMsg('自動校對中…');
+      const miss = en ? [] : missingZy(draft);
+      const fixed = await ask('你是嚴格的' + (en ? '兒童英文' : '臺灣國小國語') + '校對老師。請逐字校對下面這則給小朋友的故事 JSON：'
+        + (en ? '改正拼字、文法與不自然的句子。' : '改正錯別字、簡體字、用詞與不通順的句子。')
+        + '核對故事內容與原典相符；每一題只能有一個正確答案，答案要能從故事裡找到，錯誤選項不可也算對；刪掉不適合小孩的內容。'
+        + '用完全相同的 JSON 格式回傳修正後的完整內容，另外加 "ok": true。如果問題大到無法修正，只回傳 {"ok": false}。'
+        + (miss.length ? '再加一個 "zhuyin" 物件，給這些字在本文中的臺灣注音（輕聲的點放前面）：' + miss.join('') + '。' : '')
+        + '\n' + JSON.stringify(first));
+      if (!fixed || fixed.ok !== true) continue;
+      if (!fixed.zhuyin) fixed.zhuyin = first.zhuyin;
+      const done = checkStory(fixed, en, lv);
+      if (done && !STORIES.some(s => s.title === done.title) && (en || !missingZy(done).length)) aiDraft = done;
+    }
+    if (aiDraft) addZy(aiDraft);
+    aiMsg(aiDraft ? '✅ 已自動校對通過。按「加入故事屋」孩子就能看到。' : '這次沒有通過自動校對，所以沒有加入。請再按一次。');
+    renderAiDraft();
+  } catch (e) { aiMsg('⚠️ 出故事失敗：' + (e.name === 'AbortError' ? '等太久了，請再試一次' : e.message)); }
+  finally { btn.disabled = false; }
+}
+function renderAiDraft() {
+  const box = document.getElementById('ai-draft'), d = aiDraft;
+  if (!d) { box.innerHTML = ''; return; }
+  box.innerHTML = '<div style="border:2px dashed #D69E2E;border-radius:12px;padding:8px;margin:6px 0;background:#fff;"><b>' + d.title + '</b>（' + d.src + '）<ol style="padding-left:20px;margin:6px 0;">' + d.lines.map(l => '<li>' + l + '</li>').join('') + '</ol>'
+    + d.qs.map(q => '<div>❓ ' + q[0] + ' → <b>' + q[1] + '</b>（其他：' + q[2].join('、') + '）</div>').join('') + '</div>'
+    + '<button type="button" class="btn-secondary" onclick="keepStory()">✅ 加入故事屋</button> <button type="button" class="icon-btn" onclick="dropStory()">不要</button>';
+}
+function keepStory() {
+  if (!aiDraft) return;
+  const g = grow(); g.ai = (g.ai || []).concat(aiDraft).slice(-AI_MAX); saveLocal(); syncStories();
+  aiDraft = null; renderAiDraft(); aiMsg('已加入。目前有 ' + g.ai.length + ' 則 AI 故事（最多 ' + AI_MAX + ' 則，再多會換掉最舊的）。');
+}
+function dropStory() { aiDraft = null; renderAiDraft(); aiMsg(''); }
+function setupAiStories() {
+  const card = document.querySelector('#parent-modal .modal-card'), box = document.createElement('div');
+  box.dataset.tab = 'bank'; box.className = 'lock-box'; box.style.display = 'none';
+  box.innerHTML = '<b>✨ AI 出新故事</b><p style="margin:4px 0;font-size:.9rem;">用上面的 Gemini 金鑰，照孩子目前的年級寫經典故事，寫完會自動校對，通過才能加入。最多保留 10 則輪替。</p>'
+    + '<select id="ai-kind" style="padding:9px;border-radius:12px;border:2px solid #CBD5E0;font:inherit;"><option value="zh">國語</option><option value="en">English</option></select> '
+    + '<button type="button" class="btn-secondary" id="ai-go" onclick="makeStory()">出一則新故事</button><div id="ai-msg" style="font-size:.9rem;"></div><div id="ai-draft" style="font-size:.95rem;line-height:1.8;"></div>';
+  card.appendChild(box);
+}
+let storyIdx = -1, storyRun = 0;
+/* 12.0 親子跟讀：聽一句、換孩子唸，家長按「唸完了」。整篇唸完得 1 顆星，同一篇一天一次 */
+let followI = -1, followStar = 0, followReady = 0;
+/* 親子跟讀開關：記在每個孩子身上，開著時點故事直接進跟讀 */
+const followSwitch = () => { const on = !!grow().follow; return '<div class="story-row"><button type="button" id="follow-switch" role="switch" aria-checked="' + on + '" class="story-tab follow-switch' + (on ? ' on' : '') + '" onclick="toggleFollow()"><span>👨‍👧 ' + renderZyHtml('親子跟讀') + '</span><span class="knob"></span> <b>' + renderZyHtml(on ? '開' : '關') + '</b></button></div>'; };
+function toggleFollow() {
+  const g = grow(); g.follow = !g.follow; saveLocal(); stopStory();
+  if (storyIdx >= 0 && g.follow) { followI = 0; showFollow(); return; }
+  followI = -1; renderStory();
+}
+function showFollow() {
+  stopStory(); renderStory(); followReady = Date.now() + 1200;
+  document.querySelector('#story-modal .modal-card').scrollTop = 0;
+  if (followI < STORIES[storyIdx].lines.length && state.sound) readStory(followI, true);
+}
+function nextFollow() {
+  if (followI < 0 || Date.now() < followReady) return;
+  const s = STORIES[storyIdx];
+  followI += 1; sfx('correct');
+  if (followI >= s.lines.length) {
+    const g = grow(), today = dayKey();
+    g.readAloud = Object.assign({}, g.readAloud);
+    followStar = g.readAloud[s.id] === today ? 0 : 1;
+    if (followStar) { g.readAloud[s.id] = today; state.stars += 1; sfx('win'); }
+    g.stories = Object.assign({}, g.stories, { [s.id]: (g.stories || {})[s.id] || 1 });
+    saveLocal(); renderUI();
+  }
+  showFollow();
+}
+function renderFollow(box, s) {
+  const n = s.lines.length, done = followI >= n;
+  box.innerHTML = '<div style="font-size:1.25rem;font-weight:900;text-align:center;">' + renderZyHtml(s.title) + '</div>'
+    + '<div id="story-scene"></div>'
+    + '<div class="follow-stars" aria-label="' + Math.min(followI, n) + ' / ' + n + '">' + s.lines.map((l, i) => '<span class="' + (i < followI ? 'on' : '') + '">★</span>').join('') + '</div>'
+    + (done
+      ? '<div class="follow-done">🎉 ' + renderZyHtml('全部唸完了，好棒！') + '<br>' + renderZyHtml(followStar ? '得到一顆星星' : '這篇今天已經拿過星星了') + (followStar ? ' ⭐' : '') + '</div>'
+        + '<div class="story-row"><button type="button" class="btn-primary" onclick="followI=-1;storyQuiz()">🏆 ' + renderZyHtml('聽完小測驗') + '</button><button type="button" class="icon-btn" onclick="pickStory(-1)">📚 ' + renderZyHtml('其他故事') + '</button></div>' + followSwitch()
+      : '<p class="story-line follow-line" id="story-line-' + followI + '" onclick="readStory(followI, true)">' + renderZyHtml(s.lines[followI]) + '</p>'
+        + '<div style="text-align:center;font-weight:800;color:#4A5568;">👧 ' + renderZyHtml('聽完換你唸一次') + '</div>'
+        + '<div class="story-row"><button type="button" class="btn-secondary" onclick="readStory(followI, true)">🔊 ' + renderZyHtml('再聽一次') + '</button><button type="button" class="btn-primary" id="follow-next" onclick="nextFollow()">✅ ' + renderZyHtml('唸完了') + '</button></div>'
+        + followSwitch() + '<div class="story-row"><button type="button" class="icon-btn" onclick="pickStory(-1)">📚 ' + renderZyHtml('其他故事') + '</button></div>');
+  showScene(Math.min(followI, n - 1));
+}
+const storyRead = () => grow().stories || {};
+const storyZy = w => zyReadings([...w])[0] || '';
+let storyTab = '';
+const storyTabs = [['zh', '國語故事'], ['en', 'English']];
+const storyLv = () => /g[12]$/.test(state.grade) ? 1 : 3;
+const tabOf = s => s.lv === storyLv() ? (s.en ? 'en' : 'zh') : '';
+function openStories() { syncStories(); stopStory(); followI = -1; storyIdx = -1; storyTab = storyTab || 'zh'; renderStory(); openModalById('story-modal'); }
+function pickStoryTab(t) { storyTab = t; renderStory(); }
+function sceneHtml(code) {
+  const at = code.indexOf(':'), bg = code.slice(0, at);
+  const parts = typeof Intl.Segmenter === 'function' ? [...new Intl.Segmenter().segment(code.slice(at + 1))].map(x => x.segment) : [code.slice(at + 1)];
+  return '<div class="scene bg-' + bg + '">' + parts.map((e, i) => '<span class="actor a' + (i % 3) + '" style="animation-delay:' + (i * 0.25) + 's">' + e + '</span>').join('') + '</div>';
+}
+function showScene(n) { const el = document.getElementById('story-scene'); if (el && el.dataset.n !== String(n)) { el.dataset.n = n; el.innerHTML = sceneHtml(STORIES[storyIdx].sc[n]); } }
+function renderStory() {
+  const box = document.getElementById('story-box');
+  if (storyIdx < 0) {
+    const list = STORIES.map((s, i) => [s, i]).filter(x => tabOf(x[0]) === storyTab);
+    box.innerHTML = '<div class="story-row">' + storyTabs.map(t => '<button type="button" class="story-tab' + (t[0] === storyTab ? ' on' : '') + '" onclick="pickStoryTab(\'' + t[0] + '\')">' + renderZyHtml(t[1]) + '</button>').join('') + '</div>'
+      + followSwitch()
+      + '<div style="text-align:center;font-weight:800;margin:10px 0;">' + renderZyHtml('看過 ') + list.filter(x => storyRead()[x[0].id]).length + ' / ' + list.length + '</div>'
+      + '<div class="story-list">' + list.map(x => '<button type="button" class="story-card" onclick="pickStory(' + x[1] + ')"><span>' + x[0].icon + '</span><b>' + renderZyHtml(x[0].title) + (storyRead()[x[0].id] ? ' ✅' : '') + '</b><small>' + renderZyHtml(x[0].src) + '</small></button>').join('') + '</div>';
+    return;
+  }
+  const s = STORIES[storyIdx];
+  if (followI >= 0) { renderFollow(box, s); return; }
+  box.innerHTML = '<div style="font-size:1.25rem;font-weight:900;text-align:center;">' + renderZyHtml(s.title) + '</div>'
+    + '<div id="story-scene"></div>'
+    + '<div class="story-row"><button type="button" class="btn-secondary" onclick="readStory(0)">🔊 ' + renderZyHtml(s.en ? 'Listen' : '聽故事') + '</button><button type="button" class="icon-btn" onclick="stopStory()">⏹ ' + renderZyHtml('停止') + '</button></div>'
+    + followSwitch()
+    + s.lines.map((l, i) => '<p class="story-line" id="story-line-' + i + '" onclick="readStory(' + i + ', true)">' + renderZyHtml(l) + '</p>').join('')
+    + (s.words.length ? '<div style="font-weight:900;text-align:center;margin-top:10px;">✏️ ' + renderZyHtml('學國字（點一下聽讀音）') + '</div><div class="story-row">'
+    + s.words.map((w, i) => '<button type="button" class="story-word" onclick="sayWord(' + i + ')"><span>' + renderZyHtml([...w][0]) + '</span><small>' + renderZyHtml(w) + '</small></button>').join('') + '</div>' : '')
+    + '<div class="story-row"><button type="button" class="btn-primary" onclick="storyQuiz()">🏆 ' + renderZyHtml('聽完小測驗') + '</button><button type="button" class="icon-btn" onclick="pickStory(-1)">📚 ' + renderZyHtml('其他故事') + '</button></div>';
+  showScene(0);
+}
+function pickStory(i) { stopStory(); storyIdx = i; followI = i >= 0 && grow().follow ? 0 : -1; if (followI === 0) { showFollow(); return; } renderStory(); document.querySelector('#story-modal .modal-card').scrollTop = 0; }
+function stopStory() {
+  storyRun++;
+  try { window.speechSynthesis.cancel(); } catch (e) {}
+  document.querySelectorAll('.story-line.reading').forEach(el => el.classList.remove('reading'));
+}
+/* 逐句朗讀並標亮；onlyOne = 只唸點到的那一句 */
+function readStory(i, onlyOne) {
+  if (!state.sound) { notice('聲音目前是關的，打開聲音就能聽故事。'); return; }
+  stopStory();
+  const run = storyRun, lines = STORIES[storyIdx].lines;
+  const step = n => {
+    if (run !== storyRun) return;
+    document.querySelectorAll('.story-line.reading').forEach(el => el.classList.remove('reading'));
+    if (n >= lines.length) return;
+    const el = document.getElementById('story-line-' + n);
+    showScene(n);
+    if (el) { el.classList.add('reading'); el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+    try {
+      const u = new SpeechSynthesisUtterance(lines[n]);
+      u.lang = STORIES[storyIdx].en ? 'en-US' : 'zh-TW'; u.rate = STORIES[storyIdx].en ? currentRate() : 0.9;
+      u.onend = () => { if (!onlyOne) step(n + 1); else if (run === storyRun && el) el.classList.remove('reading'); };
+      window.speechSynthesis.speak(u);
+    } catch (e) {}
+  };
+  step(i);
+}
+function sayWord(i) { const w = STORIES[storyIdx].words[i]; stopStory(); speakRaw([...w][0] + '，' + w + '的' + [...w][0]); }
+/* 小測驗：3 題故事理解 + 3 題看注音選國字 */
+function storyQuestions(s) {
+  const all = STORIES.flatMap(x => x.words.map(w => [...w][0]));
+  const mk = (prompt, ans, wrong) => ({ prompt: prompt, speak: prompt, options: shuffle([ans, ...wrong]), ans: ans, source: '故事屋', tag: 'zh' });
+  return s.qs.map(q => mk(s.en ? q[0] : '〈' + s.title + '〉' + q[0], q[1], q[2])).concat(s.words.filter(w => storyZy(w)).map(w => {
+    const c = [...w][0], z = storyZy(w);
+    const wrong = shuffle([...new Set(all)].filter(x => x !== c && storyZy(x) !== z && !w.includes(x))).slice(0, 3);
+    return Object.assign(mk('注音「' + z + '」：「□' + [...w].slice(1).join('') + '」的□是哪一個字？', c, wrong), { speak: w + '的' + c + '，是哪一個字？' });
+  }));
+}
+function storyQuestion() { syncStories(); const list = storyQuestions(STORIES[Math.max(0, storyIdx)]); return list[randInt(0, list.length - 1)]; }
+function storyQuiz() {
+  stopStory();
+  const g = grow(); g.stories = Object.assign({}, g.stories, { [STORIES[storyIdx].id]: true }); saveLocal();
+  closeModalById('story-modal'); startQuiz('story');
+}
 function openModalById(id) { const m = document.getElementById(id); if (m) m.classList.add('active'); }
-function closeModalById(id) { const m = document.getElementById(id); if (m) m.classList.remove('active'); }
+function closeModalById(id) { if (id === 'story-modal') stopStory(); const m = document.getElementById(id); if (m) m.classList.remove('active'); }
 function openFocusModal() { renderUI(); openModalById('focus-modal'); }
 /* 11.5 自選要考的詩；沒選過就是全部 */
 const pickedPoems = () => { const p = grow().poems; return p ? G1_SEM1_POEMS.filter(x => p.includes(x.title)) : G1_SEM1_POEMS.slice(); };
@@ -3570,6 +3893,7 @@ function setupParentTabs() {
   weak.dataset.tab = 'kid'; weak.className = 'lock-box';
   weak.innerHTML = '<b>📉 弱點報告</b><div id="weak-body" style="font-size:.9rem;line-height:1.7;"></div>';
   card.insertBefore(weak, secs[0]);
+  setupAiStories();
   parentTab('kid');
 }
 function saveLock() {
@@ -3881,6 +4205,7 @@ function legacyQuestion(subj, gradeKey) {
   const own = state.shared.questions.filter(x => x.subj === subj && x.grade === gradeKey); if (own.length && Math.random() < 0.35) return packQuestion(pickOwn(own)); const bk = bankQuestion(subj, gradeKey); if (bk) return bk;
   if (subj === 'en_ho1') return ho1Question();
   if (subj === 'poem') return poemQuestion();
+  if (subj === 'story') return storyQuestion();
   if (subj === 'school') { const all = schoolQuestions(), left = all.filter(x => !seenPrompts.has(x.q + x.ans)), pool = left.length ? left : all; return packQuestion(pool[randInt(0, pool.length - 1)]); }
   const drilled = buildDrillQuestion(subj, gradeKey);
   if (drilled) return drilled;
@@ -3999,7 +4324,7 @@ function startQuiz(subj) {
   if (subj === 'poem' && !pickedPoems().length) { notice('還沒有勾選詩詞，請先在詩詞朗讀館勾選。'); return; }
   if (subj === 'custom' && !state.customWords.length) { notice('還沒有自訂單字，請家長到 ⚙️ 新增。'); return; }
   if (subj === 'school' && !schoolQuestions().length) { notice('這個年級還沒有學校題目，請家長到 ⚙️ 拍照加入。'); return; }
-  quiz.maxRounds = subj === 'school' ? Math.min(10, schoolQuestions().length) : 10;
+  quiz.maxRounds = subj === 'school' ? Math.min(10, schoolQuestions().length) : subj === 'story' ? storyQuestions(STORIES[Math.max(0, storyIdx)]).length : 10;
   document.getElementById('q-total').textContent = quiz.maxRounds;
   clearTimeout(nextTimer); seenPrompts = new Set(); quiz.answered = 0; quiz.subject = subj; quiz.round = 1; quiz.correct = 0; showScreen('screen-play'); loadQuizRound(); startClock(); }
 const SEEN_KEY = 'kids_learning_seen';
@@ -4406,7 +4731,7 @@ function loadQuizRound() {
   const box = document.getElementById('q-options'); box.innerHTML = '';
   q.options.forEach(opt => {
     const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'option-btn';
-    if (q.plain || /看圖點一點/.test(q.source)) { btn.textContent = opt; if (q.big) btn.style.fontSize = '2.6rem'; } else btn.innerHTML = renderZyHtml(opt); if (q.big) btn.style.fontSize = '2.6rem'; btn.onclick = () => checkAnswer(btn, opt); box.appendChild(btn);
+    if (q.plain || /看圖點一點/.test(q.source) || (q.source === '故事屋' && /^注音「/.test(q.prompt))) { btn.textContent = opt; if (q.big) btn.style.fontSize = '2.6rem'; } else btn.innerHTML = renderZyHtml(opt); if (q.big) btn.style.fontSize = '2.6rem'; btn.onclick = () => checkAnswer(btn, opt); box.appendChild(btn);
   });
   if (q.type === 'fill') fillBox(box, q);
   renderFlag();
@@ -4459,12 +4784,14 @@ const ZY_WORDS = ('音樂:樂:ㄩㄝˋ 樂器:樂:ㄩㄝˋ 樂曲:樂:ㄩㄝˋ �
   '銀行:行:ㄏㄤˊ 一行:行:ㄏㄤˊ 首都:都:ㄉㄨ 因為:為:ㄨㄟˋ 為了:為:ㄨㄟˋ 為什:為:ㄨㄟˋ 高興:興:ㄒㄧㄥˋ 興趣:興:ㄒㄧㄥˋ 假期:假:ㄐㄧㄚˋ 暑假:假:ㄐㄧㄚˋ 寒假:假:ㄐㄧㄚˋ 放假:假:ㄐㄧㄚˋ 請假:假:ㄐㄧㄚˋ ' +
   '記得:得:˙ㄉㄜ 跑得:得:˙ㄉㄜ 跳得:得:˙ㄉㄜ 長得:得:˙ㄉㄜ 寫得:得:˙ㄉㄜ 說得:得:˙ㄉㄜ 走得:得:˙ㄉㄜ 了解:了:ㄌㄧㄠˇ 不了:了:ㄌㄧㄠˇ 著名:著:ㄓㄨˋ 睡著:著:ㄓㄠˊ 好奇:好:ㄏㄠˋ 愛好:好:ㄏㄠˋ ' +
   '中獎:中:ㄓㄨㄥˋ 打中:中:ㄓㄨㄥˋ 少年:少:ㄕㄠˋ 教書:教:ㄐㄧㄠ 教我:教:ㄐㄧㄠ 有空:空:ㄎㄨㄥˋ 部分:分:ㄈㄣˋ 種花:種:ㄓㄨㄥˋ 種樹:種:ㄓㄨㄥˋ 種植:種:ㄓㄨㄥˋ 耕種:種:ㄓㄨㄥˋ 測量:量:ㄌㄧㄤˊ 量一量:量:ㄌㄧㄤˊ ' +
-  '和平:和:ㄏㄜˊ 彎曲:曲:ㄑㄩ 相處:處:ㄔㄨˇ 調整:調:ㄊㄧㄠˊ 照相:相:ㄒㄧㄤˋ 便宜:便:ㄆㄧㄢˊ 答應:答:ㄉㄚ 回應:應:ㄧㄥˋ 更新:更:ㄍㄥ 更改:更:ㄍㄥ 親切:切:ㄑㄧㄝˋ 一切:切:ㄑㄧㄝˋ 背面:背:ㄅㄟˋ 背書:背:ㄅㄟˋ 石頭:頭:˙ㄊㄡ 孔子:子:ㄗˇ 子女:子:ㄗˇ 原子筆:子:ㄗˇ 填空:空:ㄎㄨㄥˋ 應用:應:ㄧㄥˋ 累積:累:ㄌㄟˇ 累計:累:ㄌㄟˇ 彈跳:彈:ㄊㄢˊ')
+  '倒影:倒:ㄉㄠˋ 倒水:倒:ㄉㄠˋ 倒茶:倒:ㄉㄠˋ 倒車:倒:ㄉㄠˋ 倒數:倒:ㄉㄠˋ 倒退:倒:ㄉㄠˋ 倒立:倒:ㄉㄠˋ 倒是:倒:ㄉㄠˋ 倒掉:倒:ㄉㄠˋ 倒出:倒:ㄉㄠˋ 倒進:倒:ㄉㄠˋ 倒入:倒:ㄉㄠˋ 倒垃圾:倒:ㄉㄠˋ 喝得:得:˙ㄉㄜ 笑得:得:˙ㄉㄜ 過得:得:˙ㄉㄜ 吹得:得:˙ㄉㄜ 累得:得:˙ㄉㄜ 吃得:得:˙ㄉㄜ 忙得:得:˙ㄉㄜ 修得:得:˙ㄉㄜ 蓋得:得:˙ㄉㄜ 高得:得:˙ㄉㄜ 冷得:得:˙ㄉㄜ 急得:得:˙ㄉㄜ 直長:長:ㄓㄤˇ 心地飛:地:˙ㄉㄜ 心地說:地:˙ㄉㄜ 聲地:地:˙ㄉㄜ 淹沒:沒:ㄇㄛˋ 沉沒:沒:ㄇㄛˋ 懂得:得:˙ㄉㄜ 想得:得:˙ㄉㄜ 鑰匙:匙:˙ㄕ 什麼東西:西:˙ㄒㄧ 和平:和:ㄏㄜˊ 彎曲:曲:ㄑㄩ 相處:處:ㄔㄨˇ 調整:調:ㄊㄧㄠˊ 照相:相:ㄒㄧㄤˋ 便宜:便:ㄆㄧㄢˊ 答應:答:ㄉㄚ 回應:應:ㄧㄥˋ 更新:更:ㄍㄥ 更改:更:ㄍㄥ 親切:切:ㄑㄧㄝˋ 一切:切:ㄑㄧㄝˋ 背面:背:ㄅㄟˋ 背書:背:ㄅㄟˋ 石頭:頭:˙ㄊㄡ 孔子:子:ㄗˇ 子女:子:ㄗˇ 原子筆:子:ㄗˇ 填空:空:ㄎㄨㄥˋ 應用:應:ㄧㄥˋ 累積:累:ㄌㄟˇ 累計:累:ㄌㄟˇ 彈跳:彈:ㄊㄢˊ 覺得:得:˙ㄉㄜ 抓得:得:˙ㄉㄜ 長高:長:ㄓㄤˇ 長滿:長:ㄓㄤˇ 種田:種:ㄓㄨㄥˋ 力地:地:˙ㄉㄜ 暖地:地:˙ㄉㄜ 羊圈:圈:ㄐㄩㄢˋ 助長:長:ㄓㄤˇ 長出:長:ㄓㄤˇ 嚇得:得:˙ㄉㄜ 熱得:得:˙ㄉㄜ 睡得:得:˙ㄉㄜ 樂地:地:˙ㄉㄜ 過地:地:˙ㄉㄜ 敢地:地:˙ㄉㄜ 停地:地:˙ㄉㄜ 樂手:樂:ㄩㄝˋ')
   .split(' ').map(x => x.split(':'));
 function zyReadings(chars) {
   const out = chars.map(c => ZY_DICT[c]), text = chars.join('');
   ZY_WORDS.forEach(w => { for (let i = text.indexOf(w[0]); i >= 0; i = text.indexOf(w[0], i + 1)) out[[...text.slice(0, i)].length + w[0].indexOf(w[1])] = w[2]; });
   for (let i = 0; i < chars.length; i++) if (chars[i] === '背' && (chars[i + 1] === '背' || chars[i - 1] === '背')) out[i] = 'ㄅㄟˋ';
+  // 爸爸、媽媽這類疊字稱呼，第二個字讀輕聲
+  for (let i = 1; i < chars.length; i++) if (chars[i] === chars[i - 1] && '爸媽哥弟姐妹爺奶婆叔姑舅伯寶'.includes(chars[i]) && out[i]) out[i] = '˙' + out[i].replace(/[ˊˇˋ˙]/g, '');
   return out;
 }
 const ZY_SKIP = '.zy-wrap,.zy-dom,script,style,select,option,textarea,input,ruby,svg,#q-prompt,#q-options,#q-source,#q-visual,#parent-modal';
@@ -4597,7 +4924,7 @@ function renderHome() {
   note.textContent = log.taskClaimed ? '今天的獎勵領到了，好棒！' : ready ? '任務完成！' : '完成可以免費轉一次扭蛋';
   note.style.display = ready ? 'none' : 'block';
   const school = state.shared ? state.shared.questions.filter(x => x.grade === state.grade).length : 0;
-  document.getElementById('school-count').textContent = school ? school + ' 題' : '還沒有題目';
+  document.getElementById('school-count').textContent = school + ' 題';
   document.getElementById('theme-pref').value = state.themePref || 'auto';
 }
 function claimTask() {
@@ -4949,6 +5276,7 @@ function burst(from) {
   document.body.appendChild(wrap); setTimeout(() => wrap.remove(), 800);
 }
 document.addEventListener('click', e => { if (e.target.closest('button,.tile,.nav-item,.grade-tab,.pet-chip,.profile-selector')) sfx('tap'); }, true);
+ART.story = '<svg viewBox="0 0 120 100" aria-hidden="true"><path d="M10 30Q35 18 60 32Q85 18 110 30V84Q85 72 60 86Q35 72 10 84Z" fill="#FFF8E7" stroke="#4A3B52" stroke-width="4" stroke-linejoin="round"/><path d="M60 32V86" stroke="#4A3B52" stroke-width="4"/><circle cx="35" cy="52" r="10" fill="#F6B73C"/><path d="M72 46h26M72 57h26M72 68h18" stroke="#B7A99A" stroke-width="4" stroke-linecap="round"/><path d="M92 4l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z" fill="#FFE066" stroke="#4A3B52" stroke-width="3" stroke-linejoin="round"/></svg>';
 document.querySelectorAll('[data-art]').forEach(el => { el.innerHTML = ART[el.dataset.art]; });
 
 /* ===== 8.0 擴充題庫：題目|正確答案|錯誤選項… ===== */
@@ -5741,6 +6069,13 @@ function mergeGrow(remote, base) {
   ['xp', 'sub', 'wt', 'wc'].forEach(f => { r[f] = r[f] || {}; Object.keys(now[f] || {}).forEach(k => r[f][k] = Math.max(0, (+r[f][k] || 0) + (+now[f][k] || 0) - (+((b[f] || {})[k]) || 0))); });
   if (now.on !== b.on || !r.on) r.on = now.on;
   if (now.rest !== b.rest) r.rest = now.rest;
+  r.stories = Object.assign({}, r.stories, now.stories);
+  if (now.follow !== undefined) r.follow = now.follow;
+  r.readAloud = Object.assign({}, r.readAloud);
+  Object.entries(now.readAloud || {}).forEach(([id, d]) => { if (!r.readAloud[id] || d > r.readAloud[id]) r.readAloud[id] = d; });
+  { const gone = (b.ai || []).map(x => x.id).filter(id => !(now.ai || []).some(x => x.id === id)), byId = {};
+    (r.ai || []).concat(now.ai || []).forEach(x => { if (!gone.includes(x.id)) byId[x.id] = x; });
+    r.ai = Object.values(byId).sort((p, q) => (p.id > q.id ? 1 : -1)).slice(-10); }
   ['poems', 'poemZh'].forEach(k => { if (JSON.stringify(now[k]) !== JSON.stringify(b[k])) r[k] = now[k]; });
   const flags = Object.assign({}, r.flags, now.flags);
   Object.keys(b.flags || {}).forEach(k => { if (!(now.flags || {})[k]) delete flags[k]; });
@@ -6002,7 +6337,7 @@ if (links()[state.name]) syncNow();
 /* ===== 11.4 自動更新：瀏覽器拿到舊暫存時，自動換成 GitHub 上的新版 ===== */
 const verNum = v => String(v).split('.').reduce((n, x) => n * 1000 + (+x || 0), 0);
 function updateBusy() {
-  const ids = ['screen-play', 'zh-modal', 'focus-modal', 'ho1-modal', 'poetry-modal', 'gacha-modal', 'reward-modal', 'stats-modal', 'account-modal', 'parent-modal'];
+  const ids = ['screen-play', 'story-modal', 'zh-modal', 'focus-modal', 'ho1-modal', 'poetry-modal', 'gacha-modal', 'reward-modal', 'stats-modal', 'account-modal', 'parent-modal'];
   return ids.some(id => { const el = document.getElementById(id); return el && el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden'; });
 }
 async function checkUpdate() {
