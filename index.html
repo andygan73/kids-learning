@@ -2,9 +2,9 @@
 <html lang="zh-TW">
 <head>
 <meta charset="UTF-8">
-<meta name="app-version" content="12.0">
+<meta name="app-version" content="12.1">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>國小全科學習大冒險 12.0</title>
+<title>國小全科學習大冒險 12.1</title>
 <style>
 :root {
   --primary: #FF6B6B;
@@ -502,7 +502,7 @@ body:has(.modal-backdrop.active) #front{display:none}
     <div class="pill pill-streak">🔥 <span id="stat-streak">0</span></div>
   </div>
   <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">
-    <span class="version-tag">12.0</span>
+    <span class="version-tag">12.1</span>
     <button type="button" class="icon-btn" id="btn-quick" onclick="toggleQuick()" aria-label="聲音、注音、計時設定" aria-expanded="false">🎛️</button>
   </div>
   <div id="quick" hidden>
@@ -5570,7 +5570,7 @@ const LINK_KEY = 'kids_learning_links';
 const PET_IDS = { '🐶':'dog', '🐱':'cat', '🐰':'rabbit', '🐼':'panda', '🦊':'fox', '🦁':'lion', '🦄':'unicorn', '🐉':'dragon', '🐻':'bear', '🐨':'koala', '🐯':'tiger', '🐷':'pig', '🐸':'frog', '🐵':'monkey', '🐧':'penguin', '🐥':'chick', '🦉':'owl', '🐹':'hamster', '🐢':'turtle', '🐬':'dolphin', '🐳':'whale', '🦋':'butterfly', '🦒':'giraffe', '🐘':'elephant' };
 function links() { try { return JSON.parse(localStorage.getItem(LINK_KEY)) || {}; } catch (e) { return {}; } }
 function setLink(name, link) { const all = links(); if (link) all[name] = link; else delete all[name]; try { localStorage.setItem(LINK_KEY, JSON.stringify(all)); } catch (e) {} }
-function cloudMsg(t) { const w = document.getElementById('words-msg'); if (w && w.dataset.on) w.textContent = t; const el = document.getElementById('cloud-status'); if (el) el.textContent = t; const tag = document.querySelector('.version-tag'); if (tag) tag.textContent = t.startsWith('☁️') ? '10.6 ☁️' : t.startsWith('⚠️') ? '10.6 ⚠️' : '10.6'; }
+function cloudMsg(t) { const w = document.getElementById('words-msg'); if (w && w.dataset.on) w.textContent = t; const el = document.getElementById('cloud-status'); if (el) el.textContent = t; const tag = document.querySelector('.version-tag'); if (tag) { const v = (document.querySelector('meta[name=app-version]') || {}).content || ''; tag.textContent = t.startsWith('☁️') ? v + ' ☁️' : t.startsWith('⚠️') ? v + ' ⚠️' : v; } }
 let lastReply = '';
 async function cloudGet(accountId, pin) {
   const res = await fetch(syncUrl() + '?accountId=' + encodeURIComponent(accountId) + '&pin=' + encodeURIComponent(pin) + '&_t=' + Date.now(), { cache: 'no-store' });
