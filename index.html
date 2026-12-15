@@ -2,9 +2,9 @@
 <html lang="zh-TW">
 <head>
 <meta charset="UTF-8">
-<meta name="app-version" content="12.5">
+<meta name="app-version" content="12.6">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>國小全科學習大冒險 12.5</title>
+<title>國小全科學習大冒險 12.6</title>
 <style>
 :root {
   --primary: #FF6B6B;
@@ -502,7 +502,7 @@ body:has(.modal-backdrop.active) #front{display:none}
     <div class="pill pill-streak">🔥 <span id="stat-streak">0</span></div>
   </div>
   <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">
-    <span class="version-tag">12.5</span>
+    <span class="version-tag">12.6</span>
     <button type="button" class="icon-btn" id="btn-quick" onclick="toggleQuick()" aria-label="聲音、注音、計時設定" aria-expanded="false">🎛️</button>
   </div>
   <div id="quick" hidden>
@@ -3628,7 +3628,7 @@ function keyStatus() {
 async function saveKey() {
   const inp = document.getElementById('ai-key-input'), key = (inp.value || '').trim().replace(/\s+/g, ''), msg = document.getElementById('ai-key-msg'), btn = document.getElementById('ai-key-go');
   if (!key) { try { localStorage.removeItem(KEY_STORE); } catch (e) {} const g = document.getElementById('gemini-key'); if (g) g.value = ''; keyStatus(); msg.textContent = '已清除金鑰。'; return; }
-  if (!/^[\w-]{20,}$/.test(key)) { msg.textContent = '⚠️ 這看起來不像金鑰。金鑰通常是 AIza 開頭的一長串英文數字，請重新複製。'; return; }
+  if (!/^[\w.-]{20,}$/.test(key)) { msg.textContent = '⚠️ 這看起來不像金鑰，請重新複製整串（只會有英文、數字和 - _ .）。'; return; }
   btn.disabled = true; msg.textContent = '測試中…';
   try {
     await askGemini(key, [{ text: '只回傳 JSON：{"ok":true}' }]);
@@ -3643,7 +3643,7 @@ function setupAiStories() {
   box.dataset.tab = 'bank'; box.className = 'lock-box'; box.style.display = 'none';
   box.innerHTML = '<b>✨ AI 出新故事</b>'
     + '<div style="margin:6px 0;"><div style="font-size:.9rem;font-weight:800;">① 貼上 Gemini 金鑰（只存在這台裝置）</div>'
-    + '<input type="password" id="ai-key-input" placeholder="貼在這裡，例如 AIza…" autocomplete="off" style="width:100%;box-sizing:border-box;padding:10px;border-radius:12px;border:2px solid #CBD5E0;font:inherit;margin:4px 0;">'
+    + '<input type="password" id="ai-key-input" placeholder="把整串金鑰貼在這裡" autocomplete="off" style="width:100%;box-sizing:border-box;padding:10px;border-radius:12px;border:2px solid #CBD5E0;font:inherit;margin:4px 0;">'
     + '<button type="button" class="btn-primary" id="ai-key-go" onclick="saveKey()">儲存並測試</button> <span id="ai-key-status" style="font-size:.85rem;font-weight:700;"></span>'
     + '<div id="ai-key-msg" style="font-size:.9rem;min-height:1.3em;"></div>'
     + '<div style="font-size:.8rem;color:#4A5568;">沒有金鑰？到 <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> 登入 Google 帳號，按「建立 API 金鑰」，複製後貼上。</div></div>'
