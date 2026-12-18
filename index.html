@@ -2,9 +2,9 @@
 <html lang="zh-TW">
 <head>
 <meta charset="UTF-8">
-<meta name="app-version" content="12.8">
+<meta name="app-version" content="12.9">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>國小全科學習大冒險 12.8</title>
+<title>國小全科學習大冒險 12.9</title>
 <style>
 :root {
   --primary: #FF6B6B;
@@ -174,6 +174,7 @@ body.hide-bopomofo rt {
   padding: 11px 12px; font-size: 1.05rem; font-weight: 800; cursor: pointer; min-height: 54px;
   line-height: 1.85;
 }
+.opt-sp{display:inline-flex;align-items:center;justify-content:center;gap:2px;min-width:44px;height:34px;padding:0 8px;margin-right:8px;border-radius:17px;background:#EBF8FF;border:2px solid #90CDF4;color:#2B6CB0;font-size:.9rem;font-weight:900;flex:none}
 .option-btn.correct { background: #C6F6D5; border-color: #38A169; color: #22543D; }
 .option-btn.wrong { background: #FED7D7; border-color: #E53E3E; color: #742A2A; }
 .feedback-bar { margin-top: 12px; padding: 11px; border-radius: 14px; font-weight: 800; display: none; line-height: 1.85; }
@@ -502,7 +503,7 @@ body:has(.modal-backdrop.active) #front{display:none}
     <div class="pill pill-streak">🔥 <span id="stat-streak">0</span></div>
   </div>
   <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">
-    <span class="version-tag">12.8</span>
+    <span class="version-tag">12.9</span>
     <button type="button" class="icon-btn" id="btn-quick" onclick="toggleQuick()" aria-label="聲音、注音、計時設定" aria-expanded="false">🎛️</button>
   </div>
   <div id="quick" hidden>
@@ -3434,6 +3435,21 @@ function speakRaw(text) {
     }
   } catch (e) {}
 }
+/* 英文整句選項：每個選項旁有 🔊，進題目時自動依序唸「題目、1、選項一、2、選項二…」 */
+function speakList(list) {
+  if (!state.sound) return;
+  try {
+    if (!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    list.forEach(t => { const [line, lang] = speechLine(t), u = new SpeechSynthesisUtterance(line); u.lang = lang; u.rate = lang === 'en-US' ? currentRate() : 1; window.speechSynthesis.speak(u); });
+  } catch (e) {}
+}
+const isSentenceQ = q => !!q && q.tag === 'en' && Array.isArray(q.options) && q.options.length >= 3 && q.options.every(o => /^[A-Za-z' ,.!?-]+$/.test(o) && o.trim().split(/\s+/).length >= 3);
+const NUM_WORD = ['One', 'Two', 'Three', 'Four', 'Five', 'Six'];
+function speakQuestion(q) {
+  if (isSentenceQ(q)) speakList([q.speak || q.prompt].concat(...q.options.map((o, i) => [NUM_WORD[i] + '.', o])));
+  else speakRaw(q.speak || q.prompt);
+}
 function toggleGradeGrid() {
   const g = document.getElementById('grade-tabs');
   if (g) g.style.display = g.style.display === 'none' ? 'grid' : 'none';
@@ -4795,13 +4811,15 @@ function loadQuizRound() {
   const box = document.getElementById('q-options'); box.innerHTML = '';
   q.options.forEach(opt => {
     const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'option-btn';
-    if (q.plain || /看圖點一點/.test(q.source) || (q.source === '故事屋' && /^注音「/.test(q.prompt))) { btn.textContent = opt; if (q.big) btn.style.fontSize = '2.6rem'; } else btn.innerHTML = renderZyHtml(opt); if (q.big) btn.style.fontSize = '2.6rem'; btn.onclick = () => checkAnswer(btn, opt); box.appendChild(btn);
+    if (q.plain || /看圖點一點/.test(q.source) || (q.source === '故事屋' && /^注音「/.test(q.prompt))) { btn.textContent = opt; if (q.big) btn.style.fontSize = '2.6rem'; } else btn.innerHTML = renderZyHtml(opt); if (q.big) btn.style.fontSize = '2.6rem'; btn.onclick = () => checkAnswer(btn, opt);
+    if (isSentenceQ(q)) { const sp = document.createElement('span'); sp.className = 'opt-sp'; sp.setAttribute('role', 'button'); sp.setAttribute('aria-label', 'Listen'); sp.textContent = (box.children.length + 1) + ' 🔊'; sp.onclick = e => { e.stopPropagation(); e.preventDefault(); speakRaw(opt); }; btn.insertBefore(sp, btn.firstChild); }
+    box.appendChild(btn);
   });
   if (q.type === 'fill') fillBox(box, q);
   renderFlag();
-  speakRaw(q.speak || q.prompt);
+  speakQuestion(q);
 }
-function speakPrompt() { if (quiz.current) speakRaw(quiz.current.speak || quiz.current.prompt); }
+function speakPrompt() { if (quiz.current) speakQuestion(quiz.current); }
 function checkAnswer(btn, chosen) {
   if (quiz.locked) return; quiz.locked = true; quiz.answered += 1;
   const fb = document.getElementById('q-feedback'); const today = ensureTodayLog();
