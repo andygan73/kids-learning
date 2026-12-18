@@ -2,9 +2,9 @@
 <html lang="zh-TW">
 <head>
 <meta charset="UTF-8">
-<meta name="app-version" content="12.9">
+<meta name="app-version" content="13.1">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>國小全科學習大冒險 12.9</title>
+<title>國小全科學習大冒險 13.1</title>
 <style>
 :root {
   --primary: #FF6B6B;
@@ -174,6 +174,8 @@ body.hide-bopomofo rt {
   padding: 11px 12px; font-size: 1.05rem; font-weight: 800; cursor: pointer; min-height: 54px;
   line-height: 1.85;
 }
+.option-btn:has(.opt-sp-r){position:relative;padding-right:64px;padding-left:64px}
+.opt-sp.opt-sp-r{position:absolute;right:8px;top:50%;transform:translateY(-50%);margin:0}
 .opt-sp{display:inline-flex;align-items:center;justify-content:center;gap:2px;min-width:44px;height:34px;padding:0 8px;margin-right:8px;border-radius:17px;background:#EBF8FF;border:2px solid #90CDF4;color:#2B6CB0;font-size:.9rem;font-weight:900;flex:none}
 .option-btn.correct { background: #C6F6D5; border-color: #38A169; color: #22543D; }
 .option-btn.wrong { background: #FED7D7; border-color: #E53E3E; color: #742A2A; }
@@ -503,7 +505,7 @@ body:has(.modal-backdrop.active) #front{display:none}
     <div class="pill pill-streak">🔥 <span id="stat-streak">0</span></div>
   </div>
   <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">
-    <span class="version-tag">12.9</span>
+    <span class="version-tag">13.1</span>
     <button type="button" class="icon-btn" id="btn-quick" onclick="toggleQuick()" aria-label="聲音、注音、計時設定" aria-expanded="false">🎛️</button>
   </div>
   <div id="quick" hidden>
@@ -671,7 +673,7 @@ body:has(.modal-backdrop.active) #front{display:none}
   <div class="modal-card">
     <button type="button" class="close-modal" onclick="closeModalById('ho1-modal')">✕</button>
     <h2 style="margin-top:0;text-align:center;">🔤 Hang Out 1</h2>
-    <p style="text-align:center;margin:4px 0;">先選單元，點卡片聽發音，再開始測驗</p>
+    <p style="text-align:center;margin:4px 0;">可多選已上過的單元，點卡片聽發音，再開始測驗</p>
     <div id="ho1-units" class="ho1-units"></div>
     <button type="button" class="btn-primary" style="width:100%;margin:8px 0;" onclick="closeModalById('ho1-modal');startQuiz('en_ho1')">🎯 開始測驗</button>
     <div id="ho1-cards" class="ho1-cards"></div>
@@ -3444,7 +3446,9 @@ function speakList(list) {
     list.forEach(t => { const [line, lang] = speechLine(t), u = new SpeechSynthesisUtterance(line); u.lang = lang; u.rate = lang === 'en-US' ? currentRate() : 1; window.speechSynthesis.speak(u); });
   } catch (e) {}
 }
-const isSentenceQ = q => !!q && q.tag === 'en' && Array.isArray(q.options) && q.options.length >= 3 && q.options.every(o => /^[A-Za-z' ,.!?-]+$/.test(o) && o.trim().split(/\s+/).length >= 3);
+const isSentenceQ = q => !!q && q.tag === 'en' && Array.isArray(q.options) && q.options.length >= 3 && q.options.every(o => /^[A-Za-z' ,.!?-]+$/.test(o)) && q.options.some(o => o.trim().split(/\s+/).length >= 3);
+/* 13.0：英文題只要選項是英文字或句子，每個選項都有 🔊 可以點（拼字檢查題除外，免得唸錯字） */
+const hasEnOpts = q => !!q && q.tag === 'en' && Array.isArray(q.options) && q.options.length >= 2 && !/spelled|spelling/i.test(String(q.prompt)) && q.options.every(o => /^[A-Za-z][A-Za-z' .,!?-]+$/.test(o));
 const NUM_WORD = ['One', 'Two', 'Three', 'Four', 'Five', 'Six'];
 function speakQuestion(q) {
   if (isSentenceQ(q)) speakList([q.speak || q.prompt].concat(...q.options.map((o, i) => [NUM_WORD[i] + '.', o])));
@@ -4079,7 +4083,7 @@ function buildDrillQuestion(mode, gradeKey) {
     const right = w => zyReadings([...w]).join(' ');
     const bad = line(it.word, right(it.word).replace(it.rightZy, it.wrongZy));
     const others = GRAND_EXAM_FIND_ERROR_ITEMS.filter(x => x.word !== it.word).map(x => line(x.word, right(x.word)));
-    return { prompt: '🔍 哪一個詞語的注音寫「錯」了？', speak: '哪一個詞語的注音寫錯了？', options: shuffle([bad, ...others]), ans: bad, plain: true, source: '注音大會考・找錯誤注音', tag: 'zh' };
+    return { prompt: '🔍 哪一個詞語的注音寫「錯」了？', speak: '哪一個詞語的注音寫錯了？', options: shuffle([bad, ...others]), ans: bad, plain: true, noZy: true, source: '注音大會考・找錯誤注音', tag: 'zh' };
   }
   if (mode === 'zh_connect' && typeof ZH_CONNECT_WORD_PAIRS !== 'undefined' && ZH_CONNECT_WORD_PAIRS.length) {
     const it = ZH_CONNECT_WORD_PAIRS[randInt(0, ZH_CONNECT_WORD_PAIRS.length - 1)];
@@ -4118,7 +4122,7 @@ function buildDrillQuestion(mode, gradeKey) {
     const hr = randInt(1, 12), isHalf = Math.random() > 0.5;
     const ans = isHalf ? hr + ' 點半' : hr + ' 點鐘';
     const nextHr = hr === 12 ? 1 : hr + 1;
-    return { prompt: '🕒 長針指著 ' + (isHalf ? '6' : '12') + '，短針在 ' + hr + ' 附近，現在是幾點？', speak: '長針指著' + (isHalf ? '6' : '12') + '，現在是幾點？', visual: isHalf ? '🕒 長針 6 ➔ 半點' : '🕛 長針 12 ➔ 整點', options: shuffle([ans, isHalf ? hr + ' 點鐘' : hr + ' 點半', nextHr + ' 點鐘', nextHr + ' 點半']), ans: ans, source: '數學認識時鐘', tag: 'math' };
+    return { prompt: '🕒 長針指著 ' + (isHalf ? '6' : '12') + '，短針在 ' + hr + ' 附近，現在是幾點？', speak: '長針指著' + (isHalf ? '6' : '12') + '，現在是幾點？', visual: renderZyHtml(isHalf ? '🕒 長針 6 ➔ 半點' : '🕛 長針 12 ➔ 整點'), options: shuffle([ans, isHalf ? hr + ' 點鐘' : hr + ' 點半', nextHr + ' 點鐘', nextHr + ' 點半']), ans: ans, source: '數學認識時鐘', tag: 'math' };
   }
   if (mode === 'math_shape') {
     const items = [
@@ -4277,7 +4281,7 @@ function makeRawQuestion(subj, gradeKey) {
   if (subj === 'en' && Math.random() < 0.45) {
     for (let i = 0; i < 20; i++) { const q = englishOnly(legacyQuestion(subj, gradeKey)); if (q) return q; }
   }
-  if (subj === 'en_ho1' && ho1Unit.length !== 2 && Math.random() < 0.5) return ho1Extra(ho1Unit);
+  if (subj === 'en_ho1' && Math.random() < 0.5) { const us = (ho1Sel.length ? ho1Sel : ['1','2','3','4','5','6','7','8','9']).filter(u => u.length !== 2 && u !== 'W'); if (us.length) return ho1Extra(us[randInt(0, us.length - 1)]); }
   if (subj === 'en' && /^g[12]$/.test(gradeKey) && Math.random() < 0.3) return ho1Extra('all');
   return enWordQuestion(subj, gradeKey);
 }
@@ -4429,7 +4433,7 @@ function poemQuestion() {
   const P = G1_SEM1_POEMS, chosen = pickedPoems(), pm = nextOf('p', chosen.length ? chosen : P, x => x.title), bare = l => l.replace(/[，。？！、]/g, '');
   const pick = (ans, pool) => shuffle([ans, ...shuffle([...new Set(pool)].filter(x => x !== ans)).slice(0, 3)]);
   const lines = P.filter(x => x !== pm).flatMap(x => x.lines.map(bare));
-  const mk = (prompt, ans, pool, plain) => ({ prompt: prompt, speak: prompt.replace('□', '什麼'), options: pick(ans, pool), ans: ans, plain: plain, source: '詩詞測驗', tag: 'zh' });
+  const mk = (prompt, ans, pool, plain) => ({ prompt: prompt, speak: prompt.replace('□', '什麼'), options: pick(ans, pool), ans: ans, plain: plain, noZy: !!plain, source: '詩詞測驗', tag: 'zh' });
   const kind = randInt(0, 4), i = randInt(0, pm.lines.length - 2);
   if (kind === 0) return mk('〈' + pm.title + '〉「' + bare(pm.lines[i]) + '」的下一句是？', bare(pm.lines[i + 1]), lines);
   if (kind === 1) return mk('〈' + pm.title + '〉「' + bare(pm.lines[i + 1]) + '」的上一句是？', bare(pm.lines[i]), lines);
@@ -4439,15 +4443,16 @@ function poemQuestion() {
   const chars = P.flatMap(x => x.lines.flatMap(l => [...bare(l)])).filter(c => !line.includes(c));
   return mk('〈' + pm.title + '〉填字：' + line.slice(0, at) + '□' + line.slice(at + 1), line[at], chars, true);
 }
-let ho1Unit = 'all';
+let ho1Sel = [];   // 13.0：可多選（空＝全部）
 const HO1_LISTS = ['1a', '1b', '2a', '2b', '3a', '3b', '4a', '4b', '5a', '5b'];   // 學校拼字表（每組 10 字）
-const ho1List = () => HANGOUT1_WORDS.filter(x => ho1Unit === 'all' || (ho1Unit.length === 2 ? x.u === ho1Unit : ho1InUnit(x, ho1Unit)));
+const ho1Match = (x, u) => u.length === 2 ? x.u === u : ho1InUnit(x, u);
+const ho1List = () => HANGOUT1_WORDS.filter(x => !ho1Sel.length || ho1Sel.some(u => ho1Match(x, u)));
 function openHo1() { renderHo1(); openModalById('ho1-modal'); }
-function pickHo1(u) { ho1Unit = u; renderHo1(); }
+function pickHo1(u) { if (u === 'all') ho1Sel = []; else { const i = ho1Sel.indexOf(u); if (i >= 0) ho1Sel.splice(i, 1); else ho1Sel.push(u); } renderHo1(); }
 function sayHo1(i) { speakRaw(ho1List()[i].en); }
 function renderHo1() {
   const units = ['all', 'W', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
-  const btn = (u, text) => '<button type="button" class="' + (u === ho1Unit ? 'on' : '') + '" onclick="pickHo1(\'' + u + '\')">' + text + '</button>';
+  const btn = (u, text) => '<button type="button" class="' + ((u === 'all' ? !ho1Sel.length : ho1Sel.includes(u)) ? 'on' : '') + '" onclick="pickHo1(\'' + u + '\')">' + text + '</button>';
   document.getElementById('ho1-units').innerHTML = units.map(u => btn(u, u === 'all' ? '全部' : (u === 'W' ? '' : 'U' + u + ' ') + HO1_TITLES[u])).join('')
     + '<div style="width:100%;text-align:center;font-weight:800;margin-top:4px;">📝 學校拼字表</div>' + HO1_LISTS.map(u => btn(u, u)).join('');
   document.getElementById('ho1-cards').innerHTML = ho1List().map((w, i) => '<button type="button" onclick="sayHo1(' + i + ')"><span>' + w.emoji + ' 🔊</span><b>' + w.en + '</b><span>' + renderZyHtml(w.zh) + '</span></button>').join('');
@@ -4796,6 +4801,8 @@ function popup(msg, buttons) {
 }
 const ask = msg => popup(msg, [['✅ 確定', true, 'btn-primary'], ['取消', false, 'btn-secondary']]);
 const notice = msg => popup(msg, [['知道了', true, 'btn-primary']]);
+/* plain＝不加注音；但題目或選項只要有中文字就一律加注音，除非明確標 noZy（例如「找錯誤注音」） */
+const isPlain = q => !!q.plain && (!!q.noZy || !/[\u4e00-\u9fff]/.test(String(q.prompt) + ' ' + (q.options || []).join(' ')));
 function loadQuizRound() {
   quiz.locked = false;
   document.getElementById('q-index').textContent = quiz.round;
@@ -4807,12 +4814,12 @@ function loadQuizRound() {
   if (visEl) { if (q.visual) { visEl.style.display = 'flex'; visEl.innerHTML = q.visual; } else { visEl.style.display = 'none'; visEl.innerHTML = ''; } }
   const asksZy = q.options.some(o => /[ㄅ-ㄩ]/.test(o)) || /注音|聲調|韻母|讀作/.test(q.prompt);
   const hide = asksZy ? (q.prompt.match(/「[^」]*」/g) || []).join('').split('') : [];
-  if (q.plain) document.getElementById('q-prompt').textContent = q.prompt; else document.getElementById('q-prompt').innerHTML = renderZyHtml(q.prompt, hide);
+  if (isPlain(q)) document.getElementById('q-prompt').textContent = q.prompt; else document.getElementById('q-prompt').innerHTML = renderZyHtml(q.prompt, hide);
   const box = document.getElementById('q-options'); box.innerHTML = '';
   q.options.forEach(opt => {
     const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'option-btn';
-    if (q.plain || /看圖點一點/.test(q.source) || (q.source === '故事屋' && /^注音「/.test(q.prompt))) { btn.textContent = opt; if (q.big) btn.style.fontSize = '2.6rem'; } else btn.innerHTML = renderZyHtml(opt); if (q.big) btn.style.fontSize = '2.6rem'; btn.onclick = () => checkAnswer(btn, opt);
-    if (isSentenceQ(q)) { const sp = document.createElement('span'); sp.className = 'opt-sp'; sp.setAttribute('role', 'button'); sp.setAttribute('aria-label', 'Listen'); sp.textContent = (box.children.length + 1) + ' 🔊'; sp.onclick = e => { e.stopPropagation(); e.preventDefault(); speakRaw(opt); }; btn.insertBefore(sp, btn.firstChild); }
+    if (isPlain(q) || /看圖點一點/.test(q.source) || (q.source === '故事屋' && /^注音「/.test(q.prompt))) { btn.textContent = opt; if (q.big) btn.style.fontSize = '2.6rem'; } else btn.innerHTML = renderZyHtml(opt); if (q.big) btn.style.fontSize = '2.6rem'; btn.onclick = () => checkAnswer(btn, opt);
+    if (hasEnOpts(q)) { const sp = document.createElement('span'); sp.className = 'opt-sp' + (opt.trim().split(/\s+/).length < 3 ? ' opt-sp-r' : ''); sp.setAttribute('role', 'button'); sp.setAttribute('aria-label', 'Listen'); sp.textContent = (box.children.length + 1) + ' 🔊'; sp.onclick = e => { e.stopPropagation(); e.preventDefault(); speakRaw(opt); }; btn.insertBefore(sp, btn.firstChild); }
     box.appendChild(btn);
   });
   if (q.type === 'fill') fillBox(box, q);
@@ -5017,7 +5024,7 @@ function claimTask() {
   openGacha(); givePet();
 }
 function schoolQuestions() { return state.shared.questions.filter(x => x.grade === state.grade); }
-function packQuestion(x) { return { prompt: x.q, speak: x.speak || x.q, options: shuffle([...x.opts]), ans: x.ans, type: x.type, plain: x.plain, source: x.kind ? '加強題：' + x.kind : '家長加強題', tag: x.subj }; }
+function packQuestion(x) { return { prompt: x.q, speak: x.speak || x.q, options: shuffle([...x.opts]), ans: x.ans, type: x.type, plain: x.plain, noZy: !!x.plain, source: x.kind ? '加強題：' + x.kind : '家長加強題', tag: x.subj }; }
 
 
 /* ===== 10.1 整頁節日背景、互動、音樂 ===== */
